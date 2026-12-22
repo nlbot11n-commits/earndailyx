@@ -1756,12 +1756,103 @@ $("search")
     }
   );
 
+$("earningsNav")
+  .addEventListener(
+    "click",
+    openEarnings
+  );
+
+
+$("earningsAction")
+  .addEventListener(
+    "click",
+    openEarnings
+  );
+
+
+$("mobileEarnings")
+  .addEventListener(
+    "click",
+    openEarnings
+  );
+
+
+$("newEarningBtn")
+  .addEventListener(
+    "click",
+    openEarningModal
+  );
+
+
+$("earningRefreshBtn")
+  .addEventListener(
+    "click",
+    loadEarnings
+  );
+
+
+$("earningStatusFilter")
+  .addEventListener(
+    "change",
+    loadEarnings
+  );
+
+
+$("earningSearch")
+  .addEventListener(
+    "keydown",
+    event => {
+
+      if (event.key === "Enter") {
+        loadEarnings();
+      }
+
+    }
+  );
+
+
+$("earningForm")
+  .addEventListener(
+    "submit",
+    saveEarning
+  );
+
+
+$("cancelEarningBtn")
+  .addEventListener(
+    "click",
+    closeEarningModal
+  );
+
+
+$("closeEarningModal")
+  .addEventListener(
+    "click",
+    closeEarningModal
+  );
+
+
+$("earningModal")
+  .addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.target ===
+        $("earningModal")
+      ) {
+
+        closeEarningModal();
+
+      }
+
+    }
+  );
 
 /* FUTURE MODULE BUTTONS */
 
 const futureButtons = {
 
-  earningsNav: "Earnings",
   withdrawalsNav: "Withdrawals",
   vipNav: "VIP / Plans",
   referralsNav: "Referrals",
@@ -1769,10 +1860,8 @@ const futureButtons = {
   announcementsNav: "Announcements",
   settingsNav: "Settings",
 
-  earningsAction: "Earnings",
   withdrawalsAction: "Withdrawals",
 
-  mobileEarnings: "Earnings",
   mobileWithdrawals: "Withdrawals",
   mobileVip: "VIP / Plans",
   mobileReferrals: "Referrals",
@@ -1812,3 +1901,5 @@ loadAdmin();
 loadUsers();
 
 loadTasks();
+
+loadEarnings();
