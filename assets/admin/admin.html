@@ -1006,7 +1006,341 @@
       </div>
 
     </div>
-    
+    <!-- PAYMENT METHODS -->
+
+<section class="card section" id="paymentMethodsSection">
+
+  <div class="panel-head">
+
+    <h3>
+      Payment Methods
+    </h3>
+
+    <p>
+      Manage all VIP payment accounts and instructions
+    </p>
+
+  </div>
+
+  <div class="toolbar">
+
+    <button
+      class="btn primary"
+      id="addPaymentMethodBtn"
+      type="button"
+    >
+      + Add Payment Method
+    </button>
+
+    <button
+      class="btn secondary"
+      id="paymentMethodsRefreshBtn"
+      type="button"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Account / Number</th>
+          <th>Status</th>
+          <th>Order</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+
+      <tbody id="paymentMethodsBody">
+
+        <tr>
+          <td
+            colspan="7"
+            class="empty"
+          >
+            Loading payment methods...
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+
+
+<!-- PAYMENT METHOD MODAL -->
+
+<div
+  class="modal"
+  id="paymentMethodModal"
+>
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+
+      <h3 id="paymentMethodTitle">
+        Add Payment Method
+      </h3>
+
+      <button
+        class="close"
+        id="closePaymentMethodModal"
+        type="button"
+      >
+        ×
+      </button>
+
+    </div>
+
+
+    <form id="paymentMethodForm">
+
+      <div class="form-grid">
+
+        <div class="field">
+
+          <label>
+            Payment Method Name
+          </label>
+
+          <input
+            id="paymentMethodName"
+            type="text"
+            required
+            placeholder="Example: bKash"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Type
+          </label>
+
+          <select id="paymentMethodType">
+
+            <option value="mobile">
+              Mobile Banking
+            </option>
+
+            <option value="bank">
+              Bank
+            </option>
+
+            <option value="qr">
+              Bangla QR
+            </option>
+
+            <option value="other">
+              Other
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Account Name
+          </label>
+
+          <input
+            id="paymentAccountName"
+            type="text"
+            placeholder="Account / Merchant name"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Account / Payment Number
+          </label>
+
+          <input
+            id="paymentAccountNumber"
+            type="text"
+            placeholder="Payment number"
+          >
+
+        </div>
+
+
+        <div
+          class="field"
+          id="paymentBankFields"
+          style="display:none;"
+        >
+
+          <label>
+            Bank Name
+          </label>
+
+          <input
+            id="paymentBankName"
+            type="text"
+            placeholder="Bank name"
+          >
+
+        </div>
+
+
+        <div
+          class="field"
+          id="paymentBankFields2"
+          style="display:none;"
+        >
+
+          <label>
+            Branch Name
+          </label>
+
+          <input
+            id="paymentBranchName"
+            type="text"
+            placeholder="Branch name"
+          >
+
+        </div>
+
+
+        <div
+          class="field"
+          id="paymentBankFields3"
+          style="display:none;"
+        >
+
+          <label>
+            Routing Number
+          </label>
+
+          <input
+            id="paymentRoutingNumber"
+            type="text"
+            placeholder="Routing number"
+          >
+
+        </div>
+
+
+        <div
+          class="field"
+          id="paymentQrField"
+          style="display:none;"
+        >
+
+          <label>
+            QR Image URL
+          </label>
+
+          <input
+            id="paymentQrImage"
+            type="text"
+            placeholder="QR image URL"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Display Order
+          </label>
+
+          <input
+            id="paymentMethodOrder"
+            type="number"
+            min="0"
+            step="1"
+            value="0"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Status
+          </label>
+
+          <select id="paymentMethodActive">
+
+            <option value="1">
+              Active
+            </option>
+
+            <option value="0">
+              Inactive
+            </option>
+
+          </select>
+
+        </div>
+
+
+        <div class="field field-full">
+
+          <label>
+            Payment Instructions
+          </label>
+
+          <textarea
+            id="paymentInstructions"
+            rows="4"
+            placeholder="Example: Send the exact VIP amount to this account and enter the transaction ID after payment."
+          ></textarea>
+
+        </div>
+
+      </div>
+
+
+      <div class="modal-actions">
+
+        <button
+          class="btn secondary"
+          type="button"
+          id="cancelPaymentMethodBtn"
+        >
+          Cancel
+        </button>
+
+        <button
+          class="btn primary"
+          type="submit"
+          id="savePaymentMethodBtn"
+        >
+          Save Payment Method
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
     <!-- FUTURE MODULES -->
 
     <section class="card section coming-section" id="futureSection">
