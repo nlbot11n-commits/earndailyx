@@ -2494,22 +2494,17 @@ $("paymentMethodModal")
 
 const futureButtons = {
 
-  withdrawalsNav: "Withdrawals",
   referralsNav: "Referrals",
   chatNav: "Business Chat",
   announcementsNav: "Announcements",
   settingsNav: "Settings",
 
-  withdrawalsAction: "Withdrawals",
-
-  mobileWithdrawals: "Withdrawals",
   mobileReferrals: "Referrals",
   mobileChat: "Business Chat",
   mobileAnnouncements: "Announcements",
   mobileSettings: "Settings"
 
 };
-
 
 Object.entries(futureButtons)
   .forEach(
