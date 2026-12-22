@@ -6,6 +6,11 @@ const paymentMethods = {
 
   items: [],
 
+
+  /* =================================================
+     LOAD
+  ================================================= */
+
   async load() {
 
     const data =
@@ -17,8 +22,13 @@ const paymentMethods = {
       data.methods || [];
 
     this.render();
+
   },
 
+
+  /* =================================================
+     RENDER
+  ================================================= */
 
   render() {
 
@@ -29,101 +39,132 @@ const paymentMethods = {
 
     if (!body) return;
 
+
     if (!this.items.length) {
 
       body.innerHTML = `
         <tr>
+
           <td
             colspan="7"
             class="empty"
           >
             No payment methods added yet.
           </td>
+
         </tr>
       `;
 
       return;
+
     }
 
+
     body.innerHTML =
-      this.items.map(method => {
+      this.items.map(
+        method => {
 
-        const active =
-          Number(method.active) === 1;
+          const active =
+            Number(method.active) === 1;
 
-        return `
-          <tr>
 
-            <td>
-              #${escapeHtml(method.id)}
-            </td>
+          return `
+            <tr>
 
-            <td>
-              <strong>
-                ${escapeHtml(method.name)}
-              </strong>
-            </td>
+              <td>
+                #${escapeHtml(method.id)}
+              </td>
 
-            <td>
-              ${escapeHtml(method.type)}
-            </td>
 
-            <td>
-              ${escapeHtml(
-                method.account_number ||
-                "-"
-              )}
-            </td>
+              <td>
 
-            <td>
+                <strong>
+                  ${escapeHtml(
+                    method.name
+                  )}
+                </strong>
 
-              <span class="badge ${
-                active
-                  ? "active-badge"
-                  : "inactive-badge"
-              }">
+              </td>
 
-                ${
+
+              <td>
+                ${escapeHtml(
+                  method.type
+                )}
+              </td>
+
+
+              <td>
+
+                ${escapeHtml(
+                  method.account_number ||
+                  "-"
+                )}
+
+              </td>
+
+
+              <td>
+
+                <span class="badge ${
                   active
-                    ? "Active"
-                    : "Inactive"
-                }
+                    ? "active-badge"
+                    : "inactive-badge"
+                }">
 
-              </span>
+                  ${
+                    active
+                      ? "Active"
+                      : "Inactive"
+                  }
 
-            </td>
+                </span>
 
-            <td>
-              ${Number(
-                method.display_order || 0
-              )}
-            </td>
+              </td>
 
-            <td>
 
-              <button
-                class="small-btn"
-                onclick="paymentMethods.edit(${Number(method.id)})"
-              >
-                Edit
-              </button>
+              <td>
 
-              <button
-                class="small-btn danger"
-                onclick="paymentMethods.remove(${Number(method.id)})"
-              >
-                Delete
-              </button>
+                ${Number(
+                  method.display_order || 0
+                )}
 
-            </td>
+              </td>
 
-          </tr>
-        `;
 
-      }).join("");
+              <td>
+
+                <button
+                  class="small-btn"
+                  type="button"
+                  onclick="paymentMethods.edit(${Number(method.id)})"
+                >
+                  Edit
+                </button>
+
+
+                <button
+                  class="small-btn danger"
+                  type="button"
+                  onclick="paymentMethods.remove(${Number(method.id)})"
+                >
+                  Delete
+                </button>
+
+              </td>
+
+            </tr>
+          `;
+
+        }
+      ).join("");
 
   },
 
+
+  /* =================================================
+     OPEN CREATE
+  ================================================= */
 
   openCreate() {
 
@@ -132,31 +173,73 @@ const paymentMethods = {
         "paymentMethodForm"
       );
 
+    if (!form) return;
+
+
     form.reset();
 
     form.dataset.id = "";
 
-    document.getElementById(
-      "paymentMethodTitle"
-    ).textContent =
-      "Add Payment Method";
 
-    document.getElementById(
-      "paymentMethodActive"
-    ).value = "1";
+    const title =
+      document.getElementById(
+        "paymentMethodTitle"
+      );
 
-    document.getElementById(
-      "paymentMethodOrder"
-    ).value = "0";
+    if (title) {
+
+      title.textContent =
+        "Add Payment Method";
+
+    }
+
+
+    const active =
+      document.getElementById(
+        "paymentMethodActive"
+      );
+
+    if (active) {
+
+      active.value = "1";
+
+    }
+
+
+    const order =
+      document.getElementById(
+        "paymentMethodOrder"
+      );
+
+    if (order) {
+
+      order.value = "0";
+
+    }
+
 
     this.updateFieldVisibility();
 
-    document.getElementById(
-      "paymentMethodModal"
-    ).classList.add("show");
+
+    const modal =
+      document.getElementById(
+        "paymentMethodModal"
+      );
+
+    if (modal) {
+
+      modal.classList.add(
+        "show"
+      );
+
+    }
 
   },
 
+
+  /* =================================================
+     EDIT
+  ================================================= */
 
   edit(id) {
 
@@ -167,6 +250,7 @@ const paymentMethods = {
           Number(id)
       );
 
+
     if (!method) {
 
       alert(
@@ -174,133 +258,275 @@ const paymentMethods = {
       );
 
       return;
+
     }
+
 
     const form =
       document.getElementById(
         "paymentMethodForm"
       );
 
+    if (!form) return;
+
+
     form.dataset.id =
       String(method.id);
 
-    document.getElementById(
-      "paymentMethodTitle"
-    ).textContent =
-      "Edit Payment Method";
 
-    document.getElementById(
-      "paymentMethodName"
-    ).value =
-      method.name || "";
+    const title =
+      document.getElementById(
+        "paymentMethodTitle"
+      );
 
-    document.getElementById(
-      "paymentMethodType"
-    ).value =
-      method.type || "other";
+    if (title) {
 
-    document.getElementById(
-      "paymentAccountName"
-    ).value =
-      method.account_name || "";
+      title.textContent =
+        "Edit Payment Method";
 
-    document.getElementById(
-      "paymentAccountNumber"
-    ).value =
-      method.account_number || "";
-
-    document.getElementById(
-      "paymentBankName"
-    ).value =
-      method.bank_name || "";
-
-    document.getElementById(
-      "paymentBranchName"
-    ).value =
-      method.branch_name || "";
-
-    document.getElementById(
-      "paymentRoutingNumber"
-    ).value =
-      method.routing_number || "";
-
-    document.getElementById(
-      "paymentQrImage"
-    ).value =
-      method.qr_image || "";
-
-    document.getElementById(
-      "paymentInstructions"
-    ).value =
-      method.instructions || "";
-
-    document.getElementById(
-      "paymentMethodActive"
-    ).value =
-      Number(method.active) === 1
-        ? "1"
-        : "0";
-
-    document.getElementById(
-      "paymentMethodOrder"
-    ).value =
-      method.display_order ?? 0;
-
-    this.updateFieldVisibility();
-
-    document.getElementById(
-      "paymentMethodModal"
-    ).classList.add("show");
-
-  },
+    }
 
 
-  close() {
+    const name =
+      document.getElementById(
+        "paymentMethodName"
+      );
 
-    document.getElementById(
-      "paymentMethodModal"
-    ).classList.remove("show");
+    if (name) {
 
-  },
+      name.value =
+        method.name || "";
 
+    }
 
-  updateFieldVisibility() {
 
     const type =
       document.getElementById(
         "paymentMethodType"
-      ).value;
+      );
+
+    if (type) {
+
+      type.value =
+        method.type || "other";
+
+    }
+
+
+    const accountName =
+      document.getElementById(
+        "paymentAccountName"
+      );
+
+    if (accountName) {
+
+      accountName.value =
+        method.account_name || "";
+
+    }
+
+
+    const accountNumber =
+      document.getElementById(
+        "paymentAccountNumber"
+      );
+
+    if (accountNumber) {
+
+      accountNumber.value =
+        method.account_number || "";
+
+    }
+
+
+    const bankName =
+      document.getElementById(
+        "paymentBankName"
+      );
+
+    if (bankName) {
+
+      bankName.value =
+        method.bank_name || "";
+
+    }
+
+
+    const branchName =
+      document.getElementById(
+        "paymentBranchName"
+      );
+
+    if (branchName) {
+
+      branchName.value =
+        method.branch_name || "";
+
+    }
+
+
+    const routingNumber =
+      document.getElementById(
+        "paymentRoutingNumber"
+      );
+
+    if (routingNumber) {
+
+      routingNumber.value =
+        method.routing_number || "";
+
+    }
+
+
+    const qrImage =
+      document.getElementById(
+        "paymentQrImage"
+      );
+
+    if (qrImage) {
+
+      qrImage.value =
+        method.qr_image || "";
+
+    }
+
+
+    const instructions =
+      document.getElementById(
+        "paymentInstructions"
+      );
+
+    if (instructions) {
+
+      instructions.value =
+        method.instructions || "";
+
+    }
+
+
+    const active =
+      document.getElementById(
+        "paymentMethodActive"
+      );
+
+    if (active) {
+
+      active.value =
+        Number(method.active) === 1
+          ? "1"
+          : "0";
+
+    }
+
+
+    const order =
+      document.getElementById(
+        "paymentMethodOrder"
+      );
+
+    if (order) {
+
+      order.value =
+        method.display_order ?? 0;
+
+    }
+
+
+    this.updateFieldVisibility();
+
+
+    const modal =
+      document.getElementById(
+        "paymentMethodModal"
+      );
+
+    if (modal) {
+
+      modal.classList.add(
+        "show"
+      );
+
+    }
+
+  },
+
+
+  /* =================================================
+     CLOSE
+  ================================================= */
+
+  close() {
+
+    const modal =
+      document.getElementById(
+        "paymentMethodModal"
+      );
+
+    if (modal) {
+
+      modal.classList.remove(
+        "show"
+      );
+
+    }
+
+  },
+
+
+  /* =================================================
+     FIELD VISIBILITY
+  ================================================= */
+
+  updateFieldVisibility() {
+
+    const typeElement =
+      document.getElementById(
+        "paymentMethodType"
+      );
+
+    if (!typeElement) return;
+
+
+    const type =
+      typeElement.value;
+
 
     const bankFields = [
-  document.getElementById(
-    "paymentBankFields"
-  ),
-  document.getElementById(
-    "paymentBankFields2"
-  ),
-  document.getElementById(
-    "paymentBankFields3"
-  )
-];
+
+      document.getElementById(
+        "paymentBankFields"
+      ),
+
+      document.getElementById(
+        "paymentBankFields2"
+      ),
+
+      document.getElementById(
+        "paymentBankFields3"
+      )
+
+    ];
+
+
     const qrField =
       document.getElementById(
         "paymentQrField"
       );
 
+
     bankFields.forEach(
-  field => {
+      field => {
 
-    if (!field) return;
+        if (!field) return;
 
-    field.style.display =
-      type === "bank"
-        ? ""
-        : "none";
+        field.style.display =
+          type === "bank"
+            ? ""
+            : "none";
 
-  }
-);
+      }
+    );
 
-    }
 
     if (qrField) {
 
@@ -314,62 +540,80 @@ const paymentMethods = {
   },
 
 
+  /* =================================================
+     SAVE
+  ================================================= */
+
   async save(event) {
 
     event.preventDefault();
+
 
     const form =
       document.getElementById(
         "paymentMethodForm"
       );
 
+    if (!form) return;
+
+
     const id =
       form.dataset.id;
+
 
     const name =
       document.getElementById(
         "paymentMethodName"
       ).value.trim();
 
+
     const type =
       document.getElementById(
         "paymentMethodType"
       ).value;
+
 
     const accountName =
       document.getElementById(
         "paymentAccountName"
       ).value.trim();
 
+
     const accountNumber =
       document.getElementById(
         "paymentAccountNumber"
       ).value.trim();
+
 
     const bankName =
       document.getElementById(
         "paymentBankName"
       ).value.trim();
 
+
     const branchName =
       document.getElementById(
         "paymentBranchName"
       ).value.trim();
+
 
     const routingNumber =
       document.getElementById(
         "paymentRoutingNumber"
       ).value.trim();
 
+
     const qrImage =
       document.getElementById(
         "paymentQrImage"
       ).value.trim();
 
+
     const instructions =
       document.getElementById(
         "paymentInstructions"
       ).value.trim();
+
 
     const active =
       Number(
@@ -378,12 +622,14 @@ const paymentMethods = {
         ).value
       );
 
+
     const displayOrder =
       Number(
         document.getElementById(
           "paymentMethodOrder"
         ).value || 0
       );
+
 
     if (!name) {
 
@@ -392,10 +638,14 @@ const paymentMethods = {
       );
 
       return;
+
     }
 
+
     if (
-      !Number.isInteger(displayOrder) ||
+      !Number.isInteger(
+        displayOrder
+      ) ||
       displayOrder < 0
     ) {
 
@@ -404,17 +654,25 @@ const paymentMethods = {
       );
 
       return;
+
     }
+
 
     const button =
       document.getElementById(
         "savePaymentMethodBtn"
       );
 
-    button.disabled = true;
 
-    button.textContent =
-      "Saving...";
+    if (button) {
+
+      button.disabled = true;
+
+      button.textContent =
+        "Saving...";
+
+    }
+
 
     try {
 
@@ -451,14 +709,19 @@ const paymentMethods = {
 
       };
 
+
       if (id) {
 
         await api(
           `/api/admin/payment-methods/${id}`,
           {
             method: "POST",
+
             body:
-              JSON.stringify(payload)
+              JSON.stringify(
+                payload
+              )
+
           }
         );
 
@@ -468,16 +731,23 @@ const paymentMethods = {
           "/api/admin/payment-methods",
           {
             method: "POST",
+
             body:
-              JSON.stringify(payload)
+              JSON.stringify(
+                payload
+              )
+
           }
         );
 
       }
 
+
       this.close();
 
+
       await this.load();
+
 
       alert(
         id
@@ -486,6 +756,7 @@ const paymentMethods = {
       );
 
     }
+
 
     catch (error) {
 
@@ -496,17 +767,26 @@ const paymentMethods = {
 
     }
 
+
     finally {
 
-      button.disabled = false;
+      if (button) {
 
-      button.textContent =
-        "Save Payment Method";
+        button.disabled = false;
+
+        button.textContent =
+          "Save Payment Method";
+
+      }
 
     }
 
   },
 
+
+  /* =================================================
+     DELETE
+  ================================================= */
 
   async remove(id) {
 
@@ -517,14 +797,18 @@ const paymentMethods = {
           Number(id)
       );
 
+
     if (!method) return;
+
 
     const confirmed =
       confirm(
         `Delete "${method.name}" payment method?`
       );
 
+
     if (!confirmed) return;
+
 
     try {
 
@@ -535,13 +819,16 @@ const paymentMethods = {
         }
       );
 
+
       await this.load();
+
 
       alert(
         "Payment method deleted successfully."
       );
 
     }
+
 
     catch (error) {
 
