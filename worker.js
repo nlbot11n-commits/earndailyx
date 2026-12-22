@@ -2663,8 +2663,283 @@ if (
    WITHDRAWALS
 =================================================== */
 
-// Withdrawal routes will go here
 
+/* ===================================================
+   ADMIN WITHDRAWAL LIST
+=================================================== */
+
+if (
+  url.pathname ===
+    "/api/admin/withdrawals" &&
+  request.method === "GET"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const status =
+      url.searchParams.get(
+        "status"
+      ) || "";
+
+    const withdrawals =
+      await listWithdrawals(
+        env,
+        {
+          status,
+          limit: 300
+        }
+      );
+
+    return json({
+      success: true,
+      withdrawals
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal list error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to load withdrawals."
+    }, 500);
+
+  }
+
+}
+
+
+/* ===================================================
+   ADMIN APPROVE WITHDRAWAL
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/withdrawals\/\d+\/approve$/
+  ) &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const id =
+      Number(
+        url.pathname.split("/")[4]
+      );
+
+    const body =
+      await request.json()
+        .catch(
+          () => ({})
+        );
+
+    const adminNote =
+      String(
+        body.admin_note || ""
+      ).trim();
+
+
+    const withdrawal =
+      await approveWithdrawal(
+        env,
+        id,
+        admin.id,
+        adminNote
+      );
+
+
+    return json({
+      success: true,
+      message:
+        "Withdrawal approved successfully.",
+      withdrawal
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal approval error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to approve withdrawal."
+    }, 400);
+
+  }
+
+}
+
+
+/* ===================================================
+   ADMIN REJECT WITHDRAWAL
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/withdrawals\/\d+\/reject$/
+  ) &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const id =
+      Number(
+        url.pathname.split("/")[4]
+      );
+
+    const body =
+      await request.json()
+        .catch(
+          () => ({})
+        );
+
+    const adminNote =
+      String(
+        body.admin_note || ""
+      ).trim();
+
+
+    const withdrawal =
+      await rejectWithdrawal(
+        env,
+        id,
+        admin.id,
+        adminNote
+      );
+
+
+    return json({
+      success: true,
+      message:
+        "Withdrawal rejected successfully.",
+      withdrawal
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal rejection error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to reject withdrawal."
+    }, 400);
+
+  }
+
+}
+
+
+/* ===================================================
+   USER WITHDRAWAL ELIGIBILITY
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/users\/\d+\/withdrawal-eligibility$/
+  ) &&
+  request.method === "GET"
+) {
+
+  try {
+
+    const userId =
+      Number(
+        url.pathname.split("/")[3]
+      );
+
+
+    const eligibility =
+      await getWithdrawalEligibility(
+        env,
+        userId
+      );
+
+
+    return json({
+      success: true,
+      eligibility
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal eligibility error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to check withdrawal eligibility."
+    }, 500);
+
+  }
+
+}
 
 /* ===================================================
    TASK LIST
