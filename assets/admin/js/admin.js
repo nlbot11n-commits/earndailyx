@@ -1683,7 +1683,46 @@ $("usersNav")
     "click",
     openUsers
   );
+$("addUserBtn")
+  .addEventListener(
+    "click",
+    openCreateUserModal
+  );
 
+
+$("createUserForm")
+  .addEventListener(
+    "submit",
+    saveCreateUser
+  );
+
+
+$("cancelCreateUserBtn")
+  .addEventListener(
+    "click",
+    closeCreateUserModal
+  );
+
+
+$("closeCreateUserModal")
+  .addEventListener(
+    "click",
+    closeCreateUserModal
+  );
+
+
+$("createUserModal")
+  .addEventListener(
+    "click",
+    event => {
+      if (
+        event.target ===
+        $("createUserModal")
+      ) {
+        closeCreateUserModal();
+      }
+    }
+  );
 
 $("tasksAction")
   .addEventListener(
