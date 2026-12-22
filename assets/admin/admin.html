@@ -1341,6 +1341,145 @@
   </div>
 
 </div>
+   <!-- WITHDRAWALS -->
+
+<section
+  class="card section"
+  id="withdrawalsSection"
+>
+
+  <div class="panel-head">
+
+    <div>
+
+      <h3>
+        Withdrawals
+      </h3>
+
+      <p>
+        Review and manage user withdrawal requests
+      </p>
+
+    </div>
+
+  </div>
+
+
+  <!-- FILTER / REFRESH -->
+
+  <div class="toolbar">
+
+    <select
+      id="withdrawalStatusFilter"
+      class="input"
+    >
+
+      <option value="">
+        All Withdrawals
+      </option>
+
+      <option value="pending">
+        Pending
+      </option>
+
+      <option value="approved">
+        Approved
+      </option>
+
+      <option value="rejected">
+        Rejected
+      </option>
+
+      <option value="cancelled">
+        Cancelled
+      </option>
+
+    </select>
+
+
+    <button
+      class="btn secondary"
+      id="withdrawalsRefreshBtn"
+      type="button"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  <!-- WITHDRAWAL TABLE -->
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>
+            ID
+          </th>
+
+          <th>
+            User
+          </th>
+
+          <th>
+            Amount
+          </th>
+
+          <th>
+            Payment Method
+          </th>
+
+          <th>
+            Account
+          </th>
+
+          <th>
+            Requested
+          </th>
+
+          <th>
+            Status
+          </th>
+
+          <th>
+            Admin Note
+          </th>
+
+          <th>
+            Action
+          </th>
+
+        </tr>
+
+      </thead>
+
+
+      <tbody id="withdrawalsBody">
+
+        <tr>
+
+          <td
+            colspan="9"
+            class="empty"
+          >
+            Loading withdrawals...
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
+    
     <!-- FUTURE MODULES -->
 
     <section class="card section coming-section" id="futureSection">
