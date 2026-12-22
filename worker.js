@@ -1252,7 +1252,219 @@ export default {
 
       }
 
+/* CREATE USER */
 
+if (
+  pathname === "/api/admin/users" &&
+  request.method === "POST"
+) {
+
+  const admin = await requireAdmin(request, env);
+
+  if (!admin) {
+    return json(
+      {
+        success: false,
+        error: "Admin authentication required."
+      },
+      401
+    );
+  }
+
+  try {
+
+    const body = await request.json();
+
+    const username = String(body.username || "").trim();
+    const email = String(body.email || "").trim();
+    const phone = String(body.phone || "").trim();
+    const password = String(body.password || "");
+    const vipPlan = String(body.vip_plan || "None").trim() || "None";
+    const status = String(body.status || "active").trim();
+
+    const balance = Number(body.balance ?? 0);
+
+    if (!username) {
+      return json(
+        {
+          success: false,
+          error: "Username is required."
+        },
+        400
+      );
+    }
+
+    if (username.length > 50) {
+      return json(
+        {
+          success: false,
+          error: "Username must be 50 characters or less."
+        },
+        400
+      );
+    }
+
+    if (!password || password.length < 6) {
+      return json(
+        {
+          success: false,
+          error: "Password must be at least 6 characters."
+        },
+        400
+      );
+    }
+
+    if (!Number.isFinite(balance) || balance < 0) {
+      return json(
+        {
+          success: false,
+          error: "Starting balance must be 0 or greater."
+        },
+        400
+      );
+    }
+
+    if (
+      status !== "active" &&
+      status !== "suspended"
+    ) {
+      return json(
+        {
+          success: false,
+          error: "Invalid user status."
+        },
+        400
+      );
+    }
+
+    const passwordData = await hashPassword(password);
+
+    let referralCode = "";
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+
+      const randomBytes =
+        crypto.getRandomValues(new Uint8Array(5));
+
+      referralCode =
+        "EDX" +
+        Array.from(randomBytes)
+          .map(byte =>
+            byte
+              .toString(36)
+              .toUpperCase()
+          )
+          .join("")
+          .slice(0, 8);
+
+      const existing =
+        await env.DB
+          .prepare(`
+            SELECT id
+            FROM users
+            WHERE referral_code=?
+            LIMIT 1
+          `)
+          .bind(referralCode)
+          .first();
+
+      if (!existing) {
+        break;
+      }
+
+      referralCode = "";
+    }
+
+    if (!referralCode) {
+      return json(
+        {
+          success: false,
+          error: "Could not generate a unique referral code."
+        },
+        500
+      );
+    }
+
+    const result =
+      await env.DB
+        .prepare(`
+          INSERT INTO users (
+            username,
+            email,
+            phone,
+            password_hash,
+            password_salt,
+            balance,
+            vip_plan,
+            referral_code,
+            referred_by,
+            status
+          )
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, NULL, ?)
+        `)
+        .bind(
+          username,
+          email || null,
+          phone || null,
+          passwordData.hash,
+          passwordData.salt,
+          balance,
+          vipPlan,
+          referralCode,
+          status
+        )
+        .run();
+
+    return json(
+      {
+        success: true,
+        message: "User created successfully.",
+        user: {
+          id: result.meta.last_row_id,
+          username,
+          email,
+          phone,
+          balance,
+          vip_plan: vipPlan,
+          referral_code: referralCode,
+          status
+        }
+      },
+      201
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Create user error:",
+      error
+    );
+
+    const message =
+      String(error?.message || "");
+
+    if (
+      message.includes("UNIQUE constraint failed") &&
+      message.includes("username")
+    ) {
+      return json(
+        {
+          success: false,
+          error: "Username already exists."
+        },
+        409
+      );
+    }
+
+    return json(
+      {
+        success: false,
+        error: "Failed to create user."
+      },
+      500
+    );
+  }
+}
       /* ===================================================
          USERS LIST
       =================================================== */
