@@ -1955,6 +1955,37 @@ function openVipPlans() {
   loadVipPlans();
 
 }
+/* =========================
+   OPEN WITHDRAWALS
+========================= */
+
+function openWithdrawals() {
+
+  const section =
+    $("withdrawalsSection");
+
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+
+  const filter =
+    $("withdrawalStatusFilter");
+
+
+  withdrawals.load(
+    filter
+      ? filter.value
+      : ""
+  );
+
+}
 
 function openFutureModule(name) {
 
