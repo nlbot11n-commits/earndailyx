@@ -271,22 +271,34 @@ const paymentMethods = {
         "paymentMethodType"
       ).value;
 
-    const bankFields =
-      document.getElementById(
-        "paymentBankFields"
-      );
-
+    const bankFields = [
+  document.getElementById(
+    "paymentBankFields"
+  ),
+  document.getElementById(
+    "paymentBankFields2"
+  ),
+  document.getElementById(
+    "paymentBankFields3"
+  )
+];
     const qrField =
       document.getElementById(
         "paymentQrField"
       );
 
-    if (bankFields) {
+    bankFields.forEach(
+  field => {
 
-      bankFields.style.display =
-        type === "bank"
-          ? ""
-          : "none";
+    if (!field) return;
+
+    field.style.display =
+      type === "bank"
+        ? ""
+        : "none";
+
+  }
+);
 
     }
 
