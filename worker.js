@@ -298,7 +298,29 @@ async function ensureSchema(env) {
     )
   `).run();
 
+  /* =======================================================
+     DEFAULT VIP 0
+  ======================================================= */
 
+  await env.DB.prepare(`
+    INSERT OR IGNORE INTO vip_plans (
+      name,
+      price,
+      duration_days,
+      tasks_per_day,
+      reward_per_task,
+      active
+    )
+    VALUES (
+      'VIP 0',
+      150,
+      30,
+      2,
+      5,
+      1
+    )
+  `).run();
+   
   await env.DB.prepare(`
     CREATE INDEX IF NOT EXISTS idx_tasks_status
     ON tasks(status)
