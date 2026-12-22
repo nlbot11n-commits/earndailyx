@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EARNDAILYX — Admin Login</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(59,130,246,.18), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(139,92,246,.18), transparent 35%),
+        #07111f;
+      color: #fff;
+    }
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 22px;
+      background: rgba(15,23,42,.88);
+      box-shadow: 0 25px 70px rgba(0,0,0,.45);
+      backdrop-filter: blur(16px);
+    }
+
+    .brand {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .brand h1 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+
+    .brand h1 span {
+      color: #60a5fa;
+    }
+
+    .brand p {
+      margin-top: 8px;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .secure {
+      display: inline-block;
+      margin-top: 14px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.1);
+      border: 1px solid rgba(34,197,94,.25);
+      color: #86efac;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      margin-bottom: 8px;
+      color: #cbd5e1;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 14px 15px;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      outline: none;
+      background: #0f172a;
+      color: #fff;
+      font-size: 15px;
+      transition: .2s;
+    }
+
+    .field input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 3px rgba(96,165,250,.12);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 14px;
+      border: 0;
+      border-radius: 12px;
+      cursor: pointer;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      transition: .2s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .login-btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .message {
+      display: none;
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .message.error {
+      display: block;
+      background: rgba(239,68,68,.1);
+      border: 1px solid rgba(239,68,68,.25);
+      color: #fca5a5;
+    }
+
+    .message.success {
+      display: block;
+      background: rgba(34,197,94,.1);
+      border: 1px solid rgba(34,197,94,.25);
+      color: #86efac;
+    }
+
+    .footer {
+      margin-top: 24px;
+      text-align: center;
+      color: #64748b;
+      font-size: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+
+    <div class="brand">
+      <h1>EARN<span>DAILYX</span></h1>
+      <p>Administrator Control Panel</p>
+      <span class="secure">🔒 SECURE ADMIN LOGIN</span>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          autocomplete="username"
+          placeholder="Enter admin username"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          autocomplete="current-password"
+          placeholder="Enter admin password"
+          required
+        >
+      </div>
+
+      <button type="submit" class="login-btn" id="loginBtn">
+        Login to Dashboard
+      </button>
+
+    </form>
+
+    <div class="footer">
+      EARNDAILYX Admin System
+    </div>
+
+  </div>
+
+  <script>
+    const form = document.getElementById("loginForm");
+    const username = document.getElementById("username");
+    const password = document.getElementById("password");
+    const loginBtn = document.getElementById("loginBtn");
+    const message = document.getElementById("message");
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    async function checkExistingSession() {
+      try {
+        const response = await fetch("/api/admin/me", {
+          method: "GET",
+          credentials: "include"
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success && data.user) {
+          window.location.href = "/admin/admin.html";
+        }
+      } catch (error) {
+        console.error("Session check failed:", error);
+      }
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const user = username.value.trim();
+      const pass = password.value;
+
+      if (!user || !pass) {
+        showMessage("Please enter username and password.", "error");
+        return;
+      }
+
+      loginBtn.disabled = true;
+      loginBtn.textContent = "Signing in...";
+
+      message.className = "message";
+      message.textContent = "";
+
+      try {
+        const response = await fetch("/api/admin/login", {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            username: user,
+            password: pass
+          })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(data.error || "Login failed.");
+        }
+
+        showMessage("Login successful. Opening dashboard...", "success");
+
+        setTimeout(function() {
+          window.location.href = "/admin/admin.html";
+        }, 500);
+
+      } catch (error) {
+        showMessage(error.message || "Unable to login.", "error");
+
+        loginBtn.disabled = false;
+        loginBtn.textContent = "Login to Dashboard";
+      }
+    });
+
+    checkExistingSession();
+  </script>
+
+</body>
+</html>
