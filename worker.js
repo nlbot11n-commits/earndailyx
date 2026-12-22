@@ -1865,7 +1865,248 @@ if (
 
       }
 
+/* ===================================================
+   VIP PLANS
+=================================================== */
 
+if (
+  url.pathname === "/api/admin/vip-plans" &&
+  request.method === "GET"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          price,
+          duration_days,
+          tasks_per_day,
+          reward_per_task,
+          active,
+          created_at,
+          updated_at
+        FROM vip_plans
+        ORDER BY id ASC
+      `).all();
+
+    return json({
+      success: true,
+      plans: result.results || []
+    });
+
+  } catch (error) {
+
+    console.error(
+      "VIP plans error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to load VIP plans."
+    }, 500);
+
+  }
+}
+
+
+/* ===================================================
+   UPDATE VIP PLAN
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/vip-plans\/\d+$/
+  ) &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const id =
+      Number(
+        url.pathname.split("/").pop()
+      );
+
+    const body =
+      await request.json();
+
+    const price =
+      Number(body.price);
+
+    const durationDays =
+      Number(body.duration_days);
+
+    const tasksPerDay =
+      Number(body.tasks_per_day);
+
+    const rewardPerTask =
+      Number(body.reward_per_task);
+
+    const active =
+      Number(body.active) ? 1 : 0;
+
+    if (!Number.isInteger(id) || id <= 0) {
+
+      return json({
+        success: false,
+        error:
+          "Invalid VIP plan ID."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isFinite(price) ||
+      price < 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Invalid VIP price."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isInteger(durationDays) ||
+      durationDays <= 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Duration must be greater than 0."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isInteger(tasksPerDay) ||
+      tasksPerDay <= 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Tasks per day must be greater than 0."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isFinite(rewardPerTask) ||
+      rewardPerTask < 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Invalid reward per task."
+      }, 400);
+
+    }
+
+    const existing =
+      await env.DB.prepare(`
+        SELECT id
+        FROM vip_plans
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(id)
+      .first();
+
+    if (!existing) {
+
+      return json({
+        success: false,
+        error:
+          "VIP plan not found."
+      }, 404);
+
+    }
+
+    await env.DB.prepare(`
+      UPDATE vip_plans
+      SET
+        price=?,
+        duration_days=?,
+        tasks_per_day=?,
+        reward_per_task=?,
+        active=?,
+        updated_at=CURRENT_TIMESTAMP
+      WHERE id=?
+    `)
+    .bind(
+      price,
+      durationDays,
+      tasksPerDay,
+      rewardPerTask,
+      active,
+      id
+    )
+    .run();
+
+    return json({
+      success: true,
+      message:
+        "VIP plan updated successfully."
+    });
+
+  } catch (error) {
+
+    console.error(
+      "VIP plan update error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to update VIP plan."
+    }, 500);
+
+  }
+}
+       
       /* ===================================================
          TASK LIST
       =================================================== */
