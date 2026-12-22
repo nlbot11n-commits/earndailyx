@@ -1,1 +1,195 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX Dashboard</title><link rel="stylesheet" href="/admin/admin.css"></head><body class="dashboard"><header class="topbar"><div><strong>EARNDAILYX</strong><span>Admin Dashboard</span></div><button id="logoutBtn" class="ghost">Logout</button></header><main class="dash"><section class="welcome"><div class="eyebrow">SECURE ADMIN AREA</div><h1>Dashboard</h1><p id="welcomeText">Loading administrator...</p></section><nav class="admin-nav"><button class="nav-btn active" data-section="overview">Overview</button><button class="nav-btn" data-section="users">Users</button><button class="nav-btn" disabled>Tasks</button><button class="nav-btn" disabled>Withdrawals</button><button class="nav-btn" disabled>Settings</button></nav><section id="overviewSection"><div class="grid"><article class="stat"><span>Status</span><strong>Online</strong><small>Backend connected</small></article><article class="stat"><span>Admin</span><strong id="adminName">—</strong><small>Authenticated session</small></article><article class="stat"><span>Users</span><strong id="userCount">0</strong><small>Registered accounts</small></article></div></section><section id="usersSection" class="module" hidden><div class="module-head"><div><div class="eyebrow">USER MANAGEMENT</div><h2>Users</h2><p>Search, inspect and control customer accounts.</p></div><button id="refreshUsers" class="small-btn">Refresh</button></div><div class="filters"><input id="userSearch" placeholder="Search username, email, phone or referral code"><select id="userStatus"><option value="all">All status</option><option value="active">Active</option><option value="suspended">Suspended</option></select><button id="searchUsers" class="small-btn">Search</button></div><p id="usersMessage" class="message"></p><div class="table-wrap"><table><thead><tr><th>ID</th><th>User</th><th>Contact</th><th>Balance</th><th>VIP</th><th>Status</th><th>Action</th></tr></thead><tbody id="usersBody"></tbody></table></div></section><section id="userDetailSection" class="module" hidden><div class="module-head"><div><div class="eyebrow">ACCOUNT DETAILS</div><h2 id="detailUsername">User</h2></div><button id="closeDetail" class="small-btn">Back to Users</button></div><div id="userDetail" class="detail-grid"></div></section></main><script src="/admin/admin.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+  <title>EARNDAILYX Admin Dashboard</title>
+  <link rel="stylesheet" href="/assets/admin/admin.css">
+</head>
+
+<body>
+
+  <header class="admin-topbar">
+    <div>
+      <strong>EARNDAILYX</strong>
+      <span>Admin Dashboard</span>
+    </div>
+
+    <button id="logoutBtn" class="logout-btn">
+      Logout
+    </button>
+  </header>
+
+  <main class="admin-container">
+
+    <section class="admin-welcome">
+      <div>
+        <span class="secure-label">SECURE ADMIN AREA</span>
+        <h1>Dashboard</h1>
+        <p>
+          Signed in as
+          <strong id="adminUsername">Admin</strong>.
+          Your admin session is active.
+        </p>
+      </div>
+    </section>
+
+    <!-- ADMIN NAVIGATION -->
+    <nav class="admin-nav">
+
+      <button class="nav-btn active" data-section="overview">
+        Overview
+      </button>
+
+      <button class="nav-btn" data-section="users">
+        Users
+      </button>
+
+      <button class="nav-btn disabled" type="button">
+        Tasks
+      </button>
+
+      <button class="nav-btn disabled" type="button">
+        Withdrawals
+      </button>
+
+      <button class="nav-btn disabled" type="button">
+        Settings
+      </button>
+
+    </nav>
+
+    <!-- OVERVIEW -->
+    <section id="overviewSection" class="admin-section">
+
+      <div class="section-heading">
+        <h2>Overview</h2>
+        <p>Manage your EARNDAILYX platform.</p>
+      </div>
+
+      <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+          <span class="card-label">Status</span>
+          <strong class="online-status">Online</strong>
+          <small>Backend connected</small>
+        </div>
+
+        <div class="dashboard-card">
+          <span class="card-label">Admin</span>
+          <strong id="overviewAdmin">Admin</strong>
+          <small>Authenticated session</small>
+        </div>
+
+        <div class="dashboard-card">
+          <span class="card-label">Users</span>
+          <strong id="userCount">0</strong>
+          <small>Registered users</small>
+        </div>
+
+      </div>
+
+      <div class="next-module">
+        <span>Next</span>
+        <strong>Users</strong>
+        <p>User management module is available from the Users section.</p>
+      </div>
+
+    </section>
+
+    <!-- USERS -->
+    <section id="usersSection" class="admin-section hidden">
+
+      <div class="section-heading users-heading">
+
+        <div>
+          <h2>Users</h2>
+          <p>Manage registered EARNDAILYX users.</p>
+        </div>
+
+        <button id="refreshUsersBtn" class="primary-btn">
+          Refresh
+        </button>
+
+      </div>
+
+      <!-- USER FILTERS -->
+      <div class="users-toolbar">
+
+        <input
+          type="search"
+          id="userSearch"
+          placeholder="Search username, email, phone..."
+          autocomplete="off"
+        >
+
+        <select id="userStatusFilter">
+          <option value="all">All Users</option>
+          <option value="active">Active</option>
+          <option value="suspended">Suspended</option>
+        </select>
+
+      </div>
+
+      <!-- USER MESSAGE -->
+      <div id="usersMessage" class="users-message hidden"></div>
+
+      <!-- USERS TABLE -->
+      <div class="users-table-wrapper">
+
+        <table class="users-table">
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Contact</th>
+              <th>Balance</th>
+              <th>VIP</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="usersTableBody">
+
+            <tr>
+              <td colspan="7" class="empty-users">
+                Loading users...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- USER DETAILS -->
+    <section id="userDetailsSection" class="admin-section hidden">
+
+      <div class="section-heading">
+
+        <button id="backToUsersBtn" class="back-btn">
+          ← Back to Users
+        </button>
+
+        <h2>User Details</h2>
+
+      </div>
+
+      <div id="userDetails" class="user-details-card">
+        Loading user...
+      </div>
+
+    </section>
+
+  </main>
+
+  <script src="/assets/admin/admin.js"></script>
+
+</body>
+</html>
