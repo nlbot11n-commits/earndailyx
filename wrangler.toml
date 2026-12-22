@@ -1,0 +1,15 @@
+name = "earndailyx"
+main = "worker.js"
+compatibility_date = "2026-12-22"
+
+[vars]
+APP_NAME = "EARNDAILYX"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "earndailyxy-db"
+database_id = "39a97816-7bc2-434e-823e-1fb7a2392ab8"
+
+[assets]
+directory = "./assets"
+binding = "ASSETS"
