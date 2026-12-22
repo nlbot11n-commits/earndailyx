@@ -2354,6 +2354,56 @@ $("earningModal")
 
     }
   );
+$("vipNav")
+  .addEventListener(
+    "click",
+    openVipPlans
+  );
+
+$("mobileVip")
+  .addEventListener(
+    "click",
+    openVipPlans
+  );
+
+$("vipRefreshBtn")
+  .addEventListener(
+    "click",
+    loadVipPlans
+  );
+
+$("cancelVipPlanBtn")
+  .addEventListener(
+    "click",
+    closeVipPlanModal
+  );
+
+$("closeVipPlanModal")
+  .addEventListener(
+    "click",
+    closeVipPlanModal
+  );
+
+$("vipPlanForm")
+  .addEventListener(
+    "submit",
+    saveVipPlan
+  );
+
+$("vipPlanModal")
+  .addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.target ===
+        $("vipPlanModal")
+      ) {
+        closeVipPlanModal();
+      }
+
+    }
+  );
 
 /* FUTURE MODULE BUTTONS */
 
