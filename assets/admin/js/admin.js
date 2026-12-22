@@ -1583,6 +1583,378 @@ function openTasks() {
 
 }
 
+/* =========================
+   VIP / PLANS
+========================= */
+
+async function loadVipPlans() {
+
+  const body =
+    $("vipPlansBody");
+
+  body.innerHTML = `
+    <tr>
+      <td colspan="8" class="empty">
+        Loading VIP plans...
+      </td>
+    </tr>
+  `;
+
+  try {
+
+    const data =
+      await api(
+        "/api/admin/vip-plans"
+      );
+
+    const plans =
+      data.plans || [];
+
+    if (!plans.length) {
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="8" class="empty">
+            No VIP plans found.
+          </td>
+        </tr>
+      `;
+
+      return;
+    }
+
+    body.innerHTML =
+      plans.map(plan => {
+
+        const active =
+          Number(plan.active) === 1;
+
+        return `
+          <tr>
+
+            <td>
+              #${escapeHtml(plan.id)}
+            </td>
+
+            <td>
+              <strong>
+                ${escapeHtml(plan.name)}
+              </strong>
+            </td>
+
+            <td>
+              ৳${Number(plan.price || 0).toFixed(2)}
+            </td>
+
+            <td>
+              ${Number(plan.duration_days || 0)} days
+            </td>
+
+            <td>
+              ${Number(plan.tasks_per_day || 0)}
+            </td>
+
+            <td>
+              ৳${Number(plan.reward_per_task || 0).toFixed(2)}
+            </td>
+
+            <td>
+
+              <span class="badge ${
+                active
+                  ? "active-badge"
+                  : "inactive-badge"
+              }">
+
+                ${
+                  active
+                    ? "Active"
+                    : "Inactive"
+                }
+
+              </span>
+
+            </td>
+
+            <td>
+
+              <button
+                class="small-btn"
+                onclick="editVipPlan(${Number(plan.id)})"
+              >
+                Edit
+              </button>
+
+            </td>
+
+          </tr>
+        `;
+
+      }).join("");
+
+  }
+
+  catch (error) {
+
+    body.innerHTML = `
+      <tr>
+        <td colspan="8" class="empty">
+          ${escapeHtml(error.message)}
+        </td>
+      </tr>
+    `;
+
+  }
+
+}
+
+
+async function editVipPlan(id) {
+
+  try {
+
+    const data =
+      await api(
+        "/api/admin/vip-plans"
+      );
+
+    const plans =
+      data.plans || [];
+
+    const plan =
+      plans.find(
+        item =>
+          Number(item.id) ===
+          Number(id)
+      );
+
+    if (!plan) {
+
+      throw new Error(
+        "VIP plan not found."
+      );
+
+    }
+
+    $("vipPlanForm").dataset.id =
+      String(id);
+
+    $("vipPlanName").value =
+      plan.name || "";
+
+    $("vipPlanPrice").value =
+      plan.price ?? 0;
+
+    $("vipPlanDuration").value =
+      plan.duration_days ?? 30;
+
+    $("vipPlanTasks").value =
+      plan.tasks_per_day ?? 2;
+
+    $("vipPlanReward").value =
+      plan.reward_per_task ?? 5;
+
+    $("vipPlanActive").value =
+      Number(plan.active) === 1
+        ? "1"
+        : "0";
+
+    $("vipPlanModal")
+      .classList.add("show");
+
+  }
+
+  catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to load VIP plan."
+    );
+
+  }
+
+}
+
+
+function closeVipPlanModal() {
+
+  $("vipPlanModal")
+    .classList.remove("show");
+
+}
+
+
+async function saveVipPlan(event) {
+
+  event.preventDefault();
+
+  const id =
+    $("vipPlanForm").dataset.id;
+
+  if (!id) {
+
+    alert(
+      "VIP plan ID is missing."
+    );
+
+    return;
+
+  }
+
+  const price =
+    Number(
+      $("vipPlanPrice").value
+    );
+
+  const durationDays =
+    Number(
+      $("vipPlanDuration").value
+    );
+
+  const tasksPerDay =
+    Number(
+      $("vipPlanTasks").value
+    );
+
+  const rewardPerTask =
+    Number(
+      $("vipPlanReward").value
+    );
+
+  const active =
+    Number(
+      $("vipPlanActive").value
+    );
+
+  if (
+    !Number.isFinite(price) ||
+    price < 0
+  ) {
+
+    alert(
+      "VIP price must be 0 or greater."
+    );
+
+    return;
+
+  }
+
+  if (
+    !Number.isInteger(durationDays) ||
+    durationDays <= 0
+  ) {
+
+    alert(
+      "Duration must be greater than 0."
+    );
+
+    return;
+
+  }
+
+  if (
+    !Number.isInteger(tasksPerDay) ||
+    tasksPerDay <= 0
+  ) {
+
+    alert(
+      "Tasks per day must be greater than 0."
+    );
+
+    return;
+
+  }
+
+  if (
+    !Number.isFinite(rewardPerTask) ||
+    rewardPerTask < 0
+  ) {
+
+    alert(
+      "Reward per task must be 0 or greater."
+    );
+
+    return;
+
+  }
+
+  const button =
+    $("saveVipPlanBtn");
+
+  button.disabled = true;
+
+  button.textContent =
+    "Saving...";
+
+  try {
+
+    await api(
+      `/api/admin/vip-plans/${id}`,
+      {
+        method: "POST",
+
+        body: JSON.stringify({
+
+          price,
+
+          duration_days:
+            durationDays,
+
+          tasks_per_day:
+            tasksPerDay,
+
+          reward_per_task:
+            rewardPerTask,
+
+          active
+
+        })
+
+      }
+    );
+
+    closeVipPlanModal();
+
+    await loadVipPlans();
+
+    alert(
+      "VIP plan updated successfully."
+    );
+
+  }
+
+  catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to update VIP plan."
+    );
+
+  }
+
+  finally {
+
+    button.disabled = false;
+
+    button.textContent =
+      "Save Changes";
+
+  }
+
+}
+
+
+function openVipPlans() {
+
+  $("vipSection")
+    .scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  loadVipPlans();
+
+}
 
 function openFutureModule(name) {
 
