@@ -206,7 +206,81 @@ async function ensureSchema(env) {
     ON users(status)
   `).run();
 
+  /* =======================================================
+     VIP PLANS
+  ======================================================= */
 
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS vip_plans(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      name TEXT NOT NULL UNIQUE,
+      price REAL NOT NULL DEFAULT 0,
+      duration_days INTEGER NOT NULL DEFAULT 30,
+      tasks_per_day INTEGER NOT NULL DEFAULT 2,
+      reward_per_task REAL NOT NULL DEFAULT 5,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT
+    )
+  `).run();
+
+
+  /* =======================================================
+     VIP PAYMENTS
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS vip_payments(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      vip_plan_id INTEGER NOT NULL,
+      amount REAL NOT NULL DEFAULT 0,
+      payment_method TEXT NOT NULL DEFAULT '',
+      transaction_id TEXT NOT NULL DEFAULT '',
+      proof TEXT NOT NULL DEFAULT '',
+      status TEXT NOT NULL DEFAULT 'pending',
+      admin_note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      reviewed_at TEXT
+    )
+  `).run();
+
+
+  /* =======================================================
+     VIP MEMBERSHIPS
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS vip_memberships(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      vip_plan_id INTEGER NOT NULL,
+      payment_id INTEGER,
+      start_at TEXT NOT NULL,
+      expires_at TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'active',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+
+
+  /* =======================================================
+     REFERRAL COMMISSIONS
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS referral_commissions(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      source_user_id INTEGER NOT NULL,
+      generation INTEGER NOT NULL,
+      amount REAL NOT NULL DEFAULT 0,
+      vip_payment_id INTEGER,
+      status TEXT NOT NULL DEFAULT 'paid',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+   
   /* TASKS */
 
   await env.DB.prepare(`
