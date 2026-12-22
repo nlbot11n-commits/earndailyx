@@ -1864,7 +1864,540 @@ if (
         }
 
       }
+/* ===================================================
+   PAYMENT METHODS
+=================================================== */
 
+/* GET PAYMENT METHODS */
+
+if (
+  url.pathname === "/api/admin/payment-methods" &&
+  request.method === "GET"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          type,
+          account_name,
+          account_number,
+          bank_name,
+          branch_name,
+          routing_number,
+          qr_image,
+          instructions,
+          active,
+          display_order,
+          created_at,
+          updated_at
+        FROM payment_methods
+        ORDER BY display_order ASC, id ASC
+      `).all();
+
+    return json({
+      success: true,
+      methods:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Payment methods load error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to load payment methods."
+    }, 500);
+
+  }
+
+}
+
+
+/* ADD PAYMENT METHOD */
+
+if (
+  url.pathname === "/api/admin/payment-methods" &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const body =
+      await request.json();
+
+    const name =
+      String(
+        body.name || ""
+      ).trim();
+
+    const type =
+      String(
+        body.type || "other"
+      ).trim();
+
+    const accountName =
+      String(
+        body.account_name || ""
+      ).trim();
+
+    const accountNumber =
+      String(
+        body.account_number || ""
+      ).trim();
+
+    const bankName =
+      String(
+        body.bank_name || ""
+      ).trim();
+
+    const branchName =
+      String(
+        body.branch_name || ""
+      ).trim();
+
+    const routingNumber =
+      String(
+        body.routing_number || ""
+      ).trim();
+
+    const qrImage =
+      String(
+        body.qr_image || ""
+      ).trim();
+
+    const instructions =
+      String(
+        body.instructions || ""
+      ).trim();
+
+    const active =
+      Number(body.active) ? 1 : 0;
+
+    const displayOrder =
+      Number(
+        body.display_order || 0
+      );
+
+    if (!name) {
+
+      return json({
+        success: false,
+        error:
+          "Payment method name is required."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isInteger(displayOrder) ||
+      displayOrder < 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Display order must be 0 or greater."
+      }, 400);
+
+    }
+
+    const result =
+      await env.DB.prepare(`
+        INSERT INTO payment_methods (
+          name,
+          type,
+          account_name,
+          account_number,
+          bank_name,
+          branch_name,
+          routing_number,
+          qr_image,
+          instructions,
+          active,
+          display_order,
+          updated_at
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP)
+      `)
+      .bind(
+        name,
+        type,
+        accountName,
+        accountNumber,
+        bankName,
+        branchName,
+        routingNumber,
+        qrImage,
+        instructions,
+        active,
+        displayOrder
+      )
+      .run();
+
+    return json({
+      success: true,
+      message:
+        "Payment method added successfully.",
+      method: {
+        id: result.meta.last_row_id
+      }
+    }, 201);
+
+  } catch (error) {
+
+    console.error(
+      "Payment method add error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to add payment method."
+    }, 500);
+
+  }
+
+}
+
+
+/* UPDATE PAYMENT METHOD */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/payment-methods\/\d+$/
+  ) &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const id =
+      Number(
+        url.pathname.split("/").pop()
+      );
+
+    if (
+      !Number.isInteger(id) ||
+      id <= 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Invalid payment method ID."
+      }, 400);
+
+    }
+
+    const body =
+      await request.json();
+
+    const name =
+      String(
+        body.name || ""
+      ).trim();
+
+    const type =
+      String(
+        body.type || "other"
+      ).trim();
+
+    const accountName =
+      String(
+        body.account_name || ""
+      ).trim();
+
+    const accountNumber =
+      String(
+        body.account_number || ""
+      ).trim();
+
+    const bankName =
+      String(
+        body.bank_name || ""
+      ).trim();
+
+    const branchName =
+      String(
+        body.branch_name || ""
+      ).trim();
+
+    const routingNumber =
+      String(
+        body.routing_number || ""
+      ).trim();
+
+    const qrImage =
+      String(
+        body.qr_image || ""
+      ).trim();
+
+    const instructions =
+      String(
+        body.instructions || ""
+      ).trim();
+
+    const active =
+      Number(body.active) ? 1 : 0;
+
+    const displayOrder =
+      Number(
+        body.display_order || 0
+      );
+
+    if (!name) {
+
+      return json({
+        success: false,
+        error:
+          "Payment method name is required."
+      }, 400);
+
+    }
+
+    if (
+      !Number.isInteger(displayOrder) ||
+      displayOrder < 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Display order must be 0 or greater."
+      }, 400);
+
+    }
+
+    const existing =
+      await env.DB.prepare(`
+        SELECT id
+        FROM payment_methods
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(id)
+      .first();
+
+    if (!existing) {
+
+      return json({
+        success: false,
+        error:
+          "Payment method not found."
+      }, 404);
+
+    }
+
+    await env.DB.prepare(`
+      UPDATE payment_methods
+      SET
+        name=?,
+        type=?,
+        account_name=?,
+        account_number=?,
+        bank_name=?,
+        branch_name=?,
+        routing_number=?,
+        qr_image=?,
+        instructions=?,
+        active=?,
+        display_order=?,
+        updated_at=CURRENT_TIMESTAMP
+      WHERE id=?
+    `)
+    .bind(
+      name,
+      type,
+      accountName,
+      accountNumber,
+      bankName,
+      branchName,
+      routingNumber,
+      qrImage,
+      instructions,
+      active,
+      displayOrder,
+      id
+    )
+    .run();
+
+    return json({
+      success: true,
+      message:
+        "Payment method updated successfully."
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Payment method update error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to update payment method."
+    }, 500);
+
+  }
+
+}
+
+
+/* DELETE PAYMENT METHOD */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/payment-methods\/\d+$/
+  ) &&
+  request.method === "DELETE"
+) {
+
+  const admin =
+    await requireAdmin(
+      request,
+      env
+    );
+
+  if (!admin) {
+
+    return json({
+      success: false,
+      error:
+        "Admin authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    const id =
+      Number(
+        url.pathname.split("/").pop()
+      );
+
+    if (
+      !Number.isInteger(id) ||
+      id <= 0
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Invalid payment method ID."
+      }, 400);
+
+    }
+
+    const existing =
+      await env.DB.prepare(`
+        SELECT id
+        FROM payment_methods
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(id)
+      .first();
+
+    if (!existing) {
+
+      return json({
+        success: false,
+        error:
+          "Payment method not found."
+      }, 404);
+
+    }
+
+    await env.DB.prepare(`
+      DELETE FROM payment_methods
+      WHERE id=?
+    `)
+    .bind(id)
+    .run();
+
+    return json({
+      success: true,
+      message:
+        "Payment method deleted successfully."
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Payment method delete error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        "Failed to delete payment method."
+    }, 500);
+
+  }
+
+}
+       
 /* ===================================================
    VIP PLANS
 =================================================== */
