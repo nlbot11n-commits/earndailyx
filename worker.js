@@ -1,92 +1,105 @@
-const APP_NAME="EARNDAILYX";
-const SESSION_COOKIE="earndailyx_admin_session";
-const SESSION_MAX_AGE=604800;
+const APP_NAME = "EARNDAILYX";
+const SESSION_COOKIE = "earndailyx_admin_session";
+const SESSION_MAX_AGE = 604800;
 
-const corsHeaders=()=>({
-  "Access-Control-Allow-Origin":"*",
-  "Access-Control-Allow-Headers":"Content-Type, Authorization",
-  "Access-Control-Allow-Methods":"GET,POST,PUT,DELETE,OPTIONS"
+/* =========================================================
+   CORS / RESPONSE HELPERS
+========================================================= */
+
+const corsHeaders = () => ({
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS"
 });
 
-const json=(data,status=200,extra={})=>new Response(
-  JSON.stringify(data),
-  {
+const json = (data, status = 200, extra = {}) =>
+  new Response(JSON.stringify(data), {
     status,
-    headers:{
-      "Content-Type":"application/json; charset=utf-8",
-      "Cache-Control":"no-store",
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
       ...corsHeaders(),
       ...extra
     }
-  }
-);
+  });
 
-const htmlRedirect=location=>new Response(null,{
-  status:302,
-  headers:{
-    Location:location,
-    "Cache-Control":"no-store"
-  }
-});
+const htmlRedirect = location =>
+  new Response(null, {
+    status: 302,
+    headers: {
+      Location: location,
+      "Cache-Control": "no-store"
+    }
+  });
 
-function parseCookies(request){
-  const out={};
+/* =========================================================
+   COOKIE HELPERS
+========================================================= */
 
-  for(const part of(request.headers.get("Cookie")||"").split(";")){
-    const i=part.indexOf("=");
+function parseCookies(request) {
+  const out = {};
 
-    if(i<0) continue;
+  for (const part of (request.headers.get("Cookie") || "").split(";")) {
+    const i = part.indexOf("=");
 
-    const k=part.slice(0,i).trim();
+    if (i < 0) continue;
 
-    if(k) out[k]=part.slice(i+1).trim();
+    const k = part.slice(0, i).trim();
+
+    if (k) {
+      out[k] = part.slice(i + 1).trim();
+    }
   }
 
   return out;
 }
 
-function base64url(bytes){
-  let s="";
+/* =========================================================
+   CRYPTO
+========================================================= */
 
-  for(const b of bytes){
-    s+=String.fromCharCode(b);
+function base64url(bytes) {
+  let s = "";
+
+  for (const b of bytes) {
+    s += String.fromCharCode(b);
   }
 
   return btoa(s)
-    .replace(/\+/g,"-")
-    .replace(/\//g,"_")
-    .replace(/=+$/g,"");
+    .replace(/\+/g, "-")
+    .replace(/\//g, "_")
+    .replace(/=+$/g, "");
 }
 
-function base64urlToBytes(v){
-  const n=String(v||"")
-    .replace(/-/g,"+")
-    .replace(/_/g,"/");
+function base64urlToBytes(v) {
+  const n = String(v || "")
+    .replace(/-/g, "+")
+    .replace(/_/g, "/");
 
-  const p=n+"=".repeat((4-n.length%4)%4);
-  const b=atob(p);
+  const p = n + "=".repeat((4 - n.length % 4) % 4);
+
+  const b = atob(p);
 
   return Uint8Array.from(
     b,
-    c=>c.charCodeAt(0)
+    c => c.charCodeAt(0)
   );
 }
 
-function randomToken(bytes=32){
-  const a=new Uint8Array(bytes);
+function randomToken(bytes = 32) {
+  const a = new Uint8Array(bytes);
 
   crypto.getRandomValues(a);
 
   return base64url(a);
 }
 
-async function hashPassword(password,saltBytes=null){
-
-  const salt=
+async function hashPassword(password, saltBytes = null) {
+  const salt =
     saltBytes ||
     crypto.getRandomValues(new Uint8Array(16));
 
-  const key=await crypto.subtle.importKey(
+  const key = await crypto.subtle.importKey(
     "raw",
     new TextEncoder().encode(password),
     "PBKDF2",
@@ -94,20 +107,20 @@ async function hashPassword(password,saltBytes=null){
     ["deriveBits"]
   );
 
-  const bits=await crypto.subtle.deriveBits(
+  const bits = await crypto.subtle.deriveBits(
     {
-      name:"PBKDF2",
+      name: "PBKDF2",
       salt,
-      iterations:100000,
-      hash:"SHA-256"
+      iterations: 100000,
+      hash: "SHA-256"
     },
     key,
     256
   );
 
-  return{
-    hash:base64url(new Uint8Array(bits)),
-    salt:base64url(salt)
+  return {
+    hash: base64url(new Uint8Array(bits)),
+    salt: base64url(salt)
   };
 }
 
@@ -115,22 +128,26 @@ async function verifyPassword(
   password,
   storedHash,
   storedSalt
-){
-
-  if(!storedHash||!storedSalt){
+) {
+  if (!storedHash || !storedSalt) {
     return false;
   }
 
-  return(
+  return (
     await hashPassword(
       password,
       base64urlToBytes(storedSalt)
     )
-  ).hash===storedHash;
+  ).hash === storedHash;
 }
 
+/* =========================================================
+   DATABASE SCHEMA
+========================================================= */
 
-async function ensureSchema(env){
+async function ensureSchema(env) {
+
+  /* ADMIN USERS */
 
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS admin_users(
@@ -145,6 +162,8 @@ async function ensureSchema(env){
   `).run();
 
 
+  /* ADMIN SESSIONS */
+
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS admin_sessions(
       token TEXT PRIMARY KEY,
@@ -154,6 +173,8 @@ async function ensureSchema(env){
     )
   `).run();
 
+
+  /* USERS */
 
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS users(
@@ -186,9 +207,7 @@ async function ensureSchema(env){
   `).run();
 
 
-  /*
-   TASKS TABLE
-  */
+  /* TASKS */
 
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS tasks(
@@ -216,15 +235,109 @@ async function ensureSchema(env){
     CREATE INDEX IF NOT EXISTS idx_tasks_category
     ON tasks(category)
   `).run();
+
+
+  /* =======================================================
+     EARNINGS
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS earnings(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER,
+      username TEXT NOT NULL DEFAULT '',
+      task_id INTEGER,
+      task_title TEXT NOT NULL DEFAULT '',
+      amount REAL NOT NULL DEFAULT 0,
+      status TEXT NOT NULL DEFAULT 'paid',
+      note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT
+    )
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_earnings_user_id
+    ON earnings(user_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_earnings_task_id
+    ON earnings(task_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_earnings_status
+    ON earnings(status)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_earnings_created_at
+    ON earnings(created_at)
+  `).run();
+
+
+  /* =======================================================
+     TASK COMPLETIONS
+
+     This table is the secure foundation for automatic
+     earnings.
+
+     Customer authentication will use this later.
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS task_completions(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      task_id INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'completed',
+      completed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      earning_id INTEGER,
+      note TEXT NOT NULL DEFAULT '',
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_completions_user
+    ON task_completions(user_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_completions_task
+    ON task_completions(task_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_completions_date
+    ON task_completions(completed_at)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_completions_status
+    ON task_completions(status)
+  `).run();
 }
 
+/* =========================================================
+   ADMIN SESSION
+========================================================= */
 
-async function getAdmin(request,env){
+async function getAdmin(request, env) {
 
-  const token=
+  const token =
     parseCookies(request)[SESSION_COOKIE];
 
-  if(!token){
+  if (!token) {
     return null;
   }
 
@@ -235,105 +348,112 @@ async function getAdmin(request,env){
       u.active
     FROM admin_sessions s
     JOIN admin_users u
-      ON u.id=s.admin_id
+      ON u.id = s.admin_id
     WHERE
       s.token=?
       AND s.expires_at>?
       AND u.active=1
   `)
-  .bind(
-    token,
-    Math.floor(Date.now()/1000)
-  )
-  .first();
+    .bind(
+      token,
+      Math.floor(Date.now() / 1000)
+    )
+    .first();
 }
 
+const sessionCookie = token =>
+  `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}`;
 
-const sessionCookie=t=>
-  `${SESSION_COOKIE}=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}`;
-
-
-const clearSessionCookie=()=>
+const clearSessionCookie = () =>
   `${SESSION_COOKIE}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
 
+/* =========================================================
+   JSON BODY
+========================================================= */
 
-async function readJson(request){
-
-  try{
+async function readJson(request) {
+  try {
     return await request.json();
-  }catch{
+  } catch {
     return null;
   }
-
 }
 
+/* =========================================================
+   ERROR
+========================================================= */
 
-async function adminStatus(env){
+const safeError = e =>
+  String(e?.message || e || "Unknown server error");
 
-  const r=await env.DB
+/* =========================================================
+   ADMIN STATUS
+========================================================= */
+
+async function adminStatus(env) {
+
+  const r = await env.DB
     .prepare(
       "SELECT COUNT(*) AS count FROM admin_users"
     )
     .first();
 
-  return Number(r?.count||0)>0;
+  return Number(r?.count || 0) > 0;
 }
 
+/* =========================================================
+   TASK HELPERS
+========================================================= */
 
-const safeError=e=>
-  String(e?.message||e||"Unknown server error");
+function validTaskLink(value) {
 
+  const link = String(value || "").trim();
 
-function validTaskLink(value){
-
-  const link=String(value||"").trim();
-
-  if(!link){
+  if (!link) {
     return true;
   }
 
-  try{
+  try {
 
-    const u=new URL(link);
+    const u = new URL(link);
 
-    return(
-      u.protocol==="https:" ||
-      u.protocol==="http:"
+    return (
+      u.protocol === "https:" ||
+      u.protocol === "http:"
     );
 
-  }catch{
+  } catch {
     return false;
   }
 }
 
+function taskPayload(body) {
 
-function taskPayload(body){
+  const title =
+    String(body?.title || "").trim();
 
-  const title=
-    String(body?.title||"").trim();
+  const description =
+    String(body?.description || "").trim();
 
-  const description=
-    String(body?.description||"").trim();
-
-  const category=
-    String(body?.category||"General").trim() ||
+  const category =
+    String(body?.category || "General").trim() ||
     "General";
 
-  const reward=
+  const reward =
     Number(body?.reward);
 
-  const dailyLimit=
+  const dailyLimit =
     Number(body?.daily_limit);
 
-  const taskLink=
-    String(body?.task_link||"").trim();
+  const taskLink =
+    String(body?.task_link || "").trim();
 
-  const status=
-    String(body?.status||"active")
+  const status =
+    String(body?.status || "active")
       .trim()
       .toLowerCase();
 
-  return{
+  return {
     title,
     description,
     category,
@@ -344,191 +464,538 @@ function taskPayload(body){
   };
 }
 
+function validateTask(p) {
 
-function validateTask(p){
-
-  if(!p.title){
+  if (!p.title) {
     return "Task title is required.";
   }
 
-  if(p.title.length>200){
+  if (p.title.length > 200) {
     return "Task title is too long.";
   }
 
-  if(!Number.isFinite(p.reward) || p.reward<0){
+  if (!Number.isFinite(p.reward) || p.reward < 0) {
     return "Reward must be 0 or greater.";
   }
 
-  if(
+  if (
     !Number.isInteger(p.dailyLimit) ||
-    p.dailyLimit<1
-  ){
+    p.dailyLimit < 1
+  ) {
     return "Daily limit must be at least 1.";
   }
 
-  if(p.dailyLimit>1000000){
+  if (p.dailyLimit > 1000000) {
     return "Daily limit is too large.";
   }
 
-  if(
-    p.status!=="active" &&
-    p.status!=="inactive"
-  ){
+  if (
+    p.status !== "active" &&
+    p.status !== "inactive"
+  ) {
     return "Status must be active or inactive.";
   }
 
-  if(!validTaskLink(p.taskLink)){
+  if (!validTaskLink(p.taskLink)) {
     return "Task link must be a valid HTTP or HTTPS URL.";
   }
 
   return null;
 }
 
+/* =========================================================
+   EARNING HELPERS
+========================================================= */
 
-export default{
+function earningPayload(body) {
 
-  async fetch(request,env){
+  const userId =
+    body?.user_id === null ||
+    body?.user_id === undefined ||
+    body?.user_id === ""
+      ? null
+      : Number(body.user_id);
 
-    const url=new URL(request.url);
+  const taskId =
+    body?.task_id === null ||
+    body?.task_id === undefined ||
+    body?.task_id === ""
+      ? null
+      : Number(body.task_id);
+
+  const amount =
+    Number(body?.amount);
+
+  const status =
+    String(body?.status || "paid")
+      .trim()
+      .toLowerCase();
+
+  const note =
+    String(body?.note || "").trim();
+
+  return {
+    userId,
+    taskId,
+    amount,
+    status,
+    note
+  };
+}
+
+function validateEarning(p) {
+
+  if (
+    p.userId !== null &&
+    (!Number.isInteger(p.userId) || p.userId < 1)
+  ) {
+    return "Invalid user ID.";
+  }
+
+  if (
+    p.taskId !== null &&
+    (!Number.isInteger(p.taskId) || p.taskId < 1)
+  ) {
+    return "Invalid task ID.";
+  }
+
+  if (
+    !Number.isFinite(p.amount) ||
+    p.amount < 0
+  ) {
+    return "Amount must be 0 or greater.";
+  }
+
+  if (p.amount > 100000000) {
+    return "Amount is too large.";
+  }
+
+  if (
+    !["paid", "pending", "cancelled"].includes(p.status)
+  ) {
+    return "Invalid earning status.";
+  }
+
+  if (p.note.length > 1000) {
+    return "Note is too long.";
+  }
+
+  return null;
+}
+
+/* =========================================================
+   EARNING CONTEXT
+========================================================= */
+
+async function getEarningContext(env, userId, taskId) {
+
+  let user = null;
+  let task = null;
+
+  if (userId !== null) {
+
+    user = await env.DB.prepare(`
+      SELECT
+        id,
+        username,
+        balance,
+        status
+      FROM users
+      WHERE id=?
+    `)
+      .bind(userId)
+      .first();
+
+    if (!user) {
+      throw new Error("User not found.");
+    }
+
+    if (user.status !== "active") {
+      throw new Error("User is not active.");
+    }
+  }
+
+  if (taskId !== null) {
+
+    task = await env.DB.prepare(`
+      SELECT
+        id,
+        title,
+        reward,
+        status
+      FROM tasks
+      WHERE id=?
+    `)
+      .bind(taskId)
+      .first();
+
+    if (!task) {
+      throw new Error("Task not found.");
+    }
+  }
+
+  return {
+    user,
+    task
+  };
+}
+
+/* =========================================================
+   CREATE AUTOMATIC EARNING
+   INTERNAL SECURE FUNCTION
+
+   This function is NOT directly exposed to the public.
+
+   Later the authenticated customer task-completion route
+   will call this function.
+========================================================= */
+
+async function createAutomaticEarning(
+  env,
+  userId,
+  taskId,
+  note = ""
+) {
+
+  if (!Number.isInteger(Number(userId)) || Number(userId) < 1) {
+    throw new Error("Invalid user ID.");
+  }
+
+  if (!Number.isInteger(Number(taskId)) || Number(taskId) < 1) {
+    throw new Error("Invalid task ID.");
+  }
+
+  const user = await env.DB.prepare(`
+    SELECT
+      id,
+      username,
+      balance,
+      status
+    FROM users
+    WHERE id=?
+  `)
+    .bind(Number(userId))
+    .first();
+
+  if (!user) {
+    throw new Error("User not found.");
+  }
+
+  if (user.status !== "active") {
+    throw new Error("User is not active.");
+  }
+
+  const task = await env.DB.prepare(`
+    SELECT
+      id,
+      title,
+      reward,
+      daily_limit,
+      status
+    FROM tasks
+    WHERE id=?
+  `)
+    .bind(Number(taskId))
+    .first();
+
+  if (!task) {
+    throw new Error("Task not found.");
+  }
+
+  if (task.status !== "active") {
+    throw new Error("Task is inactive.");
+  }
+
+  const todayCount = await env.DB.prepare(`
+    SELECT COUNT(*) AS count
+    FROM task_completions
+    WHERE
+      user_id=?
+      AND task_id=?
+      AND status='completed'
+      AND date(completed_at)=date('now')
+  `)
+    .bind(
+      Number(userId),
+      Number(taskId)
+    )
+    .first();
+
+  const completedToday =
+    Number(todayCount?.count || 0);
+
+  if (completedToday >= Number(task.daily_limit || 1)) {
+    throw new Error(
+      "Daily task limit reached."
+    );
+  }
+
+  const amount =
+    Number(task.reward || 0);
+
+  const earningResult = await env.DB.prepare(`
+    INSERT INTO earnings(
+      user_id,
+      username,
+      task_id,
+      task_title,
+      amount,
+      status,
+      note
+    )
+    VALUES(?,?,?,?,?,?,?)
+  `)
+    .bind(
+      user.id,
+      user.username,
+      task.id,
+      task.title,
+      amount,
+      "paid",
+      note || "Automatic task reward"
+    )
+    .run();
+
+  const earningId =
+    Number(earningResult.meta.last_row_id);
+
+  if (amount > 0) {
+
+    await env.DB.prepare(`
+      UPDATE users
+      SET balance = balance + ?
+      WHERE id=?
+    `)
+      .bind(
+        amount,
+        user.id
+      )
+      .run();
+
+  }
+
+  const completionResult =
+    await env.DB.prepare(`
+      INSERT INTO task_completions(
+        user_id,
+        task_id,
+        status,
+        earning_id,
+        note
+      )
+      VALUES(?,?,?,?,?)
+    `)
+      .bind(
+        user.id,
+        task.id,
+        "completed",
+        earningId,
+        note || "Automatic task completion"
+      )
+      .run();
+
+  const completionId =
+    Number(completionResult.meta.last_row_id);
+
+  return {
+    earningId,
+    completionId,
+    amount,
+    userId: user.id,
+    username: user.username,
+    taskId: task.id,
+    taskTitle: task.title
+  };
+}
+
+/* =========================================================
+   ADMIN FETCH
+========================================================= */
+
+async function requireAdmin(request, env) {
+
+  const admin =
+    await getAdmin(request, env);
+
+  if (!admin) {
+    return null;
+  }
+
+  return admin;
+}
+
+/* =========================================================
+   MAIN FETCH
+========================================================= */
+
+export default {
+
+  async fetch(request, env) {
+
+    const url =
+      new URL(request.url);
 
 
-    if(request.method==="OPTIONS"){
+    /* =====================================================
+       OPTIONS
+    ===================================================== */
 
-      return new Response(null,{
-        status:204,
-        headers:corsHeaders()
+    if (request.method === "OPTIONS") {
+
+      return new Response(null, {
+        status: 204,
+        headers: corsHeaders()
       });
 
     }
 
 
-    if(url.pathname==="/api/health"){
+    /* =====================================================
+       HEALTH
+    ===================================================== */
+
+    if (url.pathname === "/api/health") {
 
       return json({
-        success:true,
-        app:APP_NAME,
-        status:"online"
+        success: true,
+        app: APP_NAME,
+        status: "online"
       });
 
     }
 
 
-    if(url.pathname==="/api"){
+    /* =====================================================
+       API ROOT
+    ===================================================== */
+
+    if (url.pathname === "/api") {
 
       return json({
-        success:true,
-        app:APP_NAME,
-        message:"EARNDAILYX API is running."
+        success: true,
+        app: APP_NAME,
+        message: "EARNDAILYX API is running."
       });
 
     }
 
 
-    if(url.pathname.startsWith("/api/admin/")){
+    /* =====================================================
+       ADMIN API
+    ===================================================== */
 
-      if(!env.DB){
+    if (url.pathname.startsWith("/api/admin/")) {
+
+      if (!env.DB) {
 
         return json({
-          success:false,
-          error:"D1 binding DB is missing."
-        },500);
+          success: false,
+          error: "D1 binding DB is missing."
+        }, 500);
 
       }
 
 
-      try{
+      try {
 
         await ensureSchema(env);
 
-      }catch(e){
+      } catch (e) {
 
         return json({
-          success:false,
-          error:"D1 schema error.",
-          detail:safeError(e)
-        },500);
+          success: false,
+          error: "D1 schema error.",
+          detail: safeError(e)
+        }, 500);
 
       }
 
 
-      /*
-       ADMIN STATUS
-      */
+      /* ===================================================
+         ADMIN STATUS
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/status" &&
-        request.method==="GET"
-      ){
+      if (
+        url.pathname === "/api/admin/status" &&
+        request.method === "GET"
+      ) {
 
-        try{
+        try {
 
           return json({
-            success:true,
-            setup_required:!(await adminStatus(env))
+            success: true,
+            setup_required:
+              !(await adminStatus(env))
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not read admin status.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error: "Could not read admin status.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       ADMIN SETUP
-      */
+      /* ===================================================
+         ADMIN SETUP
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/setup" &&
-        request.method==="POST"
-      ){
+      if (
+        url.pathname === "/api/admin/setup" &&
+        request.method === "POST"
+      ) {
 
-        try{
+        try {
 
-          if(await adminStatus(env)){
+          if (await adminStatus(env)) {
 
             return json({
-              success:false,
-              error:"Admin account already exists."
-            },409);
+              success: false,
+              error: "Admin account already exists."
+            }, 409);
 
           }
 
-          const b=await readJson(request);
+          const b =
+            await readJson(request);
 
-          const u=String(
-            b?.username||""
-          ).trim().toLowerCase();
+          const u =
+            String(
+              b?.username || ""
+            )
+              .trim()
+              .toLowerCase();
 
-          const p=String(
-            b?.password||""
-          );
+          const p =
+            String(
+              b?.password || ""
+            );
 
-          if(!/^[a-z0-9._-]{3,40}$/.test(u)){
+          if (!/^[a-z0-9._-]{3,40}$/.test(u)) {
 
             return json({
-              success:false,
-              error:"Invalid username."
-            },400);
+              success: false,
+              error: "Invalid username."
+            }, 400);
 
           }
 
-          if(p.length<8){
+          if (p.length < 8) {
 
             return json({
-              success:false,
-              error:"Password must be at least 8 characters."
-            },400);
+              success: false,
+              error: "Password must be at least 8 characters."
+            }, 400);
 
           }
 
-          const h=await hashPassword(p);
+          const h =
+            await hashPassword(p);
 
           await env.DB.prepare(`
             INSERT INTO admin_users(
@@ -538,95 +1005,105 @@ export default{
             )
             VALUES(?,?,?)
           `)
-          .bind(
-            u,
-            h.hash,
-            h.salt
-          )
-          .run();
+            .bind(
+              u,
+              h.hash,
+              h.salt
+            )
+            .run();
 
           return json({
-            success:true,
-            message:"Admin account created. You can now log in."
-          },201);
+            success: true,
+            message:
+              "Admin account created. You can now log in."
+          }, 201);
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not create admin account.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error: "Could not create admin account.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       ADMIN LOGIN
-      */
+      /* ===================================================
+         ADMIN LOGIN
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/login" &&
-        request.method==="POST"
-      ){
+      if (
+        url.pathname === "/api/admin/login" &&
+        request.method === "POST"
+      ) {
 
-        try{
+        try {
 
-          const b=await readJson(request);
+          const b =
+            await readJson(request);
 
-          const u=String(
-            b?.username||""
-          ).trim().toLowerCase();
+          const u =
+            String(
+              b?.username || ""
+            )
+              .trim()
+              .toLowerCase();
 
-          const p=String(
-            b?.password||""
-          );
+          const p =
+            String(
+              b?.password || ""
+            );
 
-          if(!u||!p){
+          if (!u || !p) {
 
             return json({
-              success:false,
-              error:"Username and password are required."
-            },400);
+              success: false,
+              error:
+                "Username and password are required."
+            }, 400);
 
           }
 
-          const user=await env.DB.prepare(`
-            SELECT
-              id,
-              username,
-              password_hash,
-              password_salt,
-              active
-            FROM admin_users
-            WHERE username=?
-              AND active=1
-          `)
-          .bind(u)
-          .first();
+          const user =
+            await env.DB.prepare(`
+              SELECT
+                id,
+                username,
+                password_hash,
+                password_salt,
+                active
+              FROM admin_users
+              WHERE username=?
+                AND active=1
+            `)
+              .bind(u)
+              .first();
 
-          if(
+          if (
             !user ||
             !(await verifyPassword(
               p,
               user.password_hash,
               user.password_salt
             ))
-          ){
+          ) {
 
             return json({
-              success:false,
-              error:"Invalid username or password."
-            },401);
+              success: false,
+              error:
+                "Invalid username or password."
+            }, 401);
 
           }
 
-          const token=randomToken();
+          const token =
+            randomToken();
 
-          const expires=
-            Math.floor(Date.now()/1000)+
+          const expires =
+            Math.floor(Date.now() / 1000) +
             SESSION_MAX_AGE;
 
           await env.DB.prepare(`
@@ -637,171 +1114,185 @@ export default{
             )
             VALUES(?,?,?)
           `)
-          .bind(
-            token,
-            user.id,
-            expires
-          )
-          .run();
+            .bind(
+              token,
+              user.id,
+              expires
+            )
+            .run();
 
           await env.DB.prepare(`
             UPDATE admin_users
             SET last_login_at=CURRENT_TIMESTAMP
             WHERE id=?
           `)
-          .bind(user.id)
-          .run();
+            .bind(user.id)
+            .run();
 
           return json(
             {
-              success:true,
-              user:{
-                id:user.id,
-                username:user.username
+              success: true,
+              user: {
+                id: user.id,
+                username: user.username
               }
             },
             200,
             {
-              "Set-Cookie":sessionCookie(token)
+              "Set-Cookie":
+                sessionCookie(token)
             }
           );
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Admin login server error.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Admin login server error.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       ADMIN LOGOUT
-      */
+      /* ===================================================
+         ADMIN LOGOUT
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/logout" &&
-        request.method==="POST"
-      ){
+      if (
+        url.pathname === "/api/admin/logout" &&
+        request.method === "POST"
+      ) {
 
-        try{
+        try {
 
-          const t=
+          const t =
             parseCookies(request)[SESSION_COOKIE];
 
-          if(t){
+          if (t) {
 
             await env.DB.prepare(`
               DELETE FROM admin_sessions
               WHERE token=?
             `)
-            .bind(t)
-            .run();
+              .bind(t)
+              .run();
 
           }
 
           return json(
-            {success:true},
+            {
+              success: true
+            },
             200,
             {
-              "Set-Cookie":clearSessionCookie()
+              "Set-Cookie":
+                clearSessionCookie()
             }
           );
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Logout failed.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error: "Logout failed.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       CURRENT ADMIN
-      */
+      /* ===================================================
+         CURRENT ADMIN
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/me" &&
-        request.method==="GET"
-      ){
+      if (
+        url.pathname === "/api/admin/me" &&
+        request.method === "GET"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await getAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
           return json({
-            success:true,
-            user:a
+            success: true,
+            user: a
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not validate admin session.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not validate admin session.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       USERS LIST
-      */
+      /* ===================================================
+         USERS LIST
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/users" &&
-        request.method==="GET"
-      ){
+      if (
+        url.pathname === "/api/admin/users" &&
+        request.method === "GET"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const search=String(
-            url.searchParams.get("search")||""
-          ).trim();
+          const search =
+            String(
+              url.searchParams.get("search") || ""
+            ).trim();
 
-          const status=String(
-            url.searchParams.get("status")||"all"
-          ).trim().toLowerCase();
+          const status =
+            String(
+              url.searchParams.get("status") || "all"
+            )
+              .trim()
+              .toLowerCase();
 
-          let sql=`
+          let sql = `
             SELECT
               id,
               username,
@@ -818,11 +1309,11 @@ export default{
             WHERE 1=1
           `;
 
-          const binds=[];
+          const binds = [];
 
-          if(search){
+          if (search) {
 
-            sql+=`
+            sql += `
               AND (
                 username LIKE ?
                 OR email LIKE ?
@@ -831,7 +1322,8 @@ export default{
               )
             `;
 
-            const q="%"+search+"%";
+            const q =
+              "%" + search + "%";
 
             binds.push(
               q,
@@ -842,252 +1334,270 @@ export default{
 
           }
 
-          if(
-            status==="active" ||
-            status==="suspended"
-          ){
+          if (
+            status === "active" ||
+            status === "suspended"
+          ) {
 
-            sql+=` AND status=?`;
+            sql += ` AND status=?`;
 
             binds.push(status);
 
           }
 
-          sql+=`
+          sql += `
             ORDER BY id DESC
             LIMIT 100
           `;
 
-          const r=await env.DB
-            .prepare(sql)
-            .bind(...binds)
-            .all();
+          const r =
+            await env.DB
+              .prepare(sql)
+              .bind(...binds)
+              .all();
 
-          const c=await env.DB
-            .prepare(
-              "SELECT COUNT(*) AS count FROM users"
-            )
-            .first();
+          const c =
+            await env.DB
+              .prepare(
+                "SELECT COUNT(*) AS count FROM users"
+              )
+              .first();
 
           return json({
-            success:true,
-            users:r.results||[],
-            total:Number(c?.count||0)
+            success: true,
+            users: r.results || [],
+            total: Number(c?.count || 0)
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not load users.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error: "Could not load users.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       SINGLE USER
-      */
+      /* ===================================================
+         SINGLE USER
+      =================================================== */
 
-      if(
+      if (
         /^\/api\/admin\/users\/\d+$/.test(url.pathname) &&
-        request.method==="GET"
-      ){
+        request.method === "GET"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/").pop()
-          );
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
 
-          const u=await env.DB.prepare(`
-            SELECT
-              id,
-              username,
-              email,
-              phone,
-              balance,
-              vip_plan,
-              referral_code,
-              referred_by,
-              status,
-              created_at,
-              last_login_at
-            FROM users
-            WHERE id=?
-          `)
-          .bind(id)
-          .first();
+          const u =
+            await env.DB.prepare(`
+              SELECT
+                id,
+                username,
+                email,
+                phone,
+                balance,
+                vip_plan,
+                referral_code,
+                referred_by,
+                status,
+                created_at,
+                last_login_at
+              FROM users
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
 
-          if(!u){
+          if (!u) {
 
             return json({
-              success:false,
-              error:"User not found."
-            },404);
+              success: false,
+              error: "User not found."
+            }, 404);
 
           }
 
           return json({
-            success:true,
-            user:u
+            success: true,
+            user: u
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not load user.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error: "Could not load user.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       USER STATUS
-      */
+      /* ===================================================
+         USER STATUS
+      =================================================== */
 
-      if(
+      if (
         /^\/api\/admin\/users\/\d+\/status$/.test(url.pathname) &&
-        request.method==="POST"
-      ){
+        request.method === "POST"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/")[4]
-          );
+          const id =
+            Number(
+              url.pathname.split("/")[4]
+            );
 
-          const b=await readJson(request);
+          const b =
+            await readJson(request);
 
-          const s=String(
-            b?.status||""
-          ).trim().toLowerCase();
+          const s =
+            String(
+              b?.status || ""
+            )
+              .trim()
+              .toLowerCase();
 
-          if(
-            !["active","suspended"].includes(s)
-          ){
+          if (
+            !["active", "suspended"].includes(s)
+          ) {
 
             return json({
-              success:false,
-              error:"Status must be active or suspended."
-            },400);
+              success: false,
+              error:
+                "Status must be active or suspended."
+            }, 400);
 
           }
 
-          const r=await env.DB.prepare(`
-            UPDATE users
-            SET status=?
-            WHERE id=?
-          `)
-          .bind(
-            s,
-            id
-          )
-          .run();
+          const r =
+            await env.DB.prepare(`
+              UPDATE users
+              SET status=?
+              WHERE id=?
+            `)
+              .bind(
+                s,
+                id
+              )
+              .run();
 
-          if(!r.meta?.changes){
+          if (!r.meta?.changes) {
 
             return json({
-              success:false,
-              error:"User not found."
-            },404);
+              success: false,
+              error: "User not found."
+            }, 404);
 
           }
 
           return json({
-            success:true,
-            message:"User status changed to "+s+"."
+            success: true,
+            message:
+              "User status changed to " +
+              s +
+              "."
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not update user status.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not update user status.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       ==========================
-       TASKS MANAGEMENT
-       ==========================
-      */
+      /* ===================================================
+         TASK LIST
+      =================================================== */
 
+      if (
+        url.pathname === "/api/admin/tasks" &&
+        request.method === "GET"
+      ) {
 
-      /*
-       TASK LIST
-      */
+        try {
 
-      if(
-        url.pathname==="/api/admin/tasks" &&
-        request.method==="GET"
-      ){
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-        try{
-
-          const a=await getAdmin(
-            request,
-            env
-          );
-
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const search=String(
-            url.searchParams.get("search")||""
-          ).trim();
+          const search =
+            String(
+              url.searchParams.get("search") || ""
+            ).trim();
 
-          const status=String(
-            url.searchParams.get("status")||"all"
-          ).trim().toLowerCase();
+          const status =
+            String(
+              url.searchParams.get("status") || "all"
+            )
+              .trim()
+              .toLowerCase();
 
-          let sql=`
+          let sql = `
             SELECT
               id,
               title,
@@ -1103,11 +1613,11 @@ export default{
             WHERE 1=1
           `;
 
-          const binds=[];
+          const binds = [];
 
-          if(search){
+          if (search) {
 
-            sql+=`
+            sql += `
               AND (
                 title LIKE ?
                 OR description LIKE ?
@@ -1115,7 +1625,8 @@ export default{
               )
             `;
 
-            const q="%"+search+"%";
+            const q =
+              "%" + search + "%";
 
             binds.push(
               q,
@@ -1125,288 +1636,320 @@ export default{
 
           }
 
-          if(
-            status==="active" ||
-            status==="inactive"
-          ){
+          if (
+            status === "active" ||
+            status === "inactive"
+          ) {
 
-            sql+=` AND status=?`;
+            sql += ` AND status=?`;
 
             binds.push(status);
 
           }
 
-          sql+=`
+          sql += `
             ORDER BY id DESC
             LIMIT 200
           `;
 
-          const r=await env.DB
-            .prepare(sql)
-            .bind(...binds)
-            .all();
+          const r =
+            await env.DB
+              .prepare(sql)
+              .bind(...binds)
+              .all();
 
-          const stats=await env.DB.prepare(`
-            SELECT
-              COUNT(*) AS total,
-              SUM(
-                CASE
-                  WHEN status='active' THEN 1
-                  ELSE 0
-                END
-              ) AS active,
-              SUM(
-                CASE
-                  WHEN status='inactive' THEN 1
-                  ELSE 0
-                END
-              ) AS inactive
-            FROM tasks
-          `).first();
+          const stats =
+            await env.DB.prepare(`
+              SELECT
+                COUNT(*) AS total,
+                SUM(
+                  CASE
+                    WHEN status='active'
+                    THEN 1
+                    ELSE 0
+                  END
+                ) AS active,
+                SUM(
+                  CASE
+                    WHEN status='inactive'
+                    THEN 1
+                    ELSE 0
+                  END
+                ) AS inactive
+              FROM tasks
+            `)
+              .first();
 
           return json({
-            success:true,
-            tasks:r.results||[],
-            total:Number(stats?.total||0),
-            active:Number(stats?.active||0),
-            inactive:Number(stats?.inactive||0)
+            success: true,
+            tasks: r.results || [],
+            total:
+              Number(stats?.total || 0),
+            active:
+              Number(stats?.active || 0),
+            inactive:
+              Number(stats?.inactive || 0)
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not load tasks.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not load tasks.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       SINGLE TASK
-      */
+      /* ===================================================
+         SINGLE TASK
+      =================================================== */
 
-      if(
+      if (
         /^\/api\/admin\/tasks\/\d+$/.test(url.pathname) &&
-        request.method==="GET"
-      ){
+        request.method === "GET"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/").pop()
-          );
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
 
-          const task=await env.DB.prepare(`
-            SELECT
-              id,
-              title,
-              description,
-              category,
-              reward,
-              daily_limit,
-              task_link,
-              status,
-              created_at,
-              updated_at
-            FROM tasks
-            WHERE id=?
-          `)
-          .bind(id)
-          .first();
+          const task =
+            await env.DB.prepare(`
+              SELECT
+                id,
+                title,
+                description,
+                category,
+                reward,
+                daily_limit,
+                task_link,
+                status,
+                created_at,
+                updated_at
+              FROM tasks
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
 
-          if(!task){
+          if (!task) {
 
             return json({
-              success:false,
-              error:"Task not found."
-            },404);
+              success: false,
+              error: "Task not found."
+            }, 404);
 
           }
 
           return json({
-            success:true,
+            success: true,
             task
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not load task.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not load task.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       CREATE TASK
-      */
+      /* ===================================================
+         CREATE TASK
+      =================================================== */
 
-      if(
-        url.pathname==="/api/admin/tasks" &&
-        request.method==="POST"
-      ){
+      if (
+        url.pathname === "/api/admin/tasks" &&
+        request.method === "POST"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const b=await readJson(request);
+          const b =
+            await readJson(request);
 
-          const p=taskPayload(b);
+          const p =
+            taskPayload(b);
 
-          const error=validateTask(p);
+          const error =
+            validateTask(p);
 
-          if(error){
+          if (error) {
 
             return json({
-              success:false,
+              success: false,
               error
-            },400);
+            }, 400);
 
           }
 
-          const result=await env.DB.prepare(`
-            INSERT INTO tasks(
-              title,
-              description,
-              category,
-              reward,
-              daily_limit,
-              task_link,
-              status
-            )
-            VALUES(?,?,?,?,?,?,?)
-          `)
-          .bind(
-            p.title,
-            p.description,
-            p.category,
-            p.reward,
-            p.dailyLimit,
-            p.taskLink,
-            p.status
-          )
-          .run();
+          const result =
+            await env.DB.prepare(`
+              INSERT INTO tasks(
+                title,
+                description,
+                category,
+                reward,
+                daily_limit,
+                task_link,
+                status
+              )
+              VALUES(?,?,?,?,?,?,?)
+            `)
+              .bind(
+                p.title,
+                p.description,
+                p.category,
+                p.reward,
+                p.dailyLimit,
+                p.taskLink,
+                p.status
+              )
+              .run();
 
-          const task=await env.DB.prepare(`
-            SELECT *
-            FROM tasks
-            WHERE id=?
-          `)
-          .bind(result.meta.last_row_id)
-          .first();
+          const task =
+            await env.DB.prepare(`
+              SELECT *
+              FROM tasks
+              WHERE id=?
+            `)
+              .bind(
+                result.meta.last_row_id
+              )
+              .first();
 
           return json({
-            success:true,
-            message:"Task created successfully.",
+            success: true,
+            message:
+              "Task created successfully.",
             task
-          },201);
+          }, 201);
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not create task.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not create task.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       UPDATE TASK
-      */
+      /* ===================================================
+         UPDATE TASK
+      =================================================== */
 
-      if(
+      if (
         /^\/api\/admin\/tasks\/\d+$/.test(url.pathname) &&
-        request.method==="PUT"
-      ){
+        request.method === "PUT"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/").pop()
-          );
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
 
-          const existing=await env.DB.prepare(`
-            SELECT id
-            FROM tasks
-            WHERE id=?
-          `)
-          .bind(id)
-          .first();
+          const existing =
+            await env.DB.prepare(`
+              SELECT id
+              FROM tasks
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
 
-          if(!existing){
+          if (!existing) {
 
             return json({
-              success:false,
-              error:"Task not found."
-            },404);
+              success: false,
+              error: "Task not found."
+            }, 404);
 
           }
 
-          const b=await readJson(request);
+          const b =
+            await readJson(request);
 
-          const p=taskPayload(b);
+          const p =
+            taskPayload(b);
 
-          const error=validateTask(p);
+          const error =
+            validateTask(p);
 
-          if(error){
+          if (error) {
 
             return json({
-              success:false,
+              success: false,
               error
-            },400);
+            }, 400);
 
           }
 
@@ -1423,210 +1966,1363 @@ export default{
               updated_at=CURRENT_TIMESTAMP
             WHERE id=?
           `)
-          .bind(
-            p.title,
-            p.description,
-            p.category,
-            p.reward,
-            p.dailyLimit,
-            p.taskLink,
-            p.status,
-            id
-          )
-          .run();
+            .bind(
+              p.title,
+              p.description,
+              p.category,
+              p.reward,
+              p.dailyLimit,
+              p.taskLink,
+              p.status,
+              id
+            )
+            .run();
 
-          const task=await env.DB.prepare(`
-            SELECT *
-            FROM tasks
-            WHERE id=?
-          `)
-          .bind(id)
-          .first();
+          const task =
+            await env.DB.prepare(`
+              SELECT *
+              FROM tasks
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
 
           return json({
-            success:true,
-            message:"Task updated successfully.",
+            success: true,
+            message:
+              "Task updated successfully.",
             task
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not update task.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not update task.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       DELETE TASK
-      */
+      /* ===================================================
+         DELETE TASK
+      =================================================== */
 
-      if(
+      if (
         /^\/api\/admin\/tasks\/\d+$/.test(url.pathname) &&
-        request.method==="DELETE"
-      ){
+        request.method === "DELETE"
+      ) {
 
-        try{
+        try {
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
 
-          if(!a){
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/").pop()
-          );
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
 
-          const result=await env.DB.prepare(`
-            DELETE FROM tasks
-            WHERE id=?
-          `)
-          .bind(id)
-          .run();
+          const result =
+            await env.DB.prepare(`
+              DELETE FROM tasks
+              WHERE id=?
+            `)
+              .bind(id)
+              .run();
 
-          if(!result.meta?.changes){
+          if (!result.meta?.changes) {
 
             return json({
-              success:false,
-              error:"Task not found."
-            },404);
+              success: false,
+              error:
+                "Task not found."
+            }, 404);
 
           }
 
           return json({
-            success:true,
-            message:"Task deleted successfully."
+            success: true,
+            message:
+              "Task deleted successfully."
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not delete task.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not delete task.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
-      /*
-       TASK STATUS
+      /* ===================================================
+         TASK STATUS
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/tasks\/\d+\/status$/.test(url.pathname) &&
+        request.method === "POST"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const id =
+            Number(
+              url.pathname.split("/")[4]
+            );
+
+          const b =
+            await readJson(request);
+
+          const status =
+            String(
+              b?.status || ""
+            )
+              .trim()
+              .toLowerCase();
+
+          if (
+            !["active", "inactive"].includes(status)
+          ) {
+
+            return json({
+              success: false,
+              error:
+                "Status must be active or inactive."
+            }, 400);
+
+          }
+
+          const result =
+            await env.DB.prepare(`
+              UPDATE tasks
+              SET
+                status=?,
+                updated_at=CURRENT_TIMESTAMP
+              WHERE id=?
+            `)
+              .bind(
+                status,
+                id
+              )
+              .run();
+
+          if (!result.meta?.changes) {
+
+            return json({
+              success: false,
+              error:
+                "Task not found."
+            }, 404);
+
+          }
+
+          return json({
+            success: true,
+            message:
+              "Task status changed to " +
+              status +
+              "."
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not update task status.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         ====================================================
+         EARNINGS MANAGEMENT
+         ====================================================
       */
 
-      if(
-        /^\/api\/admin\/tasks\/\d+\/status$/.test(url.pathname) &&
-        request.method==="POST"
-      ){
 
-        try{
+      /* ===================================================
+         EARNINGS LIST
+      =================================================== */
 
-          const a=await getAdmin(
-            request,
-            env
-          );
+      if (
+        url.pathname === "/api/admin/earnings" &&
+        request.method === "GET"
+      ) {
 
-          if(!a){
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
 
             return json({
-              success:false,
-              error:"Admin authentication required."
-            },401);
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
 
           }
 
-          const id=Number(
-            url.pathname.split("/")[4]
-          );
+          const search =
+            String(
+              url.searchParams.get("search") || ""
+            ).trim();
 
-          const b=await readJson(request);
+          const status =
+            String(
+              url.searchParams.get("status") || "all"
+            )
+              .trim()
+              .toLowerCase();
 
-          const status=String(
-            b?.status||""
-          ).trim().toLowerCase();
+          let sql = `
+            SELECT
+              id,
+              user_id,
+              username,
+              task_id,
+              task_title,
+              amount,
+              status,
+              note,
+              created_at,
+              updated_at
+            FROM earnings
+            WHERE 1=1
+          `;
 
-          if(
-            !["active","inactive"].includes(status)
-          ){
+          const binds = [];
 
-            return json({
-              success:false,
-              error:"Status must be active or inactive."
-            },400);
+          if (search) {
+
+            sql += `
+              AND (
+                username LIKE ?
+                OR task_title LIKE ?
+                OR note LIKE ?
+              )
+            `;
+
+            const q =
+              "%" + search + "%";
+
+            binds.push(
+              q,
+              q,
+              q
+            );
 
           }
 
-          const result=await env.DB.prepare(`
-            UPDATE tasks
+          if (
+            status === "paid" ||
+            status === "pending" ||
+            status === "cancelled"
+          ) {
+
+            sql += `
+              AND status=?
+            `;
+
+            binds.push(status);
+
+          }
+
+          sql += `
+            ORDER BY id DESC
+            LIMIT 300
+          `;
+
+          const records =
+            await env.DB
+              .prepare(sql)
+              .bind(...binds)
+              .all();
+
+
+          const stats =
+            await env.DB.prepare(`
+              SELECT
+                COUNT(*) AS total_records,
+
+                COALESCE(
+                  SUM(
+                    CASE
+                      WHEN status='paid'
+                      THEN amount
+                      ELSE 0
+                    END
+                  ),
+                  0
+                ) AS total_paid,
+
+                COALESCE(
+                  SUM(
+                    CASE
+                      WHEN status='pending'
+                      THEN amount
+                      ELSE 0
+                    END
+                  ),
+                  0
+                ) AS total_pending,
+
+                COALESCE(
+                  SUM(
+                    CASE
+                      WHEN status='cancelled'
+                      THEN amount
+                      ELSE 0
+                    END
+                  ),
+                  0
+                ) AS total_cancelled,
+
+                COALESCE(
+                  SUM(
+                    CASE
+                      WHEN status='paid'
+                      AND date(created_at)=date('now')
+                      THEN amount
+                      ELSE 0
+                    END
+                  ),
+                  0
+                ) AS today_paid,
+
+                SUM(
+                  CASE
+                    WHEN status='paid'
+                    THEN 1
+                    ELSE 0
+                  END
+                ) AS paid_count,
+
+                SUM(
+                  CASE
+                    WHEN status='pending'
+                    THEN 1
+                    ELSE 0
+                  END
+                ) AS pending_count,
+
+                SUM(
+                  CASE
+                    WHEN status='cancelled'
+                    THEN 1
+                    ELSE 0
+                  END
+                ) AS cancelled_count
+
+              FROM earnings
+            `)
+              .first();
+
+
+          return json({
+            success: true,
+            earnings:
+              records.results || [],
+
+            stats: {
+              total_records:
+                Number(
+                  stats?.total_records || 0
+                ),
+
+              total_paid:
+                Number(
+                  stats?.total_paid || 0
+                ),
+
+              total_pending:
+                Number(
+                  stats?.total_pending || 0
+                ),
+
+              total_cancelled:
+                Number(
+                  stats?.total_cancelled || 0
+                ),
+
+              today_paid:
+                Number(
+                  stats?.today_paid || 0
+                ),
+
+              paid_count:
+                Number(
+                  stats?.paid_count || 0
+                ),
+
+              pending_count:
+                Number(
+                  stats?.pending_count || 0
+                ),
+
+              cancelled_count:
+                Number(
+                  stats?.cancelled_count || 0
+                )
+            }
+
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not load earnings.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         SINGLE EARNING
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/earnings\/\d+$/.test(url.pathname) &&
+        request.method === "GET"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
+
+          const earning =
+            await env.DB.prepare(`
+              SELECT
+                id,
+                user_id,
+                username,
+                task_id,
+                task_title,
+                amount,
+                status,
+                note,
+                created_at,
+                updated_at
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
+
+          if (!earning) {
+
+            return json({
+              success: false,
+              error:
+                "Earning record not found."
+            }, 404);
+
+          }
+
+          return json({
+            success: true,
+            earning
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not load earning.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         CREATE MANUAL EARNING
+      =================================================== */
+
+      if (
+        url.pathname === "/api/admin/earnings" &&
+        request.method === "POST"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const body =
+            await readJson(request);
+
+          const p =
+            earningPayload(body);
+
+          const validation =
+            validateEarning(p);
+
+          if (validation) {
+
+            return json({
+              success: false,
+              error: validation
+            }, 400);
+
+          }
+
+          const context =
+            await getEarningContext(
+              env,
+              p.userId,
+              p.taskId
+            );
+
+          const username =
+            context.user?.username || "";
+
+          const taskTitle =
+            context.task?.title || "";
+
+
+          /*
+             IMPORTANT:
+
+             Manual earnings with status "paid"
+             increase the user's balance.
+
+             Pending/cancelled records do not.
+          */
+
+          const result =
+            await env.DB.prepare(`
+              INSERT INTO earnings(
+                user_id,
+                username,
+                task_id,
+                task_title,
+                amount,
+                status,
+                note
+              )
+              VALUES(?,?,?,?,?,?,?)
+            `)
+              .bind(
+                p.userId,
+                username,
+                p.taskId,
+                taskTitle,
+                p.amount,
+                p.status,
+                p.note
+              )
+              .run();
+
+          const earningId =
+            Number(
+              result.meta.last_row_id
+            );
+
+
+          if (
+            p.userId !== null &&
+            p.status === "paid" &&
+            p.amount > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance+?
+              WHERE id=?
+            `)
+              .bind(
+                p.amount,
+                p.userId
+              )
+              .run();
+
+          }
+
+
+          const earning =
+            await env.DB.prepare(`
+              SELECT *
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(earningId)
+              .first();
+
+
+          return json({
+            success: true,
+            message:
+              "Earning created successfully.",
+            earning
+          }, 201);
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not create earning.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         UPDATE EARNING
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/earnings\/\d+$/.test(url.pathname) &&
+        request.method === "PUT"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
+
+          const existing =
+            await env.DB.prepare(`
+              SELECT *
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
+
+          if (!existing) {
+
+            return json({
+              success: false,
+              error:
+                "Earning record not found."
+            }, 404);
+
+          }
+
+          const body =
+            await readJson(request);
+
+          const p =
+            earningPayload(body);
+
+          const validation =
+            validateEarning(p);
+
+          if (validation) {
+
+            return json({
+              success: false,
+              error: validation
+            }, 400);
+
+          }
+
+          const context =
+            await getEarningContext(
+              env,
+              p.userId,
+              p.taskId
+            );
+
+          const username =
+            context.user?.username || "";
+
+          const taskTitle =
+            context.task?.title || "";
+
+
+          /*
+             Determine old balance effect.
+
+             Old paid earning may already have
+             credited the user.
+
+             We reverse old paid amount first,
+             then apply new paid amount.
+          */
+
+          if (
+            existing.user_id !== null &&
+            existing.status === "paid" &&
+            Number(existing.amount || 0) > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance-?
+              WHERE id=?
+            `)
+              .bind(
+                Number(existing.amount),
+                Number(existing.user_id)
+              )
+              .run();
+
+          }
+
+
+          await env.DB.prepare(`
+            UPDATE earnings
+            SET
+              user_id=?,
+              username=?,
+              task_id=?,
+              task_title=?,
+              amount=?,
+              status=?,
+              note=?,
+              updated_at=CURRENT_TIMESTAMP
+            WHERE id=?
+          `)
+            .bind(
+              p.userId,
+              username,
+              p.taskId,
+              taskTitle,
+              p.amount,
+              p.status,
+              p.note,
+              id
+            )
+            .run();
+
+
+          if (
+            p.userId !== null &&
+            p.status === "paid" &&
+            p.amount > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance+?
+              WHERE id=?
+            `)
+              .bind(
+                p.amount,
+                p.userId
+              )
+              .run();
+
+          }
+
+
+          const earning =
+            await env.DB.prepare(`
+              SELECT *
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
+
+
+          return json({
+            success: true,
+            message:
+              "Earning updated successfully.",
+            earning
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not update earning.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         DELETE EARNING
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/earnings\/\d+$/.test(url.pathname) &&
+        request.method === "DELETE"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const id =
+            Number(
+              url.pathname.split("/").pop()
+            );
+
+          const existing =
+            await env.DB.prepare(`
+              SELECT *
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
+
+          if (!existing) {
+
+            return json({
+              success: false,
+              error:
+                "Earning record not found."
+            }, 404);
+
+          }
+
+
+          /*
+             If a paid earning is deleted,
+             reverse the balance.
+          */
+
+          if (
+            existing.user_id !== null &&
+            existing.status === "paid" &&
+            Number(existing.amount || 0) > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance-?
+              WHERE id=?
+            `)
+              .bind(
+                Number(existing.amount),
+                Number(existing.user_id)
+              )
+              .run();
+
+          }
+
+
+          await env.DB.prepare(`
+            DELETE FROM earnings
+            WHERE id=?
+          `)
+            .bind(id)
+            .run();
+
+
+          /*
+             Remove completion reference if one exists.
+          */
+
+          await env.DB.prepare(`
+            UPDATE task_completions
+            SET earning_id=NULL
+            WHERE earning_id=?
+          `)
+            .bind(id)
+            .run();
+
+
+          return json({
+            success: true,
+            message:
+              "Earning deleted successfully."
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not delete earning.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         EARNING STATUS
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/earnings\/\d+\/status$/.test(url.pathname) &&
+        request.method === "POST"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const id =
+            Number(
+              url.pathname.split("/")[4]
+            );
+
+          const body =
+            await readJson(request);
+
+          const newStatus =
+            String(
+              body?.status || ""
+            )
+              .trim()
+              .toLowerCase();
+
+          if (
+            ![
+              "paid",
+              "pending",
+              "cancelled"
+            ].includes(newStatus)
+          ) {
+
+            return json({
+              success: false,
+              error:
+                "Invalid earning status."
+            }, 400);
+
+          }
+
+          const existing =
+            await env.DB.prepare(`
+              SELECT *
+              FROM earnings
+              WHERE id=?
+            `)
+              .bind(id)
+              .first();
+
+          if (!existing) {
+
+            return json({
+              success: false,
+              error:
+                "Earning record not found."
+            }, 404);
+
+          }
+
+
+          /*
+             If old state was paid,
+             remove old credit first.
+          */
+
+          if (
+            existing.user_id !== null &&
+            existing.status === "paid" &&
+            Number(existing.amount || 0) > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance-?
+              WHERE id=?
+            `)
+              .bind(
+                Number(existing.amount),
+                Number(existing.user_id)
+              )
+              .run();
+
+          }
+
+
+          await env.DB.prepare(`
+            UPDATE earnings
             SET
               status=?,
               updated_at=CURRENT_TIMESTAMP
             WHERE id=?
           `)
-          .bind(
-            status,
-            id
-          )
-          .run();
+            .bind(
+              newStatus,
+              id
+            )
+            .run();
 
-          if(!result.meta?.changes){
 
-            return json({
-              success:false,
-              error:"Task not found."
-            },404);
+          /*
+             If new state is paid,
+             credit the user.
+          */
+
+          if (
+            existing.user_id !== null &&
+            newStatus === "paid" &&
+            Number(existing.amount || 0) > 0
+          ) {
+
+            await env.DB.prepare(`
+              UPDATE users
+              SET balance=balance+?
+              WHERE id=?
+            `)
+              .bind(
+                Number(existing.amount),
+                Number(existing.user_id)
+              )
+              .run();
 
           }
 
+
           return json({
-            success:true,
-            message:"Task status changed to "+status+"."
+            success: true,
+            message:
+              "Earning status changed to " +
+              newStatus +
+              "."
           });
 
-        }catch(e){
+        } catch (e) {
 
           return json({
-            success:false,
-            error:"Could not update task status.",
-            detail:safeError(e)
-          },500);
+            success: false,
+            error:
+              "Could not update earning status.",
+            detail: safeError(e)
+          }, 500);
 
         }
 
       }
 
 
+      /* ===================================================
+         TASK COMPLETION LIST
+         ADMIN ONLY
+      =================================================== */
+
+      if (
+        url.pathname === "/api/admin/task-completions" &&
+        request.method === "GET"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const records =
+            await env.DB.prepare(`
+              SELECT
+                c.id,
+                c.user_id,
+                u.username,
+                c.task_id,
+                t.title AS task_title,
+                c.status,
+                c.completed_at,
+                c.earning_id,
+                c.note,
+                c.created_at
+              FROM task_completions c
+              LEFT JOIN users u
+                ON u.id=c.user_id
+              LEFT JOIN tasks t
+                ON t.id=c.task_id
+              ORDER BY c.id DESC
+              LIMIT 300
+            `)
+              .all();
+
+          return json({
+            success: true,
+            completions:
+              records.results || []
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Could not load task completions.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         INTERNAL ADMIN TEST / CONTROL
+
+         This route lets the admin securely trigger the
+         automatic earning engine for testing.
+
+         It is NOT a public customer endpoint.
+
+         Later the authenticated customer task flow will
+         use the same internal function.
+      =================================================== */
+
+      if (
+        url.pathname === "/api/admin/test-auto-earning" &&
+        request.method === "POST"
+      ) {
+
+        try {
+
+          const a =
+            await requireAdmin(
+              request,
+              env
+            );
+
+          if (!a) {
+
+            return json({
+              success: false,
+              error:
+                "Admin authentication required."
+            }, 401);
+
+          }
+
+          const body =
+            await readJson(request);
+
+          const userId =
+            Number(body?.user_id);
+
+          const taskId =
+            Number(body?.task_id);
+
+          if (
+            !Number.isInteger(userId) ||
+            userId < 1
+          ) {
+
+            return json({
+              success: false,
+              error:
+                "Valid user_id is required."
+            }, 400);
+
+          }
+
+          if (
+            !Number.isInteger(taskId) ||
+            taskId < 1
+          ) {
+
+            return json({
+              success: false,
+              error:
+                "Valid task_id is required."
+            }, 400);
+
+          }
+
+          const result =
+            await createAutomaticEarning(
+              env,
+              userId,
+              taskId,
+              "Automatic earning test"
+            );
+
+          return json({
+            success: true,
+            message:
+              "Automatic earning created successfully.",
+            result
+          }, 201);
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error:
+              "Automatic earning failed.",
+            detail: safeError(e)
+          }, 400);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         ADMIN API FALLBACK
+      =================================================== */
+
       return json({
-        success:false,
-        error:"Admin API route not found."
-      },404);
+        success: false,
+        error:
+          "Admin API route not found."
+      }, 404);
 
     }
 
 
-    /*
-     ADMIN PAGE
-    */
+    /* =====================================================
+       ADMIN PAGE
+    ===================================================== */
 
-    if(
-      url.pathname==="/admin" ||
-      url.pathname==="/admin/"
-    ){
+    if (
+      url.pathname === "/admin" ||
+      url.pathname === "/admin/"
+    ) {
 
       return htmlRedirect(
         "/admin/admin.html"
@@ -1635,26 +3331,30 @@ export default{
     }
 
 
-    /*
-     STATIC ASSETS
-    */
+    /* =====================================================
+       STATIC ASSETS
+    ===================================================== */
 
-    if(env.ASSETS){
+    if (env.ASSETS) {
 
-      const asset=
+      const asset =
         await env.ASSETS.fetch(request);
 
-      if(asset.status!==404){
+      if (asset.status !== 404) {
         return asset;
       }
 
     }
 
 
+    /* =====================================================
+       404
+    ===================================================== */
+
     return json({
-      success:false,
-      error:"Not found."
-    },404);
+      success: false,
+      error: "Not found."
+    }, 404);
 
   }
 
