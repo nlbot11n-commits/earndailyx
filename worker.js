@@ -289,7 +289,35 @@ async function ensureSchema(env) {
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
     )
   `).run();
-   
+     /* =======================================================
+     VIP PLAN REFERRAL COMMISSIONS
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS vip_plan_commissions(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      vip_plan_id INTEGER NOT NULL,
+      generation INTEGER NOT NULL,
+      amount REAL NOT NULL DEFAULT 0,
+      active INTEGER NOT NULL DEFAULT 1,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT,
+      UNIQUE(vip_plan_id, generation)
+    )
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_vip_plan_commissions_plan
+    ON vip_plan_commissions(vip_plan_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_vip_plan_commissions_generation
+    ON vip_plan_commissions(generation)
+  `).run();
+  
   /* TASKS */
 
   await env.DB.prepare(`
