@@ -85,7 +85,7 @@ async function loadAdmin() {
 
     if (!data.success || !data.user) {
 
-      location.href = "/admin/admin.html";
+      location.href = "/admin/login.html";
       return;
 
     }
@@ -1080,7 +1080,7 @@ async function logout() {
 
 
   location.href =
-    "/admin/admin.html";
+    "/admin/login.html";
 
 }
 
