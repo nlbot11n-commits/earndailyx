@@ -2360,7 +2360,6 @@ $("earningModal")
 const futureButtons = {
 
   withdrawalsNav: "Withdrawals",
-  vipNav: "VIP / Plans",
   referralsNav: "Referrals",
   chatNav: "Business Chat",
   announcementsNav: "Announcements",
@@ -2369,7 +2368,6 @@ const futureButtons = {
   withdrawalsAction: "Withdrawals",
 
   mobileWithdrawals: "Withdrawals",
-  mobileVip: "VIP / Plans",
   mobileReferrals: "Referrals",
   mobileChat: "Business Chat",
   mobileAnnouncements: "Announcements",
