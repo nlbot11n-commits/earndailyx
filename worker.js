@@ -1255,7 +1255,7 @@ export default {
 /* CREATE USER */
 
 if (
-  pathname === "/api/admin/users" &&
+  url.pathname === "/api/admin/users" &&
   request.method === "POST"
 ) {
 
