@@ -622,6 +622,165 @@
     </section>
 
 
+    <!-- EARNINGS -->
+
+    <section class="card section" id="earningsSection">
+
+      <div class="panel-head">
+
+        <h3>
+          Earnings Management
+        </h3>
+
+        <p>
+          View, create and manage user earnings and automatic task rewards
+        </p>
+
+      </div>
+
+
+      <!-- EARNINGS STATS -->
+
+      <div class="task-stats">
+
+        <div class="task-stat">
+
+          <span>
+            Total Records
+          </span>
+
+          <strong id="totalEarnings">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="task-stat">
+
+          <span>
+            Paid
+          </span>
+
+          <strong id="paidEarnings">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="task-stat">
+
+          <span>
+            Pending
+          </span>
+
+          <strong id="pendingEarnings">
+            —
+          </strong>
+
+        </div>
+
+
+        <div class="task-stat">
+
+          <span>
+            Total Amount
+          </span>
+
+          <strong id="totalEarningAmount">
+            —
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <!-- EARNINGS TOOLBAR -->
+
+      <div class="toolbar">
+
+        <input
+          id="earningSearch"
+          class="search"
+          type="search"
+          placeholder="Search username, task or note..."
+        >
+
+
+        <select id="earningStatusFilter" class="filter">
+
+          <option value="all">
+            All Earnings
+          </option>
+
+          <option value="paid">
+            Paid
+          </option>
+
+          <option value="pending">
+            Pending
+          </option>
+
+          <option value="cancelled">
+            Cancelled
+          </option>
+
+        </select>
+
+
+        <button class="btn primary" id="newEarningBtn">
+          + Add Earning
+        </button>
+
+
+        <button class="btn secondary" id="earningRefreshBtn">
+          Refresh
+        </button>
+
+      </div>
+
+
+      <!-- EARNINGS TABLE -->
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Task</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Note</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+
+          <tbody id="earningsBody">
+
+            <tr>
+              <td colspan="8" class="empty">
+                Loading earnings...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
     <!-- FUTURE MODULES -->
 
     <section class="card section coming-section" id="futureSection">
@@ -644,7 +803,7 @@
         <div class="module-card">
           <span>💰</span>
           <strong>Earnings</strong>
-          <small>Coming next</small>
+          <small>Activated</small>
         </div>
 
         <div class="module-card">
@@ -904,6 +1063,154 @@
           id="saveTaskBtn"
         >
           Save Task
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- EARNING MODAL -->
+
+<div class="modal" id="earningModal">
+
+  <div class="modal-box">
+
+    <div class="modal-head">
+
+      <h3 id="earningModalTitle">
+        Add Earning
+      </h3>
+
+      <button class="close" id="closeEarningModal">
+        ×
+      </button>
+
+    </div>
+
+
+    <form class="form" id="earningForm">
+
+      <div class="two">
+
+        <div class="field">
+
+          <label>
+            User ID
+          </label>
+
+          <input
+            id="earningUserId"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Example: 1"
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Task ID
+          </label>
+
+          <input
+            id="earningTaskId"
+            type="number"
+            min="1"
+            step="1"
+            placeholder="Example: 1"
+          >
+
+        </div>
+
+      </div>
+
+
+      <div class="two">
+
+        <div class="field">
+
+          <label>
+            Amount
+          </label>
+
+          <input
+            id="earningAmount"
+            type="number"
+            min="0"
+            step="0.01"
+            value="0"
+            required
+          >
+
+        </div>
+
+
+        <div class="field">
+
+          <label>
+            Status
+          </label>
+
+          <select id="earningStatus">
+
+            <option value="paid">
+              Paid
+            </option>
+
+            <option value="pending">
+              Pending
+            </option>
+
+            <option value="cancelled">
+              Cancelled
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+
+      <div class="field">
+
+        <label>
+          Note
+        </label>
+
+        <textarea
+          id="earningNote"
+          maxlength="1000"
+          placeholder="Optional earning note..."
+        ></textarea>
+
+      </div>
+
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="btn secondary"
+          id="cancelEarningBtn"
+        >
+          Cancel
+        </button>
+
+        <button
+          type="submit"
+          class="btn primary"
+          id="saveEarningBtn"
+        >
+          Save Earning
         </button>
 
       </div>
