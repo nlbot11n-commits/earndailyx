@@ -427,10 +427,19 @@ async function ensureSchema(env) {
   `).run();
 
 
-  await env.DB.prepare(`
+    await env.DB.prepare(`
     CREATE INDEX IF NOT EXISTS idx_task_completions_status
     ON task_completions(status)
   `).run();
+
+
+  /* =======================================================
+     WITHDRAWALS
+  ======================================================= */
+
+  await ensureWithdrawalSchema(env);
+
+}
 }
 
 /* =========================================================
