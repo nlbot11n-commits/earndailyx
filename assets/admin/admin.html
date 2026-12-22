@@ -782,7 +782,231 @@
 
     </section>
 
+<!-- VIP / PLANS -->
 
+    <section class="card section" id="vipSection">
+
+      <div class="panel-head">
+
+        <h3>
+          VIP / Plans Management
+        </h3>
+
+        <p>
+          Control VIP pricing, duration, daily tasks and task rewards
+        </p>
+
+      </div>
+
+
+      <div class="toolbar">
+
+        <button
+          class="btn secondary"
+          id="vipRefreshBtn"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div class="table-wrap">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Plan</th>
+              <th>Price</th>
+              <th>Duration</th>
+              <th>Tasks / Day</th>
+              <th>Reward / Task</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+
+          <tbody id="vipPlansBody">
+
+            <tr>
+              <td colspan="8" class="empty">
+                Loading VIP plans...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- VIP EDIT MODAL -->
+
+    <div class="modal" id="vipPlanModal">
+
+      <div class="modal-box">
+
+        <div class="modal-head">
+
+          <h3>
+            Edit VIP Plan
+          </h3>
+
+          <button
+            class="close"
+            id="closeVipPlanModal"
+            type="button"
+          >
+            ×
+          </button>
+
+        </div>
+
+
+        <form id="vipPlanForm">
+
+          <div class="form-grid">
+
+            <div class="field">
+
+              <label>
+                Plan Name
+              </label>
+
+              <input
+                id="vipPlanName"
+                type="text"
+                readonly
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                VIP Price (৳)
+              </label>
+
+              <input
+                id="vipPlanPrice"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                Duration (Days)
+              </label>
+
+              <input
+                id="vipPlanDuration"
+                type="number"
+                min="1"
+                step="1"
+                required
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                Tasks Per Day
+              </label>
+
+              <input
+                id="vipPlanTasks"
+                type="number"
+                min="1"
+                step="1"
+                required
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                Reward Per Task (৳)
+              </label>
+
+              <input
+                id="vipPlanReward"
+                type="number"
+                min="0"
+                step="0.01"
+                required
+              >
+
+            </div>
+
+
+            <div class="field">
+
+              <label>
+                Status
+              </label>
+
+              <select id="vipPlanActive">
+
+                <option value="1">
+                  Active
+                </option>
+
+                <option value="0">
+                  Inactive
+                </option>
+
+              </select>
+
+            </div>
+
+          </div>
+
+
+          <div class="modal-actions">
+
+            <button
+              class="btn secondary"
+              type="button"
+              id="cancelVipPlanBtn"
+            >
+              Cancel
+            </button>
+
+            <button
+              class="btn primary"
+              type="submit"
+              id="saveVipPlanBtn"
+            >
+              Save Changes
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+    </div>
+    
     <!-- FUTURE MODULES -->
 
     <section class="card section coming-section" id="futureSection">
