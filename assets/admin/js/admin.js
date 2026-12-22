@@ -2404,7 +2404,92 @@ $("vipPlanModal")
 
     }
   );
+/* =========================
+   PAYMENT METHODS
+========================= */
 
+$("addPaymentMethodBtn")
+  .addEventListener(
+    "click",
+    () => {
+
+      paymentMethods.openCreate();
+
+      const section =
+        $("paymentMethodsSection");
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+
+    }
+  );
+
+
+$("paymentMethodsRefreshBtn")
+  .addEventListener(
+    "click",
+    () => {
+      paymentMethods.load();
+    }
+  );
+
+
+$("paymentMethodForm")
+  .addEventListener(
+    "submit",
+    event => {
+      paymentMethods.save(event);
+    }
+  );
+
+
+$("cancelPaymentMethodBtn")
+  .addEventListener(
+    "click",
+    () => {
+      paymentMethods.close();
+    }
+  );
+
+
+$("closePaymentMethodModal")
+  .addEventListener(
+    "click",
+    () => {
+      paymentMethods.close();
+    }
+  );
+
+
+$("paymentMethodType")
+  .addEventListener(
+    "change",
+    () => {
+      paymentMethods.updateFieldVisibility();
+    }
+  );
+
+
+$("paymentMethodModal")
+  .addEventListener(
+    "click",
+    event => {
+
+      if (
+        event.target ===
+        $("paymentMethodModal")
+      ) {
+
+        paymentMethods.close();
+
+      }
+
+    }
+  );
 /* FUTURE MODULE BUTTONS */
 
 const futureButtons = {
