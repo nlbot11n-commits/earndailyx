@@ -2537,6 +2537,15 @@ Object.entries(futureButtons)
 
 loadAdmin();
 
+paymentMethods.load().catch(
+  error => {
+    console.error(
+      "Failed to load payment methods:",
+      error
+    );
+  }
+);
+
 loadUsers();
 
 loadTasks();
