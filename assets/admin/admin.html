@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EARNDAILYX Admin</title><link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<main class="shell">
+  <section class="card" id="setupCard" hidden>
+    <div class="brand">EARNDAILYX</div><div class="eyebrow">ADMIN SETUP</div>
+    <h1>Create administrator</h1><p class="muted">This setup is available only before the first admin account exists.</p>
+    <form id="setupForm"><label>Username<input id="setupUsername" required minlength="3" autocomplete="username"></label><label>Password<input id="setupPassword" type="password" required minlength="8" autocomplete="new-password"></label><button>Create Admin</button><p class="message" id="setupMessage"></p></form>
+  </section>
+  <section class="card" id="loginCard" hidden>
+    <div class="brand">EARNDAILYX</div><div class="eyebrow">ADMIN PANEL</div>
+    <h1>Welcome back</h1><p class="muted">Sign in to manage EARNDAILYX.</p>
+    <form id="loginForm"><label>Username<input id="username" required autocomplete="username"></label><label>Password<input id="password" type="password" required autocomplete="current-password"></label><button>Login</button><p class="message" id="loginMessage"></p></form>
+  </section>
+</main>
+<script src="/admin/admin.js"></script>
+</body></html>
