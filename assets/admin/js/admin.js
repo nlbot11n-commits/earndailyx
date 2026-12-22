@@ -2405,6 +2405,60 @@ $("vipPlanModal")
     }
   );
 /* =========================
+   WITHDRAWALS
+========================= */
+
+$("withdrawalsNav")
+  .addEventListener(
+    "click",
+    openWithdrawals
+  );
+
+
+$("withdrawalsAction")
+  .addEventListener(
+    "click",
+    openWithdrawals
+  );
+
+
+$("mobileWithdrawals")
+  .addEventListener(
+    "click",
+    openWithdrawals
+  );
+
+
+$("withdrawalsRefreshBtn")
+  .addEventListener(
+    "click",
+    () => {
+
+      const filter =
+        $("withdrawalStatusFilter");
+
+      withdrawals.load(
+        filter
+          ? filter.value
+          : ""
+      );
+
+    }
+  );
+
+
+$("withdrawalStatusFilter")
+  .addEventListener(
+    "change",
+    event => {
+
+      withdrawals.load(
+        event.target.value
+      );
+
+    }
+  );
+/* =========================
    PAYMENT METHODS
 ========================= */
 
