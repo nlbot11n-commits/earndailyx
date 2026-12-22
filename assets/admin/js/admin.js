@@ -1468,6 +1468,101 @@ function closeEarningModal() {
 }/* =========================
    NAVIGATION
 ========================= */
+/* CREATE USER */
+
+function openCreateUserModal() {
+
+  $("createUserForm").reset();
+
+  $("newBalance").value = "0";
+  $("newVipPlan").value = "None";
+  $("newUserStatus").value = "active";
+
+  $("createUserModal").classList.add("show");
+}
+
+
+function closeCreateUserModal() {
+
+  $("createUserModal").classList.remove("show");
+}
+
+
+async function saveCreateUser(event) {
+
+  event.preventDefault();
+
+  const username =
+    $("newUsername").value.trim();
+
+  const email =
+    $("newEmail").value.trim();
+
+  const phone =
+    $("newPhone").value.trim();
+
+  const password =
+    $("newPassword").value;
+
+  const balance =
+    Number($("newBalance").value || 0);
+
+  const vipPlan =
+    $("newVipPlan").value.trim() || "None";
+
+  const status =
+    $("newUserStatus").value;
+
+  if (!username) {
+    alert("Please enter a username.");
+    return;
+  }
+
+  if (!password || password.length < 6) {
+    alert("Password must be at least 6 characters.");
+    return;
+  }
+
+  if (!Number.isFinite(balance) || balance < 0) {
+    alert("Starting balance must be 0 or greater.");
+    return;
+  }
+
+  try {
+
+    const result = await api(
+      "/api/admin/users",
+      {
+        method: "POST",
+        body: JSON.stringify({
+          username,
+          email,
+          phone,
+          password,
+          balance,
+          vip_plan: vipPlan,
+          status
+        })
+      }
+    );
+
+    alert(
+      `User created successfully!\n\nUsername: ${result.user.username}\nReferral Code: ${result.user.referral_code}`
+    );
+
+    closeCreateUserModal();
+
+    await loadUsers();
+
+  } catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to create user."
+    );
+
+  }
+}
 
 function openUsers() {
 
