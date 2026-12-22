@@ -2616,6 +2616,14 @@ Object.entries(futureButtons)
 ========================= */
 
 loadAdmin();
+withdrawals.load().catch(
+  error => {
+    console.error(
+      "Failed to load withdrawals:",
+      error
+    );
+  }
+);
 
 paymentMethods.load().catch(
   error => {
