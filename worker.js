@@ -440,7 +440,6 @@ async function ensureSchema(env) {
   await ensureWithdrawalSchema(env);
 
 }
-}
 
 /* =========================================================
    ADMIN SESSION
