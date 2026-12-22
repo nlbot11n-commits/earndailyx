@@ -1007,6 +1007,465 @@ async function deleteTask(id) {
 
 
 /* =========================
+   EARNINGS
+========================= */
+
+async function loadEarnings() {
+
+  const body = $("earningsBody");
+
+  body.innerHTML = `
+    <tr>
+      <td colspan="8" class="empty">
+        Loading earnings...
+      </td>
+    </tr>
+  `;
+
+  try {
+
+    const search =
+      $("earningSearch").value.trim();
+
+    const status =
+      $("earningStatusFilter").value;
+
+    const params =
+      new URLSearchParams();
+
+    if (search) {
+      params.set("search", search);
+    }
+
+    if (status !== "all") {
+      params.set("status", status);
+    }
+
+    const query =
+      params.toString()
+        ? "?" + params.toString()
+        : "";
+
+    const data =
+      await api(
+        "/api/admin/earnings" + query
+      );
+
+    const earnings =
+      data.earnings || [];
+
+    $("totalEarnings").textContent =
+      data.total ?? earnings.length;
+
+    $("paidEarnings").textContent =
+      earnings.filter(
+        item =>
+          String(item.status || "")
+            .toLowerCase() === "paid"
+      ).length;
+
+    $("pendingEarnings").textContent =
+      earnings.filter(
+        item =>
+          String(item.status || "")
+            .toLowerCase() === "pending"
+      ).length;
+
+    const totalAmount =
+      earnings.reduce(
+        (sum, item) =>
+          sum + Number(item.amount || 0),
+        0
+      );
+
+    $("totalEarningAmount").textContent =
+      totalAmount.toFixed(2);
+
+    if (!earnings.length) {
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="8" class="empty">
+            No earnings found.
+          </td>
+        </tr>
+      `;
+
+      return;
+    }
+
+    body.innerHTML =
+      earnings.map(item => {
+
+        const earningStatus =
+          String(item.status || "paid")
+            .toLowerCase();
+
+        let badge = "active-badge";
+
+        if (earningStatus === "pending") {
+          badge = "pending-badge";
+        }
+
+        if (earningStatus === "cancelled") {
+          badge = "inactive-badge";
+        }
+
+        return `
+
+          <tr>
+
+            <td>
+              #${escapeHtml(item.id)}
+            </td>
+
+            <td>
+              <span class="user-name">
+                ${escapeHtml(
+                  item.username ||
+                  `User #${item.user_id || "—"}`
+                )}
+              </span>
+            </td>
+
+            <td>
+              ${escapeHtml(
+                item.task_title ||
+                `Task #${item.task_id || "—"}`
+              )}
+            </td>
+
+            <td>
+              ${Number(item.amount || 0).toFixed(2)}
+            </td>
+
+            <td>
+
+              <span class="badge ${badge}">
+                ${escapeHtml(earningStatus)}
+              </span>
+
+            </td>
+
+            <td>
+              ${escapeHtml(item.note || "—")}
+            </td>
+
+            <td>
+              ${escapeHtml(item.created_at || "—")}
+            </td>
+
+            <td>
+
+              <button
+                class="small-btn"
+                onclick="editEarning(${Number(item.id)})"
+              >
+                Edit
+              </button>
+
+              <button
+                class="small-btn"
+                onclick="deleteEarning(${Number(item.id)})"
+              >
+                Delete
+              </button>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+  }
+
+  catch (error) {
+
+    body.innerHTML = `
+      <tr>
+        <td colspan="8" class="empty">
+          ${escapeHtml(error.message)}
+        </td>
+      </tr>
+    `;
+
+  }
+
+}
+
+
+function openEarningModal() {
+
+  $("earningForm").reset();
+
+  $("earningAmount").value = "0";
+
+  $("earningStatus").value = "paid";
+
+  $("earningModalTitle").textContent =
+    "Add Earning";
+
+  $("saveEarningBtn").textContent =
+    "Save Earning";
+
+  $("earningForm").dataset.id =
+    "";
+
+  $("earningModal").classList.add("show");
+
+}
+
+
+async function editEarning(id) {
+
+  try {
+
+    const data =
+      await api(
+        `/api/admin/earnings/${id}`
+      );
+
+    const earning =
+      data.earning;
+
+    if (!earning) {
+      throw new Error("Earning not found.");
+    }
+
+    $("earningForm").dataset.id =
+      String(id);
+
+    $("earningModalTitle").textContent =
+      "Edit Earning";
+
+    $("saveEarningBtn").textContent =
+      "Save Changes";
+
+    $("earningUserId").value =
+      earning.user_id ?? "";
+
+    $("earningTaskId").value =
+      earning.task_id ?? "";
+
+    $("earningAmount").value =
+      earning.amount ?? 0;
+
+    $("earningStatus").value =
+      earning.status || "paid";
+
+    $("earningNote").value =
+      earning.note || "";
+
+    $("earningModal").classList.add("show");
+
+  }
+
+  catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+
+async function saveEarning(event) {
+
+  event.preventDefault();
+
+  const id =
+    $("earningForm").dataset.id;
+
+  const userId =
+    $("earningUserId").value.trim();
+
+  const taskId =
+    $("earningTaskId").value.trim();
+
+  const amount =
+    Number($("earningAmount").value);
+
+  const status =
+    $("earningStatus").value;
+
+  const note =
+    $("earningNote").value.trim();
+
+  if (
+    userId &&
+    (
+      !Number.isInteger(Number(userId)) ||
+      Number(userId) < 1
+    )
+  ) {
+
+    alert("User ID must be a valid positive number.");
+
+    return;
+
+  }
+
+  if (
+    taskId &&
+    (
+      !Number.isInteger(Number(taskId)) ||
+      Number(taskId) < 1
+    )
+  ) {
+
+    alert("Task ID must be a valid positive number.");
+
+    return;
+
+  }
+
+  if (
+    !Number.isFinite(amount) ||
+    amount < 0
+  ) {
+
+    alert("Amount must be 0 or greater.");
+
+    return;
+
+  }
+
+  const payload = {
+
+    user_id:
+      userId
+        ? Number(userId)
+        : null,
+
+    task_id:
+      taskId
+        ? Number(taskId)
+        : null,
+
+    amount,
+
+    status,
+
+    note
+
+  };
+
+  const button =
+    $("saveEarningBtn");
+
+  button.disabled = true;
+
+  button.textContent =
+    "Saving...";
+
+  try {
+
+    if (id) {
+
+      await api(
+        `/api/admin/earnings/${id}`,
+        {
+          method: "PUT",
+          body: JSON.stringify(payload)
+        }
+      );
+
+    }
+
+    else {
+
+      await api(
+        "/api/admin/earnings",
+        {
+          method: "POST",
+          body: JSON.stringify(payload)
+        }
+      );
+
+    }
+
+    closeEarningModal();
+
+    await loadEarnings();
+
+    alert(
+      id
+        ? "Earning updated successfully."
+        : "Earning created successfully."
+    );
+
+  }
+
+  catch (error) {
+
+    alert(error.message);
+
+  }
+
+  finally {
+
+    button.disabled = false;
+
+    button.textContent =
+      id
+        ? "Save Changes"
+        : "Save Earning";
+
+  }
+
+}
+
+
+async function deleteEarning(id) {
+
+  if (!confirm(
+    "Delete this earning permanently?"
+  )) {
+
+    return;
+
+  }
+
+  try {
+
+    await api(
+      `/api/admin/earnings/${id}`,
+      {
+        method: "DELETE"
+      }
+    );
+
+    await loadEarnings();
+
+  }
+
+  catch (error) {
+
+    alert(error.message);
+
+  }
+
+}
+
+
+function openEarnings() {
+
+  $("earningsSection").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+}
+
+
+function closeEarningModal() {
+
+  $("earningModal")
+    .classList.remove("show");
+
+}/* =========================
    NAVIGATION
 ========================= */
 
