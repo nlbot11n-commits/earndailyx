@@ -523,7 +523,50 @@ async function getAdmin(request, env) {
     )
     .first();
 }
+/* =====================================================
+   CUSTOMER AUTH HELPER
+===================================================== */
 
+async function getCustomer(request, env) {
+
+  const cookies = parseCookies(request);
+
+  const token =
+    cookies.earndailyx_customer_session;
+
+  if (!token) {
+    return null;
+  }
+
+  const customer =
+    await env.DB.prepare(`
+      SELECT
+        u.id,
+        u.username,
+        u.email,
+        u.phone,
+        u.balance,
+        u.vip_plan,
+        u.referral_code,
+        u.referred_by,
+        u.status
+      FROM customer_sessions s
+      JOIN users u
+        ON u.id = s.user_id
+      WHERE
+        s.token = ?
+        AND s.expires_at > ?
+        AND u.status = 'active'
+      LIMIT 1
+    `)
+    .bind(
+      token,
+      Math.floor(Date.now() / 1000)
+    )
+    .first();
+
+  return customer || null;
+}
 const sessionCookie = token =>
   `${SESSION_COOKIE}=${token}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${SESSION_MAX_AGE}`;
 
