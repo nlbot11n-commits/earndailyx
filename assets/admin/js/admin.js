@@ -2414,7 +2414,17 @@ $("vipNav")
     "click",
     openVipPlans
   );
+const vipPaymentsNav =
+  $("vipPaymentsNav");
 
+if (vipPaymentsNav) {
+
+  vipPaymentsNav.addEventListener(
+    "click",
+    openVipPayments
+  );
+
+}
 $("mobileVip")
   .addEventListener(
     "click",
