@@ -466,7 +466,29 @@ async function ensureSchema(env) {
   ======================================================= */
 
   await ensureWithdrawalSchema(env);
+/* =========================================================
+   CUSTOMER SESSIONS
+========================================================= */
 
+await env.DB.prepare(`
+  CREATE TABLE IF NOT EXISTS customer_sessions(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token TEXT NOT NULL UNIQUE,
+    expires_at INTEGER NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+  )
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_customer_sessions_token
+  ON customer_sessions(token)
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_customer_sessions_user
+  ON customer_sessions(user_id)
+`).run();
 }
 
 /* =========================================================
