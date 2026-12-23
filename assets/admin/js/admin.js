@@ -1954,6 +1954,30 @@ function openVipPlans() {
 
   loadVipPlans();
 
+  function openVipPayments() {
+
+  const section =
+    document.getElementById(
+      "vipPaymentsSection"
+    );
+
+  if (!section) {
+    return;
+  }
+
+  section.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+
+  if (
+    window.vipPayments &&
+    typeof window.vipPayments.load === "function"
+  ) {
+    window.vipPayments.load();
+  }
+
+}
 }
 /* =========================
    OPEN WITHDRAWALS
