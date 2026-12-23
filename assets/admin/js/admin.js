@@ -2557,6 +2557,27 @@ async function saveVipPlan(event) {
 
 }
 
+/* =====================================================
+   OPEN VIP PLANS
+===================================================== */
+
+function openVipPlans() {
+
+  const section =
+    $("vipSection");
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+  loadVipPlans();
+
+}
 
 /* =====================================================
    VIP PAYMENTS
