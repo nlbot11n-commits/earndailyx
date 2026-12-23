@@ -5095,13 +5095,27 @@ if (
 
     }
 
-    return json({
-      success: true,
-      message:
-        "Referral settings saved successfully.",
-      vip_plan: plan,
-      commissions: levels
-    });
+    const saved =
+  await env.DB.prepare(`
+    SELECT
+      generation,
+      amount,
+      active
+    FROM vip_plan_commissions
+    WHERE vip_plan_id=?
+    ORDER BY generation ASC
+  `)
+  .bind(plan.id)
+  .all();
+
+return json({
+  success: true,
+  message:
+    "Referral settings saved successfully.",
+  vip_plan: plan,
+  commissions:
+    saved.results || []
+});
 
   } catch (error) {
 
