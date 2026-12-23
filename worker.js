@@ -4776,7 +4776,135 @@ if (
 
       }
 
+/* ===================================================
+   ADMIN RESET CUSTOMER PASSWORD
+=================================================== */
 
+if (
+  url.pathname === "/api/admin/users/reset-password" &&
+  request.method === "POST"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+    }
+
+    const body =
+      await readJson(request);
+
+    const username =
+      String(
+        body?.username || ""
+      ).trim();
+
+    const newPassword =
+      String(
+        body?.new_password || ""
+      );
+
+    if (!username) {
+      return json({
+        success: false,
+        error:
+          "Username is required."
+      }, 400);
+    }
+
+    if (!newPassword) {
+      return json({
+        success: false,
+        error:
+          "New password is required."
+      }, 400);
+    }
+
+    if (newPassword.length < 6) {
+      return json({
+        success: false,
+        error:
+          "Password must be at least 6 characters."
+      }, 400);
+    }
+
+    const user =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          username
+        FROM users
+        WHERE username=?
+        LIMIT 1
+      `)
+      .bind(username)
+      .first();
+
+    if (!user) {
+      return json({
+        success: false,
+        error:
+          "Customer not found."
+      }, 404);
+    }
+
+    const passwordData =
+      await hashPassword(
+        newPassword
+      );
+
+    await env.DB.prepare(`
+      UPDATE users
+      SET
+        password_hash=?,
+        password_salt=?
+      WHERE id=?
+    `)
+    .bind(
+      passwordData.hash,
+      passwordData.salt,
+      user.id
+    )
+    .run();
+
+    /* Remove old customer sessions */
+    await env.DB.prepare(`
+      DELETE FROM customer_sessions
+      WHERE user_id=?
+    `)
+    .bind(user.id)
+    .run();
+
+    return json({
+      success: true,
+      message:
+        "Customer password reset successfully.",
+      username: user.username
+    });
+
+  } catch (e) {
+
+    return json({
+      success: false,
+      error:
+        "Could not reset customer password.",
+      detail:
+        safeError(e)
+    }, 500);
+
+  }
+
+}
       /* ===================================================
          ADMIN API FALLBACK
       =================================================== */
