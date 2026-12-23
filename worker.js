@@ -5196,13 +5196,48 @@ await env.DB.prepare(`
   }
 );
 
-} catch (error) {
+/* =====================================================
+   CUSTOMER ME
+===================================================== */
+
+if (
+  url.pathname === "/api/me" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(request, env);
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Not authenticated."
+      }, 401);
+    }
+
+    return json({
+      success: true,
+      user: customer
+    });
+
+  } catch (error) {
 
     return json({
       success: false,
       error:
         error?.message ||
-        "Login failed."
+        "Failed to load customer."
     }, 500);
 
   }
