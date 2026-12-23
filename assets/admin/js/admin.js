@@ -1,6 +1,10 @@
 const $ = id => document.getElementById(id);
 
 
+/* =====================================================
+   API
+===================================================== */
+
 async function api(url, options = {}) {
 
   const response = await fetch(
@@ -35,8 +39,13 @@ async function api(url, options = {}) {
 
 
   return data;
+
 }
 
+
+/* =====================================================
+   HELPERS
+===================================================== */
 
 function escapeHtml(value) {
 
@@ -68,12 +77,13 @@ function safeUrl(value) {
   } catch {}
 
   return "";
+
 }
 
 
-/* =========================
+/* =====================================================
    ADMIN ACCOUNT
-========================= */
+===================================================== */
 
 async function loadAdmin() {
 
@@ -85,46 +95,73 @@ async function loadAdmin() {
 
     if (!data.success || !data.user) {
 
-      location.href = "/admin/login.html";
+      location.href =
+        "/admin/login.html";
+
       return;
 
     }
 
 
     const username =
-      data.user.username || "Administrator";
+      data.user.username ||
+      "Administrator";
 
 
-    $("adminName").textContent =
-      username;
+    if ($("adminName")) {
+
+      $("adminName").textContent =
+        username;
+
+    }
 
 
-    $("avatar").textContent =
-      username.charAt(0).toUpperCase();
+    if ($("avatar")) {
+
+      $("avatar").textContent =
+        username
+          .charAt(0)
+          .toUpperCase();
+
+    }
 
 
-    $("welcome").textContent =
-      `Signed in as ${username}. Your administrator session is active.`;
+    if ($("welcome")) {
+
+      $("welcome").textContent =
+        `Signed in as ${username}. Your administrator session is active.`;
+
+    }
 
   }
 
   catch (error) {
 
-    $("welcome").textContent =
-      error.message;
+    if ($("welcome")) {
+
+      $("welcome").textContent =
+        error.message;
+
+    }
 
   }
 
 }
 
 
-/* =========================
+/* =====================================================
    USERS
-========================= */
+===================================================== */
 
 async function loadUsers() {
 
-  const body = $("usersBody");
+  const body =
+    $("usersBody");
+
+
+  if (!body) {
+    return;
+  }
 
 
   body.innerHTML = `
@@ -139,11 +176,15 @@ async function loadUsers() {
   try {
 
     const search =
-      $("search").value.trim();
+      $("search")
+        ? $("search").value.trim()
+        : "";
 
 
     const status =
-      $("statusFilter").value;
+      $("statusFilter")
+        ? $("statusFilter").value
+        : "all";
 
 
     const params =
@@ -176,22 +217,38 @@ async function loadUsers() {
       data.users || [];
 
 
-    $("totalUsers").textContent =
-      data.total ?? users.length;
+    if ($("totalUsers")) {
+
+      $("totalUsers").textContent =
+        data.total ?? users.length;
+
+    }
 
 
-    $("activeUsers").textContent =
-      users.filter(
-        user =>
-          String(user.status).toLowerCase() === "active"
-      ).length;
+    if ($("activeUsers")) {
+
+      $("activeUsers").textContent =
+        users.filter(
+          user =>
+            String(user.status)
+              .toLowerCase() ===
+            "active"
+        ).length;
+
+    }
 
 
-    $("suspendedUsers").textContent =
-      users.filter(
-        user =>
-          String(user.status).toLowerCase() === "suspended"
-      ).length;
+    if ($("suspendedUsers")) {
+
+      $("suspendedUsers").textContent =
+        users.filter(
+          user =>
+            String(user.status)
+              .toLowerCase() ===
+            "suspended"
+        ).length;
+
+    }
 
 
     if (!users.length) {
@@ -210,71 +267,94 @@ async function loadUsers() {
 
 
     body.innerHTML =
-      users.map(user => {
+      users
+        .map(user => {
 
-        const userStatus =
-          String(user.status || "active")
-            .toLowerCase();
-
-
-        const badge =
-          userStatus === "suspended"
-            ? "suspended-badge"
-            : "active-badge";
+          const userStatus =
+            String(
+              user.status ||
+              "active"
+            ).toLowerCase();
 
 
-        return `
+          const badge =
+            userStatus === "suspended"
+              ? "suspended-badge"
+              : "active-badge";
 
-          <tr>
 
-            <td>
-              #${escapeHtml(user.id)}
-            </td>
+          return `
 
-            <td>
-              <span class="user-name">
-                ${escapeHtml(user.username || "—")}
-              </span>
-            </td>
+            <tr>
 
-            <td>
-              ${escapeHtml(user.email || "—")}
-            </td>
+              <td>
+                #${escapeHtml(user.id)}
+              </td>
 
-            <td>
-              ${escapeHtml(user.phone || "—")}
-            </td>
+              <td>
+                <span class="user-name">
+                  ${escapeHtml(
+                    user.username ||
+                    "—"
+                  )}
+                </span>
+              </td>
 
-            <td>
-              ${Number(user.balance || 0).toFixed(2)}
-            </td>
+              <td>
+                ${escapeHtml(
+                  user.email ||
+                  "—"
+                )}
+              </td>
 
-            <td>
-              ${escapeHtml(user.vip_plan || "None")}
-            </td>
+              <td>
+                ${escapeHtml(
+                  user.phone ||
+                  "—"
+                )}
+              </td>
 
-            <td>
-              <span class="badge ${badge}">
-                ${escapeHtml(userStatus)}
-              </span>
-            </td>
+              <td>
+                ${Number(
+                  user.balance ||
+                  0
+                ).toFixed(2)}
+              </td>
 
-            <td>
+              <td>
+                ${escapeHtml(
+                  user.vip_plan ||
+                  "None"
+                )}
+              </td>
 
-              <button
-                class="small-btn"
-                onclick="viewUser(${Number(user.id)})"
-              >
-                View
-              </button>
+              <td>
 
-            </td>
+                <span class="badge ${badge}">
+                  ${escapeHtml(
+                    userStatus
+                  )}
+                </span>
 
-          </tr>
+              </td>
 
-        `;
+              <td>
 
-      }).join("");
+                <button
+                  class="small-btn"
+                  onclick="viewUser(${Number(user.id)})"
+                >
+                  View
+                </button>
+
+              </td>
+
+            </tr>
+
+          `;
+
+        })
+        .join("");
 
 
   }
@@ -284,7 +364,9 @@ async function loadUsers() {
     body.innerHTML = `
       <tr>
         <td colspan="8" class="empty">
-          ${escapeHtml(error.message)}
+          ${escapeHtml(
+            error.message
+          )}
         </td>
       </tr>
     `;
@@ -296,7 +378,14 @@ async function loadUsers() {
 
 async function viewUser(id) {
 
-  $("userModal").classList.add("show");
+  if (!$("userModal")) {
+    return;
+  }
+
+
+  $("userModal")
+    .classList.add("show");
+
 
   $("userDetails").innerHTML =
     "Loading user details...";
@@ -319,16 +408,23 @@ async function viewUser(id) {
 
 
     if (!user) {
-      throw new Error("User not found.");
+
+      throw new Error(
+        "User not found."
+      );
+
     }
 
 
     $("modalStatusBtn").dataset.status =
-      user.status || "active";
+      user.status ||
+      "active";
 
 
     $("modalStatusBtn").textContent =
-      String(user.status).toLowerCase() === "suspended"
+      String(user.status)
+        .toLowerCase() ===
+      "suspended"
         ? "Activate User"
         : "Suspend User";
 
@@ -337,52 +433,89 @@ async function viewUser(id) {
 
       <div class="detail">
         <span>User ID</span>
-        <strong>#${escapeHtml(user.id)}</strong>
+        <strong>
+          #${escapeHtml(user.id)}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Username</span>
-        <strong>${escapeHtml(user.username)}</strong>
+        <strong>
+          ${escapeHtml(user.username)}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Email</span>
-        <strong>${escapeHtml(user.email || "—")}</strong>
+        <strong>
+          ${escapeHtml(user.email || "—")}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Phone</span>
-        <strong>${escapeHtml(user.phone || "—")}</strong>
+        <strong>
+          ${escapeHtml(user.phone || "—")}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Balance</span>
-        <strong>${Number(user.balance || 0).toFixed(2)}</strong>
+        <strong>
+          ${Number(
+            user.balance || 0
+          ).toFixed(2)}
+        </strong>
       </div>
 
       <div class="detail">
         <span>VIP Plan</span>
-        <strong>${escapeHtml(user.vip_plan || "None")}</strong>
+        <strong>
+          ${escapeHtml(
+            user.vip_plan ||
+            "None"
+          )}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Referral Code</span>
-        <strong>${escapeHtml(user.referral_code || "—")}</strong>
+        <strong>
+          ${escapeHtml(
+            user.referral_code ||
+            "—"
+          )}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Status</span>
-        <strong>${escapeHtml(user.status || "active")}</strong>
+        <strong>
+          ${escapeHtml(
+            user.status ||
+            "active"
+          )}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Created</span>
-        <strong>${escapeHtml(user.created_at || "—")}</strong>
+        <strong>
+          ${escapeHtml(
+            user.created_at ||
+            "—"
+          )}
+        </strong>
       </div>
 
       <div class="detail">
         <span>Last Login</span>
-        <strong>${escapeHtml(user.last_login_at || "Never")}</strong>
+        <strong>
+          ${escapeHtml(
+            user.last_login_at ||
+            "Never"
+          )}
+        </strong>
       </div>
 
     `;
@@ -393,7 +526,9 @@ async function viewUser(id) {
 
     $("userDetails").innerHTML = `
       <div class="empty">
-        ${escapeHtml(error.message)}
+        ${escapeHtml(
+          error.message
+        )}
       </div>
     `;
 
@@ -405,11 +540,14 @@ async function viewUser(id) {
 async function changeUserStatus() {
 
   const id =
-    $("modalStatusBtn").dataset.id;
+    $("modalStatusBtn")
+      .dataset.id;
 
 
   const current =
-    $("modalStatusBtn").dataset.status || "active";
+    $("modalStatusBtn")
+      .dataset.status ||
+    "active";
 
 
   const next =
@@ -453,7 +591,10 @@ async function changeUserStatus() {
     );
 
 
-    await viewUser(Number(id));
+    await viewUser(
+      Number(id)
+    );
+
 
     await loadUsers();
 
@@ -461,7 +602,9 @@ async function changeUserStatus() {
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
     button.disabled = false;
 
@@ -470,14 +613,196 @@ async function changeUserStatus() {
 }
 
 
-/* =========================
+/* =====================================================
+   CREATE USER
+===================================================== */
+
+function openCreateUserModal() {
+
+  if (!$("createUserModal")) {
+    return;
+  }
+
+
+  $("createUserForm").reset();
+
+
+  $("newBalance").value =
+    "0";
+
+
+  $("newVipPlan").value =
+    "None";
+
+
+  $("newUserStatus").value =
+    "active";
+
+
+  $("createUserModal")
+    .classList.add("show");
+
+}
+
+
+function closeCreateUserModal() {
+
+  if (!$("createUserModal")) {
+    return;
+  }
+
+
+  $("createUserModal")
+    .classList.remove("show");
+
+}
+
+
+async function saveCreateUser(event) {
+
+  event.preventDefault();
+
+
+  const username =
+    $("newUsername")
+      .value
+      .trim();
+
+
+  const email =
+    $("newEmail")
+      .value
+      .trim();
+
+
+  const phone =
+    $("newPhone")
+      .value
+      .trim();
+
+
+  const password =
+    $("newPassword")
+      .value;
+
+
+  const balance =
+    Number(
+      $("newBalance")
+        .value ||
+      0
+    );
+
+
+  const vipPlan =
+    $("newVipPlan")
+      .value
+      .trim() ||
+    "None";
+
+
+  const status =
+    $("newUserStatus")
+      .value;
+
+
+  if (!username) {
+
+    alert(
+      "Please enter a username."
+    );
+
+    return;
+
+  }
+
+
+  if (
+    !password ||
+    password.length < 6
+  ) {
+
+    alert(
+      "Password must be at least 6 characters."
+    );
+
+    return;
+
+  }
+
+
+  if (
+    !Number.isFinite(balance) ||
+    balance < 0
+  ) {
+
+    alert(
+      "Starting balance must be 0 or greater."
+    );
+
+    return;
+
+  }
+
+
+  try {
+
+    const result =
+      await api(
+        "/api/admin/users",
+        {
+          method: "POST",
+
+          body: JSON.stringify({
+            username,
+            email,
+            phone,
+            password,
+            balance,
+            vip_plan: vipPlan,
+            status
+          })
+        }
+      );
+
+
+    alert(
+      `User created successfully!\n\nUsername: ${result.user.username}\nReferral Code: ${result.user.referral_code}`
+    );
+
+
+    closeCreateUserModal();
+
+
+    await loadUsers();
+
+  }
+
+  catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to create user."
+    );
+
+  }
+
+}
+
+
+/* =====================================================
    TASKS
-========================= */
+===================================================== */
 
 async function loadTasks() {
 
   const body =
     $("tasksBody");
+
+
+  if (!body) {
+    return;
+  }
 
 
   body.innerHTML = `
@@ -492,11 +817,18 @@ async function loadTasks() {
   try {
 
     const search =
-      $("taskSearch").value.trim();
+      $("taskSearch")
+        ? $("taskSearch")
+          .value
+          .trim()
+        : "";
 
 
     const status =
-      $("taskStatusFilter").value;
+      $("taskStatusFilter")
+        ? $("taskStatusFilter")
+          .value
+        : "all";
 
 
     const params =
@@ -504,12 +836,18 @@ async function loadTasks() {
 
 
     if (search) {
-      params.set("search", search);
+      params.set(
+        "search",
+        search
+      );
     }
 
 
     if (status !== "all") {
-      params.set("status", status);
+      params.set(
+        "status",
+        status
+      );
     }
 
 
@@ -521,20 +859,33 @@ async function loadTasks() {
 
     const data =
       await api(
-        "/api/admin/tasks" + query
+        "/api/admin/tasks" +
+        query
       );
 
 
-    $("totalTasks").textContent =
-      data.total ?? 0;
+    if ($("totalTasks")) {
+
+      $("totalTasks").textContent =
+        data.total ?? 0;
+
+    }
 
 
-    $("activeTasks").textContent =
-      data.active ?? 0;
+    if ($("activeTasks")) {
+
+      $("activeTasks").textContent =
+        data.active ?? 0;
+
+    }
 
 
-    $("inactiveTasks").textContent =
-      data.inactive ?? 0;
+    if ($("inactiveTasks")) {
+
+      $("inactiveTasks").textContent =
+        data.inactive ?? 0;
+
+    }
 
 
     const tasks =
@@ -557,117 +908,143 @@ async function loadTasks() {
 
 
     body.innerHTML =
-      tasks.map(task => {
+      tasks
+        .map(task => {
 
-        const taskStatus =
-          String(task.status || "active")
-            .toLowerCase();
-
-
-        const badge =
-          taskStatus === "active"
-            ? "active-badge"
-            : "inactive-badge";
+          const taskStatus =
+            String(
+              task.status ||
+              "active"
+            ).toLowerCase();
 
 
-        const link =
-          safeUrl(task.task_link);
+          const badge =
+            taskStatus === "active"
+              ? "active-badge"
+              : "inactive-badge";
 
 
-        return `
+          const link =
+            safeUrl(
+              task.task_link
+            );
 
-          <tr>
 
-            <td>
-              #${escapeHtml(task.id)}
-            </td>
+          return `
 
-            <td>
+            <tr>
 
-              <span class="user-name">
-                ${escapeHtml(task.title)}
-              </span>
+              <td>
+                #${escapeHtml(task.id)}
+              </td>
 
-              <div style="
-                color:#87938f;
-                font-size:10px;
-                margin-top:4px;
-                max-width:220px;
-              ">
-                ${escapeHtml(task.description || "")}
-              </div>
+              <td>
 
-            </td>
+                <span class="user-name">
+                  ${escapeHtml(
+                    task.title
+                  )}
+                </span>
 
-            <td>
-              ${escapeHtml(task.category || "General")}
-            </td>
+                <div style="
+                  color:#87938f;
+                  font-size:10px;
+                  margin-top:4px;
+                  max-width:220px;
+                ">
+                  ${escapeHtml(
+                    task.description ||
+                    ""
+                  )}
+                </div>
 
-            <td>
-              ${Number(task.reward || 0).toFixed(2)}
-            </td>
+              </td>
 
-            <td>
-              ${Number(task.daily_limit || 1)}
-            </td>
+              <td>
+                ${escapeHtml(
+                  task.category ||
+                  "General"
+                )}
+              </td>
 
-            <td>
+              <td>
+                ${Number(
+                  task.reward ||
+                  0
+                ).toFixed(2)}
+              </td>
 
-              ${
-                link
-                  ? `
-                    <a
-                      class="link"
-                      href="${escapeHtml(link)}"
-                      target="_blank"
-                      rel="noopener"
-                    >
-                      Open
-                    </a>
-                  `
-                  : "—"
-              }
+              <td>
+                ${Number(
+                  task.daily_limit ||
+                  1
+                )}
+              </td>
 
-            </td>
+              <td>
 
-            <td>
+                ${
+                  link
+                    ? `
+                      <a
+                        class="link"
+                        href="${escapeHtml(link)}"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        Open
+                      </a>
+                    `
+                    : "—"
+                }
 
-              <span class="badge ${badge}">
-                ${escapeHtml(taskStatus)}
-              </span>
+              </td>
 
-            </td>
+              <td>
 
-            <td>
+                <span class="badge ${badge}">
+                  ${escapeHtml(
+                    taskStatus
+                  )}
+                </span>
 
-              <button
-                class="small-btn"
-                onclick="editTask(${Number(task.id)})"
-              >
-                Edit
-              </button>
+              </td>
 
-              <button
-                class="small-btn"
-                onclick="toggleTask(${Number(task.id)},'${taskStatus}')"
-              >
-                ${taskStatus === "active" ? "Off" : "On"}
-              </button>
+              <td>
 
-              <button
-                class="small-btn"
-                onclick="deleteTask(${Number(task.id)})"
-              >
-                Delete
-              </button>
+                <button
+                  class="small-btn"
+                  onclick="editTask(${Number(task.id)})"
+                >
+                  Edit
+                </button>
 
-            </td>
+                <button
+                  class="small-btn"
+                  onclick="toggleTask(${Number(task.id)},'${taskStatus}')"
+                >
+                  ${
+                    taskStatus === "active"
+                      ? "Off"
+                      : "On"
+                  }
+                </button>
 
-          </tr>
+                <button
+                  class="small-btn"
+                  onclick="deleteTask(${Number(task.id)})"
+                >
+                  Delete
+                </button>
 
-        `;
+              </td>
 
-      }).join("");
+            </tr>
+
+          `;
+
+        })
+        .join("");
 
 
   }
@@ -677,7 +1054,9 @@ async function loadTasks() {
     body.innerHTML = `
       <tr>
         <td colspan="8" class="empty">
-          ${escapeHtml(error.message)}
+          ${escapeHtml(
+            error.message
+          )}
         </td>
       </tr>
     `;
@@ -691,14 +1070,18 @@ function openTaskModal() {
 
   $("taskForm").reset();
 
+
   $("taskCategory").value =
     "General";
+
 
   $("taskReward").value =
     "1";
 
+
   $("taskDailyLimit").value =
     "1";
+
 
   $("taskStatus").value =
     "active";
@@ -716,7 +1099,8 @@ function openTaskModal() {
     "";
 
 
-  $("taskModal").classList.add("show");
+  $("taskModal")
+    .classList.add("show");
 
 }
 
@@ -736,7 +1120,11 @@ async function editTask(id) {
 
 
     if (!task) {
-      throw new Error("Task not found.");
+
+      throw new Error(
+        "Task not found."
+      );
+
     }
 
 
@@ -753,40 +1141,50 @@ async function editTask(id) {
 
 
     $("taskTitle").value =
-      task.title || "";
+      task.title ||
+      "";
 
 
     $("taskCategory").value =
-      task.category || "General";
+      task.category ||
+      "General";
 
 
     $("taskReward").value =
-      task.reward ?? 0;
+      task.reward ??
+      0;
 
 
     $("taskDailyLimit").value =
-      task.daily_limit ?? 1;
+      task.daily_limit ??
+      1;
 
 
     $("taskLink").value =
-      task.task_link || "";
+      task.task_link ||
+      "";
 
 
     $("taskDescription").value =
-      task.description || "";
+      task.description ||
+      "";
 
 
     $("taskStatus").value =
-      task.status || "active";
+      task.status ||
+      "active";
 
 
-    $("taskModal").classList.add("show");
+    $("taskModal")
+      .classList.add("show");
 
   }
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -799,61 +1197,90 @@ async function saveTask(event) {
 
 
   const id =
-    $("taskForm").dataset.id;
+    $("taskForm")
+      .dataset.id;
 
 
   const payload = {
 
     title:
-      $("taskTitle").value.trim(),
+      $("taskTitle")
+        .value
+        .trim(),
 
     category:
-      $("taskCategory").value.trim() ||
+      $("taskCategory")
+        .value
+        .trim() ||
       "General",
 
     reward:
-      Number($("taskReward").value),
+      Number(
+        $("taskReward")
+          .value
+      ),
 
     daily_limit:
-      Number($("taskDailyLimit").value),
+      Number(
+        $("taskDailyLimit")
+          .value
+      ),
 
     task_link:
-      $("taskLink").value.trim(),
+      $("taskLink")
+        .value
+        .trim(),
 
     description:
-      $("taskDescription").value.trim(),
+      $("taskDescription")
+        .value
+        .trim(),
 
     status:
-      $("taskStatus").value
+      $("taskStatus")
+        .value
 
   };
 
 
   if (!payload.title) {
 
-    alert("Task title is required.");
+    alert(
+      "Task title is required."
+    );
+
     return;
 
   }
 
 
   if (
-    !Number.isFinite(payload.reward) ||
+    !Number.isFinite(
+      payload.reward
+    ) ||
     payload.reward < 0
   ) {
 
-    alert("Reward must be 0 or greater.");
+    alert(
+      "Reward must be 0 or greater."
+    );
+
     return;
 
   }
 
 
   if (
-    !Number.isInteger(payload.daily_limit) ||
+    !Number.isInteger(
+      payload.daily_limit
+    ) ||
     payload.daily_limit < 1
   ) {
 
-    alert("Daily limit must be at least 1.");
+    alert(
+      "Daily limit must be at least 1."
+    );
+
     return;
 
   }
@@ -878,7 +1305,10 @@ async function saveTask(event) {
         {
           method: "PUT",
 
-          body: JSON.stringify(payload)
+          body:
+            JSON.stringify(
+              payload
+            )
         }
       );
 
@@ -891,7 +1321,10 @@ async function saveTask(event) {
         {
           method: "POST",
 
-          body: JSON.stringify(payload)
+          body:
+            JSON.stringify(
+              payload
+            )
         }
       );
 
@@ -899,6 +1332,7 @@ async function saveTask(event) {
 
 
     closeTaskModal();
+
 
     await loadTasks();
 
@@ -913,7 +1347,9 @@ async function saveTask(event) {
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -926,7 +1362,10 @@ async function saveTask(event) {
 }
 
 
-async function toggleTask(id, current) {
+async function toggleTask(
+  id,
+  current
+) {
 
   const next =
     current === "active"
@@ -952,9 +1391,10 @@ async function toggleTask(id, current) {
       {
         method: "POST",
 
-        body: JSON.stringify({
-          status: next
-        })
+        body:
+          JSON.stringify({
+            status: next
+          })
       }
     );
 
@@ -965,7 +1405,9 @@ async function toggleTask(id, current) {
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -999,20 +1441,29 @@ async function deleteTask(id) {
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
 }
 
 
-/* =========================
+/* =====================================================
    EARNINGS
-========================= */
+===================================================== */
 
 async function loadEarnings() {
 
-  const body = $("earningsBody");
+  const body =
+    $("earningsBody");
+
+
+  if (!body) {
+    return;
+  }
+
 
   body.innerHTML = `
     <tr>
@@ -1022,64 +1473,120 @@ async function loadEarnings() {
     </tr>
   `;
 
+
   try {
 
     const search =
-      $("earningSearch").value.trim();
+      $("earningSearch")
+        ? $("earningSearch")
+          .value
+          .trim()
+        : "";
+
 
     const status =
-      $("earningStatusFilter").value;
+      $("earningStatusFilter")
+        ? $("earningStatusFilter")
+          .value
+        : "all";
+
 
     const params =
       new URLSearchParams();
 
+
     if (search) {
-      params.set("search", search);
+      params.set(
+        "search",
+        search
+      );
     }
 
+
     if (status !== "all") {
-      params.set("status", status);
+      params.set(
+        "status",
+        status
+      );
     }
+
 
     const query =
       params.toString()
         ? "?" + params.toString()
         : "";
 
+
     const data =
       await api(
-        "/api/admin/earnings" + query
+        "/api/admin/earnings" +
+        query
       );
+
 
     const earnings =
       data.earnings || [];
 
-    $("totalEarnings").textContent =
-      data.total ?? earnings.length;
 
-    $("paidEarnings").textContent =
-      earnings.filter(
-        item =>
-          String(item.status || "")
-            .toLowerCase() === "paid"
-      ).length;
+    if ($("totalEarnings")) {
 
-    $("pendingEarnings").textContent =
-      earnings.filter(
-        item =>
-          String(item.status || "")
-            .toLowerCase() === "pending"
-      ).length;
+      $("totalEarnings").textContent =
+        data.total ??
+        earnings.length;
 
-    const totalAmount =
-      earnings.reduce(
-        (sum, item) =>
-          sum + Number(item.amount || 0),
-        0
-      );
+    }
 
-    $("totalEarningAmount").textContent =
-      totalAmount.toFixed(2);
+
+    if ($("paidEarnings")) {
+
+      $("paidEarnings").textContent =
+        earnings.filter(
+          item =>
+            String(
+              item.status ||
+              ""
+            ).toLowerCase() ===
+            "paid"
+        ).length;
+
+    }
+
+
+    if ($("pendingEarnings")) {
+
+      $("pendingEarnings").textContent =
+        earnings.filter(
+          item =>
+            String(
+              item.status ||
+              ""
+            ).toLowerCase() ===
+            "pending"
+        ).length;
+
+    }
+
+
+    if ($("totalEarningAmount")) {
+
+      const totalAmount =
+        earnings.reduce(
+          (sum, item) =>
+            sum +
+            Number(
+              item.amount ||
+              0
+            ),
+          0
+        );
+
+
+      $("totalEarningAmount")
+        .textContent =
+        totalAmount.toFixed(2);
+
+    }
+
 
     if (!earnings.length) {
 
@@ -1092,92 +1599,132 @@ async function loadEarnings() {
       `;
 
       return;
+
     }
 
+
     body.innerHTML =
-      earnings.map(item => {
+      earnings
+        .map(item => {
 
-        const earningStatus =
-          String(item.status || "paid")
-            .toLowerCase();
+          const earningStatus =
+            String(
+              item.status ||
+              "paid"
+            ).toLowerCase();
 
-        let badge = "active-badge";
 
-        if (earningStatus === "pending") {
-          badge = "pending-badge";
-        }
+          let badge =
+            "active-badge";
 
-        if (earningStatus === "cancelled") {
-          badge = "inactive-badge";
-        }
 
-        return `
+          if (
+            earningStatus ===
+            "pending"
+          ) {
 
-          <tr>
+            badge =
+              "pending-badge";
 
-            <td>
-              #${escapeHtml(item.id)}
-            </td>
+          }
 
-            <td>
-              <span class="user-name">
+
+          if (
+            earningStatus ===
+            "cancelled"
+          ) {
+
+            badge =
+              "inactive-badge";
+
+          }
+
+
+          return `
+
+            <tr>
+
+              <td>
+                #${escapeHtml(item.id)}
+              </td>
+
+              <td>
+                <span class="user-name">
+                  ${escapeHtml(
+                    item.username ||
+                    `User #${
+                      item.user_id ||
+                      "—"
+                    }`
+                  )}
+                </span>
+              </td>
+
+              <td>
                 ${escapeHtml(
-                  item.username ||
-                  `User #${item.user_id || "—"}`
+                  item.task_title ||
+                  `Task #${
+                    item.task_id ||
+                    "—"
+                  }`
                 )}
-              </span>
-            </td>
+              </td>
 
-            <td>
-              ${escapeHtml(
-                item.task_title ||
-                `Task #${item.task_id || "—"}`
-              )}
-            </td>
+              <td>
+                ${Number(
+                  item.amount ||
+                  0
+                ).toFixed(2)}
+              </td>
 
-            <td>
-              ${Number(item.amount || 0).toFixed(2)}
-            </td>
+              <td>
 
-            <td>
+                <span class="badge ${badge}">
+                  ${escapeHtml(
+                    earningStatus
+                  )}
+                </span>
 
-              <span class="badge ${badge}">
-                ${escapeHtml(earningStatus)}
-              </span>
+              </td>
 
-            </td>
+              <td>
+                ${escapeHtml(
+                  item.note ||
+                  "—"
+                )}
+              </td>
 
-            <td>
-              ${escapeHtml(item.note || "—")}
-            </td>
+              <td>
+                ${escapeHtml(
+                  item.created_at ||
+                  "—"
+                )}
+              </td>
 
-            <td>
-              ${escapeHtml(item.created_at || "—")}
-            </td>
+              <td>
 
-            <td>
+                <button
+                  class="small-btn"
+                  onclick="editEarning(${Number(item.id)})"
+                >
+                  Edit
+                </button>
 
-              <button
-                class="small-btn"
-                onclick="editEarning(${Number(item.id)})"
-              >
-                Edit
-              </button>
+                <button
+                  class="small-btn"
+                  onclick="deleteEarning(${Number(item.id)})"
+                >
+                  Delete
+                </button>
 
-              <button
-                class="small-btn"
-                onclick="deleteEarning(${Number(item.id)})"
-              >
-                Delete
-              </button>
+              </td>
 
-            </td>
+            </tr>
 
-          </tr>
+          `;
 
-        `;
-
-      }).join("");
+        })
+        .join("");
 
   }
 
@@ -1186,7 +1733,9 @@ async function loadEarnings() {
     body.innerHTML = `
       <tr>
         <td colspan="8" class="empty">
-          ${escapeHtml(error.message)}
+          ${escapeHtml(
+            error.message
+          )}
         </td>
       </tr>
     `;
@@ -1200,20 +1749,29 @@ function openEarningModal() {
 
   $("earningForm").reset();
 
-  $("earningAmount").value = "0";
 
-  $("earningStatus").value = "paid";
+  $("earningAmount").value =
+    "0";
+
+
+  $("earningStatus").value =
+    "paid";
+
 
   $("earningModalTitle").textContent =
     "Add Earning";
 
+
   $("saveEarningBtn").textContent =
     "Save Earning";
+
 
   $("earningForm").dataset.id =
     "";
 
-  $("earningModal").classList.add("show");
+
+  $("earningModal")
+    .classList.add("show");
 
 }
 
@@ -1227,44 +1785,67 @@ async function editEarning(id) {
         `/api/admin/earnings/${id}`
       );
 
+
     const earning =
       data.earning;
 
+
     if (!earning) {
-      throw new Error("Earning not found.");
+
+      throw new Error(
+        "Earning not found."
+      );
+
     }
+
 
     $("earningForm").dataset.id =
       String(id);
 
+
     $("earningModalTitle").textContent =
       "Edit Earning";
+
 
     $("saveEarningBtn").textContent =
       "Save Changes";
 
+
     $("earningUserId").value =
-      earning.user_id ?? "";
+      earning.user_id ??
+      "";
+
 
     $("earningTaskId").value =
-      earning.task_id ?? "";
+      earning.task_id ??
+      "";
+
 
     $("earningAmount").value =
-      earning.amount ?? 0;
+      earning.amount ??
+      0;
+
 
     $("earningStatus").value =
-      earning.status || "paid";
+      earning.status ||
+      "paid";
+
 
     $("earningNote").value =
-      earning.note || "";
+      earning.note ||
+      "";
 
-    $("earningModal").classList.add("show");
+
+    $("earningModal")
+      .classList.add("show");
 
   }
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -1275,62 +1856,93 @@ async function saveEarning(event) {
 
   event.preventDefault();
 
+
   const id =
-    $("earningForm").dataset.id;
+    $("earningForm")
+      .dataset.id;
+
 
   const userId =
-    $("earningUserId").value.trim();
+    $("earningUserId")
+      .value
+      .trim();
+
 
   const taskId =
-    $("earningTaskId").value.trim();
+    $("earningTaskId")
+      .value
+      .trim();
+
 
   const amount =
-    Number($("earningAmount").value);
+    Number(
+      $("earningAmount")
+        .value
+    );
+
 
   const status =
-    $("earningStatus").value;
+    $("earningStatus")
+      .value;
+
 
   const note =
-    $("earningNote").value.trim();
+    $("earningNote")
+      .value
+      .trim();
+
 
   if (
     userId &&
     (
-      !Number.isInteger(Number(userId)) ||
+      !Number.isInteger(
+        Number(userId)
+      ) ||
       Number(userId) < 1
     )
   ) {
 
-    alert("User ID must be a valid positive number.");
+    alert(
+      "User ID must be a valid positive number."
+    );
 
     return;
 
   }
+
 
   if (
     taskId &&
     (
-      !Number.isInteger(Number(taskId)) ||
+      !Number.isInteger(
+        Number(taskId)
+      ) ||
       Number(taskId) < 1
     )
   ) {
 
-    alert("Task ID must be a valid positive number.");
+    alert(
+      "Task ID must be a valid positive number."
+    );
 
     return;
 
   }
+
 
   if (
     !Number.isFinite(amount) ||
     amount < 0
   ) {
 
-    alert("Amount must be 0 or greater.");
+    alert(
+      "Amount must be 0 or greater."
+    );
 
     return;
 
   }
+
 
   const payload = {
 
@@ -1352,13 +1964,16 @@ async function saveEarning(event) {
 
   };
 
+
   const button =
     $("saveEarningBtn");
+
 
   button.disabled = true;
 
   button.textContent =
     "Saving...";
+
 
   try {
 
@@ -1368,7 +1983,11 @@ async function saveEarning(event) {
         `/api/admin/earnings/${id}`,
         {
           method: "PUT",
-          body: JSON.stringify(payload)
+
+          body:
+            JSON.stringify(
+              payload
+            )
         }
       );
 
@@ -1380,15 +1999,22 @@ async function saveEarning(event) {
         "/api/admin/earnings",
         {
           method: "POST",
-          body: JSON.stringify(payload)
+
+          body:
+            JSON.stringify(
+              payload
+            )
         }
       );
 
     }
 
+
     closeEarningModal();
 
+
     await loadEarnings();
+
 
     alert(
       id
@@ -1400,7 +2026,9 @@ async function saveEarning(event) {
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -1428,6 +2056,7 @@ async function deleteEarning(id) {
 
   }
 
+
   try {
 
     await api(
@@ -1437,13 +2066,16 @@ async function deleteEarning(id) {
       }
     );
 
+
     await loadEarnings();
 
   }
 
   catch (error) {
 
-    alert(error.message);
+    alert(
+      error.message
+    );
 
   }
 
@@ -1452,145 +2084,48 @@ async function deleteEarning(id) {
 
 function openEarnings() {
 
-  $("earningsSection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
+  const section =
+    $("earningsSection");
+
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
 
 }
 
 
 function closeEarningModal() {
 
-  $("earningModal")
-    .classList.remove("show");
+  if ($("earningModal")) {
 
-}/* =========================
-   NAVIGATION
-========================= */
-/* CREATE USER */
-
-function openCreateUserModal() {
-
-  $("createUserForm").reset();
-
-  $("newBalance").value = "0";
-  $("newVipPlan").value = "None";
-  $("newUserStatus").value = "active";
-
-  $("createUserModal").classList.add("show");
-}
-
-
-function closeCreateUserModal() {
-
-  $("createUserModal").classList.remove("show");
-}
-
-
-async function saveCreateUser(event) {
-
-  event.preventDefault();
-
-  const username =
-    $("newUsername").value.trim();
-
-  const email =
-    $("newEmail").value.trim();
-
-  const phone =
-    $("newPhone").value.trim();
-
-  const password =
-    $("newPassword").value;
-
-  const balance =
-    Number($("newBalance").value || 0);
-
-  const vipPlan =
-    $("newVipPlan").value.trim() || "None";
-
-  const status =
-    $("newUserStatus").value;
-
-  if (!username) {
-    alert("Please enter a username.");
-    return;
-  }
-
-  if (!password || password.length < 6) {
-    alert("Password must be at least 6 characters.");
-    return;
-  }
-
-  if (!Number.isFinite(balance) || balance < 0) {
-    alert("Starting balance must be 0 or greater.");
-    return;
-  }
-
-  try {
-
-    const result = await api(
-      "/api/admin/users",
-      {
-        method: "POST",
-        body: JSON.stringify({
-          username,
-          email,
-          phone,
-          password,
-          balance,
-          vip_plan: vipPlan,
-          status
-        })
-      }
-    );
-
-    alert(
-      `User created successfully!\n\nUsername: ${result.user.username}\nReferral Code: ${result.user.referral_code}`
-    );
-
-    closeCreateUserModal();
-
-    await loadUsers();
-
-  } catch (error) {
-
-    alert(
-      error.message ||
-      "Failed to create user."
-    );
+    $("earningModal")
+      .classList.remove("show");
 
   }
-}
-
-function openUsers() {
-
-  $("usersSection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
 
 }
 
 
-function openTasks() {
-
-  $("tasksSection").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
-
-}
-
-/* =========================
-   VIP / PLANS
-========================= */
+/* =====================================================
+   VIP PLANS
+===================================================== */
 
 async function loadVipPlans() {
 
   const body =
     $("vipPlansBody");
+
+
+  if (!body) {
+    return;
+  }
+
 
   body.innerHTML = `
     <tr>
@@ -1600,6 +2135,7 @@ async function loadVipPlans() {
     </tr>
   `;
 
+
   try {
 
     const data =
@@ -1607,8 +2143,10 @@ async function loadVipPlans() {
         "/api/admin/vip-plans"
       );
 
+
     const plans =
       data.plans || [];
+
 
     if (!plans.length) {
 
@@ -1621,76 +2159,98 @@ async function loadVipPlans() {
       `;
 
       return;
+
     }
 
+
     body.innerHTML =
-      plans.map(plan => {
+      plans
+        .map(plan => {
 
-        const active =
-          Number(plan.active) === 1;
+          const active =
+            Number(plan.active) ===
+            1;
 
-        return `
-          <tr>
 
-            <td>
-              #${escapeHtml(plan.id)}
-            </td>
+          return `
 
-            <td>
-              <strong>
-                ${escapeHtml(plan.name)}
-              </strong>
-            </td>
+            <tr>
 
-            <td>
-              ৳${Number(plan.price || 0).toFixed(2)}
-            </td>
+              <td>
+                #${escapeHtml(plan.id)}
+              </td>
 
-            <td>
-              ${Number(plan.duration_days || 0)} days
-            </td>
+              <td>
+                <strong>
+                  ${escapeHtml(
+                    plan.name
+                  )}
+                </strong>
+              </td>
 
-            <td>
-              ${Number(plan.tasks_per_day || 0)}
-            </td>
+              <td>
+                ৳${Number(
+                  plan.price ||
+                  0
+                ).toFixed(2)}
+              </td>
 
-            <td>
-              ৳${Number(plan.reward_per_task || 0).toFixed(2)}
-            </td>
+              <td>
+                ${Number(
+                  plan.duration_days ||
+                  0
+                )} days
+              </td>
 
-            <td>
+              <td>
+                ${Number(
+                  plan.tasks_per_day ||
+                  0
+                )}
+              </td>
 
-              <span class="badge ${
-                active
-                  ? "active-badge"
-                  : "inactive-badge"
-              }">
+              <td>
+                ৳${Number(
+                  plan.reward_per_task ||
+                  0
+                ).toFixed(2)}
+              </td>
 
-                ${
+              <td>
+
+                <span class="badge ${
                   active
-                    ? "Active"
-                    : "Inactive"
-                }
+                    ? "active-badge"
+                    : "inactive-badge"
+                }">
 
-              </span>
+                  ${
+                    active
+                      ? "Active"
+                      : "Inactive"
+                  }
 
-            </td>
+                </span>
 
-            <td>
+              </td>
 
-              <button
-                class="small-btn"
-                onclick="editVipPlan(${Number(plan.id)})"
-              >
-                Edit
-              </button>
+              <td>
 
-            </td>
+                <button
+                  class="small-btn"
+                  onclick="editVipPlan(${Number(plan.id)})"
+                >
+                  Edit
+                </button>
 
-          </tr>
-        `;
+              </td>
 
-      }).join("");
+            </tr>
+
+          `;
+
+        })
+        .join("");
 
   }
 
@@ -1699,7 +2259,9 @@ async function loadVipPlans() {
     body.innerHTML = `
       <tr>
         <td colspan="8" class="empty">
-          ${escapeHtml(error.message)}
+          ${escapeHtml(
+            error.message
+          )}
         </td>
       </tr>
     `;
@@ -1718,8 +2280,10 @@ async function editVipPlan(id) {
         "/api/admin/vip-plans"
       );
 
+
     const plans =
       data.plans || [];
+
 
     const plan =
       plans.find(
@@ -1727,6 +2291,7 @@ async function editVipPlan(id) {
           Number(item.id) ===
           Number(id)
       );
+
 
     if (!plan) {
 
@@ -1736,28 +2301,43 @@ async function editVipPlan(id) {
 
     }
 
-    $("vipPlanForm").dataset.id =
+
+    $("vipPlanForm")
+      .dataset.id =
       String(id);
 
+
     $("vipPlanName").value =
-      plan.name || "";
+      plan.name ||
+      "";
+
 
     $("vipPlanPrice").value =
-      plan.price ?? 0;
+      plan.price ??
+      0;
+
 
     $("vipPlanDuration").value =
-      plan.duration_days ?? 30;
+      plan.duration_days ??
+      30;
+
 
     $("vipPlanTasks").value =
-      plan.tasks_per_day ?? 2;
+      plan.tasks_per_day ??
+      2;
+
 
     $("vipPlanReward").value =
-      plan.reward_per_task ?? 5;
+      plan.reward_per_task ??
+      5;
+
 
     $("vipPlanActive").value =
-      Number(plan.active) === 1
+      Number(plan.active) ===
+      1
         ? "1"
         : "0";
+
 
     $("vipPlanModal")
       .classList.add("show");
@@ -1778,8 +2358,12 @@ async function editVipPlan(id) {
 
 function closeVipPlanModal() {
 
-  $("vipPlanModal")
-    .classList.remove("show");
+  if ($("vipPlanModal")) {
+
+    $("vipPlanModal")
+      .classList.remove("show");
+
+  }
 
 }
 
@@ -1788,8 +2372,11 @@ async function saveVipPlan(event) {
 
   event.preventDefault();
 
+
   const id =
-    $("vipPlanForm").dataset.id;
+    $("vipPlanForm")
+      .dataset.id;
+
 
   if (!id) {
 
@@ -1801,30 +2388,41 @@ async function saveVipPlan(event) {
 
   }
 
+
   const price =
     Number(
-      $("vipPlanPrice").value
+      $("vipPlanPrice")
+        .value
     );
+
 
   const durationDays =
     Number(
-      $("vipPlanDuration").value
+      $("vipPlanDuration")
+        .value
     );
+
 
   const tasksPerDay =
     Number(
-      $("vipPlanTasks").value
+      $("vipPlanTasks")
+        .value
     );
+
 
   const rewardPerTask =
     Number(
-      $("vipPlanReward").value
+      $("vipPlanReward")
+        .value
     );
+
 
   const active =
     Number(
-      $("vipPlanActive").value
+      $("vipPlanActive")
+        .value
     );
+
 
   if (
     !Number.isFinite(price) ||
@@ -1839,8 +2437,11 @@ async function saveVipPlan(event) {
 
   }
 
+
   if (
-    !Number.isInteger(durationDays) ||
+    !Number.isInteger(
+      durationDays
+    ) ||
     durationDays <= 0
   ) {
 
@@ -1852,8 +2453,11 @@ async function saveVipPlan(event) {
 
   }
 
+
   if (
-    !Number.isInteger(tasksPerDay) ||
+    !Number.isInteger(
+      tasksPerDay
+    ) ||
     tasksPerDay <= 0
   ) {
 
@@ -1865,8 +2469,11 @@ async function saveVipPlan(event) {
 
   }
 
+
   if (
-    !Number.isFinite(rewardPerTask) ||
+    !Number.isFinite(
+      rewardPerTask
+    ) ||
     rewardPerTask < 0
   ) {
 
@@ -1878,13 +2485,16 @@ async function saveVipPlan(event) {
 
   }
 
+
   const button =
     $("saveVipPlanBtn");
+
 
   button.disabled = true;
 
   button.textContent =
     "Saving...";
+
 
   try {
 
@@ -1893,29 +2503,33 @@ async function saveVipPlan(event) {
       {
         method: "POST",
 
-        body: JSON.stringify({
+        body:
+          JSON.stringify({
 
-          price,
+            price,
 
-          duration_days:
-            durationDays,
+            duration_days:
+              durationDays,
 
-          tasks_per_day:
-            tasksPerDay,
+            tasks_per_day:
+              tasksPerDay,
 
-          reward_per_task:
-            rewardPerTask,
+            reward_per_task:
+              rewardPerTask,
 
-          active
+            active
 
-        })
+          })
 
       }
     );
 
+
     closeVipPlanModal();
 
+
     await loadVipPlans();
+
 
     alert(
       "VIP plan updated successfully."
@@ -1944,44 +2558,45 @@ async function saveVipPlan(event) {
 }
 
 
-function openVipPlans() {
+/* =====================================================
+   VIP PAYMENTS
+===================================================== */
 
-  $("vipSection")
-    .scrollIntoView({
-      behavior: "smooth",
-      block: "start"
-    });
-
-  loadVipPlans();
-
-  function openVipPayments() {
+function openVipPayments() {
 
   const section =
-    document.getElementById(
-      "vipPaymentsSection"
-    );
+    $("vipPaymentsSection");
+
 
   if (!section) {
+
     return;
+
   }
+
 
   section.scrollIntoView({
     behavior: "smooth",
     block: "start"
   });
 
+
   if (
     window.vipPayments &&
-    typeof window.vipPayments.load === "function"
+    typeof window.vipPayments.load ===
+      "function"
   ) {
+
     window.vipPayments.load();
+
   }
 
 }
-}
-/* =========================
-   OPEN WITHDRAWALS
-========================= */
+
+
+/* =====================================================
+   WITHDRAWALS
+===================================================== */
 
 function openWithdrawals() {
 
@@ -1999,17 +2614,68 @@ function openWithdrawals() {
   }
 
 
-  const filter =
-    $("withdrawalStatusFilter");
+  if (
+    typeof withdrawals !==
+    "undefined" &&
+    withdrawals &&
+    typeof withdrawals.load ===
+      "function"
+  ) {
+
+    const filter =
+      $("withdrawalStatusFilter");
 
 
-  withdrawals.load(
-    filter
-      ? filter.value
-      : ""
-  );
+    withdrawals.load(
+      filter
+        ? filter.value
+        : ""
+    );
+
+  }
 
 }
+
+
+/* =====================================================
+   NAVIGATION HELPERS
+===================================================== */
+
+function openUsers() {
+
+  const section =
+    $("usersSection");
+
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+}
+
+
+function openTasks() {
+
+  const section =
+    $("tasksSection");
+
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+}
+
 
 function openFutureModule(name) {
 
@@ -2020,25 +2686,37 @@ function openFutureModule(name) {
 }
 
 
+/* =====================================================
+   MODALS
+===================================================== */
+
 function closeModal() {
 
-  $("userModal")
-    .classList.remove("show");
+  if ($("userModal")) {
+
+    $("userModal")
+      .classList.remove("show");
+
+  }
 
 }
 
 
 function closeTaskModal() {
 
-  $("taskModal")
-    .classList.remove("show");
+  if ($("taskModal")) {
+
+    $("taskModal")
+      .classList.remove("show");
+
+  }
 
 }
 
 
-/* =========================
+/* =====================================================
    LOGOUT
-========================= */
+===================================================== */
 
 async function logout() {
 
@@ -2055,7 +2733,9 @@ async function logout() {
 
   catch (error) {
 
-    console.error(error);
+    console.error(
+      error
+    );
 
   }
 
@@ -2066,600 +2746,1077 @@ async function logout() {
 }
 
 
-/* =========================
+/* =====================================================
    EVENTS
-========================= */
+===================================================== */
 
-$("logoutBtn")
-  .addEventListener(
-    "click",
-    logout
-  );
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
 
 
-$("refreshBtn")
-  .addEventListener(
-    "click",
-    loadUsers
-  );
+    /* =========================
+       LOGOUT
+    ========================= */
+
+    if ($("logoutBtn")) {
+
+      $("logoutBtn")
+        .addEventListener(
+          "click",
+          logout
+        );
+
+    }
 
 
-$("searchBtn")
-  .addEventListener(
-    "click",
-    loadUsers
-  );
+    /* =========================
+       USERS
+    ========================= */
+
+    if ($("refreshBtn")) {
+
+      $("refreshBtn")
+        .addEventListener(
+          "click",
+          loadUsers
+        );
+
+    }
 
 
-$("statusFilter")
-  .addEventListener(
-    "change",
-    loadUsers
-  );
+    if ($("searchBtn")) {
+
+      $("searchBtn")
+        .addEventListener(
+          "click",
+          loadUsers
+        );
+
+    }
 
 
-$("usersAction")
-  .addEventListener(
-    "click",
-    openUsers
-  );
+    if ($("statusFilter")) {
+
+      $("statusFilter")
+        .addEventListener(
+          "change",
+          loadUsers
+        );
+
+    }
 
 
-$("usersNav")
-  .addEventListener(
-    "click",
-    openUsers
-  );
-$("addUserBtn")
-  .addEventListener(
-    "click",
-    openCreateUserModal
-  );
+    if ($("usersAction")) {
+
+      $("usersAction")
+        .addEventListener(
+          "click",
+          openUsers
+        );
+
+    }
 
 
-$("createUserForm")
-  .addEventListener(
-    "submit",
-    saveCreateUser
-  );
+    if ($("usersNav")) {
+
+      $("usersNav")
+        .addEventListener(
+          "click",
+          openUsers
+        );
+
+    }
 
 
-$("cancelCreateUserBtn")
-  .addEventListener(
-    "click",
-    closeCreateUserModal
-  );
+    if ($("addUserBtn")) {
+
+      $("addUserBtn")
+        .addEventListener(
+          "click",
+          openCreateUserModal
+        );
+
+    }
 
 
-$("closeCreateUserModal")
-  .addEventListener(
-    "click",
-    closeCreateUserModal
-  );
+    if ($("createUserForm")) {
+
+      $("createUserForm")
+        .addEventListener(
+          "submit",
+          saveCreateUser
+        );
+
+    }
 
 
-$("createUserModal")
-  .addEventListener(
-    "click",
-    event => {
-      if (
-        event.target ===
-        $("createUserModal")
-      ) {
-        closeCreateUserModal();
+    if ($("cancelCreateUserBtn")) {
+
+      $("cancelCreateUserBtn")
+        .addEventListener(
+          "click",
+          closeCreateUserModal
+        );
+
+    }
+
+
+    if ($("closeCreateUserModal")) {
+
+      $("closeCreateUserModal")
+        .addEventListener(
+          "click",
+          closeCreateUserModal
+        );
+
+    }
+
+
+    if ($("createUserModal")) {
+
+      $("createUserModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("createUserModal")
+            ) {
+
+              closeCreateUserModal();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("search")) {
+
+      $("search")
+        .addEventListener(
+          "keydown",
+          event => {
+
+            if (
+              event.key ===
+              "Enter"
+            ) {
+
+              loadUsers();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       TASKS
+    ========================= */
+
+    if ($("tasksAction")) {
+
+      $("tasksAction")
+        .addEventListener(
+          "click",
+          openTasks
+        );
+
+    }
+
+
+    if ($("tasksNav")) {
+
+      $("tasksNav")
+        .addEventListener(
+          "click",
+          openTasks
+        );
+
+    }
+
+
+    if ($("mobileUsers")) {
+
+      $("mobileUsers")
+        .addEventListener(
+          "click",
+          openUsers
+        );
+
+    }
+
+
+    if ($("mobileTasks")) {
+
+      $("mobileTasks")
+        .addEventListener(
+          "click",
+          openTasks
+        );
+
+    }
+
+
+    if ($("mobileDashboard")) {
+
+      $("mobileDashboard")
+        .addEventListener(
+          "click",
+          () => {
+
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth"
+            });
+
+          }
+        );
+
+    }
+
+
+    if ($("newTaskBtn")) {
+
+      $("newTaskBtn")
+        .addEventListener(
+          "click",
+          openTaskModal
+        );
+
+    }
+
+
+    if ($("taskRefreshBtn")) {
+
+      $("taskRefreshBtn")
+        .addEventListener(
+          "click",
+          loadTasks
+        );
+
+    }
+
+
+    if ($("taskStatusFilter")) {
+
+      $("taskStatusFilter")
+        .addEventListener(
+          "change",
+          loadTasks
+        );
+
+    }
+
+
+    if ($("taskSearch")) {
+
+      $("taskSearch")
+        .addEventListener(
+          "keydown",
+          event => {
+
+            if (
+              event.key ===
+              "Enter"
+            ) {
+
+              loadTasks();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("taskForm")) {
+
+      $("taskForm")
+        .addEventListener(
+          "submit",
+          saveTask
+        );
+
+    }
+
+
+    if ($("cancelTaskBtn")) {
+
+      $("cancelTaskBtn")
+        .addEventListener(
+          "click",
+          closeTaskModal
+        );
+
+    }
+
+
+    if ($("closeTaskModal")) {
+
+      $("closeTaskModal")
+        .addEventListener(
+          "click",
+          closeTaskModal
+        );
+
+    }
+
+
+    if ($("taskModal")) {
+
+      $("taskModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("taskModal")
+            ) {
+
+              closeTaskModal();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       USER MODAL
+    ========================= */
+
+    if ($("closeModal")) {
+
+      $("closeModal")
+        .addEventListener(
+          "click",
+          closeModal
+        );
+
+    }
+
+
+    if ($("modalCloseBtn")) {
+
+      $("modalCloseBtn")
+        .addEventListener(
+          "click",
+          closeModal
+        );
+
+    }
+
+
+    if ($("modalStatusBtn")) {
+
+      $("modalStatusBtn")
+        .addEventListener(
+          "click",
+          changeUserStatus
+        );
+
+    }
+
+
+    if ($("userModal")) {
+
+      $("userModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("userModal")
+            ) {
+
+              closeModal();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       EARNINGS
+    ========================= */
+
+    if ($("earningsNav")) {
+
+      $("earningsNav")
+        .addEventListener(
+          "click",
+          openEarnings
+        );
+
+    }
+
+
+    if ($("earningsAction")) {
+
+      $("earningsAction")
+        .addEventListener(
+          "click",
+          openEarnings
+        );
+
+    }
+
+
+    if ($("mobileEarnings")) {
+
+      $("mobileEarnings")
+        .addEventListener(
+          "click",
+          openEarnings
+        );
+
+    }
+
+
+    if ($("newEarningBtn")) {
+
+      $("newEarningBtn")
+        .addEventListener(
+          "click",
+          openEarningModal
+        );
+
+    }
+
+
+    if ($("earningRefreshBtn")) {
+
+      $("earningRefreshBtn")
+        .addEventListener(
+          "click",
+          loadEarnings
+        );
+
+    }
+
+
+    if ($("earningStatusFilter")) {
+
+      $("earningStatusFilter")
+        .addEventListener(
+          "change",
+          loadEarnings
+        );
+
+    }
+
+
+    if ($("earningSearch")) {
+
+      $("earningSearch")
+        .addEventListener(
+          "keydown",
+          event => {
+
+            if (
+              event.key ===
+              "Enter"
+            ) {
+
+              loadEarnings();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("earningForm")) {
+
+      $("earningForm")
+        .addEventListener(
+          "submit",
+          saveEarning
+        );
+
+    }
+
+
+    if ($("cancelEarningBtn")) {
+
+      $("cancelEarningBtn")
+        .addEventListener(
+          "click",
+          closeEarningModal
+        );
+
+    }
+
+
+    if ($("closeEarningModal")) {
+
+      $("closeEarningModal")
+        .addEventListener(
+          "click",
+          closeEarningModal
+        );
+
+    }
+
+
+    if ($("earningModal")) {
+
+      $("earningModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("earningModal")
+            ) {
+
+              closeEarningModal();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       VIP PLANS
+    ========================= */
+
+    if ($("vipNav")) {
+
+      $("vipNav")
+        .addEventListener(
+          "click",
+          openVipPlans
+        );
+
+    }
+
+
+    if ($("mobileVip")) {
+
+      $("mobileVip")
+        .addEventListener(
+          "click",
+          openVipPlans
+        );
+
+    }
+
+
+    if ($("vipRefreshBtn")) {
+
+      $("vipRefreshBtn")
+        .addEventListener(
+          "click",
+          loadVipPlans
+        );
+
+    }
+
+
+    if ($("cancelVipPlanBtn")) {
+
+      $("cancelVipPlanBtn")
+        .addEventListener(
+          "click",
+          closeVipPlanModal
+        );
+
+    }
+
+
+    if ($("closeVipPlanModal")) {
+
+      $("closeVipPlanModal")
+        .addEventListener(
+          "click",
+          closeVipPlanModal
+        );
+
+    }
+
+
+    if ($("vipPlanForm")) {
+
+      $("vipPlanForm")
+        .addEventListener(
+          "submit",
+          saveVipPlan
+        );
+
+    }
+
+
+    if ($("vipPlanModal")) {
+
+      $("vipPlanModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("vipPlanModal")
+            ) {
+
+              closeVipPlanModal();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       VIP PAYMENTS
+    ========================= */
+
+    const vipPaymentsNav =
+      $("vipPaymentsNav");
+
+
+    if (vipPaymentsNav) {
+
+      vipPaymentsNav
+        .addEventListener(
+          "click",
+          openVipPayments
+        );
+
+    }
+
+
+    /* =========================
+       WITHDRAWALS
+    ========================= */
+
+    if ($("withdrawalsNav")) {
+
+      $("withdrawalsNav")
+        .addEventListener(
+          "click",
+          openWithdrawals
+        );
+
+    }
+
+
+    if ($("withdrawalsAction")) {
+
+      $("withdrawalsAction")
+        .addEventListener(
+          "click",
+          openWithdrawals
+        );
+
+    }
+
+
+    if ($("mobileWithdrawals")) {
+
+      $("mobileWithdrawals")
+        .addEventListener(
+          "click",
+          openWithdrawals
+        );
+
+    }
+
+
+    if ($("withdrawalsRefreshBtn")) {
+
+      $("withdrawalsRefreshBtn")
+        .addEventListener(
+          "click",
+          () => {
+
+            if (
+              typeof withdrawals ===
+              "undefined"
+            ) {
+
+              return;
+
+            }
+
+
+            const filter =
+              $("withdrawalStatusFilter");
+
+
+            withdrawals.load(
+              filter
+                ? filter.value
+                : ""
+            );
+
+          }
+        );
+
+    }
+
+
+    if ($("withdrawalStatusFilter")) {
+
+      $("withdrawalStatusFilter")
+        .addEventListener(
+          "change",
+          event => {
+
+            if (
+              typeof withdrawals ===
+              "undefined"
+            ) {
+
+              return;
+
+            }
+
+
+            withdrawals.load(
+              event.target.value
+            );
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       PAYMENT METHODS
+    ========================= */
+
+    if ($("addPaymentMethodBtn")) {
+
+      $("addPaymentMethodBtn")
+        .addEventListener(
+          "click",
+          () => {
+
+            if (
+              typeof paymentMethods ===
+              "undefined"
+            ) {
+
+              return;
+
+            }
+
+
+            paymentMethods.openCreate();
+
+
+            const section =
+              $("paymentMethodsSection");
+
+
+            if (section) {
+
+              section.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+              });
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("paymentMethodsRefreshBtn")) {
+
+      $("paymentMethodsRefreshBtn")
+        .addEventListener(
+          "click",
+          () => {
+
+            if (
+              typeof paymentMethods ===
+              "undefined"
+            ) {
+
+              return;
+
+            }
+
+
+            paymentMethods.load();
+
+          }
+        );
+
+    }
+
+
+    if ($("paymentMethodForm")) {
+
+      $("paymentMethodForm")
+        .addEventListener(
+          "submit",
+          event => {
+
+            if (
+              typeof paymentMethods ===
+              "undefined"
+            ) {
+
+              return;
+
+            }
+
+
+            paymentMethods.save(
+              event
+            );
+
+          }
+        );
+
+    }
+
+
+    if ($("cancelPaymentMethodBtn")) {
+
+      $("cancelPaymentMethodBtn")
+        .addEventListener(
+          "click",
+          () => {
+
+            if (
+              typeof paymentMethods !==
+              "undefined"
+            ) {
+
+              paymentMethods.close();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("closePaymentMethodModal")) {
+
+      $("closePaymentMethodModal")
+        .addEventListener(
+          "click",
+          () => {
+
+            if (
+              typeof paymentMethods !==
+              "undefined"
+            ) {
+
+              paymentMethods.close();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("paymentMethodType")) {
+
+      $("paymentMethodType")
+        .addEventListener(
+          "change",
+          () => {
+
+            if (
+              typeof paymentMethods !==
+              "undefined"
+            ) {
+
+              paymentMethods
+                .updateFieldVisibility();
+
+            }
+
+          }
+        );
+
+    }
+
+
+    if ($("paymentMethodModal")) {
+
+      $("paymentMethodModal")
+        .addEventListener(
+          "click",
+          event => {
+
+            if (
+              event.target ===
+              $("paymentMethodModal")
+            ) {
+
+              if (
+                typeof paymentMethods !==
+                "undefined"
+              ) {
+
+                paymentMethods.close();
+
+              }
+
+            }
+
+          }
+        );
+
+    }
+
+
+    /* =========================
+       FUTURE MODULES
+    ========================= */
+
+    const futureButtons = {
+
+      referralsNav:
+        "Referrals",
+
+      chatNav:
+        "Business Chat",
+
+      announcementsNav:
+        "Announcements",
+
+      settingsNav:
+        "Settings",
+
+      mobileReferrals:
+        "Referrals",
+
+      mobileChat:
+        "Business Chat",
+
+      mobileAnnouncements:
+        "Announcements",
+
+      mobileSettings:
+        "Settings"
+
+    };
+
+
+    Object.entries(
+      futureButtons
+    )
+    .forEach(
+      ([id, name]) => {
+
+        const element =
+          $(id);
+
+
+        if (!element) {
+          return;
+        }
+
+
+        element.addEventListener(
+          "click",
+          () =>
+            openFutureModule(
+              name
+            )
+        );
+
       }
-    }
-  );
-
-$("tasksAction")
-  .addEventListener(
-    "click",
-    openTasks
-  );
-
-
-$("tasksNav")
-  .addEventListener(
-    "click",
-    openTasks
-  );
-
-
-$("mobileUsers")
-  .addEventListener(
-    "click",
-    openUsers
-  );
-
-
-$("mobileTasks")
-  .addEventListener(
-    "click",
-    openTasks
-  );
-
-
-$("mobileDashboard")
-  .addEventListener(
-    "click",
-    () => {
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
-
-    }
-  );
-
-
-$("newTaskBtn")
-  .addEventListener(
-    "click",
-    openTaskModal
-  );
-
-
-$("taskRefreshBtn")
-  .addEventListener(
-    "click",
-    loadTasks
-  );
-
-
-$("taskStatusFilter")
-  .addEventListener(
-    "change",
-    loadTasks
-  );
-
-
-$("taskSearch")
-  .addEventListener(
-    "keydown",
-    event => {
-
-      if (event.key === "Enter") {
-        loadTasks();
-      }
-
-    }
-  );
-
-
-$("taskForm")
-  .addEventListener(
-    "submit",
-    saveTask
-  );
-
-
-$("cancelTaskBtn")
-  .addEventListener(
-    "click",
-    closeTaskModal
-  );
-
-
-$("closeTaskModal")
-  .addEventListener(
-    "click",
-    closeTaskModal
-  );
-
-
-$("closeModal")
-  .addEventListener(
-    "click",
-    closeModal
-  );
-
-
-$("modalCloseBtn")
-  .addEventListener(
-    "click",
-    closeModal
-  );
-
-
-$("modalStatusBtn")
-  .addEventListener(
-    "click",
-    changeUserStatus
-  );
-
-
-$("userModal")
-  .addEventListener(
-    "click",
-    event => {
-
-      if (
-        event.target ===
-        $("userModal")
-      ) {
-
-        closeModal();
-
-      }
-
-    }
-  );
-
-
-$("taskModal")
-  .addEventListener(
-    "click",
-    event => {
-
-      if (
-        event.target ===
-        $("taskModal")
-      ) {
-
-        closeTaskModal();
-
-      }
-
-    }
-  );
-
-
-$("search")
-  .addEventListener(
-    "keydown",
-    event => {
-
-      if (event.key === "Enter") {
-        loadUsers();
-      }
-
-    }
-  );
-
-$("earningsNav")
-  .addEventListener(
-    "click",
-    openEarnings
-  );
-
-
-$("earningsAction")
-  .addEventListener(
-    "click",
-    openEarnings
-  );
-
-
-$("mobileEarnings")
-  .addEventListener(
-    "click",
-    openEarnings
-  );
-
-
-$("newEarningBtn")
-  .addEventListener(
-    "click",
-    openEarningModal
-  );
-
-
-$("earningRefreshBtn")
-  .addEventListener(
-    "click",
-    loadEarnings
-  );
-
-
-$("earningStatusFilter")
-  .addEventListener(
-    "change",
-    loadEarnings
-  );
-
-
-$("earningSearch")
-  .addEventListener(
-    "keydown",
-    event => {
-
-      if (event.key === "Enter") {
-        loadEarnings();
-      }
-
-    }
-  );
-
-
-$("earningForm")
-  .addEventListener(
-    "submit",
-    saveEarning
-  );
-
-
-$("cancelEarningBtn")
-  .addEventListener(
-    "click",
-    closeEarningModal
-  );
-
-
-$("closeEarningModal")
-  .addEventListener(
-    "click",
-    closeEarningModal
-  );
-
-
-$("earningModal")
-  .addEventListener(
-    "click",
-    event => {
-
-      if (
-        event.target ===
-        $("earningModal")
-      ) {
-
-        closeEarningModal();
-
-      }
-
-    }
-  );
-$("vipNav")
-  .addEventListener(
-    "click",
-    openVipPlans
-  );
-}
-$("mobileVip")
-  .addEventListener(
-    "click",
-    openVipPlans
-  );
-
-$("vipRefreshBtn")
-  .addEventListener(
-    "click",
-    loadVipPlans
-  );
-
-$("cancelVipPlanBtn")
-  .addEventListener(
-    "click",
-    closeVipPlanModal
-  );
-
-$("closeVipPlanModal")
-  .addEventListener(
-    "click",
-    closeVipPlanModal
-  );
-
-$("vipPlanForm")
-  .addEventListener(
-    "submit",
-    saveVipPlan
-  );
-
-$("vipPlanModal")
-  .addEventListener(
-    "click",
-    event => {
-
-      if (
-        event.target ===
-        $("vipPlanModal")
-      ) {
-        closeVipPlanModal();
-      }
-
-    }
-  );
-/* =========================
-   WITHDRAWALS
-========================= */
-
-$("withdrawalsNav")
-  .addEventListener(
-    "click",
-    openWithdrawals
-  );
-
-
-$("withdrawalsAction")
-  .addEventListener(
-    "click",
-    openWithdrawals
-  );
-
-
-$("mobileWithdrawals")
-  .addEventListener(
-    "click",
-    openWithdrawals
-  );
-
-
-$("withdrawalsRefreshBtn")
-  .addEventListener(
-    "click",
-    () => {
-
-      const filter =
-        $("withdrawalStatusFilter");
-
-      withdrawals.load(
-        filter
-          ? filter.value
-          : ""
-      );
-
-    }
-  );
-
-
-$("withdrawalStatusFilter")
-  .addEventListener(
-    "change",
-    event => {
-
-      withdrawals.load(
-        event.target.value
-      );
-
-    }
-  );
-/* =========================
-   PAYMENT METHODS
-========================= */
-
-$("addPaymentMethodBtn")
-  .addEventListener(
-    "click",
-    () => {
-
-      paymentMethods.openCreate();
-
-      const section =
-        $("paymentMethodsSection");
-
-      if (section) {
-        section.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-
-    }
-  );
-
-
-$("paymentMethodsRefreshBtn")
-  .addEventListener(
-    "click",
-    () => {
-      paymentMethods.load();
-    }
-  );
-
-
-$("paymentMethodForm")
-  .addEventListener(
-    "submit",
-    event => {
-      paymentMethods.save(event);
-    }
-  );
-
-
-$("cancelPaymentMethodBtn")
-  .addEventListener(
-    "click",
-    () => {
-      paymentMethods.close();
-    }
-  );
-
-
-$("closePaymentMethodModal")
-  .addEventListener(
-    "click",
-    () => {
-      paymentMethods.close();
-    }
-  );
-
-
-$("paymentMethodType")
-  .addEventListener(
-    "change",
-    () => {
-      paymentMethods.updateFieldVisibility();
-    }
-  );
-
-
-$("paymentMethodModal")
-  .addEventListener(
-    "click",
-    event => {
-
-      if (
-        event.target ===
-        $("paymentMethodModal")
-      ) {
-
-        paymentMethods.close();
-
-      }
-
-    }
-  );
-/* FUTURE MODULE BUTTONS */
-
-const futureButtons = {
-
-  referralsNav: "Referrals",
-  chatNav: "Business Chat",
-  announcementsNav: "Announcements",
-  settingsNav: "Settings",
-
-  mobileReferrals: "Referrals",
-  mobileChat: "Business Chat",
-  mobileAnnouncements: "Announcements",
-  mobileSettings: "Settings"
-
-};
-
-Object.entries(futureButtons)
-  .forEach(
-    ([id, name]) => {
-
-      const element =
-        $(id);
-
-      if (!element) {
-        return;
-      }
-
-      element.addEventListener(
-        "click",
-        () => openFutureModule(name)
-      );
-
-    }
-  );
-
-
-/* =========================
-   START
-========================= */
-
-loadAdmin();
-withdrawals.load().catch(
-  error => {
-    console.error(
-      "Failed to load withdrawals:",
-      error
     );
+
+
+    /* =========================
+       INITIAL LOAD
+    ========================= */
+
+    loadAdmin();
+
+    loadUsers();
+
+    loadTasks();
+
+    loadEarnings();
+
+
+    if (
+      typeof withdrawals !==
+      "undefined" &&
+      withdrawals &&
+      typeof withdrawals.load ===
+        "function"
+    ) {
+
+      withdrawals
+        .load()
+        .catch(
+          error => {
+
+            console.error(
+              "Failed to load withdrawals:",
+              error
+            );
+
+          }
+        );
+
+    }
+
+
+    if (
+      typeof paymentMethods !==
+      "undefined" &&
+      paymentMethods &&
+      typeof paymentMethods.load ===
+        "function"
+    ) {
+
+      paymentMethods
+        .load()
+        .catch(
+          error => {
+
+            console.error(
+              "Failed to load payment methods:",
+              error
+            );
+
+          }
+        );
+
+    }
+
   }
 );
-
-paymentMethods.load().catch(
-  error => {
-    console.error(
-      "Failed to load payment methods:",
-      error
-    );
-  }
-);
-
-loadUsers();
-
-loadTasks();
-
-loadEarnings();
