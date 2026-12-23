@@ -2658,7 +2658,171 @@ function openWithdrawals() {
 
 }
 
+/* =====================================================
+   REFERRAL MANAGEMENT
+===================================================== */
 
+async function loadReferralSettings() {
+
+  try {
+
+    const data =
+      await api(
+        "/api/admin/referrals"
+      );
+
+    const commissions =
+      data.commissions || [];
+
+    commissions.forEach(
+      commission => {
+
+        const input =
+          $(
+            `referralLevel${Number(
+              commission.generation
+            )}`
+          );
+
+        if (input) {
+
+          input.value =
+            commission.amount ?? 0;
+
+        }
+
+      }
+    );
+
+  } catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to load referral settings."
+    );
+
+  }
+
+}
+
+
+function openReferrals() {
+
+  const section =
+    $("referralsSection");
+
+  if (section) {
+
+    section.scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+
+  }
+
+  loadReferralSettings();
+
+}
+
+
+async function saveReferralSettings() {
+
+  const button =
+    $("saveReferralSettingsBtn");
+
+  const levels = {
+
+    level1:
+      Number(
+        $("referralLevel1")?.value || 0
+      ),
+
+    level2:
+      Number(
+        $("referralLevel2")?.value || 0
+      ),
+
+    level3:
+      Number(
+        $("referralLevel3")?.value || 0
+      ),
+
+    level4:
+      Number(
+        $("referralLevel4")?.value || 0
+      )
+
+  };
+
+  for (
+    const amount of
+    Object.values(levels)
+  ) {
+
+    if (
+      !Number.isFinite(amount) ||
+      amount < 0
+    ) {
+
+      alert(
+        "Referral commission must be 0 or greater."
+      );
+
+      return;
+
+    }
+
+  }
+
+  if (button) {
+
+    button.disabled = true;
+
+    button.textContent =
+      "Saving...";
+
+  }
+
+  try {
+
+    await api(
+      "/api/admin/referrals",
+      {
+        method: "POST",
+        body:
+          JSON.stringify(
+            levels
+          )
+      }
+    );
+
+    alert(
+      "Referral settings saved successfully."
+    );
+
+    await loadReferralSettings();
+
+  } catch (error) {
+
+    alert(
+      error.message ||
+      "Failed to save referral settings."
+    );
+
+  } finally {
+
+    if (button) {
+
+      button.disabled = false;
+
+      button.textContent =
+        "Save Referral Settings";
+
+    }
+
+  }
+
+}
 /* =====================================================
    NAVIGATION HELPERS
 ===================================================== */
