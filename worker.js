@@ -5195,7 +5195,17 @@ await env.DB.prepare(`
     }
   }
 );
+  } catch (error) {
 
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Login failed."
+    }, 500);
+
+  }
+}
 /* =====================================================
    CUSTOMER ME
 ===================================================== */
