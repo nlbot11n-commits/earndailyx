@@ -5102,7 +5102,31 @@ if (
     `)
     .bind(user.id)
     .run();
+/* =====================================================
+   CREATE CUSTOMER SESSION
+===================================================== */
 
+const sessionToken =
+  randomToken(32);
+
+const sessionExpiresAt =
+  Math.floor(Date.now() / 1000) +
+  (7 * 24 * 60 * 60);
+
+await env.DB.prepare(`
+  INSERT INTO customer_sessions (
+    user_id,
+    token,
+    expires_at
+  )
+  VALUES (?, ?, ?)
+`)
+.bind(
+  user.id,
+  sessionToken,
+  sessionExpiresAt
+)
+.run();
     return json({
       success: true,
       message: "Login successful.",
