@@ -5546,9 +5546,10 @@ if (
    ADMIN VIP PAYMENT REJECT
 =================================================== */
 
-if (
-  url.pathname.startsWith("/api/admin/vip-payments/") &&
-  url.pathname.endsWith("/reject") &&
+      if (
+  /^\/api\/admin\/vip-payments\/\d+\/reject\/?$/.test(
+    url.pathname
+  ) &&
   request.method === "POST"
 ) {
 
