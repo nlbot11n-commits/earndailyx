@@ -3756,67 +3756,15 @@ document.addEventListener(
 
       }
     );
+/* =========================
+   INITIAL LOAD
+========================= */
 
+loadAdmin();
 
-    /* =========================
-       INITIAL LOAD
-    ========================= */
+loadUsers();
 
-    loadAdmin();
-
-    loadUsers();
-
-    loadTasks();
-
-    loadEarnings();
-
-
-    if (
-      typeof withdrawals !==
-      "undefined" &&
-      withdrawals &&
-      typeof withdrawals.load ===
-        "function"
-    ) {
-
-      withdrawals
-        .load()
-        .catch(
-          error => {
-
-            console.error(
-              "Failed to load withdrawals:",
-              error
-            );
-
-          }
-        );
-
-    }
-
-
-    if (
-      typeof paymentMethods !==
-      "undefined" &&
-      paymentMethods &&
-      typeof paymentMethods.load ===
-        "function"
-    ) {
-
-      paymentMethods
-        .load()
-        .catch(
-          error => {
-
-            console.error(
-              "Failed to load payment methods:",
-              error
-            );
-
-          }
-        );
-
-    }
+loadTasks();
 
   }
 );
