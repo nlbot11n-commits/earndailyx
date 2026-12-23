@@ -5380,7 +5380,271 @@ if (
 
   }
 }
+/* =====================================================
+   CUSTOMER VIP PAYMENT SUBMISSION
+===================================================== */
 
+if (
+  url.pathname === "/api/vip/payments" &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    /* -----------------------------------------------
+       CHECK CUSTOMER LOGIN
+    ------------------------------------------------ */
+
+    const customer =
+      await getCustomer(
+        request,
+        env
+      );
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Customer authentication required."
+      }, 401);
+    }
+
+
+    /* -----------------------------------------------
+       READ REQUEST
+    ------------------------------------------------ */
+
+    const body =
+      await readJson(request);
+
+    const vipPlanId =
+      Number(
+        body?.vip_plan_id
+      );
+
+    const paymentMethod =
+      String(
+        body?.payment_method || ""
+      ).trim();
+
+    const transactionId =
+      String(
+        body?.transaction_id || ""
+      ).trim();
+
+    const proof =
+      String(
+        body?.proof || ""
+      ).trim();
+
+
+    /* -----------------------------------------------
+       VALIDATE VIP PLAN
+    ------------------------------------------------ */
+
+    if (
+      !Number.isInteger(vipPlanId) ||
+      vipPlanId <= 0
+    ) {
+      return json({
+        success: false,
+        error: "Valid VIP plan is required."
+      }, 400);
+    }
+
+
+    const plan =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          price,
+          duration_days,
+          tasks_per_day,
+          reward_per_task,
+          active
+        FROM vip_plans
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(vipPlanId)
+      .first();
+
+
+    if (!plan) {
+      return json({
+        success: false,
+        error: "VIP plan not found."
+      }, 404);
+    }
+
+
+    if (
+      Number(plan.active) !== 1
+    ) {
+      return json({
+        success: false,
+        error: "This VIP plan is not available."
+      }, 400);
+    }
+
+
+    /* -----------------------------------------------
+       VALIDATE PAYMENT METHOD
+    ------------------------------------------------ */
+
+    if (!paymentMethod) {
+      return json({
+        success: false,
+        error: "Payment method is required."
+      }, 400);
+    }
+
+
+    const method =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          active
+        FROM payment_methods
+        WHERE
+          LOWER(name)=LOWER(?)
+          AND active=1
+        LIMIT 1
+      `)
+      .bind(paymentMethod)
+      .first();
+
+
+    if (!method) {
+      return json({
+        success: false,
+        error: "Selected payment method is not available."
+      }, 400);
+    }
+
+
+    /* -----------------------------------------------
+       TRANSACTION ID REQUIRED
+    ------------------------------------------------ */
+
+    if (!transactionId) {
+      return json({
+        success: false,
+        error: "Transaction ID is required."
+      }, 400);
+    }
+
+
+    if (
+      transactionId.length > 100
+    ) {
+      return json({
+        success: false,
+        error: "Transaction ID is too long."
+      }, 400);
+    }
+
+
+    /* -----------------------------------------------
+       PREVENT DUPLICATE PENDING PAYMENT
+    ------------------------------------------------ */
+
+    const existing =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          status
+        FROM vip_payments
+        WHERE
+          user_id=?
+          AND vip_plan_id=?
+          AND transaction_id=?
+        LIMIT 1
+      `)
+      .bind(
+        customer.id,
+        vipPlanId,
+        transactionId
+      )
+      .first();
+
+
+    if (existing) {
+      return json({
+        success: false,
+        error:
+          "This transaction has already been submitted."
+      }, 409);
+    }
+
+
+    /* -----------------------------------------------
+       CREATE VIP PAYMENT
+    ------------------------------------------------ */
+
+    const result =
+      await env.DB.prepare(`
+        INSERT INTO vip_payments (
+          user_id,
+          vip_plan_id,
+          amount,
+          payment_method,
+          transaction_id,
+          proof,
+          status
+        )
+        VALUES (?, ?, ?, ?, ?, ?, 'pending')
+      `)
+      .bind(
+        customer.id,
+        vipPlanId,
+        Number(plan.price),
+        method.name,
+        transactionId,
+        proof
+      )
+      .run();
+
+
+    return json({
+      success: true,
+      message:
+        "VIP payment submitted successfully. Please wait for admin approval.",
+      payment: {
+        id: result.meta?.last_row_id || null,
+        user_id: customer.id,
+        vip_plan_id: plan.id,
+        vip_plan: plan.name,
+        amount: Number(plan.price),
+        payment_method: method.name,
+        transaction_id: transactionId,
+        status: "pending"
+      }
+    }, 201);
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to submit VIP payment."
+    }, 500);
+
+  }
+
+}
 
  /* =====================================================
        ADMIN PAGE
