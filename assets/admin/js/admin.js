@@ -3726,9 +3726,6 @@ document.addEventListener(
 
     const futureButtons = {
 
-      referralsNav:
-        "Referrals",
-
       chatNav:
         "Business Chat",
 
@@ -3737,9 +3734,6 @@ document.addEventListener(
 
       settingsNav:
         "Settings",
-
-      mobileReferrals:
-        "Referrals",
 
       mobileChat:
         "Business Chat",
