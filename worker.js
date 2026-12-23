@@ -4724,7 +4724,307 @@ if (
 
     }
 
+/* =====================================================
+   CUSTOMER REGISTRATION
+===================================================== */
 
+if (
+  url.pathname === "/api/register" &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const body = await request.json();
+
+    const username =
+      String(body.username || "").trim();
+
+    const email =
+      String(body.email || "").trim();
+
+    const phone =
+      String(body.phone || "").trim();
+
+    const password =
+      String(body.password || "");
+
+    const referralInput =
+      String(
+        body.referral_code ||
+        body.referralCode ||
+        ""
+      ).trim().toUpperCase();
+
+
+    /* -----------------------------
+       BASIC VALIDATION
+    ----------------------------- */
+
+    if (!username) {
+      return json({
+        success: false,
+        error: "Username is required."
+      }, 400);
+    }
+
+    if (!password) {
+      return json({
+        success: false,
+        error: "Password is required."
+      }, 400);
+    }
+
+    if (password.length < 6) {
+      return json({
+        success: false,
+        error: "Password must be at least 6 characters."
+      }, 400);
+    }
+
+    if (username.length < 3) {
+      return json({
+        success: false,
+        error: "Username must be at least 3 characters."
+      }, 400);
+    }
+
+
+    /* -----------------------------
+       CHECK DUPLICATES
+    ----------------------------- */
+
+    const existingUsername =
+      await env.DB.prepare(`
+        SELECT id
+        FROM users
+        WHERE username=?
+        LIMIT 1
+      `)
+      .bind(username)
+      .first();
+
+    if (existingUsername) {
+      return json({
+        success: false,
+        error: "Username already exists."
+      }, 409);
+    }
+
+
+    if (email) {
+
+      const existingEmail =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE LOWER(email)=LOWER(?)
+          LIMIT 1
+        `)
+        .bind(email)
+        .first();
+
+      if (existingEmail) {
+        return json({
+          success: false,
+          error: "Email already exists."
+        }, 409);
+      }
+
+    }
+
+
+    if (phone) {
+
+      const existingPhone =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE phone=?
+          LIMIT 1
+        `)
+        .bind(phone)
+        .first();
+
+      if (existingPhone) {
+        return json({
+          success: false,
+          error: "Phone number already exists."
+        }, 409);
+      }
+
+    }
+
+
+    /* -----------------------------
+       FIND REFERRER
+    ----------------------------- */
+
+    let referredBy = null;
+
+    if (referralInput) {
+
+      const referrer =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE referral_code=?
+          AND status='active'
+          LIMIT 1
+        `)
+        .bind(referralInput)
+        .first();
+
+      if (!referrer) {
+        return json({
+          success: false,
+          error: "Invalid referral code."
+        }, 400);
+      }
+
+      referredBy = referrer.id;
+
+    }
+
+
+    /* -----------------------------
+       CREATE PASSWORD HASH
+    ----------------------------- */
+
+    const passwordData =
+      await hashPassword(password);
+
+
+    /* -----------------------------
+       GENERATE UNIQUE REFERRAL CODE
+    ----------------------------- */
+
+    let referralCode = "";
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+
+      const randomBytes =
+        crypto.getRandomValues(
+          new Uint8Array(5)
+        );
+
+      referralCode =
+        "EDX" +
+        Array.from(randomBytes)
+          .map(byte =>
+            byte
+              .toString(36)
+              .toUpperCase()
+          )
+          .join("")
+          .slice(0, 8);
+
+
+      const existing =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE referral_code=?
+          LIMIT 1
+        `)
+        .bind(referralCode)
+        .first();
+
+
+      if (!existing) {
+        break;
+      }
+
+      referralCode = "";
+
+    }
+
+
+    if (!referralCode) {
+
+      return json({
+        success: false,
+        error:
+          "Could not generate a unique referral code."
+      }, 500);
+
+    }
+
+
+    /* -----------------------------
+       CREATE CUSTOMER
+    ----------------------------- */
+
+    const result =
+      await env.DB.prepare(`
+        INSERT INTO users (
+          username,
+          email,
+          phone,
+          password_hash,
+          password_salt,
+          balance,
+          vip_plan,
+          referral_code,
+          referred_by,
+          status
+        )
+        VALUES (?, ?, ?, ?, ?, 0, 'None', ?, ?, 'active')
+      `)
+      .bind(
+        username,
+        email || null,
+        phone || null,
+        passwordData.hash,
+        passwordData.salt,
+        referralCode,
+        referredBy
+      )
+      .run();
+
+
+    /* -----------------------------
+       SUCCESS
+    ----------------------------- */
+
+    return json({
+      success: true,
+      message: "Registration successful.",
+      user: {
+        id: result.meta?.last_row_id || null,
+        username,
+        email: email || null,
+        phone: phone || null,
+        referral_code: referralCode,
+        referred_by: referredBy,
+        vip_plan: "None",
+        balance: 0,
+        status: "active"
+      }
+    }, 201);
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Registration failed."
+    }, 500);
+
+  }
+
+}
     /* =====================================================
        ADMIN PAGE
     ===================================================== */
