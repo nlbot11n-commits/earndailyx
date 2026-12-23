@@ -4905,6 +4905,216 @@ if (
   }
 
 }
+      /* ===================================================
+   ADMIN REFERRAL COMMISSION SETTINGS
+=================================================== */
+
+if (
+  url.pathname === "/api/admin/referrals" &&
+  request.method === "GET"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+
+    }
+
+    const plan =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name
+        FROM vip_plans
+        WHERE active=1
+        ORDER BY id ASC
+        LIMIT 1
+      `)
+      .first();
+
+    if (!plan) {
+
+      return json({
+        success: false,
+        error:
+          "No active VIP plan found."
+      }, 404);
+
+    }
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          generation,
+          amount,
+          active
+        FROM vip_plan_commissions
+        WHERE vip_plan_id=?
+        ORDER BY generation ASC
+      `)
+      .bind(plan.id)
+      .all();
+
+    return json({
+      success: true,
+      vip_plan: plan,
+      commissions:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load referral settings."
+    }, 500);
+
+  }
+
+}
+
+
+if (
+  url.pathname === "/api/admin/referrals" &&
+  request.method === "POST"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+
+    }
+
+    const body =
+      await readJson(request);
+
+    const plan =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name
+        FROM vip_plans
+        WHERE active=1
+        ORDER BY id ASC
+        LIMIT 1
+      `)
+      .first();
+
+    if (!plan) {
+
+      return json({
+        success: false,
+        error:
+          "No active VIP plan found."
+      }, 404);
+
+    }
+
+    const levels = [
+      {
+        generation: 1,
+        amount: Number(body?.level1 || 0)
+      },
+      {
+        generation: 2,
+        amount: Number(body?.level2 || 0)
+      },
+      {
+        generation: 3,
+        amount: Number(body?.level3 || 0)
+      },
+      {
+        generation: 4,
+        amount: Number(body?.level4 || 0)
+      }
+    ];
+
+    for (const level of levels) {
+
+      if (
+        !Number.isFinite(level.amount) ||
+        level.amount < 0
+      ) {
+
+        return json({
+          success: false,
+          error:
+            `Invalid Level ${level.generation} commission.`
+        }, 400);
+
+      }
+
+      await env.DB.prepare(`
+        INSERT INTO vip_plan_commissions (
+          vip_plan_id,
+          generation,
+          amount,
+          active,
+          updated_at
+        )
+        VALUES (?, ?, ?, 1, CURRENT_TIMESTAMP)
+
+        ON CONFLICT(vip_plan_id, generation)
+        DO UPDATE SET
+          amount=excluded.amount,
+          active=1,
+          updated_at=CURRENT_TIMESTAMP
+      `)
+      .bind(
+        plan.id,
+        level.generation,
+        level.amount
+      )
+      .run();
+
+    }
+
+    return json({
+      success: true,
+      message:
+        "Referral settings saved successfully.",
+      vip_plan: plan,
+      commissions: levels
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to save referral settings."
+    }, 500);
+
+  }
+
+}
    /* ===================================================
    ADMIN VIP PAYMENTS
    LIST
