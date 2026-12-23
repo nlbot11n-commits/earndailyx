@@ -5127,9 +5127,11 @@ await env.DB.prepare(`
   sessionExpiresAt
 )
 .run();
-    return json({
-      success: true,
-      message: "Login successful.",
+  return new Response(
+  JSON.stringify({
+    success: true,
+    message: "Login successful.",
+    
       user: {
         id: user.id,
         username: user.username,
@@ -5140,10 +5142,16 @@ await env.DB.prepare(`
         referral_code: user.referral_code,
         referred_by: user.referred_by,
         status: user.status
-      }
-    });
+    }
+  },
+  200,
+  {
+    "Set-Cookie":
+      `earndailyx_customer_session=${sessionToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 24 * 60 * 60}`
+  }
+);
 
-  } catch (error) {
+} catch (error) {
 
     return json({
       success: false,
