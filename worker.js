@@ -5131,23 +5131,25 @@ await env.DB.prepare(`
   JSON.stringify({
     success: true,
     message: "Login successful.",
-    
-      user: {
-        id: user.id,
-        username: user.username,
-        email: user.email,
-        phone: user.phone,
-        balance: user.balance,
-        vip_plan: user.vip_plan,
-        referral_code: user.referral_code,
-        referred_by: user.referred_by,
-        status: user.status
+    user: {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      phone: user.phone,
+      balance: user.balance,
+      vip_plan: user.vip_plan,
+      referral_code: user.referral_code,
+      referred_by: user.referred_by,
+      status: user.status
     }
-  },
-  200,
+  }),
   {
-    "Set-Cookie":
-      `earndailyx_customer_session=${sessionToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 24 * 60 * 60}`
+    status: 200,
+    headers: {
+      "Content-Type": "application/json",
+      "Set-Cookie":
+        `earndailyx_customer_session=${sessionToken}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${7 * 24 * 60 * 60}`
+    }
   }
 );
 
