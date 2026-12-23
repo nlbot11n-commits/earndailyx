@@ -4905,6 +4905,135 @@ if (
   }
 
 }
+   /* ===================================================
+   ADMIN VIP PAYMENTS
+   LIST
+=================================================== */
+
+if (
+  url.pathname === "/api/admin/vip-payments" &&
+  request.method === "GET"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+    }
+
+
+    const status =
+      String(
+        new URL(request.url)
+          .searchParams
+          .get("status") || ""
+      )
+      .trim()
+      .toLowerCase();
+
+
+    let query = `
+      SELECT
+        vp.id,
+        vp.user_id,
+        u.username,
+        u.email,
+        u.phone,
+
+        vp.vip_plan_id,
+        p.name AS vip_plan,
+        p.price AS plan_price,
+
+        vp.amount,
+        vp.payment_method,
+        vp.transaction_id,
+        vp.proof,
+        vp.status,
+        vp.admin_note,
+        vp.created_at,
+        vp.reviewed_at
+
+      FROM vip_payments vp
+
+      JOIN users u
+        ON u.id = vp.user_id
+
+      JOIN vip_plans p
+        ON p.id = vp.vip_plan_id
+    `;
+
+
+    const params = [];
+
+
+    if (
+      status &&
+      [
+        "pending",
+        "approved",
+        "rejected"
+      ].includes(status)
+    ) {
+
+      query += `
+        WHERE vp.status=?
+      `;
+
+      params.push(status);
+
+    }
+
+
+    query += `
+      ORDER BY
+        CASE
+          WHEN vp.status='pending'
+          THEN 0
+          ELSE 1
+        END,
+        vp.created_at DESC
+    `;
+
+
+    const statement =
+      env.DB.prepare(query);
+
+
+    const result =
+      params.length
+        ? await statement.bind(...params).all()
+        : await statement.all();
+
+
+    return json({
+      success: true,
+      payments:
+        result.results || []
+    });
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load VIP payments."
+    }, 500);
+
+  }
+
+}  
       /* ===================================================
          ADMIN API FALLBACK
       =================================================== */
