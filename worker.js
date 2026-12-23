@@ -4739,27 +4739,7 @@ if (
       error: "D1 binding DB is missing."
     }, 500);
   }
-/* =====================================================
-   CUSTOMER LOGIN
-===================================================== */
 
-if (
-  url.pathname === "/api/login" &&
-  request.method === "POST"
-) {
-
-  if (!env.DB) {
-    return json({
-      success: false,
-      error: "D1 binding DB is missing."
-    }, 500);
-  }
-
-  try {
-
-    await ensureSchema(env);
-
-    const body = await request.json();
 
     const username =
       String(body.username || "").trim();
@@ -4784,119 +4764,7 @@ if (
 
     /* -----------------------------
        FIND CUSTOMER
-    ----------------------------- */
-
-    const user =
-      await env.DB.prepare(`
-        SELECT
-          id,
-          username,
-          email,
-          phone,
-          password_hash,
-          password_salt,
-          balance,
-          vip_plan,
-          referral_code,
-          referred_by,
-          status
-        FROM users
-        WHERE username=?
-        LIMIT 1
-      `)
-      .bind(username)
-      .first();
-
-
-    if (!user) {
-      return json({
-        success: false,
-        error: "Invalid username or password."
-      }, 401);
-    }
-
-
-    /* -----------------------------
-       CHECK ACCOUNT STATUS
-    ----------------------------- */
-
-    if (user.status !== "active") {
-      return json({
-        success: false,
-        error: "This account is not active."
-      }, 403);
-    }
-
-
-    /* -----------------------------
-       VERIFY PASSWORD
-    ----------------------------- */
-
-    const passwordData =
-      await hashPassword(
-        password,
-        base64urlToBytes(user.password_salt)
-      );
-
-
-    if (
-      passwordData.hash !==
-      user.password_hash
-    ) {
-      return json({
-        success: false,
-        error: "Invalid username or password."
-      }, 401);
-    }
-
-
-    /* -----------------------------
-       UPDATE LAST LOGIN
-    ----------------------------- */
-
-    await env.DB.prepare(`
-      UPDATE users
-      SET last_login_at=CURRENT_TIMESTAMP
-      WHERE id=?
-    `)
-    .bind(user.id)
-    .run();
-
-
-    /* -----------------------------
-       CUSTOMER LOGIN SUCCESS
-    ----------------------------- */
-
-    return json({
-      success: true,
-      message: "Login successful.",
-      user: {
-        id: user.id,
-        username: user.username,
-        email: user.email,
-        phone: user.phone,
-        balance: user.balance,
-        vip_plan: user.vip_plan,
-        referral_code: user.referral_code,
-        referred_by: user.referred_by,
-        status: user.status
-      }
-    });
-
-
-  } catch (error) {
-
-    return json({
-      success: false,
-      error:
-        error?.message ||
-        "Login failed."
-    }, 500);
-
-  }
-
-}
-  try {
+    ----------------------------try {
 
     await ensureSchema(env);
 
@@ -5070,6 +4938,166 @@ if (
 
       const randomBytes =
         crypto.getRandomValues(
+/* =====================================================
+   CUSTOMER REGISTRATION
+===================================================== */
+
+if (
+  url.pathname === "/api/register" &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const body = await request.json();
+
+    const username =
+      String(body.username || "").trim();
+
+    const email =
+      String(body.email || "").trim();
+
+    const phone =
+      String(body.phone || "").trim();
+
+    const password =
+      String(body.password || "");
+
+    const referralInput =
+      String(
+        body.referral_code ||
+        body.referralCode ||
+        ""
+      ).trim().toUpperCase();
+
+    if (!username) {
+      return json({
+        success: false,
+        error: "Username is required."
+      }, 400);
+    }
+
+    if (!password) {
+      return json({
+        success: false,
+        error: "Password is required."
+      }, 400);
+    }
+
+    if (password.length < 6) {
+      return json({
+        success: false,
+        error: "Password must be at least 6 characters."
+      }, 400);
+    }
+
+    if (username.length < 3) {
+      return json({
+        success: false,
+        error: "Username must be at least 3 characters."
+      }, 400);
+    }
+
+    const existingUsername =
+      await env.DB.prepare(`
+        SELECT id
+        FROM users
+        WHERE username=?
+        LIMIT 1
+      `)
+      .bind(username)
+      .first();
+
+    if (existingUsername) {
+      return json({
+        success: false,
+        error: "Username already exists."
+      }, 409);
+    }
+
+    if (email) {
+
+      const existingEmail =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE LOWER(email)=LOWER(?)
+          LIMIT 1
+        `)
+        .bind(email)
+        .first();
+
+      if (existingEmail) {
+        return json({
+          success: false,
+          error: "Email already exists."
+        }, 409);
+      }
+    }
+
+    if (phone) {
+
+      const existingPhone =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE phone=?
+          LIMIT 1
+        `)
+        .bind(phone)
+        .first();
+
+      if (existingPhone) {
+        return json({
+          success: false,
+          error: "Phone number already exists."
+        }, 409);
+      }
+    }
+
+    let referredBy = null;
+
+    if (referralInput) {
+
+      const referrer =
+        await env.DB.prepare(`
+          SELECT id
+          FROM users
+          WHERE referral_code=?
+          AND status='active'
+          LIMIT 1
+        `)
+        .bind(referralInput)
+        .first();
+
+      if (!referrer) {
+        return json({
+          success: false,
+          error: "Invalid referral code."
+        }, 400);
+      }
+
+      referredBy = referrer.id;
+    }
+
+    const passwordData =
+      await hashPassword(password);
+
+    let referralCode = "";
+
+    for (let attempt = 0; attempt < 5; attempt++) {
+
+      const randomBytes =
+        crypto.getRandomValues(
           new Uint8Array(5)
         );
 
@@ -5084,7 +5112,6 @@ if (
           .join("")
           .slice(0, 8);
 
-
       const existing =
         await env.DB.prepare(`
           SELECT id
@@ -5095,30 +5122,20 @@ if (
         .bind(referralCode)
         .first();
 
-
       if (!existing) {
         break;
       }
 
       referralCode = "";
-
     }
 
-
     if (!referralCode) {
-
       return json({
         success: false,
         error:
           "Could not generate a unique referral code."
       }, 500);
-
     }
-
-
-    /* -----------------------------
-       CREATE CUSTOMER
-    ----------------------------- */
 
     const result =
       await env.DB.prepare(`
@@ -5147,11 +5164,6 @@ if (
       )
       .run();
 
-
-    /* -----------------------------
-       SUCCESS
-    ----------------------------- */
-
     return json({
       success: true,
       message: "Registration successful.",
@@ -5168,7 +5180,6 @@ if (
       }
     }, 201);
 
-
   } catch (error) {
 
     return json({
@@ -5179,9 +5190,142 @@ if (
     }, 500);
 
   }
-
 }
-    /* =====================================================
+
+
+/* =====================================================
+   CUSTOMER LOGIN
+===================================================== */
+
+if (
+  url.pathname === "/api/login" &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const body = await request.json();
+
+    const username =
+      String(body.username || "").trim();
+
+    const password =
+      String(body.password || "");
+
+    if (!username) {
+      return json({
+        success: false,
+        error: "Username is required."
+      }, 400);
+    }
+
+    if (!password) {
+      return json({
+        success: false,
+        error: "Password is required."
+      }, 400);
+    }
+
+    const user =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          username,
+          email,
+          phone,
+          password_hash,
+          password_salt,
+          balance,
+          vip_plan,
+          referral_code,
+          referred_by,
+          status
+        FROM users
+        WHERE username=?
+        LIMIT 1
+      `)
+      .bind(username)
+      .first();
+
+    if (!user) {
+      return json({
+        success: false,
+        error: "Invalid username or password."
+      }, 401);
+    }
+
+    if (user.status !== "active") {
+      return json({
+        success: false,
+        error: "This account is not active."
+      }, 403);
+    }
+
+    const passwordData =
+      await hashPassword(
+        password,
+        base64urlToBytes(
+          user.password_salt
+        )
+      );
+
+    if (
+      passwordData.hash !==
+      user.password_hash
+    ) {
+      return json({
+        success: false,
+        error: "Invalid username or password."
+      }, 401);
+    }
+
+    await env.DB.prepare(`
+      UPDATE users
+      SET last_login_at=CURRENT_TIMESTAMP
+      WHERE id=?
+    `)
+    .bind(user.id)
+    .run();
+
+    return json({
+      success: true,
+      message: "Login successful.",
+      user: {
+        id: user.id,
+        username: user.username,
+        email: user.email,
+        phone: user.phone,
+        balance: user.balance,
+        vip_plan: user.vip_plan,
+        referral_code: user.referral_code,
+        referred_by: user.referred_by,
+        status: user.status
+      }
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Login failed."
+    }, 500);
+
+  }
+}
+
+
+ /* =====================================================
        ADMIN PAGE
     ===================================================== */
 
