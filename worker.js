@@ -5547,9 +5547,8 @@ if (
 =================================================== */
 
 if (
-  url.pathname.match(
-    /^\/api\/admin\/vip-payments\/\d+\/reject$/
-  ) &&
+  url.pathname.startsWith("/api/admin/vip-payments/") &&
+  url.pathname.endsWith("/reject") &&
   request.method === "POST"
 ) {
 
