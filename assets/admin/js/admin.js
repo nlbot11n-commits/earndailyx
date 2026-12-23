@@ -2667,9 +2667,9 @@ async function loadReferralSettings() {
   try {
 
     const data =
-      await api(
-        "/api/admin/referrals"
-      );
+  await api(
+    `/api/admin/referrals?t=${Date.now()}`
+  );
 
     const commissions =
       data.commissions || [];
