@@ -1006,6 +1006,85 @@
       </div>
 
     </div>
+   <!-- VIP PAYMENTS -->
+
+<section
+  class="card section"
+  id="vipPaymentsSection"
+>
+
+  <div class="panel-head">
+
+    <h3>
+      VIP Payments Management
+    </h3>
+
+    <p>
+      Review customer VIP payment requests and approve or reject them
+    </p>
+
+  </div>
+
+  <div class="toolbar">
+
+    <select
+      id="vipPaymentStatusFilter"
+      class="input"
+    >
+      <option value="">All Payments</option>
+      <option value="pending">Pending</option>
+      <option value="approved">Approved</option>
+      <option value="rejected">Rejected</option>
+    </select>
+
+    <button
+      class="btn secondary"
+      id="vipPaymentsRefreshBtn"
+      type="button"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+  <div class="table-wrap">
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>ID</th>
+          <th>User</th>
+          <th>VIP Plan</th>
+          <th>Amount</th>
+          <th>Payment Method</th>
+          <th>Transaction ID</th>
+          <th>Status</th>
+          <th>Created</th>
+          <th>Action</th>
+        </tr>
+
+      </thead>
+
+      <tbody id="vipPaymentsBody">
+
+        <tr>
+          <td
+            colspan="9"
+            class="empty"
+          >
+            Loading VIP payments...
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</section>
     <!-- PAYMENT METHODS -->
 
 <section class="card section" id="paymentMethodsSection">
