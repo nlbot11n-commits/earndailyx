@@ -2097,8 +2097,9 @@ function openEarnings() {
 
   }
 
-}
+  loadEarnings();
 
+}
 
 function closeEarningModal() {
 
