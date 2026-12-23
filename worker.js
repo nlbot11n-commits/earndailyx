@@ -5679,21 +5679,7 @@ if (
   }
 
 }
-      /* ===================================================
-   DEBUG VIP REJECT ROUTE
-=================================================== */
 
-if (
-  url.pathname.includes("/api/admin/vip-payments/") &&
-  url.pathname.includes("/reject")
-) {
-  return json({
-    success: false,
-    debug: true,
-    method: request.method,
-    pathname: url.pathname
-  }, 200);
-}
       /* ===================================================
          ADMIN API FALLBACK
       =================================================== */
