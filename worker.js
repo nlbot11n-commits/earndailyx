@@ -5034,6 +5034,651 @@ if (
   }
 
 }  
+/* ===================================================
+   ADMIN VIP PAYMENT APPROVE
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/vip-payments\/\d+\/approve$/
+  ) &&
+  request.method === "POST"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+    }
+
+
+    const paymentId =
+      Number(
+        url.pathname.split("/").slice(-2)[0]
+      );
+
+
+    if (
+      !Number.isInteger(paymentId) ||
+      paymentId < 1
+    ) {
+      return json({
+        success: false,
+        error:
+          "Invalid VIP payment ID."
+      }, 400);
+    }
+
+
+    const body =
+      await readJson(request);
+
+    const adminNote =
+      String(
+        body?.admin_note || ""
+      ).trim();
+
+
+    /* -----------------------------------------------
+       GET PAYMENT
+    ------------------------------------------------ */
+
+    const payment =
+      await env.DB.prepare(`
+        SELECT
+          vp.id,
+          vp.user_id,
+          vp.vip_plan_id,
+          vp.amount,
+          vp.status,
+
+          u.username,
+          u.referred_by,
+
+          p.name AS vip_plan,
+          p.duration_days,
+          p.active AS plan_active
+
+        FROM vip_payments vp
+
+        JOIN users u
+          ON u.id = vp.user_id
+
+        JOIN vip_plans p
+          ON p.id = vp.vip_plan_id
+
+        WHERE vp.id=?
+
+        LIMIT 1
+      `)
+      .bind(paymentId)
+      .first();
+
+
+    if (!payment) {
+      return json({
+        success: false,
+        error:
+          "VIP payment not found."
+      }, 404);
+    }
+
+
+    /* -----------------------------------------------
+       PREVENT DOUBLE APPROVAL
+    ------------------------------------------------ */
+
+    if (
+      payment.status === "approved"
+    ) {
+      return json({
+        success: false,
+        error:
+          "This VIP payment has already been approved."
+      }, 409);
+    }
+
+
+    if (
+      payment.status !== "pending"
+    ) {
+      return json({
+        success: false,
+        error:
+          `This VIP payment cannot be approved because its status is "${payment.status}".`
+      }, 409);
+    }
+
+
+    if (
+      Number(payment.plan_active) !== 1
+    ) {
+      return json({
+        success: false,
+        error:
+          "This VIP plan is no longer active."
+      }, 400);
+    }
+
+
+    /* -----------------------------------------------
+       FIND EXISTING MEMBERSHIP
+    ------------------------------------------------ */
+
+    const existingMembership =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          expires_at,
+          status
+        FROM vip_memberships
+        WHERE
+          user_id=?
+          AND status='active'
+        ORDER BY expires_at DESC
+        LIMIT 1
+      `)
+      .bind(payment.user_id)
+      .first();
+
+
+    const now =
+      new Date();
+
+
+    let startAt =
+      now;
+
+
+    if (
+      existingMembership?.expires_at
+    ) {
+
+      const existingExpiry =
+        new Date(
+          existingMembership.expires_at
+        );
+
+
+      if (
+        !Number.isNaN(
+          existingExpiry.getTime()
+        ) &&
+        existingExpiry > now
+      ) {
+        startAt =
+          existingExpiry;
+      }
+
+    }
+
+
+    const expiresAt =
+      new Date(
+        startAt.getTime() +
+        (
+          Number(payment.duration_days) *
+          24 *
+          60 *
+          60 *
+          1000
+        )
+      );
+
+
+    const startAtSql =
+      startAt.toISOString();
+
+
+    const expiresAtSql =
+      expiresAt.toISOString();
+
+
+    /* -----------------------------------------------
+       BUILD REFERRAL COMMISSIONS
+    ------------------------------------------------ */
+
+    const commissionRows = [];
+
+    let currentReferrerId =
+      payment.referred_by;
+
+
+    for (
+      let generation = 1;
+      generation <= 4;
+      generation++
+    ) {
+
+      if (
+        !currentReferrerId
+      ) {
+        break;
+      }
+
+
+      const referrer =
+        await env.DB.prepare(`
+          SELECT
+            id,
+            referred_by,
+            status
+          FROM users
+          WHERE id=?
+          LIMIT 1
+        `)
+        .bind(currentReferrerId)
+        .first();
+
+
+      if (!referrer) {
+        break;
+      }
+
+
+      const commission =
+        await env.DB.prepare(`
+          SELECT
+            amount,
+            active
+          FROM vip_plan_commissions
+          WHERE
+            vip_plan_id=?
+            AND generation=?
+          LIMIT 1
+        `)
+        .bind(
+          payment.vip_plan_id,
+          generation
+        )
+        .first();
+
+
+      const amount =
+        commission &&
+        Number(commission.active) === 1
+          ? Number(commission.amount || 0)
+          : 0;
+
+
+      if (
+        amount > 0 &&
+        referrer.status === "active"
+      ) {
+
+        const existingCommission =
+          await env.DB.prepare(`
+            SELECT
+              id
+            FROM referral_commissions
+            WHERE
+              vip_payment_id=?
+              AND generation=?
+            LIMIT 1
+          `)
+          .bind(
+            payment.id,
+            generation
+          )
+          .first();
+
+
+        if (!existingCommission) {
+
+          commissionRows.push({
+            userId: referrer.id,
+            sourceUserId: payment.user_id,
+            generation,
+            amount
+          });
+
+        }
+
+      }
+
+
+      currentReferrerId =
+        referrer.referred_by;
+
+    }
+
+
+    /* -----------------------------------------------
+       CREATE DATABASE OPERATIONS
+    ------------------------------------------------ */
+
+    const statements = [];
+
+
+    /*
+       Mark payment approved.
+    */
+
+    statements.push(
+      env.DB.prepare(`
+        UPDATE vip_payments
+        SET
+          status='approved',
+          admin_note=?,
+          reviewed_at=CURRENT_TIMESTAMP
+        WHERE
+          id=?
+          AND status='pending'
+      `)
+      .bind(
+        adminNote,
+        payment.id
+      )
+    );
+
+
+    /*
+       Expire previous active memberships.
+    */
+
+    statements.push(
+      env.DB.prepare(`
+        UPDATE vip_memberships
+        SET status='expired'
+        WHERE
+          user_id=?
+          AND status='active'
+      `)
+      .bind(
+        payment.user_id
+      )
+    );
+
+
+    /*
+       Create the new VIP membership.
+    */
+
+    statements.push(
+      env.DB.prepare(`
+        INSERT INTO vip_memberships (
+          user_id,
+          vip_plan_id,
+          payment_id,
+          start_at,
+          expires_at,
+          status
+        )
+        VALUES (?, ?, ?, ?, ?, 'active')
+      `)
+      .bind(
+        payment.user_id,
+        payment.vip_plan_id,
+        payment.id,
+        startAtSql,
+        expiresAtSql
+      )
+    );
+
+
+    /*
+       Update customer's VIP plan.
+       IMPORTANT:
+       This does NOT change the balance.
+    */
+
+    statements.push(
+      env.DB.prepare(`
+        UPDATE users
+        SET vip_plan=?
+        WHERE id=?
+      `)
+      .bind(
+        payment.vip_plan,
+        payment.user_id
+      )
+    );
+
+
+    /*
+       Add referral commissions.
+       These are the earnings of the referrers.
+    */
+
+    for (
+      const row of commissionRows
+    ) {
+
+      statements.push(
+        env.DB.prepare(`
+          INSERT INTO referral_commissions (
+            user_id,
+            source_user_id,
+            generation,
+            amount,
+            vip_payment_id,
+            status
+          )
+          VALUES (?, ?, ?, ?, ?, 'paid')
+        `)
+        .bind(
+          row.userId,
+          row.sourceUserId,
+          row.generation,
+          row.amount,
+          payment.id
+        )
+      );
+
+
+      statements.push(
+        env.DB.prepare(`
+          UPDATE users
+          SET balance = balance + ?
+          WHERE id=?
+        `)
+        .bind(
+          row.amount,
+          row.userId
+        )
+      );
+
+    }
+
+
+    /* -----------------------------------------------
+       EXECUTE TOGETHER
+    ------------------------------------------------ */
+
+    await env.DB.batch(
+      statements
+    );
+
+
+    return json({
+      success: true,
+      message:
+        "VIP payment approved successfully.",
+      payment_id:
+        payment.id,
+      username:
+        payment.username,
+      vip_plan:
+        payment.vip_plan,
+      membership: {
+        start_at:
+          startAtSql,
+        expires_at:
+          expiresAtSql
+      },
+      referral_commissions:
+        commissionRows.map(row => ({
+          generation:
+            row.generation,
+          user_id:
+            row.userId,
+          amount:
+            row.amount
+        }))
+    });
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to approve VIP payment."
+    }, 500);
+
+  }
+
+}
+
+
+/* ===================================================
+   ADMIN VIP PAYMENT REJECT
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/admin\/vip-payments\/\d+\/reject$/
+  ) &&
+  request.method === "POST"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+    }
+
+
+    const paymentId =
+      Number(
+        url.pathname.split("/").slice(-2)[0]
+      );
+
+
+    if (
+      !Number.isInteger(paymentId) ||
+      paymentId < 1
+    ) {
+      return json({
+        success: false,
+        error:
+          "Invalid VIP payment ID."
+      }, 400);
+    }
+
+
+    const body =
+      await readJson(request);
+
+    const adminNote =
+      String(
+        body?.admin_note || ""
+      ).trim();
+
+
+    const payment =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          status
+        FROM vip_payments
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(paymentId)
+      .first();
+
+
+    if (!payment) {
+      return json({
+        success: false,
+        error:
+          "VIP payment not found."
+      }, 404);
+    }
+
+
+    if (
+      payment.status === "rejected"
+    ) {
+      return json({
+        success: false,
+        error:
+          "This VIP payment has already been rejected."
+      }, 409);
+    }
+
+
+    if (
+      payment.status !== "pending"
+    ) {
+      return json({
+        success: false,
+        error:
+          `This VIP payment cannot be rejected because its status is "${payment.status}".`
+      }, 409);
+    }
+
+
+    await env.DB.prepare(`
+      UPDATE vip_payments
+      SET
+        status='rejected',
+        admin_note=?,
+        reviewed_at=CURRENT_TIMESTAMP
+      WHERE
+        id=?
+        AND status='pending'
+    `)
+    .bind(
+      adminNote,
+      paymentId
+    )
+    .run();
+
+
+    return json({
+      success: true,
+      message:
+        "VIP payment rejected successfully.",
+      payment_id:
+        paymentId
+    });
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to reject VIP payment."
+    }, 500);
+
+  }
+
+}
       /* ===================================================
          ADMIN API FALLBACK
       =================================================== */
