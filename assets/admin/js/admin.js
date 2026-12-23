@@ -3882,7 +3882,39 @@ document.addEventListener(
         );
 
     }
+/* =========================
+   REFERRAL EVENTS
+========================= */
 
+if ($("referralsNav")) {
+
+  $("referralsNav")
+    .addEventListener(
+      "click",
+      openReferrals
+    );
+
+}
+
+if ($("mobileReferrals")) {
+
+  $("mobileReferrals")
+    .addEventListener(
+      "click",
+      openReferrals
+    );
+
+}
+
+if ($("saveReferralSettingsBtn")) {
+
+  $("saveReferralSettingsBtn")
+    .addEventListener(
+      "click",
+      saveReferralSettings
+    );
+
+}
 
     /* =========================
        FUTURE MODULES
