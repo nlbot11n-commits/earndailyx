@@ -413,7 +413,47 @@ async function ensureSchema(env) {
     ON earnings(created_at)
   `).run();
 
+  /* =======================================================
+     TASK ATTEMPTS
 
+     Records that a customer has opened/started a task
+     before they are allowed to submit it as completed.
+  ======================================================= */
+
+  await env.DB.prepare(`
+    CREATE TABLE IF NOT EXISTS task_attempts(
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      user_id INTEGER NOT NULL,
+      task_id INTEGER NOT NULL,
+      status TEXT NOT NULL DEFAULT 'started',
+      started_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      completed_at TEXT,
+      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_attempts_user
+    ON task_attempts(user_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_attempts_task
+    ON task_attempts(task_id)
+  `).run();
+
+
+  await env.DB.prepare(`
+    CREATE INDEX IF NOT EXISTS idx_task_attempts_status
+    ON task_attempts(status)
+  `).run();
+
+
+  /* =======================================================
+     TASK COMPLETIONS
+  ======================================================= */
   /* =======================================================
      TASK COMPLETIONS
 
