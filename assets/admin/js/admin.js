@@ -4384,6 +4384,1083 @@ if ($("saveReferralSettingsBtn")) {
 
       }
     );
+/* =========================================================
+   EARNDAILYX ADMIN ANNOUNCEMENTS
+========================================================= */
+
+(function () {
+
+  const $a = id => document.getElementById(id);
+
+  let announcementEditingId = null;
+
+
+  /* =======================================================
+     OPEN ANNOUNCEMENTS
+  ======================================================= */
+
+  window.openAnnouncements = function () {
+
+    const section = $a("announcementsSection");
+
+    if (!section) return;
+
+    document
+      .querySelectorAll(".admin-section")
+      .forEach(el => {
+        el.classList.add("hidden");
+      });
+
+    section.classList.remove("hidden");
+
+    document
+      .querySelectorAll(".nav-btn")
+      .forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+    const nav = document.querySelector(
+      '.nav-btn[data-section="announcements"]'
+    );
+
+    if (nav) {
+      nav.classList.add("active");
+    }
+
+    loadAnnouncements();
+
+  };
+
+
+  /* =======================================================
+     LOAD ANNOUNCEMENTS
+  ======================================================= */
+
+  window.loadAnnouncements = async function () {
+
+    const body =
+      $a("announcementsTableBody");
+
+    const message =
+      $a("announcementsMessage");
+
+    if (!body) return;
+
+
+    body.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty-users">
+          Loading announcements...
+        </td>
+      </tr>
+    `;
+
+
+    try {
+
+      const data =
+        await api(
+          `/api/admin/announcements?t=${Date.now()}`
+        );
+
+
+      const announcements =
+        data.announcements || [];
+
+
+      if (!announcements.length) {
+
+        body.innerHTML = `
+          <tr>
+            <td colspan="6" class="empty-users">
+              No announcements yet.
+            </td>
+          </tr>
+        `;
+
+        return;
+      }
+
+
+      body.innerHTML =
+        announcements
+          .map(announcement => {
+
+            const id =
+              Number(announcement.id);
+
+            const title =
+              escapeAnnouncementHtml(
+                announcement.title || ""
+              );
+
+            const msg =
+              escapeAnnouncementHtml(
+                announcement.message || ""
+              );
+
+            const image =
+              String(
+                announcement.image_url || ""
+              ).trim();
+
+            const status =
+              String(
+                announcement.status || "active"
+              ).toLowerCase();
+
+
+            const statusHtml =
+              status === "active"
+
+                ? `
+                  <span class="badge active-badge">
+                    Active
+                  </span>
+                `
+
+                : `
+                  <span class="badge inactive-badge">
+                    Inactive
+                  </span>
+                `;
+
+
+            const imageHtml =
+              image
+
+                ? `
+                  <img
+                    src="${escapeAnnouncementAttribute(image)}"
+                    alt="Announcement"
+                    style="
+                      width:64px;
+                      height:44px;
+                      object-fit:cover;
+                      border-radius:8px;
+                      border:1px solid #e2ebe8;
+                    "
+                    onerror="
+                      this.style.display='none';
+                    "
+                  >
+                `
+
+                : `
+                  <span class="muted">
+                    No image
+                  </span>
+                `;
+
+
+            return `
+              <tr>
+
+                <td>
+                  ${id}
+                </td>
+
+
+                <td>
+
+                  <div
+                    style="
+                      min-width:180px;
+                      max-width:320px;
+                    "
+                  >
+
+                    <strong>
+                      ${title}
+                    </strong>
+
+                    <div
+                      style="
+                        margin-top:5px;
+                        color:#64736f;
+                        font-size:13px;
+                        line-height:1.45;
+                        white-space:normal;
+                        overflow:hidden;
+                        display:-webkit-box;
+                        -webkit-line-clamp:3;
+                        -webkit-box-orient:vertical;
+                      "
+                    >
+                      ${msg}
+                    </div>
+
+                  </div>
+
+                </td>
+
+
+                <td>
+                  ${imageHtml}
+                </td>
+
+
+                <td>
+                  ${statusHtml}
+                </td>
+
+
+                <td>
+                  ${escapeAnnouncementHtml(
+                    announcement.created_at || "—"
+                  )}
+                </td>
+
+
+                <td>
+
+                  <div
+                    style="
+                      display:flex;
+                      gap:6px;
+                      flex-wrap:wrap;
+                    "
+                  >
+
+                    <button
+                      type="button"
+                      class="small-btn"
+                      onclick="
+                        editAnnouncement(${id})
+                      "
+                    >
+                      Edit
+                    </button>
+
+
+                    <button
+                      type="button"
+                      class="small-btn danger"
+                      onclick="
+                        deleteAnnouncement(${id})
+                      "
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+
+                </td>
+
+              </tr>
+            `;
+
+          })
+          .join("");
+
+
+    } catch (error) {
+
+      body.innerHTML = `
+        <tr>
+          <td
+            colspan="6"
+            class="empty-users"
+          >
+            ${escapeAnnouncementHtml(
+              error?.message ||
+              "Failed to load announcements."
+            )}
+          </td>
+        </tr>
+      `;
+
+    }
+
+  };
+
+
+  /* =======================================================
+     NEW ANNOUNCEMENT
+  ======================================================= */
+
+  window.newAnnouncement = function () {
+
+    announcementEditingId = null;
+
+    const form =
+      $a("announcementForm");
+
+    if (form) {
+      form.reset();
+    }
+
+
+    if ($a("announcementId")) {
+      $a("announcementId").value = "";
+    }
+
+
+    if ($a("announcementStatus")) {
+      $a("announcementStatus").value =
+        "active";
+    }
+
+
+    if ($a("announcementFormTitle")) {
+      $a("announcementFormTitle").textContent =
+        "Create Announcement";
+    }
+
+
+    if ($a("saveAnnouncementBtn")) {
+      $a("saveAnnouncementBtn").textContent =
+        "Publish Announcement";
+    }
+
+
+    hideAnnouncementMessage();
+
+    hideAnnouncementPreview();
+
+
+    const card =
+      $a("announcementFormCard");
+
+    if (card) {
+      card.classList.remove("hidden");
+    }
+
+
+    const title =
+      $a("announcementTitle");
+
+    if (title) {
+      title.focus();
+    }
+
+  };
+
+
+  /* =======================================================
+     EDIT ANNOUNCEMENT
+  ======================================================= */
+
+  window.editAnnouncement = async function (id) {
+
+    const numericId =
+      Number(id);
+
+    if (
+      !Number.isInteger(numericId) ||
+      numericId < 1
+    ) {
+      return;
+    }
+
+
+    try {
+
+      const data =
+        await api(
+          `/api/admin/announcements/${numericId}`
+        );
+
+
+      const announcement =
+        data.announcement;
+
+
+      if (!announcement) {
+        throw new Error(
+          "Announcement not found."
+        );
+      }
+
+
+      announcementEditingId =
+        numericId;
+
+
+      if ($a("announcementId")) {
+        $a("announcementId").value =
+          numericId;
+      }
+
+
+      if ($a("announcementTitle")) {
+        $a("announcementTitle").value =
+          announcement.title || "";
+      }
+
+
+      if ($a("announcementMessage")) {
+        $a("announcementMessage").value =
+          announcement.message || "";
+      }
+
+
+      if ($a("announcementImage")) {
+        $a("announcementImage").value =
+          announcement.image_url || "";
+      }
+
+
+      if ($a("announcementStatus")) {
+        $a("announcementStatus").value =
+          announcement.status || "active";
+      }
+
+
+      if ($a("announcementFormTitle")) {
+        $a("announcementFormTitle").textContent =
+          "Edit Announcement";
+      }
+
+
+      if ($a("saveAnnouncementBtn")) {
+        $a("saveAnnouncementBtn").textContent =
+          "Save Changes";
+      }
+
+
+      hideAnnouncementMessage();
+
+
+      const card =
+        $a("announcementFormCard");
+
+      if (card) {
+        card.classList.remove("hidden");
+      }
+
+
+      updateAnnouncementImagePreview();
+
+
+      const title =
+        $a("announcementTitle");
+
+      if (title) {
+        title.focus();
+      }
+
+
+    } catch (error) {
+
+      alert(
+        error?.message ||
+        "Failed to load announcement."
+      );
+
+    }
+
+  };
+
+
+  /* =======================================================
+     SAVE ANNOUNCEMENT
+  ======================================================= */
+
+  window.saveAnnouncement =
+    async function () {
+
+      const title =
+        String(
+          $a("announcementTitle")?.value ||
+          ""
+        ).trim();
+
+
+      const message =
+        String(
+          $a("announcementMessage")?.value ||
+          ""
+        ).trim();
+
+
+      const imageUrl =
+        String(
+          $a("announcementImage")?.value ||
+          ""
+        ).trim();
+
+
+      const status =
+        String(
+          $a("announcementStatus")?.value ||
+          "active"
+        ).trim();
+
+
+      if (!title) {
+
+        showAnnouncementMessage(
+          "Announcement title is required.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      if (!message) {
+
+        showAnnouncementMessage(
+          "Announcement message is required.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      if (title.length > 200) {
+
+        showAnnouncementMessage(
+          "Announcement title is too long.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      if (message.length > 5000) {
+
+        showAnnouncementMessage(
+          "Announcement message is too long.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      if (
+        imageUrl &&
+        !/^https?:\/\/.+/i.test(imageUrl)
+      ) {
+
+        showAnnouncementMessage(
+          "Please enter a valid image URL beginning with http:// or https://.",
+          true
+        );
+
+        return;
+
+      }
+
+
+      const button =
+        $a("saveAnnouncementBtn");
+
+
+      if (button) {
+        button.disabled = true;
+        button.textContent =
+          announcementEditingId
+            ? "Saving..."
+            : "Publishing...";
+      }
+
+
+      try {
+
+        const payload = {
+
+          title,
+
+          message,
+
+          image_url:
+            imageUrl || null,
+
+          status:
+            status === "inactive"
+              ? "inactive"
+              : "active"
+
+        };
+
+
+        let data;
+
+
+        if (announcementEditingId) {
+
+          data =
+            await api(
+              `/api/admin/announcements/${announcementEditingId}`,
+              {
+                method: "PUT",
+                body:
+                  JSON.stringify(payload)
+              }
+            );
+
+        } else {
+
+          data =
+            await api(
+              "/api/admin/announcements",
+              {
+                method: "POST",
+                body:
+                  JSON.stringify(payload)
+              }
+            );
+
+        }
+
+
+        showAnnouncementMessage(
+          data?.message ||
+          (
+            announcementEditingId
+              ? "Announcement updated successfully."
+              : "Announcement published successfully."
+          ),
+          false
+        );
+
+
+        closeAnnouncementForm();
+
+
+        await loadAnnouncements();
+
+
+      } catch (error) {
+
+        showAnnouncementMessage(
+          error?.message ||
+          "Failed to save announcement.",
+          true
+        );
+
+      } finally {
+
+        if (button) {
+          button.disabled = false;
+
+          button.textContent =
+            announcementEditingId
+              ? "Save Changes"
+              : "Publish Announcement";
+        }
+
+      }
+
+    };
+
+
+  /* =======================================================
+     DELETE ANNOUNCEMENT
+  ======================================================= */
+
+  window.deleteAnnouncement =
+    async function (id) {
+
+      const numericId =
+        Number(id);
+
+
+      if (
+        !Number.isInteger(numericId) ||
+        numericId < 1
+      ) {
+        return;
+      }
+
+
+      const confirmed =
+        confirm(
+          "Are you sure you want to delete this announcement?"
+        );
+
+
+      if (!confirmed) {
+        return;
+      }
+
+
+      try {
+
+        const data =
+          await api(
+            `/api/admin/announcements/${numericId}`,
+            {
+              method: "DELETE"
+            }
+          );
+
+
+        alert(
+          data?.message ||
+          "Announcement deleted successfully."
+        );
+
+
+        await loadAnnouncements();
+
+
+      } catch (error) {
+
+        alert(
+          error?.message ||
+          "Failed to delete announcement."
+        );
+
+      }
+
+    };
+
+
+  /* =======================================================
+     CLOSE FORM
+  ======================================================= */
+
+  window.closeAnnouncementForm =
+    function () {
+
+      announcementEditingId = null;
+
+
+      const card =
+        $a("announcementFormCard");
+
+      if (card) {
+        card.classList.add("hidden");
+      }
+
+
+      const form =
+        $a("announcementForm");
+
+      if (form) {
+        form.reset();
+      }
+
+
+      if ($a("announcementId")) {
+        $a("announcementId").value = "";
+      }
+
+
+      hideAnnouncementMessage();
+
+      hideAnnouncementPreview();
+
+    };
+
+
+  /* =======================================================
+     IMAGE PREVIEW
+  ======================================================= */
+
+  function updateAnnouncementImagePreview() {
+
+    const input =
+      $a("announcementImage");
+
+    const preview =
+      $a("announcementImagePreview");
+
+    const img =
+      $a("announcementPreviewImg");
+
+
+    if (
+      !input ||
+      !preview ||
+      !img
+    ) {
+      return;
+    }
+
+
+    const url =
+      String(input.value || "").trim();
+
+
+    if (
+      !url ||
+      !/^https?:\/\/.+/i.test(url)
+    ) {
+
+      hideAnnouncementPreview();
+
+      return;
+
+    }
+
+
+    img.src = url;
+
+    preview.classList.remove("hidden");
+
+
+    img.onerror = function () {
+
+      preview.classList.add("hidden");
+
+    };
+
+  }
+
+
+  function hideAnnouncementPreview() {
+
+    const preview =
+      $a("announcementImagePreview");
+
+    const img =
+      $a("announcementPreviewImg");
+
+
+    if (preview) {
+      preview.classList.add("hidden");
+    }
+
+
+    if (img) {
+      img.removeAttribute("src");
+    }
+
+  }
+
+
+  /* =======================================================
+     FORM MESSAGE
+  ======================================================= */
+
+  function showAnnouncementMessage(
+    message,
+    isError
+  ) {
+
+    const box =
+      $a("announcementFormMessage");
+
+
+    if (!box) return;
+
+
+    box.textContent =
+      String(message || "");
+
+
+    box.classList.remove("hidden");
+
+
+    box.style.color =
+      isError
+        ? "#b03a31"
+        : "#19834c";
+
+
+    box.style.background =
+      isError
+        ? "#fff0ef"
+        : "#e9f7ef";
+
+
+    box.style.border =
+      isError
+        ? "1px solid #f1c7c3"
+        : "1px solid #c8ead7";
+
+
+    box.style.padding =
+      "10px 12px";
+
+
+    box.style.borderRadius =
+      "9px";
+
+
+    box.style.marginTop =
+      "10px";
+
+  }
+
+
+  function hideAnnouncementMessage() {
+
+    const box =
+      $a("announcementFormMessage");
+
+
+    if (!box) return;
+
+
+    box.textContent = "";
+
+    box.classList.add("hidden");
+
+  }
+
+
+  function escapeAnnouncementHtml(value) {
+
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+
+  }
+
+
+  function escapeAnnouncementAttribute(value) {
+
+    return escapeAnnouncementHtml(value);
+
+  }
+
+
+  /* =======================================================
+     NAVIGATION
+  ======================================================= */
+
+  function setupAnnouncementNavigation() {
+
+    const nav =
+      document.querySelector(
+        '.nav-btn[data-section="announcements"]'
+      );
+
+
+    if (nav) {
+
+      nav.addEventListener(
+        "click",
+        function () {
+
+          openAnnouncements();
+
+        }
+      );
+
+    }
+
+
+    const newBtn =
+      $a("newAnnouncementBtn");
+
+
+    if (newBtn) {
+
+      newBtn.addEventListener(
+        "click",
+        newAnnouncement
+      );
+
+    }
+
+
+    const closeBtn =
+      $a("closeAnnouncementFormBtn");
+
+
+    if (closeBtn) {
+
+      closeBtn.addEventListener(
+        "click",
+        closeAnnouncementForm
+      );
+
+    }
+
+
+    const cancelBtn =
+      $a("cancelAnnouncementBtn");
+
+
+    if (cancelBtn) {
+
+      cancelBtn.addEventListener(
+        "click",
+        closeAnnouncementForm
+      );
+
+    }
+
+
+    const refreshBtn =
+      $a("refreshAnnouncementsBtn");
+
+
+    if (refreshBtn) {
+
+      refreshBtn.addEventListener(
+        "click",
+        loadAnnouncements
+      );
+
+    }
+
+
+    const form =
+      $a("announcementForm");
+
+
+    if (form) {
+
+      form.addEventListener(
+        "submit",
+        function (event) {
+
+          event.preventDefault();
+
+          saveAnnouncement();
+
+        }
+      );
+
+    }
+
+
+    const imageInput =
+      $a("announcementImage");
+
+
+    if (imageInput) {
+
+      imageInput.addEventListener(
+        "input",
+        updateAnnouncementImagePreview
+      );
+
+    }
+
+  }
+
+
+  /* =======================================================
+     INITIALIZE
+  ======================================================= */
+
+  if (
+    document.readyState ===
+    "loading"
+  ) {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      setupAnnouncementNavigation
+    );
+
+  } else {
+
+    setupAnnouncementNavigation();
+
+  }
+
+
+})();
+     
 /* =========================
    INITIAL LOAD
 ========================= */
