@@ -4324,7 +4324,296 @@ if (
 
 }
 
+/* ===================================================
+   CUSTOMER WITHDRAWAL ELIGIBILITY
+=================================================== */
 
+if (
+  url.pathname === "/api/withdrawal/eligibility" &&
+  request.method === "GET"
+) {
+
+  const customer =
+    await getCustomer(
+      request,
+      env
+    );
+
+  if (!customer) {
+
+    return json({
+      success: false,
+      error:
+        "Customer authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    await ensureWithdrawalSchema(
+      env
+    );
+
+    const eligibility =
+      await getWithdrawalEligibility(
+        env,
+        customer.id
+      );
+
+    return json({
+      success: true,
+      eligibility
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Customer withdrawal eligibility error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to check withdrawal eligibility."
+    }, 500);
+
+  }
+
+}
+
+
+/* ===================================================
+   CUSTOMER WITHDRAWAL LIST
+=================================================== */
+
+if (
+  url.pathname === "/api/withdrawals" &&
+  request.method === "GET"
+) {
+
+  const customer =
+    await getCustomer(
+      request,
+      env
+    );
+
+  if (!customer) {
+
+    return json({
+      success: false,
+      error:
+        "Customer authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    await ensureWithdrawalSchema(
+      env
+    );
+
+    const withdrawals =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          amount,
+          payment_method,
+          account_number,
+          account_name,
+          status,
+          admin_note,
+          requested_at,
+          reviewed_at,
+          created_at,
+          updated_at
+        FROM withdrawals
+        WHERE user_id=?
+        ORDER BY id DESC
+        LIMIT 100
+      `)
+      .bind(customer.id)
+      .all();
+
+    return json({
+      success: true,
+      withdrawals:
+        withdrawals.results || []
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Customer withdrawal list error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to load withdrawals."
+    }, 500);
+
+  }
+
+}
+
+
+/* ===================================================
+   CUSTOMER CREATE WITHDRAWAL
+=================================================== */
+
+if (
+  url.pathname === "/api/withdrawals" &&
+  request.method === "POST"
+) {
+
+  const customer =
+    await getCustomer(
+      request,
+      env
+    );
+
+  if (!customer) {
+
+    return json({
+      success: false,
+      error:
+        "Customer authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    await ensureWithdrawalSchema(
+      env
+    );
+
+    const body =
+      await request.json()
+        .catch(() => ({}));
+
+    const withdrawal =
+      await createWithdrawal(
+        env,
+        {
+          userId:
+            customer.id,
+
+          amount:
+            body.amount,
+
+          paymentMethod:
+            body.payment_method,
+
+          accountNumber:
+            body.account_number,
+
+          accountName:
+            body.account_name
+        }
+      );
+
+    return json({
+      success: true,
+      message:
+        "Withdrawal request submitted successfully.",
+      withdrawal
+    }, 201);
+
+  } catch (error) {
+
+    console.error(
+      "Customer withdrawal creation error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to create withdrawal request."
+    }, 400);
+
+  }
+
+}
+
+
+/* ===================================================
+   CUSTOMER CANCEL WITHDRAWAL
+=================================================== */
+
+if (
+  url.pathname.match(
+    /^\/api\/withdrawals\/\d+\/cancel$/
+  ) &&
+  request.method === "POST"
+) {
+
+  const customer =
+    await getCustomer(
+      request,
+      env
+    );
+
+  if (!customer) {
+
+    return json({
+      success: false,
+      error:
+        "Customer authentication required."
+    }, 401);
+
+  }
+
+  try {
+
+    await ensureWithdrawalSchema(
+      env
+    );
+
+    const id =
+      Number(
+        url.pathname.split("/")[3]
+      );
+
+    const withdrawal =
+      await cancelWithdrawal(
+        env,
+        id,
+        customer.id
+      );
+
+    return json({
+      success: true,
+      message:
+        "Withdrawal cancelled successfully.",
+      withdrawal
+    });
+
+  } catch (error) {
+
+    console.error(
+      "Customer withdrawal cancellation error:",
+      error
+    );
+
+    return json({
+      success: false,
+      error:
+        error.message ||
+        "Failed to cancel withdrawal."
+    }, 400);
+
+  }
+
+}
 /* ===================================================
    USER WITHDRAWAL ELIGIBILITY
 =================================================== */
