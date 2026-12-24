@@ -5313,7 +5313,86 @@ function openCustomerMenu() {
 
 
 function closeCustomerMenu() {
+function showCustomerHome() {
 
+  const modules =
+    document.querySelectorAll(
+      ".customer-module"
+    );
+
+  modules.forEach(
+    module => {
+      module.style.display = "none";
+    }
+  );
+
+  const announcement =
+    document.getElementById(
+      "announcementSection"
+    );
+
+  if (announcement) {
+    announcement.style.display = "";
+  }
+
+  closeCustomerMenu();
+
+}
+
+
+function showCustomerModule(
+  sectionId
+) {
+
+  const modules =
+    document.querySelectorAll(
+      ".customer-module"
+    );
+
+  modules.forEach(
+    module => {
+      module.style.display = "none";
+    }
+  );
+
+
+  const section =
+    document.getElementById(
+      sectionId
+    );
+
+  if (section) {
+    section.style.display = "";
+  }
+
+
+  closeCustomerMenu();
+
+}
+
+
+function customerLogoutFromMenu() {
+
+  closeCustomerMenu();
+
+  if (
+    typeof logoutCustomer === "function"
+  ) {
+    logoutCustomer();
+    return;
+  }
+
+  if (
+    typeof logout === "function"
+  ) {
+    logout();
+    return;
+  }
+
+  window.location.href =
+    "/login.html";
+
+}
   const menu =
     document.getElementById(
       "customerMenu"
@@ -5460,12 +5539,10 @@ function closeCustomerMenu() {
      loadTasks(), or loadReferralSettings() here.
   ===================================================== */
 
-  loadCustomer();
-  loadVipPlans();
-  loadEarnings();
-  loadDailyTasks();
-  loadReferrals();
-  loadWithdrawals();
+loadCustomer();
+
+showCustomerHome();
+  
 </script>
 
 </body>
