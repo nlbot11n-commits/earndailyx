@@ -1,121 +1,315 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="robots"
+    content="noindex,nofollow"
+  >
+
   <title>EARNDAILYX Admin Dashboard</title>
-  <link rel="stylesheet" href="/assets/admin/admin.css">
+
+  <link
+    rel="stylesheet"
+    href="/assets/admin/admin.css"
+  >
+
 </head>
+
 
 <body>
 
+
+  <!-- =====================================================
+       ADMIN TOPBAR
+  ====================================================== -->
+
   <header class="admin-topbar">
+
     <div>
-      <strong>EARNDAILYX</strong>
-      <span>Admin Dashboard</span>
+
+      <strong>
+        EARNDAILYX
+      </strong>
+
+      <span>
+        Admin Dashboard
+      </span>
+
     </div>
 
-    <button id="logoutBtn" class="logout-btn">
+
+    <button
+      id="logoutBtn"
+      class="logout-btn"
+      type="button"
+    >
       Logout
     </button>
+
   </header>
+
+
+
+  <!-- =====================================================
+       MAIN CONTAINER
+  ====================================================== -->
 
   <main class="admin-container">
 
+
+    <!-- ===================================================
+         WELCOME
+    ==================================================== -->
+
     <section class="admin-welcome">
+
       <div>
-        <span class="secure-label">SECURE ADMIN AREA</span>
-        <h1>Dashboard</h1>
+
+        <span class="secure-label">
+          SECURE ADMIN AREA
+        </span>
+
+        <h1>
+          Dashboard
+        </h1>
+
         <p>
+
           Signed in as
-          <strong id="adminUsername">Admin</strong>.
+
+          <strong id="adminUsername">
+            Admin
+          </strong>.
+
           Your admin session is active.
+
         </p>
+
       </div>
+
     </section>
 
-    <!-- ADMIN NAVIGATION -->
+
+
+    <!-- ===================================================
+         ADMIN NAVIGATION
+    ==================================================== -->
+
     <nav class="admin-nav">
 
-      <button class="nav-btn active" data-section="overview">
+
+      <button
+        class="nav-btn active"
+        data-section="overview"
+        type="button"
+      >
         Overview
       </button>
 
-      <button class="nav-btn" data-section="users">
+
+      <button
+        class="nav-btn"
+        data-section="users"
+        type="button"
+      >
         Users
       </button>
 
-      <button class="nav-btn disabled" type="button">
+
+      <button
+        class="nav-btn"
+        data-section="announcements"
+        type="button"
+      >
+        Announcements
+      </button>
+
+
+      <button
+        class="nav-btn disabled"
+        type="button"
+      >
         Tasks
       </button>
 
-      <button class="nav-btn disabled" type="button">
+
+      <button
+        class="nav-btn disabled"
+        type="button"
+      >
         Withdrawals
       </button>
 
-      <button class="nav-btn disabled" type="button">
+
+      <button
+        class="nav-btn disabled"
+        type="button"
+      >
         Settings
       </button>
 
+
     </nav>
 
-    <!-- OVERVIEW -->
-    <section id="overviewSection" class="admin-section">
+
+
+    <!-- ===================================================
+         OVERVIEW
+    ==================================================== -->
+
+    <section
+      id="overviewSection"
+      class="admin-section"
+    >
+
 
       <div class="section-heading">
-        <h2>Overview</h2>
-        <p>Manage your EARNDAILYX platform.</p>
+
+        <h2>
+          Overview
+        </h2>
+
+        <p>
+          Manage your EARNDAILYX platform.
+        </p>
+
       </div>
+
+
 
       <div class="dashboard-cards">
 
-        <div class="dashboard-card">
-          <span class="card-label">Status</span>
-          <strong class="online-status">Online</strong>
-          <small>Backend connected</small>
-        </div>
 
         <div class="dashboard-card">
-          <span class="card-label">Admin</span>
-          <strong id="overviewAdmin">Admin</strong>
-          <small>Authenticated session</small>
+
+          <span class="card-label">
+            Status
+          </span>
+
+          <strong class="online-status">
+            Online
+          </strong>
+
+          <small>
+            Backend connected
+          </small>
+
         </div>
 
+
+
         <div class="dashboard-card">
-          <span class="card-label">Users</span>
-          <strong id="userCount">0</strong>
-          <small>Registered users</small>
+
+          <span class="card-label">
+            Admin
+          </span>
+
+          <strong id="overviewAdmin">
+            Admin
+          </strong>
+
+          <small>
+            Authenticated session
+          </small>
+
         </div>
+
+
+
+        <div class="dashboard-card">
+
+          <span class="card-label">
+            Users
+          </span>
+
+          <strong id="userCount">
+            0
+          </strong>
+
+          <small>
+            Registered users
+          </small>
+
+        </div>
+
 
       </div>
+
+
 
       <div class="next-module">
-        <span>Next</span>
-        <strong>Users</strong>
-        <p>User management module is available from the Users section.</p>
+
+        <span>
+          Next
+        </span>
+
+        <strong>
+          Announcements
+        </strong>
+
+        <p>
+          Publish announcements for your EARNDAILYX customers.
+        </p>
+
       </div>
+
 
     </section>
 
-    <!-- USERS -->
-    <section id="usersSection" class="admin-section hidden">
+
+
+    <!-- ===================================================
+         USERS
+    ==================================================== -->
+
+    <section
+      id="usersSection"
+      class="admin-section hidden"
+    >
+
 
       <div class="section-heading users-heading">
 
+
         <div>
-          <h2>Users</h2>
-          <p>Manage registered EARNDAILYX users.</p>
+
+          <h2>
+            Users
+          </h2>
+
+          <p>
+            Manage registered EARNDAILYX users.
+          </p>
+
         </div>
 
-        <button id="refreshUsersBtn" class="primary-btn">
+
+        <button
+          id="refreshUsersBtn"
+          class="primary-btn"
+          type="button"
+        >
           Refresh
         </button>
 
+
       </div>
 
+
+
       <!-- USER FILTERS -->
+
       <div class="users-toolbar">
+
 
         <input
           type="search"
@@ -124,72 +318,536 @@
           autocomplete="off"
         >
 
-        <select id="userStatusFilter">
-          <option value="all">All Users</option>
-          <option value="active">Active</option>
-          <option value="suspended">Suspended</option>
+
+        <select
+          id="userStatusFilter"
+        >
+
+          <option value="all">
+            All Users
+          </option>
+
+          <option value="active">
+            Active
+          </option>
+
+          <option value="suspended">
+            Suspended
+          </option>
+
         </select>
+
 
       </div>
 
+
+
       <!-- USER MESSAGE -->
-      <div id="usersMessage" class="users-message hidden"></div>
+
+      <div
+        id="usersMessage"
+        class="users-message hidden"
+      ></div>
+
+
 
       <!-- USERS TABLE -->
+
       <div class="users-table-wrapper">
+
 
         <table class="users-table">
 
+
           <thead>
+
             <tr>
-              <th>ID</th>
-              <th>User</th>
-              <th>Contact</th>
-              <th>Balance</th>
-              <th>VIP</th>
-              <th>Status</th>
-              <th>Action</th>
+
+              <th>
+                ID
+              </th>
+
+              <th>
+                User
+              </th>
+
+              <th>
+                Contact
+              </th>
+
+              <th>
+                Balance
+              </th>
+
+              <th>
+                VIP
+              </th>
+
+              <th>
+                Status
+              </th>
+
+              <th>
+                Action
+              </th>
+
             </tr>
+
           </thead>
+
+
 
           <tbody id="usersTableBody">
 
+
             <tr>
-              <td colspan="7" class="empty-users">
+
+              <td
+                colspan="7"
+                class="empty-users"
+              >
                 Loading users...
               </td>
+
             </tr>
+
 
           </tbody>
 
+
         </table>
+
 
       </div>
 
+
     </section>
 
-    <!-- USER DETAILS -->
-    <section id="userDetailsSection" class="admin-section hidden">
+
+
+    <!-- ===================================================
+         USER DETAILS
+    ==================================================== -->
+
+    <section
+      id="userDetailsSection"
+      class="admin-section hidden"
+    >
+
 
       <div class="section-heading">
 
-        <button id="backToUsersBtn" class="back-btn">
+
+        <button
+          id="backToUsersBtn"
+          class="back-btn"
+          type="button"
+        >
           ← Back to Users
         </button>
 
-        <h2>User Details</h2>
+
+        <h2>
+          User Details
+        </h2>
+
 
       </div>
 
-      <div id="userDetails" class="user-details-card">
+
+
+      <div
+        id="userDetails"
+        class="user-details-card"
+      >
         Loading user...
       </div>
 
+
     </section>
+
+
+
+    <!-- ===================================================
+         ANNOUNCEMENTS
+    ==================================================== -->
+
+    <section
+      id="announcementsSection"
+      class="admin-section hidden"
+    >
+
+
+      <!-- ANNOUNCEMENT HEADER -->
+
+      <div class="section-heading">
+
+
+        <div>
+
+          <h2>
+            Announcements
+          </h2>
+
+          <p>
+            Create and manage announcements shown to customers.
+          </p>
+
+        </div>
+
+
+        <button
+          id="newAnnouncementBtn"
+          class="primary-btn"
+          type="button"
+        >
+          + New Announcement
+        </button>
+
+
+      </div>
+
+
+
+      <!-- =================================================
+           ANNOUNCEMENT FORM
+      ================================================== -->
+
+      <div
+        id="announcementFormCard"
+        class="announcement-form-card hidden"
+      >
+
+
+        <div class="announcement-form-header">
+
+          <div>
+
+            <h3 id="announcementFormTitle">
+              Create Announcement
+            </h3>
+
+            <p>
+              Write your announcement in Bangla or English.
+            </p>
+
+          </div>
+
+
+          <button
+            id="closeAnnouncementFormBtn"
+            class="back-btn"
+            type="button"
+          >
+            Close
+          </button>
+
+        </div>
+
+
+
+        <form
+          id="announcementForm"
+          autocomplete="off"
+        >
+
+
+          <!-- EDIT ID -->
+
+          <input
+            type="hidden"
+            id="announcementId"
+            value=""
+          >
+
+
+
+          <!-- TITLE -->
+
+          <div class="announcement-field">
+
+            <label
+              for="announcementTitle"
+            >
+              Announcement Title
+            </label>
+
+            <input
+              type="text"
+              id="announcementTitle"
+              maxlength="200"
+              placeholder="উদাহরণ: নতুন VIP অফার"
+              required
+            >
+
+          </div>
+
+
+
+          <!-- MESSAGE -->
+
+          <div class="announcement-field">
+
+            <label
+              for="announcementMessage"
+            >
+              Announcement Message
+            </label>
+
+            <textarea
+              id="announcementMessage"
+              rows="7"
+              maxlength="5000"
+              placeholder="এখানে আপনার বাংলা ঘোষণা লিখুন..."
+              required
+            ></textarea>
+
+          </div>
+
+
+
+          <!-- IMAGE URL -->
+
+          <div class="announcement-field">
+
+            <label
+              for="announcementImage"
+            >
+              Image URL
+            </label>
+
+            <input
+              type="url"
+              id="announcementImage"
+              maxlength="1000"
+              placeholder="https://example.com/image.jpg"
+            >
+
+            <small>
+              Optional. Leave empty if you don't want an image.
+            </small>
+
+          </div>
+
+
+
+          <!-- IMAGE PREVIEW -->
+
+          <div
+            id="announcementImagePreview"
+            class="announcement-image-preview hidden"
+          >
+
+            <img
+              id="announcementPreviewImg"
+              src=""
+              alt="Announcement preview"
+            >
+
+          </div>
+
+
+
+          <!-- STATUS -->
+
+          <div class="announcement-field">
+
+            <label
+              for="announcementStatus"
+            >
+              Status
+            </label>
+
+            <select
+              id="announcementStatus"
+            >
+
+              <option value="active">
+                Active — Show to customers
+              </option>
+
+              <option value="inactive">
+                Inactive — Hide from customers
+              </option>
+
+            </select>
+
+          </div>
+
+
+
+          <!-- FORM MESSAGE -->
+
+          <div
+            id="announcementFormMessage"
+            class="users-message hidden"
+          ></div>
+
+
+
+          <!-- ACTIONS -->
+
+          <div class="announcement-form-actions">
+
+
+            <button
+              type="button"
+              id="cancelAnnouncementBtn"
+              class="secondary-btn"
+            >
+              Cancel
+            </button>
+
+
+            <button
+              type="submit"
+              id="saveAnnouncementBtn"
+              class="primary-btn"
+            >
+              Publish Announcement
+            </button>
+
+
+          </div>
+
+
+        </form>
+
+
+      </div>
+
+
+
+      <!-- =================================================
+           ANNOUNCEMENT LIST
+      ================================================== -->
+
+      <div class="announcement-list-card">
+
+
+        <div class="announcement-list-header">
+
+          <div>
+
+            <h3>
+              Published Announcements
+            </h3>
+
+            <p>
+              Manage announcements currently stored in the system.
+            </p>
+
+          </div>
+
+
+          <button
+            id="refreshAnnouncementsBtn"
+            class="secondary-btn"
+            type="button"
+          >
+            Refresh
+          </button>
+
+        </div>
+
+
+
+        <!-- ANNOUNCEMENT MESSAGE -->
+
+        <div
+          id="announcementsMessage"
+          class="users-message hidden"
+        ></div>
+
+
+
+        <!-- TABLE -->
+
+        <div class="users-table-wrapper">
+
+
+          <table class="users-table announcement-table">
+
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  ID
+                </th>
+
+                <th>
+                  Announcement
+                </th>
+
+                <th>
+                  Image
+                </th>
+
+                <th>
+                  Status
+                </th>
+
+                <th>
+                  Created
+                </th>
+
+                <th>
+                  Action
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+
+            <tbody
+              id="announcementsTableBody"
+            >
+
+
+              <tr>
+
+                <td
+                  colspan="6"
+                  class="empty-users"
+                >
+                  No announcements loaded yet.
+                </td>
+
+              </tr>
+
+
+            </tbody>
+
+
+          </table>
+
+
+        </div>
+
+
+      </div>
+
+
+    </section>
+
 
   </main>
 
-  <script src="/assets/admin/admin.js"></script>
+
+
+  <!-- =====================================================
+       ADMIN JAVASCRIPT
+  ====================================================== -->
+
+  <script
+    src="/assets/admin/admin.js"
+  ></script>
+
 
 </body>
+
 </html>
