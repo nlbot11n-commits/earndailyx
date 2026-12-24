@@ -966,6 +966,10 @@
 =================================================== */
 
 .customer-announcement {
+  position: relative;
+
+  overflow: hidden;
+
   background:
     linear-gradient(
       135deg,
@@ -975,15 +979,39 @@
 
   border: 1px solid #eadcae;
 
-  border-radius: 16px;
+  border-radius: 18px;
 
-  padding: 16px;
+  padding: 17px;
 
   margin-bottom: 16px;
+
+  box-shadow:
+    0 7px 20px rgba(120, 95, 20, .055);
+}
+
+
+.customer-announcement::after {
+  content: "";
+
+  position: absolute;
+
+  width: 90px;
+  height: 90px;
+
+  right: -35px;
+  bottom: -35px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(216,180,90,.12);
 }
 
 
 .customer-announcement-head {
+  position: relative;
+  z-index: 1;
+
   display: flex;
 
   align-items: center;
@@ -993,14 +1021,18 @@
   font-weight: 900;
 
   color: var(--edx-green);
+
+  font-size: 15px;
 }
 
 
 .customer-announcement-icon {
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
 
-  border-radius: 10px;
+  flex-shrink: 0;
+
+  border-radius: 12px;
 
   background: var(--edx-gold);
 
@@ -1009,19 +1041,26 @@
   display: flex;
   align-items: center;
   justify-content: center;
+
+  font-size: 18px;
+
+  box-shadow:
+    0 4px 10px rgba(216,180,90,.22);
 }
 
 
 .customer-announcement-text {
-  margin-top: 10px;
+  position: relative;
+  z-index: 1;
+
+  margin-top: 11px;
 
   color: #5e665f;
 
-  line-height: 1.6;
+  line-height: 1.65;
 
   font-size: 14px;
 }
-
 
 /* ===================================================
    QUICK ACCESS
