@@ -489,6 +489,32 @@ await env.DB.prepare(`
   CREATE INDEX IF NOT EXISTS idx_customer_sessions_user
   ON customer_sessions(user_id)
 `).run();
+
+  /* =========================================================
+   BUSINESS CHAT
+========================================================= */
+
+await env.DB.prepare(`
+  CREATE TABLE IF NOT EXISTS business_chat_messages(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    sender_type TEXT NOT NULL DEFAULT 'user',
+    message TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'unread',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    read_at TEXT
+  )
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_business_chat_user
+  ON business_chat_messages(user_id)
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_business_chat_status
+  ON business_chat_messages(status)
+`).run();
 }
 
 /* =========================================================
