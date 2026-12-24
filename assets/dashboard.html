@@ -3423,5 +3423,588 @@ content="width=device-width,initial-scale=1"
     loadVipPlans();
     loadDailyTasks();
     loadEarnings();
+/* =====================================================
+REFERRAL SYSTEM
+===================================================== */
 
+async function loadReferrals() {
+
+const codeEl =
+document.getElementById("referralCode");
+
+const linkEl =
+document.getElementById("referralLink");
+
+const totalEl =
+document.getElementById("totalReferrals");
+
+const validEl =
+document.getElementById("validVipReferrals");
+
+const earningsEl =
+document.getElementById("referralEarnings");
+
+const levelsEl =
+document.getElementById("referralLevels");
+
+const usersEl =
+document.getElementById("referralUsers");
+
+const historyEl =
+document.getElementById("referralHistory");
+
+try {
+
+const response =
+  await fetch(
+    "/api/referrals",
+    {
+      method: "GET",
+      credentials: "include"
+    }
+  );
+
+
+const data =
+  await response.json();
+
+
+if (!response.ok || !data.success) {
+
+  throw new Error(
+    data.error ||
+    "Could not load referral information."
+  );
+
+}
+
+
+/* -----------------------------------------------
+   REFERRAL SUMMARY
+------------------------------------------------ */
+
+const referral =
+  data.referral || {};
+
+
+const referralCode =
+  referral.code || "";
+
+
+if (codeEl) {
+
+  codeEl.textContent =
+    referralCode || "Not available";
+
+}
+
+
+if (linkEl) {
+
+  const link =
+    referralCode
+      ? `${window.location.origin}/register.html?ref=${encodeURIComponent(referralCode)}`
+      : "";
+
+  linkEl.textContent =
+    link || "Not available";
+
+}
+
+
+if (totalEl) {
+
+  totalEl.textContent =
+    Number(
+      referral.total_referrals || 0
+    );
+
+}
+
+
+if (validEl) {
+
+  validEl.textContent =
+    Number(
+      referral.valid_vip_referrals || 0
+    );
+
+}
+
+
+if (earningsEl) {
+
+  earningsEl.textContent =
+    `৳${Number(
+      referral.total_earnings || 0
+    ).toFixed(2)}`;
+
+}
+
+
+/* -----------------------------------------------
+   LEVEL SUMMARY
+------------------------------------------------ */
+
+const levels =
+  Array.isArray(data.levels)
+    ? data.levels
+    : [];
+
+
+const levelMap = {};
+
+levels.forEach(level => {
+
+  levelMap[
+    Number(level.generation)
+  ] = level;
+
+});
+
+
+const defaultAmounts = {
+  1: 30,
+  2: 8,
+  3: 3,
+  4: 1
+};
+
+
+if (levelsEl) {
+
+  levelsEl.innerHTML = [1, 2, 3, 4]
+    .map(generation => {
+
+      const level =
+        levelMap[generation] || {};
+
+      const count =
+        Number(level.count || 0);
+
+      const total =
+        Number(level.total || 0);
+
+      return `
+        <div
+          style="
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            padding:13px 14px;
+            margin-bottom:8px;
+            border-radius:10px;
+            background:#f4f7f6;
+          "
+        >
+
+          <div>
+
+            <strong>
+              Level ${generation}
+            </strong>
+
+            <div
+              style="
+                font-size:13px;
+                margin-top:4px;
+                opacity:.75;
+              "
+            >
+              ${defaultAmounts[generation]} BDT per approved VIP
+            </div>
+
+          </div>
+
+          <div
+            style="
+              text-align:right;
+            "
+          >
+
+            <strong>
+              ${count}
+            </strong>
+
+            <div
+              style="
+                font-size:13px;
+                opacity:.75;
+              "
+            >
+              ৳${total.toFixed(2)}
+            </div>
+
+          </div>
+
+        </div>
+      `;
+
+    })
+    .join("");
+
+}
+
+
+/* -----------------------------------------------
+   REFERRED USERS
+------------------------------------------------ */
+
+const referrals =
+  Array.isArray(data.referrals)
+    ? data.referrals
+    : [];
+
+
+if (usersEl) {
+
+  if (!referrals.length) {
+
+    usersEl.innerHTML = `
+      <div
+        style="
+          padding:16px;
+          text-align:center;
+          border-radius:10px;
+          background:#f4f7f6;
+          opacity:.75;
+        "
+      >
+        No referrals yet.
+      </div>
+    `;
+
+  } else {
+
+    usersEl.innerHTML =
+      referrals
+        .map(user => {
+
+          const valid =
+            Number(user.valid_vip) === 1;
+
+
+          return `
+            <div
+              style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:12px;
+                padding:13px 14px;
+                margin-bottom:8px;
+                border-radius:10px;
+                background:#f4f7f6;
+              "
+            >
+
+              <div>
+
+                <strong>
+                  ${escapeHtml(
+                    user.username || "User"
+                  )}
+                </strong>
+
+                <div
+                  style="
+                    font-size:13px;
+                    margin-top:4px;
+                    opacity:.7;
+                  "
+                >
+                  ${escapeHtml(
+                    user.referral_code || ""
+                  )}
+                </div>
+
+              </div>
+
+
+              <div
+                style="
+                  font-weight:800;
+                  font-size:13px;
+                "
+              >
+
+                ${
+                  valid
+                    ? "⭐ VIP Valid"
+                    : "⏳ Not VIP"
+                }
+
+              </div>
+
+            </div>
+          `;
+
+        })
+        .join("");
+
+  }
+
+}
+
+
+/* -----------------------------------------------
+   COMMISSION HISTORY
+------------------------------------------------ */
+
+const commissions =
+  Array.isArray(data.commissions)
+    ? data.commissions
+    : [];
+
+
+if (historyEl) {
+
+  if (!commissions.length) {
+
+    historyEl.innerHTML = `
+      <div
+        style="
+          padding:16px;
+          text-align:center;
+          border-radius:10px;
+          background:#f4f7f6;
+          opacity:.75;
+        "
+      >
+        No commission history yet.
+      </div>
+    `;
+
+  } else {
+
+    historyEl.innerHTML =
+      commissions
+        .map(item => {
+
+          const generation =
+            Number(
+              item.generation || 0
+            );
+
+          const amount =
+            Number(
+              item.amount || 0
+            );
+
+
+          return `
+            <div
+              style="
+                display:flex;
+                justify-content:space-between;
+                align-items:center;
+                gap:12px;
+                padding:13px 14px;
+                margin-bottom:8px;
+                border-radius:10px;
+                background:#f4f7f6;
+              "
+            >
+
+              <div>
+
+                <strong>
+                  Level ${generation}
+                </strong>
+
+                <div
+                  style="
+                    font-size:13px;
+                    margin-top:4px;
+                    opacity:.7;
+                  "
+                >
+                  ${escapeHtml(
+                    item.source_username ||
+                    "Referral user"
+                  )}
+                </div>
+
+              </div>
+
+
+              <div
+                style="
+                  text-align:right;
+                  font-weight:800;
+                "
+              >
+
+                <div>
+                  +৳${amount.toFixed(2)}
+                </div>
+
+                <div
+                  style="
+                    font-size:12px;
+                    opacity:.65;
+                  "
+                >
+                  ${escapeHtml(
+                    item.status || "paid"
+                  )}
+                </div>
+
+              </div>
+
+            </div>
+          `;
+
+        })
+        .join("");
+
+  }
+
+}
+
+} catch (error) {
+
+console.error(
+  "Referral load error:",
+  error
+);
+
+
+if (levelsEl) {
+
+  levelsEl.innerHTML = `
+    <div
+      style="
+        padding:14px;
+        border-radius:10px;
+        background:#fff3f3;
+      "
+    >
+      Could not load referral levels.
+    </div>
+  `;
+
+}
+
+
+if (usersEl) {
+
+  usersEl.innerHTML = `
+    <div
+      style="
+        padding:14px;
+        border-radius:10px;
+        background:#fff3f3;
+      "
+    >
+      Could not load referrals.
+    </div>
+  `;
+
+}
+
+
+if (historyEl) {
+
+  historyEl.innerHTML = `
+    <div
+      style="
+        padding:14px;
+        border-radius:10px;
+        background:#fff3f3;
+      "
+    >
+      Could not load commission history.
+    </div>
+  `;
+
+}
+
+}
+
+}
+
+/* =====================================================
+COPY REFERRAL CODE
+===================================================== */
+
+async function copyReferralCode() {
+
+const element =
+document.getElementById("referralCode");
+
+const code =
+element
+? element.textContent.trim()
+: "";
+
+if (!code || code === "Loading..." || code === "Not available") {
+return;
+}
+
+try {
+
+await navigator.clipboard.writeText(code);
+
+alert("Referral code copied.");
+
+} catch (error) {
+
+alert("Could not copy referral code.");
+
+}
+
+}
+
+/* =====================================================
+COPY REFERRAL LINK
+===================================================== */
+
+async function copyReferralLink() {
+
+const element =
+document.getElementById("referralLink");
+
+const link =
+element
+? element.textContent.trim()
+: "";
+
+if (
+!link ||
+link === "Loading..." ||
+link === "Not available"
+) {
+return;
+}
+
+try {
+
+await navigator.clipboard.writeText(link);
+
+alert("Referral link copied.");
+
+} catch (error) {
+
+alert("Could not copy referral link.");
+
+}
+
+}
+
+/* =====================================================
+SAFE HTML ESCAPE
+===================================================== */
+
+function escapeHtml(value) {
+
+return String(value ?? "")
+.replace(/&/g, "&")
+.replace(/</g, "<")
+.replace(/>/g, ">")
+.replace(/"/g, """)
+.replace(/'/g, "'");
+
+}
   </script></body></html>
