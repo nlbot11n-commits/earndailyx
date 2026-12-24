@@ -5247,6 +5247,54 @@ async function cancelWithdrawal(
   }
 
 }
+/* ===================================================
+   CUSTOMER 3-DOT MENU
+=================================================== */
+
+function openCustomerMenu() {
+
+  const menu =
+    document.getElementById(
+      "customerMenu"
+    );
+
+  const overlay =
+    document.getElementById(
+      "customerMenuOverlay"
+    );
+
+  if (menu) {
+    menu.classList.add("active");
+  }
+
+  if (overlay) {
+    overlay.classList.add("active");
+  }
+
+}
+
+
+function closeCustomerMenu() {
+
+  const menu =
+    document.getElementById(
+      "customerMenu"
+    );
+
+  const overlay =
+    document.getElementById(
+      "customerMenuOverlay"
+    );
+
+  if (menu) {
+    menu.classList.remove("active");
+  }
+
+  if (overlay) {
+    overlay.classList.remove("active");
+  }
+
+}  
   /* =====================================================
      LOGOUT
   ===================================================== */
