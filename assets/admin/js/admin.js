@@ -3979,5 +3979,39 @@ loadUsers();
 loadTasks();
 
 loadReferralSettings();
+
+setTimeout(() => {
+
+  if (
+    typeof paymentMethods !== "undefined" &&
+    paymentMethods &&
+    typeof paymentMethods.load === "function"
+  ) {
+
+    paymentMethods
+      .load()
+      .catch(() => {});
+
   }
-);
+
+  if (
+    typeof withdrawals !== "undefined" &&
+    withdrawals &&
+    typeof withdrawals.load === "function"
+  ) {
+
+    withdrawals
+      .load()
+      .catch(() => {});
+
+  }
+
+  if (
+    typeof loadVipPlans === "function"
+  ) {
+
+    loadVipPlans();
+
+  }
+
+}, 500);
