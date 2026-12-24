@@ -8890,7 +8890,459 @@ if (
   }
 
 }
+/* =====================================================
+   ANNOUNCEMENTS API
+===================================================== */
 
+/* -----------------------------------------------------
+   CUSTOMER — GET ACTIVE ANNOUNCEMENTS
+----------------------------------------------------- */
+
+if (
+  url.pathname === "/api/announcements" &&
+  request.method === "GET"
+) {
+
+  const customer =
+    await getCustomer(request, env);
+
+  if (!customer) {
+    return json({
+      success: false,
+      error: "Customer authentication required."
+    }, 401);
+  }
+
+  try {
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          title,
+          message,
+          image_url,
+          created_at
+        FROM announcements
+        WHERE status = 'active'
+        ORDER BY datetime(created_at) DESC, id DESC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      announcements:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load announcements."
+    }, 500);
+
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   ADMIN — GET ALL ANNOUNCEMENTS
+----------------------------------------------------- */
+
+if (
+  url.pathname === "/api/admin/announcements" &&
+  request.method === "GET"
+) {
+
+  const admin =
+    await requireAdmin(request, env);
+
+  if (!admin) {
+    return json({
+      success: false,
+      error: "Admin authentication required."
+    }, 401);
+  }
+
+  try {
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          title,
+          message,
+          image_url,
+          status,
+          created_at,
+          updated_at
+        FROM announcements
+        ORDER BY datetime(created_at) DESC, id DESC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      announcements:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load announcements."
+    }, 500);
+
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   ADMIN — CREATE ANNOUNCEMENT
+----------------------------------------------------- */
+
+if (
+  url.pathname === "/api/admin/announcements" &&
+  request.method === "POST"
+) {
+
+  const admin =
+    await requireAdmin(request, env);
+
+  if (!admin) {
+    return json({
+      success: false,
+      error: "Admin authentication required."
+    }, 401);
+  }
+
+  try {
+
+    const body =
+      await readJson(request);
+
+    const title =
+      String(body?.title || "").trim();
+
+    const message =
+      String(body?.message || "").trim();
+
+    const imageUrl =
+      String(body?.image_url || "").trim();
+
+    const status =
+      String(body?.status || "active")
+        .trim()
+        .toLowerCase();
+
+    if (!title) {
+      return json({
+        success: false,
+        error: "Title is required."
+      }, 400);
+    }
+
+    if (!message) {
+      return json({
+        success: false,
+        error: "Message is required."
+      }, 400);
+    }
+
+    if (
+      title.length > 200
+    ) {
+      return json({
+        success: false,
+        error: "Title is too long."
+      }, 400);
+    }
+
+    if (
+      message.length > 10000
+    ) {
+      return json({
+        success: false,
+        error: "Message is too long."
+      }, 400);
+    }
+
+    if (
+      status !== "active" &&
+      status !== "inactive"
+    ) {
+      return json({
+        success: false,
+        error: "Invalid announcement status."
+      }, 400);
+    }
+
+    const result =
+      await env.DB.prepare(`
+        INSERT INTO announcements(
+          title,
+          message,
+          image_url,
+          status,
+          created_at
+        )
+        VALUES(?,?,?,?,CURRENT_TIMESTAMP)
+      `)
+      .bind(
+        title,
+        message,
+        imageUrl || null,
+        status
+      )
+      .run();
+
+    return json({
+      success: true,
+      id:
+        result.meta?.last_row_id || null,
+      message:
+        "Announcement created successfully."
+    }, 201);
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to create announcement."
+    }, 500);
+
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   ADMIN — UPDATE ANNOUNCEMENT
+----------------------------------------------------- */
+
+if (
+  /^\/api\/admin\/announcements\/\d+\/?$/.test(
+    url.pathname
+  ) &&
+  request.method === "PUT"
+) {
+
+  const admin =
+    await requireAdmin(request, env);
+
+  if (!admin) {
+    return json({
+      success: false,
+      error: "Admin authentication required."
+    }, 401);
+  }
+
+  try {
+
+    const parts =
+      url.pathname
+        .split("/")
+        .filter(Boolean);
+
+    const announcementId =
+      Number(
+        parts[parts.length - 1]
+      );
+
+    if (
+      !Number.isInteger(announcementId) ||
+      announcementId < 1
+    ) {
+      return json({
+        success: false,
+        error: "Invalid announcement ID."
+      }, 400);
+    }
+
+    const existing =
+      await env.DB.prepare(`
+        SELECT id
+        FROM announcements
+        WHERE id=?
+      `)
+      .bind(announcementId)
+      .first();
+
+    if (!existing) {
+      return json({
+        success: false,
+        error: "Announcement not found."
+      }, 404);
+    }
+
+    const body =
+      await readJson(request);
+
+    const title =
+      String(body?.title || "").trim();
+
+    const message =
+      String(body?.message || "").trim();
+
+    const imageUrl =
+      String(body?.image_url || "").trim();
+
+    const status =
+      String(body?.status || "active")
+        .trim()
+        .toLowerCase();
+
+    if (!title) {
+      return json({
+        success: false,
+        error: "Title is required."
+      }, 400);
+    }
+
+    if (!message) {
+      return json({
+        success: false,
+        error: "Message is required."
+      }, 400);
+    }
+
+    if (
+      status !== "active" &&
+      status !== "inactive"
+    ) {
+      return json({
+        success: false,
+        error: "Invalid announcement status."
+      }, 400);
+    }
+
+    await env.DB.prepare(`
+      UPDATE announcements
+      SET
+        title=?,
+        message=?,
+        image_url=?,
+        status=?,
+        updated_at=CURRENT_TIMESTAMP
+      WHERE id=?
+    `)
+    .bind(
+      title,
+      message,
+      imageUrl || null,
+      status,
+      announcementId
+    )
+    .run();
+
+    return json({
+      success: true,
+      message:
+        "Announcement updated successfully."
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to update announcement."
+    }, 500);
+
+  }
+
+}
+
+
+/* -----------------------------------------------------
+   ADMIN — DELETE ANNOUNCEMENT
+----------------------------------------------------- */
+
+if (
+  /^\/api\/admin\/announcements\/\d+\/?$/.test(
+    url.pathname
+  ) &&
+  request.method === "DELETE"
+) {
+
+  const admin =
+    await requireAdmin(request, env);
+
+  if (!admin) {
+    return json({
+      success: false,
+      error: "Admin authentication required."
+    }, 401);
+  }
+
+  try {
+
+    const parts =
+      url.pathname
+        .split("/")
+        .filter(Boolean);
+
+    const announcementId =
+      Number(
+        parts[parts.length - 1]
+      );
+
+    if (
+      !Number.isInteger(announcementId) ||
+      announcementId < 1
+    ) {
+      return json({
+        success: false,
+        error: "Invalid announcement ID."
+      }, 400);
+    }
+
+    const result =
+      await env.DB.prepare(`
+        DELETE FROM announcements
+        WHERE id=?
+      `)
+      .bind(announcementId)
+      .run();
+
+    if (
+      Number(result.meta?.changes || 0) === 0
+    ) {
+      return json({
+        success: false,
+        error: "Announcement not found."
+      }, 404);
+    }
+
+    return json({
+      success: true,
+      message:
+        "Announcement deleted successfully."
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to delete announcement."
+    }, 500);
+
+  }
+
+}
  /* =====================================================
        ADMIN PAGE
     ===================================================== */
