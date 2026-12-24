@@ -555,6 +555,32 @@ await env.DB.prepare(`
   CREATE INDEX IF NOT EXISTS idx_business_chat_status
   ON business_chat_messages(status)
 `).run();
+/* =========================================================
+   ANNOUNCEMENTS
+========================================================= */
+
+await env.DB.prepare(`
+  CREATE TABLE IF NOT EXISTS announcements(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    image_url TEXT,
+    status TEXT NOT NULL DEFAULT 'active',
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at TEXT
+  )
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_announcements_status
+  ON announcements(status)
+`).run();
+
+await env.DB.prepare(`
+  CREATE INDEX IF NOT EXISTS idx_announcements_created
+  ON announcements(created_at)
+`).run();
+  
 }
 
 /* =========================================================
