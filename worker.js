@@ -1982,7 +1982,27 @@ if (
         task.id,
         "Customer completed daily task"
       );
+/* =================================================
+       CLOSE TASK ATTEMPT
+    ================================================= */
 
+    await env.DB.prepare(`
+      UPDATE task_attempts
+      SET
+        status='completed',
+        completed_at=CURRENT_TIMESTAMP
+      WHERE
+        id=?
+        AND user_id=?
+        AND task_id=?
+        AND status='started'
+    `)
+    .bind(
+      attempt.id,
+      customer.id,
+      task.id
+    )
+    .run();
 
     return json({
 
