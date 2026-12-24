@@ -255,6 +255,113 @@
       line-height: 1.7;
     }
 
+    /* ===================================================
+       DAILY TASKS
+    =================================================== */
+
+    .tasks-progress {
+      background: #f8faf9;
+      border: 1px solid #e2e9e7;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .tasks-progress-title {
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .task-card {
+      background: #ffffff;
+      border: 1px solid #e2e9e7;
+      border-radius: 14px;
+      padding: 17px;
+    }
+
+    .task-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .task-title {
+      margin: 0 0 5px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .task-category {
+      font-size: 13px;
+      color: #71807c;
+    }
+
+    .task-reward {
+      white-space: nowrap;
+      font-size: 16px;
+      font-weight: 900;
+      color: #073b35;
+    }
+
+    .task-description {
+      margin: 13px 0 0;
+      color: #536560;
+      line-height: 1.6;
+    }
+
+    .task-meta {
+      margin-top: 12px;
+      font-size: 13px;
+      color: #71807c;
+    }
+
+    .task-link {
+      display: inline-flex;
+      margin-top: 12px;
+      color: #073b35;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .task-link:hover {
+      text-decoration: underline;
+    }
+
+    .task-complete-btn {
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    .task-status {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .task-status.success {
+      color: #17663b;
+    }
+
+    .task-status.error {
+      color: #a32929;
+    }
+
+    .task-empty {
+      padding: 20px;
+      text-align: center;
+      color: #71807c;
+      background: #f8faf9;
+      border: 1px solid #e2e9e7;
+      border-radius: 12px;
+    }
+
+    .task-loading {
+      padding: 15px;
+      color: #71807c;
+    }
+
     @media (max-width: 700px) {
 
       .grid {
@@ -275,6 +382,14 @@
 
       .payment-actions .btn {
         width: 100%;
+      }
+
+      .task-card-top {
+        flex-direction: column;
+      }
+
+      .task-reward {
+        white-space: normal;
       }
 
     }
@@ -669,103 +784,81 @@
 
     </section>
 
-<!-- =====================================================
-     DAILY TASKS
-===================================================== -->
 
-<section
-  id="dailyTasksSection"
-  class="card"
-  style="
-    margin-top:20px;
-    padding:20px;
-  "
->
+    <!-- =================================================
+         DAILY TASKS
+    ================================================= -->
 
-  <div
-    style="
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      flex-wrap:wrap;
-    "
-  >
+    <section
+      class="section-card"
+      id="dailyTasksSection"
+    >
 
-    <div>
+      <div class="section-head">
 
-      <h2
-        style="
-          margin:0 0 6px;
-        "
-      >
-        📋 Daily Tasks
-      </h2>
+        <h2>
+          📋 Daily Tasks
+        </h2>
 
-      <p
+        <button
+          type="button"
+          class="btn secondary"
+          id="refreshTasksBtn"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div
         id="dailyTasksInfo"
         style="
-          margin:0;
-          opacity:.75;
+          margin-bottom:15px;
+          color:#657773;
         "
       >
         Loading your daily tasks...
-      </p>
-
-    </div>
-
-    <button
-      type="button"
-      id="refreshTasksBtn"
-      onclick="loadDailyTasks()"
-    >
-      Refresh
-    </button>
-
-  </div>
+      </div>
 
 
-  <!-- DAILY PROGRESS -->
+      <!-- DAILY PROGRESS -->
 
-  <div
-    id="dailyTaskProgress"
-    style="
-      margin-top:18px;
-      padding:14px;
-      border-radius:12px;
-      background:rgba(0,0,0,.04);
-    "
-  >
-    Loading progress...
-  </div>
+      <div
+        id="dailyTaskProgress"
+        class="tasks-progress"
+      >
+        <div class="task-loading">
+          Loading progress...
+        </div>
+      </div>
 
 
-  <!-- TASK LIST -->
+      <!-- TASK LIST -->
 
-  <div
-    id="dailyTasksList"
-    style="
-      margin-top:16px;
-      display:grid;
-      gap:12px;
-    "
-  >
-    Loading tasks...
-  </div>
+      <div
+        id="dailyTasksList"
+        style="
+          display:grid;
+          gap:12px;
+        "
+      >
+        <div class="task-loading">
+          Loading tasks...
+        </div>
+      </div>
 
 
-  <!-- TASK STATUS -->
+      <!-- TASK STATUS -->
 
-  <div
-    id="dailyTasksStatus"
-    style="
-      margin-top:14px;
-      font-size:14px;
-    "
-  ></div>
+      <div
+        id="dailyTasksStatus"
+        class="task-status"
+      ></div>
 
-</section>
-    
+    </section>
+
+
     <!-- MORE FEATURES -->
 
     <section class="section-card">
@@ -2037,6 +2130,486 @@
 
 
     /* ===================================================
+       DAILY TASKS
+    =================================================== */
+
+    async function loadDailyTasks() {
+
+      const list =
+        $("dailyTasksList");
+
+      const progress =
+        $("dailyTaskProgress");
+
+      const info =
+        $("dailyTasksInfo");
+
+      const status =
+        $("dailyTasksStatus");
+
+
+      if (!list) return;
+
+
+      list.innerHTML = `
+        <div class="task-loading">
+          Loading tasks...
+        </div>
+      `;
+
+
+      if (progress) {
+
+        progress.innerHTML = `
+          <div class="task-loading">
+            Loading progress...
+          </div>
+        `;
+
+      }
+
+
+      if (info) {
+
+        info.textContent =
+          "Loading your daily tasks...";
+
+      }
+
+
+      if (status) {
+
+        status.textContent = "";
+        status.className =
+          "task-status";
+
+      }
+
+
+      try {
+
+        const data =
+          await api(
+            "/api/tasks"
+          );
+
+
+        if (
+          !data.success
+        ) {
+
+          throw new Error(
+            data.error ||
+            "Could not load tasks."
+          );
+
+        }
+
+
+        /* ==============================================
+           VIP INFORMATION
+        ============================================== */
+
+        if (
+          data.vip &&
+          info
+        ) {
+
+          info.textContent =
+            `${data.vip.plan_name} • ` +
+            `${Number(
+              data.vip.reward_per_task || 0
+            )} BDT per task`;
+
+        }
+
+
+        /* ==============================================
+           DAILY PROGRESS
+        ============================================== */
+
+        if (
+          data.daily &&
+          progress
+        ) {
+
+          progress.innerHTML = `
+
+            <div class="tasks-progress-title">
+              Today's Progress
+            </div>
+
+            <div>
+              ${Number(
+                data.daily.completed || 0
+              )}
+              /
+              ${Number(
+                data.daily.limit || 0
+              )}
+              tasks completed
+              &nbsp;•&nbsp;
+              ${Number(
+                data.daily.remaining || 0
+              )}
+              remaining
+            </div>
+
+          `;
+
+        }
+
+
+        /* ==============================================
+           NO TASKS
+        ============================================== */
+
+        if (
+          !data.tasks ||
+          !data.tasks.length
+        ) {
+
+          list.innerHTML = `
+            <div class="task-empty">
+              No daily tasks are available right now.
+            </div>
+          `;
+
+          return;
+
+        }
+
+
+        /* ==============================================
+           TASK CARDS
+        ============================================== */
+
+        list.innerHTML =
+          data.tasks
+            .map(task => {
+
+              const completed =
+                Number(
+                  task.completed_today || 0
+                );
+
+
+              const taskLimit =
+                Number(
+                  task.daily_limit || 1
+                );
+
+
+              const remaining =
+                Number(
+                  task.remaining_today || 0
+                );
+
+
+              const available =
+                task.available === true;
+
+
+              let buttonText =
+                "Complete Task";
+
+
+              if (
+                completed >= taskLimit
+              ) {
+
+                buttonText =
+                  "Completed Today";
+
+              }
+
+
+              if (
+                !available &&
+                completed < taskLimit
+              ) {
+
+                buttonText =
+                  "Unavailable";
+
+              }
+
+
+              return `
+
+                <div class="task-card">
+
+                  <div class="task-card-top">
+
+                    <div>
+
+                      <h3 class="task-title">
+                        ${escapeHtml(
+                          task.title
+                        )}
+                      </h3>
+
+                      <div class="task-category">
+                        ${escapeHtml(
+                          task.category ||
+                          "General"
+                        )}
+                      </div>
+
+                    </div>
+
+                    <div class="task-reward">
+                      ${Number(
+                        task.reward || 0
+                      )} BDT
+                    </div>
+
+                  </div>
+
+
+                  ${
+                    task.description
+                      ? `
+                        <p class="task-description">
+                          ${escapeHtml(
+                            task.description
+                          )}
+                        </p>
+                      `
+                      : ""
+                  }
+
+
+                  <div class="task-meta">
+                    Completed today:
+                    ${completed}
+                    /
+                    ${taskLimit}
+                  </div>
+
+
+                  ${
+                    task.task_link
+                      ? `
+                        <a
+                          class="task-link"
+                          href="${escapeHtml(
+                            task.task_link
+                          )}"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          Open Task ↗
+                        </a>
+                      `
+                      : ""
+                  }
+
+
+                  <button
+                    type="button"
+                    class="btn primary task-complete-btn"
+                    ${
+                      !available
+                        ? "disabled"
+                        : ""
+                    }
+                    onclick="
+                      completeDailyTask(
+                        ${Number(task.id)}
+                      )
+                    "
+                  >
+                    ${buttonText}
+                  </button>
+
+                </div>
+
+              `;
+
+            })
+            .join("");
+
+
+      } catch (error) {
+
+        console.error(
+          "Daily tasks load error:",
+          error
+        );
+
+
+        list.innerHTML = `
+          <div
+            class="task-empty"
+            style="
+              color:#a32929;
+            "
+          >
+            ${escapeHtml(
+              error.message ||
+              "Could not load daily tasks."
+            )}
+          </div>
+        `;
+
+
+        if (progress) {
+
+          progress.innerHTML = `
+            <div class="task-loading">
+              Daily task information unavailable.
+            </div>
+          `;
+
+        }
+
+      }
+
+    }
+
+
+    /* ===================================================
+       COMPLETE DAILY TASK
+    =================================================== */
+
+    async function completeDailyTask(
+      taskId
+    ) {
+
+      if (!taskId) return;
+
+
+      const status =
+        $("dailyTasksStatus");
+
+
+      const buttons =
+        document.querySelectorAll(
+          ".task-complete-btn"
+        );
+
+
+      if (status) {
+
+        status.className =
+          "task-status";
+
+        status.textContent =
+          "Completing task...";
+
+      }
+
+
+      buttons.forEach(
+        button => {
+          button.disabled = true;
+        }
+      );
+
+
+      try {
+
+        const data =
+          await api(
+            `/api/tasks/${taskId}/complete`,
+            {
+              method: "POST",
+
+              body:
+                JSON.stringify({})
+            }
+          );
+
+
+        if (
+          !data.success
+        ) {
+
+          throw new Error(
+            data.error ||
+            "Could not complete task."
+          );
+
+        }
+
+
+        if (status) {
+
+          status.className =
+            "task-status success";
+
+          status.textContent =
+            `Task completed successfully. ` +
+            `You earned ${Number(
+              data.earning?.amount || 0
+            )} BDT.`;
+
+        }
+
+
+        /* Refresh balance */
+
+        await loadCustomer();
+
+
+        /* Refresh tasks */
+
+        await loadDailyTasks();
+
+
+        /*
+         * Keep the success message after
+         * the task list refresh.
+         */
+
+        if (status) {
+
+          status.className =
+            "task-status success";
+
+          status.textContent =
+            `Task completed successfully. ` +
+            `You earned ${Number(
+              data.earning?.amount || 0
+            )} BDT.`;
+
+        }
+
+
+      } catch (error) {
+
+        console.error(
+          "Complete task error:",
+          error
+        );
+
+
+        if (status) {
+
+          status.className =
+            "task-status error";
+
+          status.textContent =
+            error.message ||
+            "Could not complete task.";
+
+        }
+
+
+        /*
+         * Reload the task list so buttons
+         * return to their correct state.
+         */
+
+        await loadDailyTasks();
+
+      }
+
+    }
+
+
+    /* ===================================================
        LOGOUT
     =================================================== */
 
@@ -2168,6 +2741,17 @@
     }
 
 
+    if ($("refreshTasksBtn")) {
+
+      $("refreshTasksBtn")
+        .addEventListener(
+          "click",
+          loadDailyTasks
+        );
+
+    }
+
+
     /* ===================================================
        INITIAL LOAD
     =================================================== */
@@ -2175,6 +2759,8 @@
     loadCustomer();
 
     loadVipPlans();
+
+    loadDailyTasks();
 
   </script>
 
