@@ -1,2426 +1,1872 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8"><meta
+name="viewport"
+content="width=device-width, initial-scale=1.0"
 
-<head>
+«»
 
-  <meta charset="UTF-8">
+<meta
+name="robots"
+content="noindex,nofollow"
 
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
+«»
 
-  <meta
-    name="robots"
-    content="noindex,nofollow"
-  >
-
-  <title>EARNDAILYX Admin Control Center</title>
-
-  <link
+  <title>EARNDAILYX Admin Control Center</title>  <!-- CORRECT ADMIN CSS PATH -->  <link
     rel="stylesheet"
-    href="/assets/admin/admin.css"
+    href="/assets/admin/css/admin.css"
   >
-
-</head>
-
-
-<body>
-
-
-<!-- =========================================================
-     ADMIN APP
-========================================================= -->
-
-<div class="admin-app">
-
-
-  <!-- =======================================================
+</head><body><div class="admin-app">  <!-- =======================================================
        SIDEBAR
-  ======================================================== -->
+  ======================================================== -->  <aside class="admin-sidebar" id="adminSidebar"><div class="sidebar-brand">
 
-  <aside class="admin-sidebar" id="adminSidebar">
-
-
-    <div class="sidebar-brand">
-
-      <div class="brand-mark">
-        EDX
-      </div>
-
-      <div class="brand-text">
-
-        <strong>
-          EARNDAILYX
-        </strong>
-
-        <span>
-          ADMIN CONTROL
-        </span>
-
-      </div>
-
-    </div>
-
-
-    <div class="sidebar-admin">
-
-      <div class="admin-avatar">
-        A
-      </div>
-
-      <div>
-
-        <strong id="sidebarAdminName">
-          Admin
-        </strong>
-
-        <span>
-          Administrator
-        </span>
-
-      </div>
-
-    </div>
-
-
-    <div class="sidebar-label">
-      MAIN MENU
-    </div>
-
-
-    <nav class="sidebar-nav">
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item active"
-        data-section="overview"
-      >
-
-        <span class="nav-icon">
-          ◈
-        </span>
-
-        <span>
-          Dashboard
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="users"
-      >
-
-        <span class="nav-icon">
-          ◉
-        </span>
-
-        <span>
-          Users
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="tasks"
-      >
-
-        <span class="nav-icon">
-          ✓
-        </span>
-
-        <span>
-          Tasks
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="withdrawals"
-      >
-
-        <span class="nav-icon">
-          ৳
-        </span>
-
-        <span>
-          Withdrawals
-        </span>
-
-        <span
-          class="nav-count"
-          id="withdrawalNavCount"
-        >
-          0
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="vip"
-      >
-
-        <span class="nav-icon">
-          ◆
-        </span>
-
-        <span>
-          VIP Management
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="referrals"
-      >
-
-        <span class="nav-icon">
-          ↗
-        </span>
-
-        <span>
-          Referrals
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        id="chatNav"
-        data-section="business-chat"
-      >
-
-        <span class="nav-icon">
-          ◌
-        </span>
-
-        <span>
-          Business Chat
-        </span>
-
-        <span
-          class="nav-count"
-          id="chatNavCount"
-        >
-          0
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="announcements"
-      >
-
-        <span class="nav-icon">
-          !
-        </span>
-
-        <span>
-          Announcements
-        </span>
-
-      </button>
-
-
-      <div class="sidebar-label sidebar-label-space">
-        SYSTEM
-      </div>
-
-
-      <button
-        type="button"
-        class="sidebar-nav-item"
-        data-section="settings"
-      >
-
-        <span class="nav-icon">
-          ⚙
-        </span>
-
-        <span>
-          Settings
-        </span>
-
-      </button>
-
-
-    </nav>
-
-
-    <div class="sidebar-bottom">
-
-
-      <a
-        href="/"
-        class="sidebar-customer"
-      >
-
-        <span>
-          ↗
-        </span>
-
-        Customer Website
-
-      </a>
-
-
-      <button
-        type="button"
-        class="sidebar-logout"
-        id="sidebarLogoutBtn"
-      >
-
-        <span>
-          ⇥
-        </span>
-
-        Logout
-
-      </button>
-
-
-    </div>
-
-
-  </aside>
-
-
-
-  <!-- =======================================================
-       MOBILE OVERLAY
-  ======================================================== -->
-
-  <div
-    class="sidebar-overlay"
-    id="sidebarOverlay"
-  ></div>
-
-
-
-  <!-- =======================================================
-       MAIN APP
-  ======================================================== -->
-
-  <div class="admin-main">
-
-
-    <!-- =====================================================
-         TOPBAR
-    ====================================================== -->
-
-    <header class="admin-topbar">
-
-
-      <div class="topbar-left">
-
-
-        <button
-          type="button"
-          class="mobile-menu-btn"
-          id="mobileMenuBtn"
-          aria-label="Open menu"
-        >
-          ☰
-        </button>
-
-
-        <div>
-
-          <span class="topbar-kicker">
-            EARNDAILYX
-          </span>
-
-          <h1 id="pageTitle">
-            Dashboard
-          </h1>
-
-        </div>
-
-
-      </div>
-
-
-      <div class="topbar-right">
-
-
-        <div class="topbar-status">
-
-          <span class="status-dot"></span>
-
-          <span>
-            System Online
-          </span>
-
-        </div>
-
-
-        <button
-          type="button"
-          class="topbar-logout"
-          id="logoutBtn"
-        >
-          Logout
-        </button>
-
-
-      </div>
-
-
-    </header>
-
-
-
-    <!-- =====================================================
-         CONTENT
-    ====================================================== -->
-
-    <main class="admin-content">
-
-
-      <!-- ===================================================
-           OVERVIEW
-      ==================================================== -->
-
-      <section
-        id="overviewSection"
-        class="admin-section"
-      >
-
-
-        <div class="page-heading">
-
-
-          <div>
-
-            <span class="section-kicker">
-              PLATFORM OVERVIEW
-            </span>
-
-            <h2>
-              Welcome back,
-              <strong id="adminUsername">
-                Admin
-              </strong>
-            </h2>
-
-            <p>
-              Manage your EARNDAILYX platform from one place.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn secondary"
-            id="dashboardRefreshBtn"
-          >
-            ↻ Refresh
-          </button>
-
-
-        </div>
-
-
-
-        <!-- STATS -->
-
-        <div class="stats-grid">
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon">
-              ◉
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                Total Users
-              </span>
-
-              <strong id="userCount">
-                0
-              </strong>
-
-              <small>
-                Registered customers
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon">
-              ✓
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                Active Users
-              </span>
-
-              <strong id="activeUserCount">
-                —
-              </strong>
-
-              <small>
-                Active accounts
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon">
-              ◆
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                VIP Users
-              </span>
-
-              <strong id="vipUserCount">
-                —
-              </strong>
-
-              <small>
-                Active VIP customers
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon">
-              ৳
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                Total Earnings
-              </span>
-
-              <strong id="totalEarnings">
-                ৳0
-              </strong>
-
-              <small>
-                Customer earnings
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon warning">
-              !
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                Pending Withdrawals
-              </span>
-
-              <strong id="pendingWithdrawals">
-                0
-              </strong>
-
-              <small>
-                Need attention
-              </small>
-
-            </div>
-
-          </div>
-
-
-          <div class="stat-card">
-
-            <div class="stat-icon">
-              ↗
-            </div>
-
-            <div class="stat-info">
-
-              <span>
-                Valid Referrals
-              </span>
-
-              <strong id="validReferrals">
-                0
-              </strong>
-
-              <small>
-                VIP referrals
-              </small>
-
-            </div>
-
-          </div>
-
-
-        </div>
-
-
-
-        <!-- MANAGEMENT -->
-
-        <div class="dashboard-layout">
-
-
-          <div class="panel management-panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  MANAGEMENT
-                </span>
-
-                <h3>
-                  Platform Management
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div class="management-grid">
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="users"
-              >
-
-                <span class="tile-icon">
-                  ◉
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Users
-                  </strong>
-
-                  <small>
-                    Search and manage customers
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="tasks"
-              >
-
-                <span class="tile-icon">
-                  ✓
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Tasks
-                  </strong>
-
-                  <small>
-                    Manage daily customer tasks
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="withdrawals"
-              >
-
-                <span class="tile-icon">
-                  ৳
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Withdrawals
-                  </strong>
-
-                  <small>
-                    Review withdrawal requests
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="vip"
-              >
-
-                <span class="tile-icon">
-                  ◆
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    VIP Management
-                  </strong>
-
-                  <small>
-                    Plans and VIP payments
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="referrals"
-              >
-
-                <span class="tile-icon">
-                  ↗
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Referrals
-                  </strong>
-
-                  <small>
-                    Commission configuration
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="business-chat"
-              >
-
-                <span class="tile-icon">
-                  ◌
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Business Chat
-                  </strong>
-
-                  <small>
-                    Reply to customers
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="announcements"
-              >
-
-                <span class="tile-icon">
-                  !
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Announcements
-                  </strong>
-
-                  <small>
-                    Customer announcements
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-              <button
-                type="button"
-                class="management-tile"
-                data-management="settings"
-              >
-
-                <span class="tile-icon">
-                  ⚙
-                </span>
-
-                <span class="tile-content">
-
-                  <strong>
-                    Settings
-                  </strong>
-
-                  <small>
-                    Platform configuration
-                  </small>
-
-                </span>
-
-                <span class="tile-arrow">
-                  →
-                </span>
-
-              </button>
-
-
-            </div>
-
-
-          </div>
-
-
-
-          <!-- SECURITY -->
-
-          <div class="panel security-panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  SECURITY
-                </span>
-
-                <h3>
-                  Admin Session
-                </h3>
-
-              </div>
-
-              <span class="secure-badge">
-                SECURE
-              </span>
-
-            </div>
-
-
-            <div class="security-list">
-
-
-              <div class="security-row">
-
-                <span>
-                  Authentication
-                </span>
-
-                <strong class="good">
-                  Active
-                </strong>
-
-              </div>
-
-
-              <div class="security-row">
-
-                <span>
-                  Administrator
-                </span>
-
-                <strong id="overviewAdmin">
-                  Admin
-                </strong>
-
-              </div>
-
-
-              <div class="security-row">
-
-                <span>
-                  Backend
-                </span>
-
-                <strong class="good">
-                  Connected
-                </strong>
-
-              </div>
-
-
-              <div class="security-row">
-
-                <span>
-                  Access Level
-                </span>
-
-                <strong>
-                  Administrator
-                </strong>
-
-              </div>
-
-
-            </div>
-
-
-            <div class="security-message">
-
-              <span>
-                🔒
-              </span>
-
-              <p>
-                Your administrator session is protected by the EARNDAILYX authentication system.
-              </p>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           USERS
-      ==================================================== -->
-
-      <section
-        id="usersSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              CUSTOMER MANAGEMENT
-            </span>
-
-            <h2>
-              Users
-            </h2>
-
-            <p>
-              Search, inspect and manage registered customers.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="refreshUsersBtn"
-          >
-            ↻ Refresh Users
-          </button>
-
-        </div>
-
-
-        <div class="panel">
-
-
-          <div class="toolbar">
-
-
-            <div class="search-box">
-
-              <span>
-                ⌕
-              </span>
-
-              <input
-                type="search"
-                id="userSearch"
-                placeholder="Search username, email, phone..."
-                autocomplete="off"
-              >
-
-            </div>
-
-
-            <select id="userStatusFilter">
-
-              <option value="all">
-                All Users
-              </option>
-
-              <option value="active">
-                Active
-              </option>
-
-              <option value="suspended">
-                Suspended
-              </option>
-
-            </select>
-
-
-          </div>
-
-
-          <div
-            id="usersMessage"
-            class="module-message hidden"
-          ></div>
-
-
-          <div class="table-scroll">
-
-            <table>
-
-              <thead>
-
-                <tr>
-
-                  <th>ID</th>
-                  <th>User</th>
-                  <th>Contact</th>
-                  <th>Balance</th>
-                  <th>VIP</th>
-                  <th>Status</th>
-                  <th>Action</th>
-
-                </tr>
-
-              </thead>
-
-              <tbody id="usersTableBody">
-
-                <tr>
-
-                  <td
-                    colspan="7"
-                    class="empty"
-                  >
-                    Loading users...
-
-                  </td>
-
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           USER DETAILS
-      ==================================================== -->
-
-      <section
-        id="userDetailsSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              CUSTOMER PROFILE
-            </span>
-
-            <h2>
-              User Details
-            </h2>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn secondary"
-            id="backToUsersBtn"
-          >
-            ← Back to Users
-          </button>
-
-        </div>
-
-
-        <div
-          id="userDetails"
-          class="panel"
-        >
-          Loading user...
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           TASKS
-      ==================================================== -->
-
-      <section
-        id="tasksSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              TASK MANAGEMENT
-            </span>
-
-            <h2>
-              Daily Tasks
-            </h2>
-
-            <p>
-              Manage customer tasks, rewards and availability.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="refreshTasksBtn"
-          >
-            ↻ Refresh
-          </button>
-
-        </div>
-
-
-        <div class="module-grid">
-
-
-          <div class="panel">
-
-            <div class="panel-heading">
-
-              <div>
-
-                <h3>
-                  Task Management
-                </h3>
-
-                <p>
-                  Create, edit and manage daily tasks.
-                </p>
-
-              </div>
-
-
-              <button
-                type="button"
-                class="action-btn primary"
-                id="newTaskBtn"
-              >
-                + New Task
-              </button>
-
-            </div>
-
-
-            <div
-              id="tasksMessage"
-              class="module-message hidden"
-            ></div>
-
-
-            <div class="table-scroll">
-
-              <table>
-
-                <thead>
-
-                  <tr>
-
-                    <th>ID</th>
-                    <th>Task</th>
-                    <th>Reward</th>
-                    <th>Daily Limit</th>
-                    <th>Status</th>
-                    <th>Action</th>
-
-                  </tr>
-
-                </thead>
-
-                <tbody id="tasksTableBody">
-
-                  <tr>
-
-                    <td
-                      colspan="6"
-                      class="empty"
-                    >
-                      Loading tasks...
-
-                    </td>
-
-                  </tr>
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           WITHDRAWALS
-      ==================================================== -->
-
-      <section
-        id="withdrawalsSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              FINANCIAL MANAGEMENT
-            </span>
-
-            <h2>
-              Withdrawals
-            </h2>
-
-            <p>
-              Review, approve or reject customer withdrawal requests.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="refreshWithdrawalsBtn"
-          >
-            ↻ Refresh
-          </button>
-
-        </div>
-
-
-        <div
-          id="withdrawalsMessage"
-          class="module-message hidden"
-        ></div>
-
-
-        <div class="panel">
-
-
-          <div class="table-scroll">
-
-            <table>
-
-              <thead>
-
-                <tr>
-
-                  <th>ID</th>
-                  <th>User</th>
-                  <th>Amount</th>
-                  <th>Method</th>
-                  <th>Status</th>
-                  <th>Created</th>
-                  <th>Action</th>
-
-                </tr>
-
-              </thead>
-
-              <tbody id="withdrawalsTableBody">
-
-                <tr>
-
-                  <td
-                    colspan="7"
-                    class="empty"
-                  >
-                    Loading withdrawals...
-
-                  </td>
-
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           VIP
-      ==================================================== -->
-
-      <section
-        id="vipSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              MEMBERSHIP MANAGEMENT
-            </span>
-
-            <h2>
-              VIP Management
-            </h2>
-
-            <p>
-              Manage VIP plans, pricing and customer payments.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="refreshVipBtn"
-          >
-            ↻ Refresh
-          </button>
-
-        </div>
-
-
-        <div class="module-grid">
-
-
-          <!-- VIP PLANS -->
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  PLANS
-                </span>
-
-                <h3>
-                  VIP Plans
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div
-              id="vipPlansMessage"
-              class="module-message hidden"
-            ></div>
-
-
-            <div
-              id="vipPlansBody"
-              class="management-stack"
-            >
-
-              <div class="empty">
-                Loading VIP plans...
-              </div>
-
-            </div>
-
-
-          </div>
-
-
-
-          <!-- VIP PAYMENTS -->
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  PAYMENTS
-                </span>
-
-                <h3>
-                  VIP Payments
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div
-              id="vipPaymentsMessage"
-              class="module-message hidden"
-            ></div>
-
-
-            <div class="table-scroll">
-
-              <table>
-
-                <thead>
-
-                  <tr>
-
-                    <th>ID</th>
-                    <th>User</th>
-                    <th>Plan</th>
-                    <th>Amount</th>
-                    <th>Status</th>
-                    <th>Action</th>
-
-                  </tr>
-
-                </thead>
-
-                <tbody id="vipPaymentsTableBody">
-
-                  <tr>
-
-                    <td
-                      colspan="6"
-                      class="empty"
-                    >
-                      Loading VIP payments...
-
-                    </td>
-
-                  </tr>
-
-                </tbody>
-
-              </table>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           REFERRALS
-      ==================================================== -->
-
-      <section
-        id="referralsSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              REFERRAL MANAGEMENT
-            </span>
-
-            <h2>
-              Referrals
-            </h2>
-
-            <p>
-              Configure referral commissions and monitor referral activity.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="refreshReferralBtn"
-          >
-            ↻ Refresh
-          </button>
-
-        </div>
-
-
-        <div class="referral-grid">
-
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  COMMISSIONS
-                </span>
-
-                <h3>
-                  Referral Commission Levels
-                </h3>
-
-                <p>
-                  Set earnings for each referral generation.
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <div class="commission-form">
-
-
-              <div class="commission-row">
-
-                <div>
-
-                  <strong>
-                    Level 1
-                  </strong>
-
-                  <small>
-                    Direct referral
-                  </small>
-
-                </div>
-
-                <div class="money-input">
-
-                  <span>
-                    ৳
-                  </span>
-
-                  <input
-                    type="number"
-                    id="referralLevel1"
-                    min="0"
-                    step="0.01"
-                    value="0"
-                  >
-
-                </div>
-
-              </div>
-
-
-              <div class="commission-row">
-
-                <div>
-
-                  <strong>
-                    Level 2
-                  </strong>
-
-                  <small>
-                    Second generation
-                  </small>
-
-                </div>
-
-                <div class="money-input">
-
-                  <span>
-                    ৳
-                  </span>
-
-                  <input
-                    type="number"
-                    id="referralLevel2"
-                    min="0"
-                    step="0.01"
-                    value="0"
-                  >
-
-                </div>
-
-              </div>
-
-
-              <div class="commission-row">
-
-                <div>
-
-                  <strong>
-                    Level 3
-                  </strong>
-
-                  <small>
-                    Third generation
-                  </small>
-
-                </div>
-
-                <div class="money-input">
-
-                  <span>
-                    ৳
-                  </span>
-
-                  <input
-                    type="number"
-                    id="referralLevel3"
-                    min="0"
-                    step="0.01"
-                    value="0"
-                  >
-
-                </div>
-
-              </div>
-
-
-              <div class="commission-row">
-
-                <div>
-
-                  <strong>
-                    Level 4
-                  </strong>
-
-                  <small>
-                    Fourth generation
-                  </small>
-
-                </div>
-
-                <div class="money-input">
-
-                  <span>
-                    ৳
-                  </span>
-
-                  <input
-                    type="number"
-                    id="referralLevel4"
-                    min="0"
-                    step="0.01"
-                    value="0"
-                  >
-
-                </div>
-
-              </div>
-
-
-              <button
-                type="button"
-                class="action-btn primary full"
-                id="saveReferralSettingsBtn"
-              >
-                Save Commission Settings
-              </button>
-
-
-              <div
-                id="referralSettingsMessage"
-                class="module-message hidden"
-              ></div>
-
-
-            </div>
-
-
-          </div>
-
-
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  WITHDRAWAL RULE
-                </span>
-
-                <h3>
-                  Eligibility
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div class="rule-card">
-
-              <div class="rule-icon">
-                7
-              </div>
-
-              <div>
-
-                <strong>
-                  Valid Level 1 Referrals
-                </strong>
-
-                <p>
-                  Customers must have at least
-                  <strong>7 valid Level 1 VIP referrals</strong>
-                  before they can withdraw earnings.
-                </p>
-
-              </div>
-
-            </div>
-
-
-            <div class="info-list">
-
-              <div>
-                <span>
-                  Level 1
-                </span>
-
-                <strong>
-                  Direct VIP referral
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Level 2–4
-                </span>
-
-                <strong>
-                  Do not count toward withdrawal eligibility
-                </strong>
-              </div>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           BUSINESS CHAT
-      ==================================================== -->
-
-      <section
-        id="businessChatSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              CUSTOMER SUPPORT
-            </span>
-
-            <h2>
-              Business Chat
-            </h2>
-
-            <p>
-              Read customer messages and reply directly.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="businessChatRefreshBtn"
-          >
-            ↻ Refresh
-          </button>
-
-        </div>
-
-
-        <div class="panel chat-panel">
-
-
-          <div
-            id="businessChatMessage"
-            class="module-message hidden"
-          ></div>
-
-
-          <div class="table-scroll">
-
-            <table>
-
-              <thead>
-
-                <tr>
-
-                  <th>ID</th>
-                  <th>Customer</th>
-                  <th>Message</th>
-                  <th>Sender</th>
-                  <th>Status</th>
-                  <th>Time</th>
-                  <th>Action</th>
-
-                </tr>
-
-              </thead>
-
-              <tbody id="businessChatBody">
-
-                <tr>
-
-                  <td
-                    colspan="7"
-                    class="empty"
-                  >
-                    Loading business chat...
-
-                  </td>
-
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           ANNOUNCEMENTS
-      ==================================================== -->
-
-      <section
-        id="announcementsSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              CUSTOMER COMMUNICATION
-            </span>
-
-            <h2>
-              Announcements
-            </h2>
-
-            <p>
-              Manage announcements shown to customers.
-            </p>
-
-          </div>
-
-
-          <button
-            type="button"
-            class="action-btn primary"
-            id="newAnnouncementBtn"
-          >
-            + New Announcement
-          </button>
-
-        </div>
-
-
-        <!-- ANNOUNCEMENT FORM -->
-
-        <div
-          id="announcementFormCard"
-          class="panel hidden"
-        >
-
-
-          <div class="panel-heading">
-
-            <div>
-
-              <span class="section-kicker">
-                EDITOR
-              </span>
-
-              <h3 id="announcementFormTitle">
-                Create Announcement
-              </h3>
-
-            </div>
-
-
-            <button
-              type="button"
-              class="action-btn secondary"
-              id="closeAnnouncementFormBtn"
-            >
-              Close
-            </button>
-
-          </div>
-
-
-          <form
-            id="announcementForm"
-            class="announcement-form"
-            autocomplete="off"
-          >
-
-
-            <input
-              type="hidden"
-              id="announcementId"
-              value=""
-            >
-
-
-            <label>
-
-              Title
-
-              <input
-                type="text"
-                id="announcementTitle"
-                maxlength="200"
-                placeholder="Announcement title"
-                required
-              >
-
-            </label>
-
-
-            <label>
-
-              Message
-
-              <textarea
-                id="announcementMessage"
-                rows="7"
-                maxlength="5000"
-                placeholder="বাংলায় আপনার ঘোষণা লিখুন..."
-                required
-              ></textarea>
-
-            </label>
-
-
-            <label>
-
-              Image URL
-
-              <input
-                type="url"
-                id="announcementImage"
-                maxlength="1000"
-                placeholder="https://example.com/image.jpg"
-              >
-
-            </label>
-
-
-            <div
-              id="announcementImagePreview"
-              class="announcement-image-preview hidden"
-            >
-
-              <img
-                id="announcementPreviewImg"
-                src=""
-                alt="Announcement preview"
-              >
-
-            </div>
-
-
-            <label>
-
-              Status
-
-              <select id="announcementStatus">
-
-                <option value="active">
-                  Active — Show to customers
-                </option>
-
-                <option value="inactive">
-                  Inactive — Hide from customers
-                </option>
-
-              </select>
-
-            </label>
-
-
-            <div
-              id="announcementFormMessage"
-              class="module-message hidden"
-            ></div>
-
-
-            <div class="form-actions">
-
-
-              <button
-                type="button"
-                class="action-btn secondary"
-                id="cancelAnnouncementBtn"
-              >
-                Cancel
-              </button>
-
-
-              <button
-                type="submit"
-                class="action-btn primary"
-                id="saveAnnouncementBtn"
-              >
-                Publish Announcement
-              </button>
-
-
-            </div>
-
-
-          </form>
-
-
-        </div>
-
-
-
-        <!-- ANNOUNCEMENT LIST -->
-
-        <div class="panel">
-
-
-          <div class="panel-heading">
-
-            <div>
-
-              <h3>
-                Published Announcements
-              </h3>
-
-              <p>
-                Manage stored customer announcements.
-              </p>
-
-            </div>
-
-
-            <button
-              type="button"
-              class="action-btn secondary"
-              id="refreshAnnouncementsBtn"
-            >
-              ↻ Refresh
-            </button>
-
-          </div>
-
-
-          <div
-            id="announcementsMessage"
-            class="module-message hidden"
-          ></div>
-
-
-          <div class="table-scroll">
-
-            <table>
-
-              <thead>
-
-                <tr>
-
-                  <th>ID</th>
-                  <th>Announcement</th>
-                  <th>Image</th>
-                  <th>Status</th>
-                  <th>Created</th>
-                  <th>Action</th>
-
-                </tr>
-
-              </thead>
-
-              <tbody id="announcementsTableBody">
-
-                <tr>
-
-                  <td
-                    colspan="6"
-                    class="empty"
-                  >
-                    No announcements loaded yet.
-
-                  </td>
-
-                </tr>
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-
-      <!-- ===================================================
-           SETTINGS
-      ==================================================== -->
-
-      <section
-        id="settingsSection"
-        class="admin-section hidden"
-      >
-
-
-        <div class="page-heading">
-
-          <div>
-
-            <span class="section-kicker">
-              SYSTEM
-            </span>
-
-            <h2>
-              Settings
-            </h2>
-
-            <p>
-              Administrator and platform configuration.
-            </p>
-
-          </div>
-
-        </div>
-
-
-        <div class="settings-grid">
-
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  ADMIN ACCOUNT
-                </span>
-
-                <h3>
-                  Administrator
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Username
-              </span>
-
-              <strong id="securityAdminName">
-                Admin
-              </strong>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Authentication
-              </span>
-
-              <strong class="good">
-                Active
-              </strong>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Access
-              </span>
-
-              <strong>
-                Administrator
-              </strong>
-
-            </div>
-
-
-          </div>
-
-
-
-          <div class="panel">
-
-
-            <div class="panel-heading">
-
-              <div>
-
-                <span class="section-kicker">
-                  SYSTEM STATUS
-                </span>
-
-                <h3>
-                  EARNDAILYX
-                </h3>
-
-              </div>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Backend
-              </span>
-
-              <strong class="good">
-                Online
-              </strong>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Database
-              </span>
-
-              <strong class="good">
-                Connected
-              </strong>
-
-            </div>
-
-
-            <div class="settings-row">
-
-              <span>
-                Admin Session
-              </span>
-
-              <strong class="good">
-                Secure
-              </strong>
-
-            </div>
-
-
-          </div>
-
-
-        </div>
-
-
-      </section>
-
-
-    </main>
-
-
+  <div class="brand-mark">
+    EDX
   </div>
 
+  <div class="brand-text">
+    <strong>EARNDAILYX</strong>
+    <span>ADMIN CONTROL</span>
+  </div>
 
 </div>
 
 
+<div class="sidebar-admin">
 
-<!-- =========================================================
+  <div class="admin-avatar">
+    A
+  </div>
+
+  <div>
+    <strong id="sidebarAdminName">Admin</strong>
+    <span>Administrator</span>
+  </div>
+
+</div>
+
+
+<div class="sidebar-label">
+  MAIN MENU
+</div>
+
+
+<nav class="sidebar-nav">
+
+  <button
+    type="button"
+    class="sidebar-nav-item active"
+    data-section="overview"
+  >
+    <span class="nav-icon">◈</span>
+    <span>Dashboard</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="users"
+  >
+    <span class="nav-icon">◉</span>
+    <span>Users</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="tasks"
+  >
+    <span class="nav-icon">✓</span>
+    <span>Tasks</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="withdrawals"
+  >
+    <span class="nav-icon">৳</span>
+    <span>Withdrawals</span>
+
+    <span
+      class="nav-count"
+      id="withdrawalNavCount"
+    >0</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="vip"
+  >
+    <span class="nav-icon">◆</span>
+    <span>VIP Management</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="referrals"
+  >
+    <span class="nav-icon">↗</span>
+    <span>Referrals</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    id="chatNav"
+    data-section="business-chat"
+  >
+    <span class="nav-icon">◌</span>
+    <span>Business Chat</span>
+
+    <span
+      class="nav-count"
+      id="chatNavCount"
+    >0</span>
+  </button>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="announcements"
+  >
+    <span class="nav-icon">!</span>
+    <span>Announcements</span>
+  </button>
+
+
+  <div class="sidebar-label sidebar-label-space">
+    SYSTEM
+  </div>
+
+
+  <button
+    type="button"
+    class="sidebar-nav-item"
+    data-section="settings"
+  >
+    <span class="nav-icon">⚙</span>
+    <span>Settings</span>
+  </button>
+
+</nav>
+
+
+<div class="sidebar-bottom">
+
+  <a
+    href="/"
+    class="sidebar-customer"
+  >
+    <span>↗</span>
+    Customer Website
+  </a>
+
+
+  <button
+    type="button"
+    class="sidebar-logout"
+    id="sidebarLogoutBtn"
+  >
+    <span>⇥</span>
+    Logout
+  </button>
+
+</div>
+
+  </aside>  <!-- MOBILE OVERLAY -->  <div
+    class="sidebar-overlay"
+    id="sidebarOverlay"
+  ></div>  <!-- =======================================================
+       MAIN
+  ======================================================== -->  <div class="admin-main"><!-- TOPBAR -->
+
+<header class="admin-topbar">
+
+  <div class="topbar-left">
+
+    <button
+      type="button"
+      class="mobile-menu-btn"
+      id="mobileMenuBtn"
+      aria-label="Open menu"
+    >
+      ☰
+    </button>
+
+
+    <div>
+
+      <span class="topbar-kicker">
+        EARNDAILYX
+      </span>
+
+      <h1 id="pageTitle">
+        Dashboard
+      </h1>
+
+    </div>
+
+  </div>
+
+
+  <div class="topbar-right">
+
+    <div class="topbar-status">
+      <span class="status-dot"></span>
+      <span>System Online</span>
+    </div>
+
+
+    <button
+      type="button"
+      class="topbar-logout"
+      id="logoutBtn"
+    >
+      Logout
+    </button>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     CONTENT
+====================================================== -->
+
+<main class="admin-content">
+
+
+  <!-- ===================================================
+       OVERVIEW
+  ==================================================== -->
+
+  <section
+    id="overviewSection"
+    class="admin-section active"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          PLATFORM OVERVIEW
+        </span>
+
+        <h2>
+          Welcome back,
+          <strong id="adminUsername">Admin</strong>
+        </h2>
+
+        <p>
+          Manage your EARNDAILYX platform from one place.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn secondary"
+        id="dashboardRefreshBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <!-- STATS -->
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          ◉
+        </div>
+
+        <div class="stat-info">
+
+          <span>Total Users</span>
+
+          <strong id="userCount">0</strong>
+
+          <small>Registered customers</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          ✓
+        </div>
+
+        <div class="stat-info">
+
+          <span>Active Users</span>
+
+          <strong id="activeUserCount">—</strong>
+
+          <small>Active accounts</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          ◆
+        </div>
+
+        <div class="stat-info">
+
+          <span>VIP Users</span>
+
+          <strong id="vipUserCount">—</strong>
+
+          <small>Active VIP customers</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          ৳
+        </div>
+
+        <div class="stat-info">
+
+          <span>Total Earnings</span>
+
+          <strong id="totalEarnings">৳0</strong>
+
+          <small>Customer earnings</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon warning">
+          !
+        </div>
+
+        <div class="stat-info">
+
+          <span>Pending Withdrawals</span>
+
+          <strong id="pendingWithdrawals">0</strong>
+
+          <small>Need attention</small>
+
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-icon">
+          ↗
+        </div>
+
+        <div class="stat-info">
+
+          <span>Valid Referrals</span>
+
+          <strong id="validReferrals">0</strong>
+
+          <small>VIP referrals</small>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- MANAGEMENT -->
+
+    <div class="dashboard-layout">
+
+      <div class="panel management-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              MANAGEMENT
+            </span>
+
+            <h3>
+              Platform Management
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="management-grid">
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="users"
+          >
+            <span class="tile-icon">◉</span>
+
+            <span class="tile-content">
+              <strong>Users</strong>
+              <small>Search and manage customers</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="tasks"
+          >
+            <span class="tile-icon">✓</span>
+
+            <span class="tile-content">
+              <strong>Tasks</strong>
+              <small>Manage daily customer tasks</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="withdrawals"
+          >
+            <span class="tile-icon">৳</span>
+
+            <span class="tile-content">
+              <strong>Withdrawals</strong>
+              <small>Review withdrawal requests</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="vip"
+          >
+            <span class="tile-icon">◆</span>
+
+            <span class="tile-content">
+              <strong>VIP Management</strong>
+              <small>Plans and VIP payments</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="referrals"
+          >
+            <span class="tile-icon">↗</span>
+
+            <span class="tile-content">
+              <strong>Referrals</strong>
+              <small>Commission configuration</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="business-chat"
+          >
+            <span class="tile-icon">◌</span>
+
+            <span class="tile-content">
+              <strong>Business Chat</strong>
+              <small>Reply to customers</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="announcements"
+          >
+            <span class="tile-icon">!</span>
+
+            <span class="tile-content">
+              <strong>Announcements</strong>
+              <small>Customer announcements</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+
+          <button
+            type="button"
+            class="management-tile"
+            data-management="settings"
+          >
+            <span class="tile-icon">⚙</span>
+
+            <span class="tile-content">
+              <strong>Settings</strong>
+              <small>Platform configuration</small>
+            </span>
+
+            <span class="tile-arrow">→</span>
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- SECURITY -->
+
+      <div class="panel security-panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              SECURITY
+            </span>
+
+            <h3>
+              Admin Session
+            </h3>
+
+          </div>
+
+          <span class="secure-badge">
+            SECURE
+          </span>
+
+        </div>
+
+
+        <div class="security-list">
+
+          <div class="security-row">
+            <span>Authentication</span>
+            <strong class="good">Active</strong>
+          </div>
+
+          <div class="security-row">
+            <span>Administrator</span>
+            <strong id="overviewAdmin">Admin</strong>
+          </div>
+
+          <div class="security-row">
+            <span>Backend</span>
+            <strong class="good">Connected</strong>
+          </div>
+
+          <div class="security-row">
+            <span>Access Level</span>
+            <strong>Administrator</strong>
+          </div>
+
+        </div>
+
+
+        <div class="security-message">
+
+          <span>🔒</span>
+
+          <p>
+            Your administrator session is protected by the
+            EARNDAILYX authentication system.
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       USERS
+  ==================================================== -->
+
+  <section
+    id="usersSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          CUSTOMER MANAGEMENT
+        </span>
+
+        <h2>Users</h2>
+
+        <p>
+          Search, inspect and manage registered customers.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="refreshUsersBtn"
+      >
+        ↻ Refresh Users
+      </button>
+
+    </div>
+
+
+    <div class="panel">
+
+      <div class="toolbar">
+
+        <div class="search-box">
+
+          <span>⌕</span>
+
+          <input
+            type="search"
+            id="userSearch"
+            placeholder="Search username, email, phone..."
+            autocomplete="off"
+          >
+
+        </div>
+
+
+        <select id="userStatusFilter">
+
+          <option value="all">
+            All Users
+          </option>
+
+          <option value="active">
+            Active
+          </option>
+
+          <option value="suspended">
+            Suspended
+          </option>
+
+        </select>
+
+      </div>
+
+
+      <div
+        id="usersMessage"
+        class="module-message hidden"
+      ></div>
+
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Contact</th>
+              <th>Balance</th>
+              <th>VIP</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="usersTableBody">
+
+            <tr>
+              <td
+                colspan="7"
+                class="empty"
+              >
+                Loading users...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       USER DETAILS
+  ==================================================== -->
+
+  <section
+    id="userDetailsSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          CUSTOMER PROFILE
+        </span>
+
+        <h2>User Details</h2>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn secondary"
+        id="backToUsersBtn"
+      >
+        ← Back to Users
+      </button>
+
+    </div>
+
+
+    <div
+      id="userDetails"
+      class="panel"
+    >
+      Loading user...
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       TASKS
+  ==================================================== -->
+
+  <section
+    id="tasksSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          TASK MANAGEMENT
+        </span>
+
+        <h2>Daily Tasks</h2>
+
+        <p>
+          Manage customer tasks, rewards and availability.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="refreshTasksBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <div class="module-grid">
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <h3>Task Management</h3>
+
+            <p>
+              Create, edit and manage daily tasks.
+            </p>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="action-btn primary"
+            id="newTaskBtn"
+          >
+            + New Task
+          </button>
+
+        </div>
+
+
+        <div
+          id="tasksMessage"
+          class="module-message hidden"
+        ></div>
+
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>ID</th>
+                <th>Task</th>
+                <th>Reward</th>
+                <th>Daily Limit</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="tasksTableBody">
+
+              <tr>
+                <td
+                  colspan="6"
+                  class="empty"
+                >
+                  Loading tasks...
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       WITHDRAWALS
+  ==================================================== -->
+
+  <section
+    id="withdrawalsSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          FINANCIAL MANAGEMENT
+        </span>
+
+        <h2>Withdrawals</h2>
+
+        <p>
+          Review, approve or reject customer withdrawal requests.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="refreshWithdrawalsBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <div
+      id="withdrawalsMessage"
+      class="module-message hidden"
+    ></div>
+
+
+    <div class="panel">
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>User</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="withdrawalsTableBody">
+
+            <tr>
+              <td
+                colspan="7"
+                class="empty"
+              >
+                Loading withdrawals...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       VIP
+  ==================================================== -->
+
+  <section
+    id="vipSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          MEMBERSHIP MANAGEMENT
+        </span>
+
+        <h2>VIP Management</h2>
+
+        <p>
+          Manage VIP plans, pricing and customer payments.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="refreshVipBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <div class="module-grid">
+
+      <!-- VIP PLANS -->
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              PLANS
+            </span>
+
+            <h3>VIP Plans</h3>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="vipPlansMessage"
+          class="module-message hidden"
+        ></div>
+
+
+        <div
+          id="vipPlansBody"
+          class="management-stack"
+        >
+
+          <div class="empty">
+            Loading VIP plans...
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- VIP PAYMENTS -->
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              PAYMENTS
+            </span>
+
+            <h3>VIP Payments</h3>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="vipPaymentsMessage"
+          class="module-message hidden"
+        ></div>
+
+
+        <div class="table-scroll">
+
+          <table>
+
+            <thead>
+
+              <tr>
+                <th>ID</th>
+                <th>User</th>
+                <th>Plan</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+
+            </thead>
+
+            <tbody id="vipPaymentsTableBody">
+
+              <tr>
+                <td
+                  colspan="6"
+                  class="empty"
+                >
+                  Loading VIP payments...
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       REFERRALS
+  ==================================================== -->
+
+  <section
+    id="referralsSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          REFERRAL MANAGEMENT
+        </span>
+
+        <h2>Referrals</h2>
+
+        <p>
+          Configure referral commissions and monitor referral activity.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="refreshReferralBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <div class="referral-grid">
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              COMMISSIONS
+            </span>
+
+            <h3>
+              Referral Commission Levels
+            </h3>
+
+            <p>
+              Set earnings for each referral generation.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="commission-form">
+
+          <div class="commission-row">
+
+            <div>
+              <strong>Level 1</strong>
+              <small>Direct referral</small>
+            </div>
+
+            <div class="money-input">
+              <span>৳</span>
+
+              <input
+                type="number"
+                id="referralLevel1"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+
+          </div>
+
+
+          <div class="commission-row">
+
+            <div>
+              <strong>Level 2</strong>
+              <small>Second generation</small>
+            </div>
+
+            <div class="money-input">
+              <span>৳</span>
+
+              <input
+                type="number"
+                id="referralLevel2"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+
+          </div>
+
+
+          <div class="commission-row">
+
+            <div>
+              <strong>Level 3</strong>
+              <small>Third generation</small>
+            </div>
+
+            <div class="money-input">
+              <span>৳</span>
+
+              <input
+                type="number"
+                id="referralLevel3"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+
+          </div>
+
+
+          <div class="commission-row">
+
+            <div>
+              <strong>Level 4</strong>
+              <small>Fourth generation</small>
+            </div>
+
+            <div class="money-input">
+              <span>৳</span>
+
+              <input
+                type="number"
+                id="referralLevel4"
+                min="0"
+                step="0.01"
+                value="0"
+              >
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            class="action-btn primary full"
+            id="saveReferralSettingsBtn"
+          >
+            Save Commission Settings
+          </button>
+
+
+          <div
+            id="referralSettingsMessage"
+            class="module-message hidden"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              WITHDRAWAL RULE
+            </span>
+
+            <h3>Eligibility</h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="rule-card">
+
+          <div class="rule-icon">
+            7
+          </div>
+
+          <div>
+
+            <strong>
+              Valid Level 1 Referrals
+            </strong>
+
+            <p>
+              Customers must have at least
+              <strong>7 valid Level 1 VIP referrals</strong>
+              before they can withdraw earnings.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="info-list">
+
+          <div>
+            <span>Level 1</span>
+            <strong>Direct VIP referral</strong>
+          </div>
+
+          <div>
+            <span>Level 2–4</span>
+            <strong>
+              Do not count toward withdrawal eligibility
+            </strong>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       BUSINESS CHAT
+  ==================================================== -->
+
+  <section
+    id="businessChatSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          CUSTOMER SUPPORT
+        </span>
+
+        <h2>Business Chat</h2>
+
+        <p>
+          Read customer messages and reply directly.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="businessChatRefreshBtn"
+      >
+        ↻ Refresh
+      </button>
+
+    </div>
+
+
+    <div class="panel chat-panel">
+
+      <div
+        id="businessChatMessage"
+        class="module-message hidden"
+      ></div>
+
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Message</th>
+              <th>Sender</th>
+              <th>Status</th>
+              <th>Time</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="businessChatBody">
+
+            <tr>
+              <td
+                colspan="7"
+                class="empty"
+              >
+                Loading business chat...
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       ANNOUNCEMENTS
+  ==================================================== -->
+
+  <section
+    id="announcementsSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          CUSTOMER COMMUNICATION
+        </span>
+
+        <h2>Announcements</h2>
+
+        <p>
+          Manage announcements shown to customers.
+        </p>
+
+      </div>
+
+
+      <button
+        type="button"
+        class="action-btn primary"
+        id="newAnnouncementBtn"
+      >
+        + New Announcement
+      </button>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENT FORM -->
+
+    <div
+      id="announcementFormCard"
+      class="panel hidden"
+    >
+
+      <div class="panel-heading">
+
+        <div>
+
+          <span class="section-kicker">
+            EDITOR
+          </span>
+
+          <h3 id="announcementFormTitle">
+            Create Announcement
+          </h3>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="action-btn secondary"
+          id="closeAnnouncementFormBtn"
+        >
+          Close
+        </button>
+
+      </div>
+
+
+      <form
+        id="announcementForm"
+        class="announcement-form"
+        autocomplete="off"
+      >
+
+        <input
+          type="hidden"
+          id="announcementId"
+          value=""
+        >
+
+
+        <label>
+
+          Title
+
+          <input
+            type="text"
+            id="announcementTitle"
+            maxlength="200"
+            placeholder="Announcement title"
+            required
+          >
+
+        </label>
+
+
+        <label>
+
+          Message
+
+          <textarea
+            id="announcementMessage"
+            rows="7"
+            maxlength="5000"
+            placeholder="বাংলায় আপনার ঘোষণা লিখুন..."
+            required
+          ></textarea>
+
+        </label>
+
+
+        <label>
+
+          Image URL
+
+          <input
+            type="url"
+            id="announcementImage"
+            maxlength="1000"
+            placeholder="https://example.com/image.jpg"
+          >
+
+        </label>
+
+
+        <div
+          id="announcementImagePreview"
+          class="announcement-image-preview hidden"
+        >
+
+          <img
+            id="announcementPreviewImg"
+            src=""
+            alt="Announcement preview"
+          >
+
+        </div>
+
+
+        <label>
+
+          Status
+
+          <select id="announcementStatus">
+
+            <option value="active">
+              Active — Show to customers
+            </option>
+
+            <option value="inactive">
+              Inactive — Hide from customers
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <div
+          id="announcementFormMessage"
+          class="module-message hidden"
+        ></div>
+
+
+        <div class="form-actions">
+
+          <button
+            type="button"
+            class="action-btn secondary"
+            id="cancelAnnouncementBtn"
+          >
+            Cancel
+          </button>
+
+
+          <button
+            type="submit"
+            class="action-btn primary"
+            id="saveAnnouncementBtn"
+          >
+            Publish Announcement
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+
+
+    <!-- ANNOUNCEMENT LIST -->
+
+    <div class="panel">
+
+      <div class="panel-heading">
+
+        <div>
+
+          <h3>
+            Published Announcements
+          </h3>
+
+          <p>
+            Manage stored customer announcements.
+          </p>
+
+        </div>
+
+
+        <button
+          type="button"
+          class="action-btn secondary"
+          id="refreshAnnouncementsBtn"
+        >
+          ↻ Refresh
+        </button>
+
+      </div>
+
+
+      <div
+        id="announcementsMessage"
+        class="module-message hidden"
+      ></div>
+
+
+      <div class="table-scroll">
+
+        <table>
+
+          <thead>
+
+            <tr>
+              <th>ID</th>
+              <th>Announcement</th>
+              <th>Image</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Action</th>
+            </tr>
+
+          </thead>
+
+          <tbody id="announcementsTableBody">
+
+            <tr>
+              <td
+                colspan="6"
+                class="empty"
+              >
+                No announcements loaded yet.
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       SETTINGS
+  ==================================================== -->
+
+  <section
+    id="settingsSection"
+    class="admin-section hidden"
+  >
+
+    <div class="page-heading">
+
+      <div>
+
+        <span class="section-kicker">
+          SYSTEM
+        </span>
+
+        <h2>Settings</h2>
+
+        <p>
+          Administrator and platform configuration.
+        </p>
+
+      </div>
+
+    </div>
+
+
+    <div class="settings-grid">
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              ADMIN ACCOUNT
+            </span>
+
+            <h3>Administrator</h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Username</span>
+
+          <strong id="securityAdminName">
+            Admin
+          </strong>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Authentication</span>
+
+          <strong class="good">
+            Active
+          </strong>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Access</span>
+
+          <strong>
+            Administrator
+          </strong>
+
+        </div>
+
+      </div>
+
+
+      <div class="panel">
+
+        <div class="panel-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              SYSTEM STATUS
+            </span>
+
+            <h3>EARNDAILYX</h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Backend</span>
+
+          <strong class="good">
+            Online
+          </strong>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Database</span>
+
+          <strong class="good">
+            Connected
+          </strong>
+
+        </div>
+
+
+        <div class="settings-row">
+
+          <span>Admin Session</span>
+
+          <strong class="good">
+            Secure
+          </strong>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+  </div></div><!-- =========================================================
      DASHBOARD NAVIGATION
-========================================================= -->
-
-<script>
+========================================================= --><script>
 
 (function () {
 
   "use strict";
-
 
   const sidebar =
     document.getElementById("adminSidebar");
@@ -2498,32 +1944,23 @@
 
   const titles = {
 
-    overview:
-      "Dashboard",
+    overview: "Dashboard",
 
-    users:
-      "Users",
+    users: "Users",
 
-    tasks:
-      "Daily Tasks",
+    tasks: "Daily Tasks",
 
-    withdrawals:
-      "Withdrawals",
+    withdrawals: "Withdrawals",
 
-    vip:
-      "VIP Management",
+    vip: "VIP Management",
 
-    referrals:
-      "Referrals",
+    referrals: "Referrals",
 
-    "business-chat":
-      "Business Chat",
+    "business-chat": "Business Chat",
 
-    announcements:
-      "Announcements",
+    announcements: "Announcements",
 
-    settings:
-      "Settings"
+    settings: "Settings"
 
   };
 
@@ -2551,6 +1988,10 @@
 
       target.classList.remove(
         "hidden"
+      );
+
+      target.classList.add(
+        "active"
       );
 
     }
@@ -2581,93 +2022,61 @@
     closeSidebar();
 
 
-    /*
-     * Existing admin.js navigation hooks.
-     */
-
     try {
 
       if (
-        sectionName ===
-        "users" &&
-        typeof loadUsers ===
-        "function"
+        sectionName === "users" &&
+        typeof loadUsers === "function"
       ) {
-
         loadUsers();
-
       }
 
 
       if (
-        sectionName ===
-        "tasks" &&
-        typeof loadTasks ===
-        "function"
+        sectionName === "tasks" &&
+        typeof loadTasks === "function"
       ) {
-
         loadTasks();
-
       }
 
 
       if (
-        sectionName ===
-        "withdrawals" &&
-        typeof openWithdrawals ===
-        "function"
+        sectionName === "withdrawals" &&
+        typeof openWithdrawals === "function"
       ) {
-
         openWithdrawals();
-
       }
 
 
       if (
-        sectionName ===
-        "vip" &&
-        typeof openVipPlans ===
-        "function"
+        sectionName === "vip" &&
+        typeof openVipPlans === "function"
       ) {
-
         openVipPlans();
-
       }
 
 
       if (
-        sectionName ===
-        "referrals" &&
-        typeof loadReferralSettings ===
-        "function"
+        sectionName === "referrals" &&
+        typeof loadReferralSettings === "function"
       ) {
-
         loadReferralSettings();
-
       }
 
 
       if (
-        sectionName ===
-        "business-chat" &&
-        typeof openBusinessChat ===
-        "function"
+        sectionName === "business-chat" &&
+        typeof openBusinessChat === "function"
       ) {
-
         openBusinessChat();
-
       }
 
 
       if (
-        sectionName ===
-        "announcements" &&
-        typeof loadAnnouncements ===
-        "function"
+        sectionName === "announcements" &&
+        typeof loadAnnouncements === "function"
       ) {
-
         loadAnnouncements();
-
       }
 
     } catch (error) {
@@ -2701,9 +2110,7 @@
 
 
   document
-    .querySelectorAll(
-      "[data-management]"
-    )
+    .querySelectorAll("[data-management]")
     .forEach(
       function (item) {
 
@@ -2722,15 +2129,9 @@
     );
 
 
-  /*
-   * Keep compatibility with the
-   * existing Business Chat mobile hook.
-   */
-
   const mobileChat =
-    document.getElementById(
-      "mobileChat"
-    );
+    document.getElementById("mobileChat");
+
 
   if (mobileChat) {
 
@@ -2748,9 +2149,7 @@
   }
 
 
-  /*
-   * Sidebar logout.
-   */
+  /* SIDEBAR LOGOUT */
 
   const sidebarLogout =
     document.getElementById(
@@ -2766,6 +2165,7 @@
     sidebarLogout.dataset.bound =
       "true";
 
+
     sidebarLogout.addEventListener(
       "click",
       async function () {
@@ -2773,8 +2173,7 @@
         try {
 
           if (
-            typeof api ===
-            "function"
+            typeof api === "function"
           ) {
 
             await api(
@@ -2805,10 +2204,7 @@
   }
 
 
-  /*
-   * Existing top logout button.
-   * admin.js may already handle this.
-   */
+  /* TOP LOGOUT */
 
   const topLogout =
     document.getElementById(
@@ -2824,6 +2220,7 @@
     topLogout.dataset.shellBound =
       "true";
 
+
     topLogout.addEventListener(
       "click",
       async function () {
@@ -2831,8 +2228,7 @@
         try {
 
           if (
-            typeof api ===
-            "function"
+            typeof api === "function"
           ) {
 
             await api(
@@ -2863,9 +2259,7 @@
   }
 
 
-  /*
-   * Dashboard refresh.
-   */
+  /* DASHBOARD REFRESH */
 
   const refresh =
     document.getElementById(
@@ -2882,8 +2276,7 @@
         try {
 
           if (
-            typeof loadAdmin ===
-            "function"
+            typeof loadAdmin === "function"
           ) {
 
             await loadAdmin();
@@ -2892,8 +2285,7 @@
 
 
           if (
-            typeof loadUsers ===
-            "function"
+            typeof loadUsers === "function"
           ) {
 
             await loadUsers();
@@ -2915,39 +2307,7 @@
   }
 
 
-  /*
-   * Keep sidebar admin name synchronized.
-   */
-
-  const observer =
-    new MutationObserver(
-      function () {
-
-        const source =
-          document.getElementById(
-            "adminUsername"
-          );
-
-        const target =
-          document.getElementById(
-            "sidebarAdminName"
-          );
-
-
-        if (
-          source &&
-          target &&
-          source.textContent.trim()
-        ) {
-
-          target.textContent =
-            source.textContent.trim();
-
-        }
-
-      }
-    );
-
+  /* SYNC ADMIN NAME */
 
   const username =
     document.getElementById(
@@ -2956,6 +2316,30 @@
 
 
   if (username) {
+
+    const observer =
+      new MutationObserver(
+        function () {
+
+          const target =
+            document.getElementById(
+              "sidebarAdminName"
+            );
+
+
+          if (
+            target &&
+            username.textContent.trim()
+          ) {
+
+            target.textContent =
+              username.textContent.trim();
+
+          }
+
+        }
+      );
+
 
     observer.observe(
       username,
@@ -2969,28 +2353,15 @@
   }
 
 
-  /*
-   * Initial page.
-   */
+  /* INITIAL PAGE */
 
   showSection("overview");
 
-
 })();
 
-</script>
-
-
-
-<!-- =========================================================
+</script><!-- =========================================================
      EXISTING ADMIN JAVASCRIPT
-========================================================= -->
-
-<script
+========================================================= --><script
   src="/assets/admin/admin.js"
-></script>
-
-
-</body>
-
+></script></body>
 </html>
