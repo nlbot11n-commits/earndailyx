@@ -2665,14 +2665,15 @@ if (
 
         try {
 
-          const messageId =
-            Number(
-              url.pathname
-                .split("/")
-                .filter(Boolean)
-                .pop()
-            );
+    const parts =
+  url.pathname
+    .split("/")
+    .filter(Boolean);
 
+const messageId =
+  Number(
+    parts[parts.length - 2]
+  );
           if (
             !Number.isInteger(messageId) ||
             messageId < 1
