@@ -3978,5 +3978,6 @@ loadUsers();
 
 loadTasks();
 
+loadReferralSettings();
   }
 );
