@@ -1294,7 +1294,230 @@
   }
 
     }
-  </style>
+  
+  /* ===================================================
+     HOME-ONLY CUSTOMER APP LAYOUT
+     =================================================== */
+
+  .customer-module {
+    display: none !important;
+  }
+
+  .customer-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1500;
+    min-height: 66px;
+    padding: 13px 16px;
+    background: #073b35;
+    box-shadow: 0 8px 24px rgba(7,59,53,.14);
+  }
+
+  .customer-brand {
+    gap: 10px;
+  }
+
+  .customer-brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: linear-gradient(135deg,#d8b45a,#f0d58a);
+    color: #073b35;
+    box-shadow: 0 5px 14px rgba(0,0,0,.14);
+  }
+
+  .customer-brand-text {
+    font-size: 15px;
+    letter-spacing: .7px;
+  }
+
+  .customer-menu-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.22);
+    background: rgba(255,255,255,.10);
+    color: #fff;
+    font-size: 27px;
+    line-height: 1;
+  }
+
+  .container {
+    width: min(100%, 620px);
+    padding: 18px 14px 34px;
+  }
+
+  .hero-card {
+    margin-bottom: 14px;
+    padding: 22px 20px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,#073b35,#0b4b43);
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(7,59,53,.16);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-card::after {
+    content: "";
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    right: -55px;
+    top: -55px;
+    border-radius: 50%;
+    background: rgba(216,180,90,.15);
+  }
+
+  .hero-card h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 7px;
+    font-size: clamp(22px,6vw,30px);
+    line-height: 1.15;
+  }
+
+  .hero-card p {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    line-height: 1.55;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .stat-card {
+    min-height: 92px;
+    padding: 16px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #e5ebe9;
+    box-shadow: 0 7px 20px rgba(7,59,53,.06);
+  }
+
+  .stat-card:first-child {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg,#fff,#f5faf8);
+    border-color: rgba(216,180,90,.30);
+  }
+
+  .stat-label {
+    color: #71807c;
+    font-size: 12px;
+    font-weight: 800;
+    margin-bottom: 7px;
+  }
+
+  .stat-value {
+    color: #073b35;
+    font-size: 20px;
+    font-weight: 900;
+    overflow-wrap: anywhere;
+  }
+
+  .stat-card:first-child .stat-value {
+    font-size: 29px;
+    color: #073b35;
+  }
+
+  .customer-announcement {
+    margin: 0 0 16px;
+    padding: 16px;
+    border-radius: 18px;
+    background: #fff;
+    border: 1px solid #e5ebe9;
+    box-shadow: 0 7px 20px rgba(7,59,53,.05);
+  }
+
+  .customer-announcement-head {
+    font-weight: 900;
+    color: #073b35;
+  }
+
+  .customer-announcement-icon {
+    background: #fff7df;
+    color: #9a741c;
+  }
+
+  .customer-announcement-text {
+    margin-top: 9px;
+    color: #596b67;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .customer-quick-section {
+    margin-top: 0;
+  }
+
+  .customer-quick-title {
+    margin: 0 0 10px;
+    color: #073b35;
+    font-size: 16px;
+    font-weight: 900;
+  }
+
+  .customer-quick-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .customer-quick-btn {
+    min-height: 86px;
+    padding: 14px;
+    border: 1px solid #e5ebe9;
+    border-radius: 18px;
+    background: #fff;
+    color: #17332f;
+    box-shadow: 0 7px 20px rgba(7,59,53,.055);
+    font-weight: 900;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+
+  .customer-quick-btn:active {
+    transform: scale(.975);
+  }
+
+  .customer-quick-icon {
+    width: 42px;
+    height: 42px;
+    margin-bottom: 8px;
+    border-radius: 13px;
+    background: #eef5f3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+  }
+
+  @media (max-width: 390px) {
+    .container {
+      padding-left: 11px;
+      padding-right: 11px;
+    }
+
+    .grid {
+      gap: 8px;
+    }
+
+    .stat-card {
+      padding: 14px;
+    }
+
+    .customer-quick-grid {
+      gap: 8px;
+    }
+  }
+
+</style>
 
 </head>
 
@@ -1550,11 +1773,9 @@
 <main class="container">
 
 
-  <!-- ===================================================
-       CUSTOMER HOME
-  =================================================== -->
+  <!-- WELCOME -->
 
-  <section class="customer-home-hero">
+  <section class="hero-card">
 
     <h1>
       Welcome,
@@ -1564,47 +1785,40 @@
     </h1>
 
     <p>
-      Your EARNDAILYX account is ready.
-      Manage your earnings, VIP membership and daily activities from here.
+      Manage your EARNDAILYX account from your dashboard.
     </p>
 
   </section>
 
 
-  <!-- BALANCE -->
+  <!-- STATS -->
 
-  <section class="customer-balance-card">
+  <section class="grid">
 
-    <div class="customer-balance-label">
-      Available Balance
-    </div>
+    <div class="stat-card">
 
-    <div
-      class="customer-balance-value"
-      id="customerBalance"
-    >
-      ৳0.00
-    </div>
-
-  </section>
-
-
-  <!-- ACCOUNT SUMMARY -->
-
-  <section class="customer-stats-grid">
-
-    <div class="customer-mini-card">
-
-      <div class="customer-mini-icon">
-        ⭐
-      </div>
-
-      <div class="customer-mini-label">
-        VIP PLAN
+      <div class="stat-label">
+        Balance
       </div>
 
       <div
-        class="customer-mini-value"
+        class="stat-value"
+        id="customerBalance"
+      >
+        ৳0.00
+      </div>
+
+    </div>
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        VIP Plan
+      </div>
+
+      <div
+        class="stat-value"
         id="customerVip"
       >
         None
@@ -1613,18 +1827,14 @@
     </div>
 
 
-    <div class="customer-mini-card">
+    <div class="stat-card">
 
-      <div class="customer-mini-icon">
-        🔗
-      </div>
-
-      <div class="customer-mini-label">
-        REFERRAL CODE
+      <div class="stat-label">
+        Referral Code
       </div>
 
       <div
-        class="customer-mini-value"
+        class="stat-value"
         id="customerReferral"
       >
         —
@@ -1632,7 +1842,7 @@
 
     </div>
 
-  </section>
+    </section>
 
 
   <!-- ===================================================
@@ -1669,63 +1879,57 @@
     </div>
 
   </section>
+<!-- ===================================================
+     CUSTOMER QUICK ACTIONS
+=================================================== -->
 
+<section class="customer-quick-section">
 
-  <!-- ===================================================
-       CUSTOMER QUICK ACTIONS
-  =================================================== -->
+  <div class="customer-quick-title">
+    Quick Access
+  </div>
 
-  <section class="customer-quick-section">
+  <div class="customer-quick-grid">
 
-    <div class="customer-quick-title">
-      Quick Access
-    </div>
+    <button
+      type="button"
+      class="customer-quick-btn"
+      onclick="showCustomerModule('dailyTasksSection')"
+    >
+      <span class="customer-quick-icon">🎯</span>
+      <span>Daily Tasks</span>
+    </button>
 
-    <div class="customer-quick-grid">
+    <button
+      type="button"
+      class="customer-quick-btn"
+      onclick="showCustomerModule('vipSection')"
+    >
+      <span class="customer-quick-icon">⭐</span>
+      <span>VIP Membership</span>
+    </button>
 
-      <button
-        type="button"
-        class="customer-quick-btn"
-        onclick="showCustomerModule('dailyTasksSection')"
-      >
-        <span class="customer-quick-icon">🎯</span>
-        <span>Daily Tasks</span>
-      </button>
+    <button
+      type="button"
+      class="customer-quick-btn"
+      onclick="showCustomerModule('referralSection')"
+    >
+      <span class="customer-quick-icon">🔗</span>
+      <span>Referrals</span>
+    </button>
 
+    <button
+      type="button"
+      class="customer-quick-btn"
+      onclick="showCustomerModule('withdrawalSection')"
+    >
+      <span class="customer-quick-icon">💸</span>
+      <span>Withdraw</span>
+    </button>
 
-      <button
-        type="button"
-        class="customer-quick-btn"
-        onclick="showCustomerModule('vipSection')"
-      >
-        <span class="customer-quick-icon">⭐</span>
-        <span>VIP Membership</span>
-      </button>
+  </div>
 
-
-      <button
-        type="button"
-        class="customer-quick-btn"
-        onclick="showCustomerModule('referralSection')"
-      >
-        <span class="customer-quick-icon">🔗</span>
-        <span>Referrals</span>
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-quick-btn"
-        onclick="showCustomerModule('withdrawalSection')"
-      >
-        <span class="customer-quick-icon">💸</span>
-        <span>Withdraw</span>
-      </button>
-
-    </div>
-
-  </section>
-
+</section>
 
   <!-- BUSINESS CHAT -->
 
@@ -5738,27 +5942,24 @@ function showCustomerModule(
   sectionId
 ) {
 
-  const modules =
-    document.querySelectorAll(
-      ".customer-module"
-    );
+  const routes = {
+    announcementSection: "/announcements.html",
+    businessChatSection: "/business-chat.html",
+    vipSection: "/vip.html",
+    earningsSection: "/earnings.html",
+    dailyTasksSection: "/daily-tasks.html",
+    referralSection: "/referrals.html",
+    withdrawalSection: "/withdraw.html"
+  };
 
-  modules.forEach(
-    module => {
-      module.style.display = "none";
-    }
-  );
-
-  const section =
-    document.getElementById(
-      sectionId
-    );
-
-  if (section) {
-    section.style.display = "";
-  }
+  const route =
+    routes[sectionId];
 
   closeCustomerMenu();
+
+  if (route) {
+    window.location.href = route;
+  }
 
 }
 
