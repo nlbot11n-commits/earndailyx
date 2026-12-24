@@ -2809,13 +2809,34 @@
       Chat can populate independently in the background.
     */
 
-    loadBusinessChat().catch(
-      error => {
-        console.error(
-          "Business chat load error:",
-          error
-        );
-      }
+    /*
+      Load the customer dashboard modules after /api/me
+      succeeds. These requests run in parallel so the
+      homepage does not appear with "Loading..." forever
+      and the customer does not need to refresh the page.
+    */
+    const initialLoads = [
+      ["Business Chat", loadBusinessChat],
+      ["VIP", loadVipPlans],
+      ["Earnings", loadEarnings],
+      ["Daily Tasks", loadDailyTasks],
+      ["Referrals", loadReferrals],
+      ["Withdrawals", loadWithdrawals]
+    ];
+
+    await Promise.allSettled(
+      initialLoads.map(
+        async ([name, loader]) => {
+          try {
+            await loader();
+          } catch (error) {
+            console.error(
+              `${name} initial load error:`,
+              error
+            );
+          }
+        }
+      )
     );
 
   }
