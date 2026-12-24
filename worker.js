@@ -1262,7 +1262,295 @@ export default {
 
       }
 
+      /* ===================================================
+         BUSINESS CHAT
+      =================================================== */
 
+      if (
+        url.pathname === "/api/admin/business-chat" &&
+        request.method === "GET"
+      ) {
+
+        const admin =
+          await requireAdmin(request, env);
+
+        if (!admin) {
+
+          return json({
+            success: false,
+            error: "Admin authentication required."
+          }, 401);
+
+        }
+
+        try {
+
+          const messages =
+            await env.DB.prepare(`
+              SELECT
+                c.id,
+                c.user_id,
+                u.username,
+                u.email,
+                u.phone,
+                c.sender_type,
+                c.message,
+                c.status,
+                c.created_at,
+                c.read_at
+              FROM business_chat_messages c
+              LEFT JOIN users u
+                ON u.id = c.user_id
+              ORDER BY c.created_at DESC, c.id DESC
+            `)
+              .all();
+
+          return json({
+            success: true,
+            messages:
+              messages.results || []
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error: "Could not load business chat.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         ADMIN BUSINESS CHAT REPLY
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/business-chat\/\d+\/reply\/?$/.test(
+          url.pathname
+        ) &&
+        request.method === "POST"
+      ) {
+
+        const admin =
+          await requireAdmin(request, env);
+
+        if (!admin) {
+
+          return json({
+            success: false,
+            error: "Admin authentication required."
+          }, 401);
+
+        }
+
+        try {
+
+          const messageId =
+            Number(
+              url.pathname
+                .split("/")
+                .filter(Boolean)
+                .pop()
+            );
+
+          if (
+            !Number.isInteger(messageId) ||
+            messageId < 1
+          ) {
+
+            return json({
+              success: false,
+              error: "Invalid message ID."
+            }, 400);
+
+          }
+
+          const body =
+            await readJson(request);
+
+          const message =
+            String(
+              body?.message || ""
+            ).trim();
+
+          if (!message) {
+
+            return json({
+              success: false,
+              error: "Message is required."
+            }, 400);
+
+          }
+
+          if (message.length > 5000) {
+
+            return json({
+              success: false,
+              error: "Message is too long."
+            }, 400);
+
+          }
+
+          const original =
+            await env.DB.prepare(`
+              SELECT
+                id,
+                user_id
+              FROM business_chat_messages
+              WHERE id=?
+            `)
+              .bind(messageId)
+              .first();
+
+          if (!original) {
+
+            return json({
+              success: false,
+              error: "Chat message not found."
+            }, 404);
+
+          }
+
+          await env.DB.prepare(`
+            INSERT INTO business_chat_messages(
+              user_id,
+              sender_type,
+              message,
+              status
+            )
+            VALUES(?,?,?,?)
+          `)
+            .bind(
+              original.user_id,
+              "admin",
+              message,
+              "unread"
+            )
+            .run();
+
+          await env.DB.prepare(`
+            UPDATE business_chat_messages
+            SET
+              status='read',
+              read_at=CURRENT_TIMESTAMP
+            WHERE
+              user_id=?
+              AND sender_type='user'
+              AND status='unread'
+          `)
+            .bind(original.user_id)
+            .run();
+
+          return json({
+            success: true,
+            message:
+              "Reply sent successfully."
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error: "Could not send reply.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+
+
+      /* ===================================================
+         MARK BUSINESS CHAT AS READ
+      =================================================== */
+
+      if (
+        /^\/api\/admin\/business-chat\/\d+\/read\/?$/.test(
+          url.pathname
+        ) &&
+        request.method === "POST"
+      ) {
+
+        const admin =
+          await requireAdmin(request, env);
+
+        if (!admin) {
+
+          return json({
+            success: false,
+            error: "Admin authentication required."
+          }, 401);
+
+        }
+
+        try {
+
+          const messageId =
+            Number(
+              url.pathname
+                .split("/")
+                .filter(Boolean)
+                .slice(-2, -1)[0]
+            );
+
+          if (
+            !Number.isInteger(messageId) ||
+            messageId < 1
+          ) {
+
+            return json({
+              success: false,
+              error: "Invalid message ID."
+            }, 400);
+
+          }
+
+          const result =
+            await env.DB.prepare(`
+              UPDATE business_chat_messages
+              SET
+                status='read',
+                read_at=CURRENT_TIMESTAMP
+              WHERE id=?
+            `)
+              .bind(messageId)
+              .run();
+
+          if (
+            Number(
+              result.meta?.changes || 0
+            ) < 1
+          ) {
+
+            return json({
+              success: false,
+              error: "Chat message not found."
+            }, 404);
+
+          }
+
+          return json({
+            success: true,
+            message:
+              "Message marked as read."
+          });
+
+        } catch (e) {
+
+          return json({
+            success: false,
+            error: "Could not mark message as read.",
+            detail: safeError(e)
+          }, 500);
+
+        }
+
+      }
+      
       /* ===================================================
          ADMIN LOGIN
       =================================================== */
