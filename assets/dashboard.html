@@ -3758,7 +3758,617 @@
 
   }
 
+/* ===================================================
+   CUSTOMER WITHDRAWAL SYSTEM
+=================================================== */
 
+async function loadWithdrawalEligibility() {
+
+  const statusEl =
+    document.getElementById(
+      "withdrawalEligibilityStatus"
+    );
+
+  const messageEl =
+    document.getElementById(
+      "withdrawalEligibilityMessage"
+    );
+
+  const balanceEl =
+    document.getElementById(
+      "withdrawalBalance"
+    );
+
+  const referralEl =
+    document.getElementById(
+      "withdrawalReferralCount"
+    );
+
+  if (!statusEl || !messageEl) {
+    return;
+  }
+
+  try {
+
+    const response =
+      await api(
+        "/api/withdrawal/eligibility"
+      );
+
+    if (!response.success) {
+
+      throw new Error(
+        response.error ||
+        "Failed to check withdrawal eligibility."
+      );
+
+    }
+
+    const eligibility =
+      response.eligibility || {};
+
+    const balance =
+      Number(
+        eligibility.balance || 0
+      );
+
+    const referralCount =
+      Number(
+        eligibility.referral_count || 0
+      );
+
+    const requiredReferrals =
+      Number(
+        eligibility.required_referrals || 7
+      );
+
+    if (balanceEl) {
+
+      balanceEl.textContent =
+        "৳" +
+        balance.toFixed(2);
+
+    }
+
+    if (referralEl) {
+
+      referralEl.textContent =
+        referralCount +
+        " / " +
+        requiredReferrals;
+
+    }
+
+    if (eligibility.eligible) {
+
+      statusEl.textContent =
+        "Eligible";
+
+      messageEl.innerHTML =
+        "✅ You are eligible to withdraw your earnings.";
+
+    } else {
+
+      statusEl.textContent =
+        "Not Eligible";
+
+      messageEl.innerHTML =
+        "⚠️ " +
+        escapeHtml(
+          eligibility.reason ||
+          "You are not currently eligible to withdraw."
+        );
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal eligibility error:",
+      error
+    );
+
+    statusEl.textContent =
+      "Unavailable";
+
+    messageEl.innerHTML =
+      "⚠️ " +
+      escapeHtml(
+        error.message ||
+        "Failed to check withdrawal eligibility."
+      );
+
+  }
+
+}
+
+
+/* ===================================================
+   LOAD WITHDRAWAL HISTORY
+=================================================== */
+
+async function loadWithdrawals() {
+
+  const historyEl =
+    document.getElementById(
+      "withdrawalHistory"
+    );
+
+  if (!historyEl) {
+    return;
+  }
+
+  await loadWithdrawalEligibility();
+
+  historyEl.innerHTML =
+    "Loading...";
+
+  try {
+
+    const response =
+      await api(
+        "/api/withdrawals"
+      );
+
+    if (!response.success) {
+
+      throw new Error(
+        response.error ||
+        "Failed to load withdrawals."
+      );
+
+    }
+
+    const withdrawals =
+      Array.isArray(
+        response.withdrawals
+      )
+        ? response.withdrawals
+        : [];
+
+    if (!withdrawals.length) {
+
+      historyEl.innerHTML = `
+        <div class="info-box">
+          No withdrawal requests yet.
+        </div>
+      `;
+
+      return;
+
+    }
+
+    historyEl.innerHTML =
+      withdrawals
+        .map(
+          withdrawal =>
+            renderWithdrawalHistory(
+              withdrawal
+            )
+        )
+        .join("");
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal history error:",
+      error
+    );
+
+    historyEl.innerHTML = `
+      <div class="info-box">
+        ⚠️ ${escapeHtml(
+          error.message ||
+          "Failed to load withdrawal history."
+        )}
+      </div>
+    `;
+
+  }
+
+}
+
+
+/* ===================================================
+   RENDER WITHDRAWAL
+=================================================== */
+
+function renderWithdrawalHistory(
+  withdrawal
+) {
+
+  const status =
+    String(
+      withdrawal.status ||
+      "pending"
+    ).toLowerCase();
+
+  const amount =
+    Number(
+      withdrawal.amount || 0
+    );
+
+  const paymentMethod =
+    withdrawal.payment_method ||
+    "";
+
+  const accountNumber =
+    withdrawal.account_number ||
+    "";
+
+  const accountName =
+    withdrawal.account_name ||
+    "";
+
+  const requestedAt =
+    withdrawal.requested_at ||
+    withdrawal.created_at ||
+    "";
+
+  const adminNote =
+    withdrawal.admin_note ||
+    "";
+
+  let statusText =
+    "Pending";
+
+  if (status === "approved") {
+    statusText = "Approved";
+  }
+
+  if (status === "rejected") {
+    statusText = "Rejected";
+  }
+
+  if (status === "cancelled") {
+    statusText = "Cancelled";
+  }
+
+  let cancelButton = "";
+
+  if (status === "pending") {
+
+    cancelButton = `
+      <button
+        type="button"
+        class="btn secondary"
+        onclick="cancelWithdrawal(${Number(
+          withdrawal.id
+        )})"
+        style="margin-top:10px;"
+      >
+        ❌ Cancel Request
+      </button>
+    `;
+
+  }
+
+  return `
+    <div
+      class="info-box"
+      style="margin-bottom:12px;"
+    >
+
+      <div
+        style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+        "
+      >
+
+        <strong>
+          Withdrawal #${Number(
+            withdrawal.id
+          )}
+        </strong>
+
+        <strong>
+          ${escapeHtml(
+            statusText
+          )}
+        </strong>
+
+      </div>
+
+      <div style="margin-top:10px;">
+
+        <div>
+          💰 Amount:
+          <strong>
+            ৳${amount.toFixed(2)}
+          </strong>
+        </div>
+
+        <div style="margin-top:5px;">
+          💳 Method:
+          ${escapeHtml(
+            paymentMethod
+          )}
+        </div>
+
+        <div style="margin-top:5px;">
+          📱 Account:
+          ${escapeHtml(
+            accountNumber
+          )}
+        </div>
+
+        <div style="margin-top:5px;">
+          👤 Name:
+          ${escapeHtml(
+            accountName
+          )}
+        </div>
+
+        <div style="margin-top:5px;">
+          🕒 Requested:
+          ${escapeHtml(
+            requestedAt
+          )}
+        </div>
+
+        ${
+          adminNote
+            ? `
+              <div style="margin-top:8px;">
+                📝 Admin Note:
+                ${escapeHtml(
+                  adminNote
+                )}
+              </div>
+            `
+            : ""
+        }
+
+        ${cancelButton}
+
+      </div>
+
+    </div>
+  `;
+
+}
+
+
+/* ===================================================
+   SUBMIT WITHDRAWAL
+=================================================== */
+
+async function submitWithdrawal() {
+
+  const button =
+    document.getElementById(
+      "withdrawalSubmitBtn"
+    );
+
+  const paymentMethod =
+    document.getElementById(
+      "withdrawalPaymentMethod"
+    )?.value.trim();
+
+  const accountNumber =
+    document.getElementById(
+      "withdrawalAccountNumber"
+    )?.value.trim();
+
+  const accountName =
+    document.getElementById(
+      "withdrawalAccountName"
+    )?.value.trim();
+
+  const amount =
+    document.getElementById(
+      "withdrawalAmount"
+    )?.value;
+
+  if (!paymentMethod) {
+
+    alert(
+      "Please select a payment method."
+    );
+
+    return;
+
+  }
+
+  if (!accountNumber) {
+
+    alert(
+      "Please enter your account number."
+    );
+
+    return;
+
+  }
+
+  if (!accountName) {
+
+    alert(
+      "Please enter the account name."
+    );
+
+    return;
+
+  }
+
+  if (!amount || Number(amount) <= 0) {
+
+    alert(
+      "Please enter a valid withdrawal amount."
+    );
+
+    return;
+
+  }
+
+  try {
+
+    if (button) {
+
+      button.disabled = true;
+
+      button.textContent =
+        "Submitting...";
+
+    }
+
+    const response =
+      await api(
+        "/api/withdrawals",
+        {
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body: JSON.stringify({
+
+            amount:
+              Number(amount),
+
+            payment_method:
+              paymentMethod,
+
+            account_number:
+              accountNumber,
+
+            account_name:
+              accountName
+
+          })
+
+        }
+      );
+
+    if (!response.success) {
+
+      throw new Error(
+        response.error ||
+        "Failed to submit withdrawal."
+      );
+
+    }
+
+    alert(
+      response.message ||
+      "Withdrawal request submitted successfully."
+    );
+
+    document.getElementById(
+      "withdrawalAmount"
+    ).value = "";
+
+    document.getElementById(
+      "withdrawalAccountNumber"
+    ).value = "";
+
+    document.getElementById(
+      "withdrawalAccountName"
+    ).value = "";
+
+    document.getElementById(
+      "withdrawalPaymentMethod"
+    ).value = "";
+
+    await loadWithdrawals();
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal submission error:",
+      error
+    );
+
+    alert(
+      error.message ||
+      "Failed to submit withdrawal."
+    );
+
+  } finally {
+
+    if (button) {
+
+      button.disabled = false;
+
+      button.textContent =
+        "💸 Submit Withdrawal Request";
+
+    }
+
+  }
+
+}
+
+
+/* ===================================================
+   CANCEL WITHDRAWAL
+=================================================== */
+
+async function cancelWithdrawal(
+  withdrawalId
+) {
+
+  if (!withdrawalId) {
+    return;
+  }
+
+  const confirmed =
+    confirm(
+      "Are you sure you want to cancel this withdrawal request?"
+    );
+
+  if (!confirmed) {
+    return;
+  }
+
+  try {
+
+    const response =
+      await api(
+        `/api/withdrawals/${Number(
+          withdrawalId
+        )}/cancel`,
+        {
+          method: "POST"
+        }
+      );
+
+    if (!response.success) {
+
+      throw new Error(
+        response.error ||
+        "Failed to cancel withdrawal."
+      );
+
+    }
+
+    alert(
+      response.message ||
+      "Withdrawal cancelled successfully."
+    );
+
+    await loadWithdrawals();
+
+  } catch (error) {
+
+    console.error(
+      "Withdrawal cancellation error:",
+      error
+    );
+
+    alert(
+      error.message ||
+      "Failed to cancel withdrawal."
+    );
+
+  }
+
+}
   /* =====================================================
      LOGOUT
   ===================================================== */
