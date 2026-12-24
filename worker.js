@@ -6928,6 +6928,62 @@ if (
   }
 }
 /* =====================================================
+   CUSTOMER PAYMENT METHODS
+===================================================== */
+
+if (
+  url.pathname === "/api/payment-methods" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          type,
+          account_name,
+          account_number,
+          bank_name,
+          branch_name,
+          routing_number,
+          qr_image,
+          instructions
+        FROM payment_methods
+        WHERE active=1
+        ORDER BY display_order ASC, id ASC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      methods:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not load payment methods."
+    }, 500);
+
+  }
+}    
+/* =====================================================
    CUSTOMER VIP PLANS
 ===================================================== */
 
