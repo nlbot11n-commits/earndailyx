@@ -8061,7 +8061,255 @@ if (
     }, 500);
 
   }
-}    
+} 
+ /* =====================================================
+CUSTOMER REFERRAL SYSTEM
+===================================================== */
+
+if (
+url.pathname === "/api/referrals" &&
+request.method === "GET"
+) {
+
+if (!env.DB) {
+return json({
+success: false,
+error: "D1 binding DB is missing."
+}, 500);
+}
+
+try {
+
+await ensureSchema(env);
+
+
+/* -----------------------------------------------
+   CHECK CUSTOMER LOGIN
+------------------------------------------------ */
+
+const customer =
+  await getCustomer(
+    request,
+    env
+  );
+
+if (!customer) {
+  return json({
+    success: false,
+    error:
+      "Customer authentication required."
+  }, 401);
+}
+
+
+/* -----------------------------------------------
+   TOTAL REFERRALS
+------------------------------------------------ */
+
+const totalReferrals =
+  await env.DB.prepare(`
+    SELECT
+      COUNT(*) AS total
+    FROM users
+    WHERE referred_by=?
+  `)
+  .bind(customer.id)
+  .first();
+
+
+/* -----------------------------------------------
+   VALID VIP REFERRALS
+   A referral becomes valid after the referred
+   user has an approved VIP membership.
+------------------------------------------------ */
+
+const validReferrals =
+  await env.DB.prepare(`
+    SELECT
+      COUNT(DISTINCT u.id) AS total
+    FROM users u
+    JOIN vip_memberships vm
+      ON vm.user_id=u.id
+    WHERE
+      u.referred_by=?
+      AND vm.status IN ('active', 'expired')
+  `)
+  .bind(customer.id)
+  .first();
+
+
+/* -----------------------------------------------
+   TOTAL REFERRAL EARNINGS
+------------------------------------------------ */
+
+const earnings =
+  await env.DB.prepare(`
+    SELECT
+      COALESCE(
+        SUM(amount),
+        0
+      ) AS total
+    FROM referral_commissions
+    WHERE
+      user_id=?
+      AND status='paid'
+  `)
+  .bind(customer.id)
+  .first();
+
+
+/* -----------------------------------------------
+   REFERRAL LIST
+------------------------------------------------ */
+
+const referrals =
+  await env.DB.prepare(`
+    SELECT
+      u.id,
+      u.username,
+      u.referral_code,
+      u.vip_plan,
+      u.created_at,
+
+      CASE
+        WHEN EXISTS (
+          SELECT 1
+          FROM vip_memberships vm
+          WHERE
+            vm.user_id=u.id
+            AND vm.status IN ('active', 'expired')
+        )
+        THEN 1
+        ELSE 0
+      END AS valid_vip
+
+    FROM users u
+
+    WHERE
+      u.referred_by=?
+
+    ORDER BY
+      u.created_at DESC,
+      u.id DESC
+  `)
+  .bind(customer.id)
+  .all();
+
+
+/* -----------------------------------------------
+   REFERRAL COMMISSION HISTORY
+------------------------------------------------ */
+
+const commissions =
+  await env.DB.prepare(`
+    SELECT
+      rc.id,
+      rc.source_user_id,
+      rc.generation,
+      rc.amount,
+      rc.status,
+      rc.vip_payment_id,
+      rc.created_at,
+
+      u.username AS source_username
+
+    FROM referral_commissions rc
+
+    LEFT JOIN users u
+      ON u.id=rc.source_user_id
+
+    WHERE
+      rc.user_id=?
+
+    ORDER BY
+      rc.created_at DESC,
+      rc.id DESC
+
+    LIMIT 100
+  `)
+  .bind(customer.id)
+  .all();
+
+
+/* -----------------------------------------------
+   LEVEL SUMMARY
+------------------------------------------------ */
+
+const levelSummary =
+  await env.DB.prepare(`
+    SELECT
+      generation,
+      COUNT(*) AS count,
+      COALESCE(
+        SUM(amount),
+        0
+      ) AS total
+
+    FROM referral_commissions
+
+    WHERE
+      user_id=?
+      AND status='paid'
+
+    GROUP BY
+      generation
+
+    ORDER BY
+      generation ASC
+  `)
+  .bind(customer.id)
+  .all();
+
+
+/* -----------------------------------------------
+   RETURN REFERRAL DATA
+------------------------------------------------ */
+
+return json({
+  success: true,
+
+  referral: {
+    code:
+      customer.referral_code || "",
+
+    total_referrals:
+      Number(
+        totalReferrals?.total || 0
+      ),
+
+    valid_vip_referrals:
+      Number(
+        validReferrals?.total || 0
+      ),
+
+    total_earnings:
+      Number(
+        earnings?.total || 0
+      )
+  },
+
+  referrals:
+    referrals.results || [],
+
+  commissions:
+    commissions.results || [],
+
+  levels:
+    levelSummary.results || []
+});
+
+} catch (error) {
+
+return json({
+  success: false,
+  error:
+    error?.message ||
+    "Could not load referral information."
+}, 500);
+
+}
+
+}   
 /* =====================================================
    CUSTOMER VIP PAYMENT SUBMISSION
 ===================================================== */
