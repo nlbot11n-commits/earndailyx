@@ -6770,6 +6770,164 @@ if (
   }
 }
 /* =====================================================
+   CUSTOMER BUSINESS CHAT
+===================================================== */
+
+if (
+  url.pathname === "/api/business-chat" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(
+        request,
+        env
+      );
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Not authenticated."
+      }, 401);
+    }
+
+    const messages =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          user_id,
+          sender_type,
+          message,
+          status,
+          created_at,
+          read_at
+        FROM business_chat_messages
+        WHERE user_id=?
+        ORDER BY created_at ASC, id ASC
+      `)
+        .bind(customer.id)
+        .all();
+
+    return json({
+      success: true,
+      messages:
+        messages.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not load business chat."
+    }, 500);
+
+  }
+}
+
+
+/* =====================================================
+   CUSTOMER BUSINESS CHAT MESSAGE
+===================================================== */
+
+if (
+  url.pathname === "/api/business-chat" &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(
+        request,
+        env
+      );
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Not authenticated."
+      }, 401);
+    }
+
+    const body =
+      await readJson(request);
+
+    const message =
+      String(
+        body?.message || ""
+      ).trim();
+
+    if (!message) {
+      return json({
+        success: false,
+        error: "Message is required."
+      }, 400);
+    }
+
+    if (message.length > 5000) {
+      return json({
+        success: false,
+        error: "Message is too long."
+      }, 400);
+    }
+
+    await env.DB.prepare(`
+      INSERT INTO business_chat_messages(
+        user_id,
+        sender_type,
+        message,
+        status
+      )
+      VALUES(?,?,?,?)
+    `)
+      .bind(
+        customer.id,
+        "user",
+        message,
+        "unread"
+      )
+      .run();
+
+    return json({
+      success: true,
+      message:
+        "Message sent successfully."
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not send message."
+    }, 500);
+
+  }
+}    
+/* =====================================================
    CUSTOMER VIP PAYMENT SUBMISSION
 ===================================================== */
 
