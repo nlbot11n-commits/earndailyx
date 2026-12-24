@@ -26,7 +26,7 @@
     body {
       margin: 0;
       background: #f4f7f6;
-      color: #073b35;
+      color: #17332f;
       font-family:
         Inter,
         system-ui,
@@ -36,232 +36,245 @@
         sans-serif;
     }
 
-    .dashboard-topbar {
+    .topbar {
       background: #073b35;
-      color: #fff;
+      color: #ffffff;
       padding: 16px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 15px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      gap: 12px;
     }
 
-    .dashboard-brand {
-      font-weight: 800;
+    .brand {
+      font-weight: 900;
       letter-spacing: .5px;
-      font-size: 20px;
     }
 
     .logout-btn {
-      border: 1px solid #d8b45a;
+      border: 1px solid rgba(255,255,255,.35);
       background: transparent;
-      color: #fff;
-      padding: 9px 14px;
+      color: #ffffff;
       border-radius: 8px;
+      padding: 9px 14px;
       cursor: pointer;
       font-weight: 700;
     }
 
-    .dashboard-wrap {
-      width: min(1100px, 94%);
-      margin: 24px auto 50px;
+    .container {
+      width: min(100%, 980px);
+      margin: 0 auto;
+      padding: 20px;
     }
 
-    .welcome-card {
+    .hero-card {
       background: #073b35;
-      color: #fff;
+      color: #ffffff;
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 18px;
     }
 
-    .welcome-card h1 {
+    .hero-card h1 {
       margin: 0 0 8px;
-      font-size: 25px;
+      font-size: 26px;
     }
 
-    .welcome-card p {
+    .hero-card p {
       margin: 0;
-      opacity: .88;
+      opacity: .9;
     }
 
-    .stats-grid {
+    .grid {
       display: grid;
       grid-template-columns:
-        repeat(auto-fit, minmax(180px, 1fr));
+        repeat(3, minmax(0, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
 
     .stat-card {
-      background: #fff;
+      background: #ffffff;
+      border: 1px solid #e2e9e7;
       border-radius: 14px;
-      padding: 20px;
-      box-shadow:
-        0 5px 20px rgba(7,59,53,.07);
+      padding: 18px;
     }
 
     .stat-label {
       font-size: 13px;
-      opacity: .7;
+      color: #6a7b77;
       margin-bottom: 8px;
     }
 
     .stat-value {
-      font-size: 22px;
-      font-weight: 800;
+      font-size: 21px;
+      font-weight: 900;
+      word-break: break-word;
     }
 
     .section-card {
-      background: #fff;
-      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e9e7;
+      border-radius: 16px;
       padding: 20px;
       margin-bottom: 18px;
-      box-shadow:
-        0 5px 20px rgba(7,59,53,.07);
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 15px;
     }
 
     .section-head h2 {
       margin: 0;
-      font-size: 19px;
+      font-size: 20px;
     }
 
-    .chat-box {
-      min-height: 260px;
-      max-height: 430px;
-      overflow-y: auto;
-      border: 1px solid #e2e9e7;
-      border-radius: 12px;
-      padding: 14px;
-      background: #f8faf9;
-    }
-
-    .chat-empty {
-      text-align: center;
-      padding: 80px 15px;
-      color: #71807d;
-    }
-
-    .chat-message {
-      margin-bottom: 12px;
-      display: flex;
-    }
-
-    .chat-message.customer {
-      justify-content: flex-end;
-    }
-
-    .chat-message.admin {
-      justify-content: flex-start;
-    }
-
-    .chat-bubble {
-      max-width: 80%;
-      padding: 11px 14px;
-      border-radius: 13px;
-      line-height: 1.45;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .chat-message.customer .chat-bubble {
-      background: #073b35;
-      color: #fff;
-      border-bottom-right-radius: 4px;
-    }
-
-    .chat-message.admin .chat-bubble {
-      background: #eef3f1;
-      color: #073b35;
-      border-bottom-left-radius: 4px;
-    }
-
-    .chat-time {
-      display: block;
-      font-size: 10px;
-      opacity: .6;
-      margin-top: 5px;
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .chat-form textarea {
-      flex: 1;
-      min-height: 48px;
-      max-height: 130px;
-      resize: vertical;
-      border: 1px solid #d7e1de;
-      border-radius: 10px;
-      padding: 12px;
-      font: inherit;
-      outline: none;
-    }
-
-    .chat-form textarea:focus {
-      border-color: #073b35;
-    }
-
-    .chat-send {
-      border: 0;
-      background: #073b35;
-      color: #fff;
-      padding: 0 18px;
-      border-radius: 10px;
-      font-weight: 700;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 800;
       cursor: pointer;
+      font-family: inherit;
     }
 
-    .chat-send:disabled {
-      opacity: .55;
+    .btn.primary {
+      background: #073b35;
+      color: #ffffff;
+      border: 1px solid #073b35;
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: #073b35;
+      border: 1px solid #cfd9d6;
+    }
+
+    .btn:disabled {
+      opacity: .6;
       cursor: not-allowed;
     }
 
-    .dashboard-note {
-      color: #687875;
-      font-size: 13px;
+    .payment-form {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e9e7;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 800;
+      margin-bottom: 7px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      border: 1px solid #ccd8d5;
+      border-radius: 9px;
+      padding: 12px;
+      font: inherit;
+      background: #ffffff;
+      color: #17332f;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: #073b35;
+    }
+
+    .form-group textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .payment-details {
+      background: #f4f7f6;
+      border: 1px solid #dfe8e5;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 16px;
+      line-height: 1.8;
+      display: none;
+    }
+
+    .payment-details-title {
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .payment-status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 9px;
+      font-weight: 700;
       line-height: 1.5;
     }
 
-    @media (max-width: 600px) {
+    .payment-status.success {
+      display: block;
+      background: #e9f7ef;
+      color: #17663b;
+      border: 1px solid #b9dfc8;
+    }
 
-      .dashboard-topbar {
-        padding: 14px 15px;
+    .payment-status.error {
+      display: block;
+      background: #fff0f0;
+      color: #a32929;
+      border: 1px solid #efc1c1;
+    }
+
+    .payment-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-box {
+      background: #f8faf9;
+      border: 1px solid #e2e9e7;
+      border-radius: 12px;
+      padding: 15px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 700px) {
+
+      .grid {
+        grid-template-columns: 1fr;
       }
 
-      .dashboard-wrap {
-        width: 94%;
-        margin-top: 18px;
+      .container {
+        padding: 14px;
       }
 
-      .welcome-card {
+      .hero-card {
         padding: 20px;
       }
 
-      .welcome-card h1 {
-        font-size: 22px;
+      .section-card {
+        padding: 16px;
       }
 
-      .chat-form {
-        flex-direction: column;
-      }
-
-      .chat-send {
-        min-height: 45px;
+      .payment-actions .btn {
+        width: 100%;
       }
 
     }
@@ -270,21 +283,18 @@
 
 </head>
 
-
 <body>
 
-  <!-- TOPBAR -->
+  <header class="topbar">
 
-  <header class="dashboard-topbar">
-
-    <div class="dashboard-brand">
+    <div class="brand">
       EARNDAILYX
     </div>
 
     <button
+      type="button"
       class="logout-btn"
       id="logoutBtn"
-      type="button"
     >
       Logout
     </button>
@@ -292,12 +302,11 @@
   </header>
 
 
-  <main class="dashboard-wrap">
-
+  <main class="container">
 
     <!-- WELCOME -->
 
-    <section class="welcome-card">
+    <section class="hero-card">
 
       <h1>
         Welcome,
@@ -307,7 +316,7 @@
       </h1>
 
       <p>
-        Welcome to your EARNDAILYX customer dashboard.
+        Manage your EARNDAILYX account from your dashboard.
       </p>
 
     </section>
@@ -315,7 +324,7 @@
 
     <!-- STATS -->
 
-    <section class="stats-grid">
+    <section class="grid">
 
       <div class="stat-card">
 
@@ -327,7 +336,7 @@
           class="stat-value"
           id="customerBalance"
         >
-          ৳0
+          ৳0.00
         </div>
 
       </div>
@@ -369,10 +378,7 @@
 
     <!-- BUSINESS CHAT -->
 
-    <section
-      class="section-card"
-      id="businessChatSection"
-    >
+    <section class="section-card">
 
       <div class="section-head">
 
@@ -381,10 +387,9 @@
         </h2>
 
         <button
-          class="logout-btn"
-          id="refreshChatBtn"
           type="button"
-          style="color:#073b35;"
+          class="btn secondary"
+          id="refreshChatBtn"
         >
           Refresh
         </button>
@@ -393,43 +398,45 @@
 
 
       <div
-        class="chat-box"
-        id="chatBox"
+        id="chatMessages"
+        class="info-box"
+        style="
+          min-height:90px;
+          margin-bottom:14px;
+        "
       >
-
-        <div class="chat-empty">
-          Loading conversation...
-        </div>
-
+        Loading messages...
       </div>
 
 
-      <form
-        class="chat-form"
-        id="chatForm"
+      <textarea
+        id="chatMessageInput"
+        placeholder="Write a message to the business..."
+        style="
+          width:100%;
+          min-height:90px;
+          border:1px solid #ccd8d5;
+          border-radius:9px;
+          padding:12px;
+          font:inherit;
+          resize:vertical;
+          margin-bottom:10px;
+        "
+      ></textarea>
+
+
+      <button
+        type="button"
+        class="btn primary"
+        id="sendChatBtn"
       >
-
-        <textarea
-          id="chatMessage"
-          placeholder="Write your message to EARNDAILYX..."
-          maxlength="5000"
-          required
-        ></textarea>
-
-        <button
-          class="chat-send"
-          id="chatSendBtn"
-          type="submit"
-        >
-          Send
-        </button>
-
-      </form>
+        Send Message
+      </button>
 
     </section>
 
 
-    <!-- VIP / PLANS -->
+    <!-- VIP -->
 
     <section
       class="section-card"
@@ -443,6 +450,7 @@
         </h2>
 
       </div>
+
 
       <div
         id="vipPlanBox"
@@ -465,13 +473,11 @@
           VIP 0
         </div>
 
-        <p
-          style="
-            margin:6px 0;
-          "
-        >
-          Join VIP to continue working on EARNDAILYX.
+
+        <p style="margin:6px 0;">
+          কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
         </p>
+
 
         <div
           style="
@@ -487,6 +493,7 @@
             </span>
           </div>
 
+
           <div>
             <strong>Duration:</strong>
             <span id="vipDuration">
@@ -494,12 +501,14 @@
             </span>
           </div>
 
+
           <div>
             <strong>Tasks per day:</strong>
             <span id="vipTasks">
               Loading...
             </span>
           </div>
+
 
           <div>
             <strong>Reward per task:</strong>
@@ -509,6 +518,7 @@
           </div>
 
         </div>
+
 
         <button
           id="vipJoinBtn"
@@ -524,6 +534,137 @@
           Join VIP
         </button>
 
+
+        <!-- VIP PAYMENT FORM -->
+
+        <div
+          id="vipPaymentForm"
+          class="payment-form"
+        >
+
+          <h3
+            style="
+              margin:0 0 8px;
+              font-size:18px;
+            "
+          >
+            💳 VIP Payment
+          </h3>
+
+
+          <p
+            style="
+              margin:0 0 16px;
+              color:#657773;
+            "
+          >
+            Send the VIP payment using one of the available
+            payment methods, then submit your transaction ID.
+          </p>
+
+
+          <!-- PAYMENT METHOD -->
+
+          <div class="form-group">
+
+            <label for="vipPaymentMethod">
+              Payment Method
+            </label>
+
+            <select
+              id="vipPaymentMethod"
+            >
+
+              <option value="">
+                Loading payment methods...
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- PAYMENT DETAILS -->
+
+          <div
+            id="vipPaymentDetails"
+            class="payment-details"
+          ></div>
+
+
+          <!-- TRANSACTION ID -->
+
+          <div class="form-group">
+
+            <label for="vipTransactionId">
+              Transaction ID
+            </label>
+
+            <input
+              type="text"
+              id="vipTransactionId"
+              maxlength="100"
+              placeholder="Enter your transaction ID"
+              autocomplete="off"
+            >
+
+          </div>
+
+
+          <!-- PROOF -->
+
+          <div class="form-group">
+
+            <label for="vipProof">
+              Payment Proof / Reference
+              <span
+                style="
+                  font-weight:500;
+                  color:#71807c;
+                "
+              >
+                (Optional)
+              </span>
+            </label>
+
+            <textarea
+              id="vipProof"
+              maxlength="1000"
+              placeholder="Optional payment reference or note"
+            ></textarea>
+
+          </div>
+
+
+          <div class="payment-actions">
+
+            <button
+              type="button"
+              class="btn primary"
+              id="vipPaymentSubmitBtn"
+            >
+              Submit VIP Payment
+            </button>
+
+
+            <button
+              type="button"
+              class="btn secondary"
+              id="vipPaymentCancelBtn"
+            >
+              Cancel
+            </button>
+
+          </div>
+
+
+          <div
+            id="vipPaymentStatus"
+            class="payment-status"
+          ></div>
+
+        </div>
+
       </div>
 
     </section>
@@ -533,18 +674,35 @@
 
     <section class="section-card">
 
-      <h2>
-        More Features
-      </h2>
+      <div class="section-head">
 
-      <p class="dashboard-note">
-        Tasks, VIP management, referrals and withdrawals
-        will be connected to your customer dashboard step
-        by step.
-      </p>
+        <h2>
+          More Features
+        </h2>
+
+      </div>
+
+      <div class="info-box">
+
+        <div>
+          🔗 Referral System
+        </div>
+
+        <div>
+          💰 Earnings
+        </div>
+
+        <div>
+          📤 Withdrawals
+        </div>
+
+        <div>
+          📋 Daily Tasks
+        </div>
+
+      </div>
 
     </section>
-
 
   </main>
 
@@ -552,9 +710,12 @@
   <script>
 
     const $ =
-      id =>
-        document.getElementById(id);
+      id => document.getElementById(id);
 
+
+    /* ===================================================
+       API HELPER
+    =================================================== */
 
     async function api(
       url,
@@ -567,9 +728,11 @@
           {
             credentials: "include",
             ...options,
+
             headers: {
               "Content-Type":
                 "application/json",
+
               ...(options.headers || {})
             }
           }
@@ -579,8 +742,10 @@
       let data = null;
 
       try {
+
         data =
           await response.json();
+
       } catch {}
 
 
@@ -598,6 +763,10 @@
 
     }
 
+
+    /* ===================================================
+       CUSTOMER
+    =================================================== */
 
     async function loadCustomer() {
 
@@ -626,42 +795,38 @@
 
         if ($("customerName")) {
 
-          $("customerName")
-            .textContent =
-              user.username ||
-              "Customer";
+          $("customerName").textContent =
+            user.username ||
+            "Customer";
 
         }
 
 
         if ($("customerBalance")) {
 
-          $("customerBalance")
-            .textContent =
-              "৳" +
-              Number(
-                user.balance || 0
-              ).toFixed(2);
+          $("customerBalance").textContent =
+            "৳" +
+            Number(
+              user.balance || 0
+            ).toFixed(2);
 
         }
 
 
         if ($("customerVip")) {
 
-          $("customerVip")
-            .textContent =
-              user.vip_plan ||
-              "None";
+          $("customerVip").textContent =
+            user.vip_plan ||
+            "None";
 
         }
 
 
         if ($("customerReferral")) {
 
-          $("customerReferral")
-            .textContent =
-              user.referral_code ||
-              "—";
+          $("customerReferral").textContent =
+            user.referral_code ||
+            "—";
 
         }
 
@@ -683,16 +848,238 @@
     }
 
 
-    /* =====================================================
-       LOAD VIP PLANS
-    ===================================================== */
+    /* ===================================================
+       BUSINESS CHAT
+    =================================================== */
+
+    async function loadBusinessChat() {
+
+      const box =
+        $("chatMessages");
+
+      if (!box) return;
+
+
+      try {
+
+        const data =
+          await api(
+            "/api/business-chat"
+          );
+
+
+        if (
+          !data.success
+        ) {
+
+          throw new Error(
+            data.error ||
+            "Could not load messages."
+          );
+
+        }
+
+
+        const messages =
+          data.messages || [];
+
+
+        if (!messages.length) {
+
+          box.innerHTML = `
+            <div
+              style="
+                color:#71807c;
+                text-align:center;
+                padding:15px;
+              "
+            >
+              No messages yet.
+            </div>
+          `;
+
+          return;
+
+        }
+
+
+        box.innerHTML =
+          messages
+            .map(message => {
+
+              const sender =
+                message.sender_type === "admin"
+                  ? "Business"
+                  : "You";
+
+              const text =
+                String(
+                  message.message || ""
+                )
+                .replace(
+                  /[&<>"']/g,
+                  char => ({
+                    "&":"&amp;",
+                    "<":"&lt;",
+                    ">":"&gt;",
+                    '"':"&quot;",
+                    "'":"&#039;"
+                  }[char])
+                );
+
+
+              return `
+                <div
+                  style="
+                    padding:10px 0;
+                    border-bottom:1px solid #e5ebe9;
+                  "
+                >
+
+                  <div
+                    style="
+                      font-weight:800;
+                      margin-bottom:4px;
+                    "
+                  >
+                    ${sender}
+                  </div>
+
+                  <div>
+                    ${text}
+                  </div>
+
+                </div>
+              `;
+
+            })
+            .join("");
+
+      } catch (error) {
+
+        console.error(
+          "Business chat load error:",
+          error
+        );
+
+        box.innerHTML = `
+          <div
+            style="
+              color:#a32929;
+            "
+          >
+            Could not load business chat.
+          </div>
+        `;
+
+      }
+
+    }
+
+
+    async function sendBusinessChat() {
+
+      const input =
+        $("chatMessageInput");
+
+      const button =
+        $("sendChatBtn");
+
+
+      if (!input) return;
+
+
+      const message =
+        input.value.trim();
+
+
+      if (!message) {
+
+        alert(
+          "Please write a message."
+        );
+
+        return;
+
+      }
+
+
+      try {
+
+        if (button) {
+
+          button.disabled = true;
+          button.textContent =
+            "Sending...";
+
+        }
+
+
+        const data =
+          await api(
+            "/api/business-chat",
+            {
+              method: "POST",
+
+              body:
+                JSON.stringify({
+                  message
+                })
+            }
+          );
+
+
+        if (!data.success) {
+
+          throw new Error(
+            data.error ||
+            "Could not send message."
+          );
+
+        }
+
+
+        input.value = "";
+
+        await loadBusinessChat();
+
+      } catch (error) {
+
+        alert(
+          error.message ||
+          "Could not send message."
+        );
+
+      } finally {
+
+        if (button) {
+
+          button.disabled = false;
+          button.textContent =
+            "Send Message";
+
+        }
+
+      }
+
+    }
+
+
+    /* ===================================================
+       VIP PLAN
+    =================================================== */
+
+    let currentVipPlan = null;
+
 
     async function loadVipPlans() {
 
       try {
 
         const data =
-          await api("/api/vip/plans");
+          await api(
+            "/api/vip/plans"
+          );
 
 
         if (
@@ -720,59 +1107,58 @@
           data.plans[0];
 
 
+        currentVipPlan =
+          plan;
+
+
         if ($("vipPlanName")) {
 
-          $("vipPlanName")
-            .textContent =
-              plan.name ||
-              "VIP Plan";
+          $("vipPlanName").textContent =
+            plan.name ||
+            "VIP Plan";
 
         }
 
 
         if ($("vipPrice")) {
 
-          $("vipPrice")
-            .textContent =
-              "৳" +
-              Number(
-                plan.price || 0
-              ).toFixed(2);
+          $("vipPrice").textContent =
+            "৳" +
+            Number(
+              plan.price || 0
+            ).toFixed(2);
 
         }
 
 
         if ($("vipDuration")) {
 
-          $("vipDuration")
-            .textContent =
-              Number(
-                plan.duration_days || 0
-              ) +
-              " days";
+          $("vipDuration").textContent =
+            Number(
+              plan.duration_days || 0
+            ) +
+            " days";
 
         }
 
 
         if ($("vipTasks")) {
 
-          $("vipTasks")
-            .textContent =
-              Number(
-                plan.tasks_per_day || 0
-              );
+          $("vipTasks").textContent =
+            Number(
+              plan.tasks_per_day || 0
+            );
 
         }
 
 
         if ($("vipReward")) {
 
-          $("vipReward")
-            .textContent =
-              "৳" +
-              Number(
-                plan.reward_per_task || 0
-              ).toFixed(2);
+          $("vipReward").textContent =
+            "৳" +
+            Number(
+              plan.reward_per_task || 0
+            ).toFixed(2);
 
         }
 
@@ -791,7 +1177,6 @@
 
         }
 
-
       } catch (error) {
 
         console.error(
@@ -802,36 +1187,32 @@
 
         if ($("vipPrice")) {
 
-          $("vipPrice")
-            .textContent =
-              "Unavailable";
+          $("vipPrice").textContent =
+            "Unavailable";
 
         }
 
 
         if ($("vipDuration")) {
 
-          $("vipDuration")
-            .textContent =
-              "Unavailable";
+          $("vipDuration").textContent =
+            "Unavailable";
 
         }
 
 
         if ($("vipTasks")) {
 
-          $("vipTasks")
-            .textContent =
-              "Unavailable";
+          $("vipTasks").textContent =
+            "Unavailable";
 
         }
 
 
         if ($("vipReward")) {
 
-          $("vipReward")
-            .textContent =
-              "Unavailable";
+          $("vipReward").textContent =
+            "Unavailable";
 
         }
 
@@ -840,209 +1221,728 @@
     }
 
 
-    async function loadBusinessChat() {
+    /* ===================================================
+       PAYMENT METHODS
+    =================================================== */
 
-      const box =
-        $("chatBox");
-
-
-      if (!box) {
-        return;
-      }
+    let vipPaymentMethods = [];
 
 
-      box.innerHTML = `
-        <div class="chat-empty">
-          Loading conversation...
-        </div>
-      `;
+    async function loadVipPaymentMethods() {
+
+      const select =
+        $("vipPaymentMethod");
+
+
+      if (!select) return;
 
 
       try {
 
+        select.disabled = true;
+
+        select.innerHTML = `
+          <option value="">
+            Loading payment methods...
+          </option>
+        `;
+
+
         const data =
           await api(
-            `/api/business-chat?t=${Date.now()}`
+            "/api/payment-methods"
           );
 
 
-        const messages =
-          data.messages || [];
+        if (
+          !data.success ||
+          !data.methods ||
+          !data.methods.length
+        ) {
+
+          vipPaymentMethods = [];
 
 
-        if (!messages.length) {
-
-          box.innerHTML = `
-            <div class="chat-empty">
-              No messages yet.<br>
-              Send a message to contact EARNDAILYX.
-            </div>
+          select.innerHTML = `
+            <option value="">
+              No payment methods available
+            </option>
           `;
+
+
+          showVipPaymentDetails(
+            null
+          );
 
           return;
 
         }
 
 
-        box.innerHTML =
-          messages
-            .map(
-              message => {
-
-                const type =
-                  message.sender_type === "admin"
-                    ? "admin"
-                    : "customer";
+        vipPaymentMethods =
+          data.methods;
 
 
-                const safeMessage =
-                  String(
-                    message.message || ""
-                  )
-                    .replace(
-                      /&/g,
-                      "&amp;"
-                    )
-                    .replace(
-                      /</g,
-                      "&lt;"
-                    )
-                    .replace(
-                      />/g,
-                      "&gt;"
-                    )
-                    .replace(
-                      /"/g,
-                      "&quot;"
-                    )
-                    .replace(
-                      /'/g,
-                      "&#039;"
-                    );
+        select.innerHTML = `
+          <option value="">
+            Select payment method
+          </option>
+        `;
 
 
-                return `
-                  <div
-                    class="chat-message ${type}"
-                  >
+        vipPaymentMethods
+          .forEach(method => {
 
-                    <div
-                      class="chat-bubble"
-                    >
-
-                      ${safeMessage}
-
-                      <span
-                        class="chat-time"
-                      >
-                        ${
-                          message.created_at ||
-                          ""
-                        }
-                      </span>
-
-                    </div>
-
-                  </div>
-                `;
-
-              }
-            )
-            .join("");
+            const option =
+              document.createElement(
+                "option"
+              );
 
 
-        box.scrollTop =
-          box.scrollHeight;
+            option.value =
+              String(method.id);
 
+
+            option.textContent =
+              method.name ||
+              "Payment Method";
+
+
+            select.appendChild(
+              option
+            );
+
+          });
+
+
+        select.disabled = false;
+
+
+        if (
+          vipPaymentMethods.length === 1
+        ) {
+
+          select.value =
+            String(
+              vipPaymentMethods[0].id
+            );
+
+
+          showVipPaymentDetails(
+            vipPaymentMethods[0]
+          );
+
+        }
 
       } catch (error) {
 
-        box.innerHTML = `
-          <div class="chat-empty">
-            ${
-              error.message ||
-              "Failed to load conversation."
-            }
+        console.error(
+          "Payment methods load error:",
+          error
+        );
+
+
+        select.innerHTML = `
+          <option value="">
+            Could not load payment methods
+          </option>
+        `;
+
+
+        showVipPaymentDetails(
+          null
+        );
+
+      }
+
+    }
+
+
+    /* ===================================================
+       PAYMENT METHOD DETAILS
+    =================================================== */
+
+    function showVipPaymentDetails(
+      method
+    ) {
+
+      const box =
+        $("vipPaymentDetails");
+
+
+      if (!box) return;
+
+
+      if (!method) {
+
+        box.style.display =
+          "none";
+
+        box.innerHTML = "";
+
+        return;
+
+      }
+
+
+      let html = `
+        <div
+          class="payment-details-title"
+        >
+          ${escapeHtml(
+            method.name || "Payment Method"
+          )}
+        </div>
+      `;
+
+
+      if (method.account_name) {
+
+        html += `
+          <div>
+            <strong>Account Name:</strong>
+            ${escapeHtml(
+              method.account_name
+            )}
           </div>
         `;
 
       }
 
+
+      if (method.account_number) {
+
+        html += `
+          <div>
+            <strong>Account Number:</strong>
+            ${escapeHtml(
+              method.account_number
+            )}
+          </div>
+        `;
+
+      }
+
+
+      if (method.bank_name) {
+
+        html += `
+          <div>
+            <strong>Bank:</strong>
+            ${escapeHtml(
+              method.bank_name
+            )}
+          </div>
+        `;
+
+      }
+
+
+      if (method.branch_name) {
+
+        html += `
+          <div>
+            <strong>Branch:</strong>
+            ${escapeHtml(
+              method.branch_name
+            )}
+          </div>
+        `;
+
+      }
+
+
+      if (method.routing_number) {
+
+        html += `
+          <div>
+            <strong>Routing Number:</strong>
+            ${escapeHtml(
+              method.routing_number
+            )}
+          </div>
+        `;
+
+      }
+
+
+      if (method.instructions) {
+
+        html += `
+          <div
+            style="
+              margin-top:8px;
+            "
+          >
+            <strong>Instructions:</strong><br>
+            ${escapeHtml(
+              method.instructions
+            )}
+          </div>
+        `;
+
+      }
+
+
+      box.innerHTML =
+        html;
+
+
+      box.style.display =
+        "block";
+
     }
 
 
-    async function sendBusinessChat(
-      event
+    function escapeHtml(
+      value
     ) {
 
-      event.preventDefault();
+      return String(
+        value ?? ""
+      )
+      .replace(
+        /[&<>"']/g,
+        char => ({
+          "&":"&amp;",
+          "<":"&lt;",
+          ">":"&gt;",
+          '"':"&quot;",
+          "'":"&#039;"
+        }[char])
+      );
+
+    }
 
 
-      const input =
-        $("chatMessage");
+    /* ===================================================
+       OPEN VIP PAYMENT FORM
+    =================================================== */
+
+    async function openVipPaymentForm() {
+
+      const form =
+        $("vipPaymentForm");
 
       const button =
-        $("chatSendBtn");
+        $("vipJoinBtn");
 
 
-      if (!input || !button) {
+      if (!form || !button) {
         return;
       }
 
 
-      const message =
-        input.value.trim();
+      if (!currentVipPlan) {
 
+        await loadVipPlans();
 
-      if (!message) {
-        return;
       }
 
 
-      button.disabled = true;
+      if (!currentVipPlan) {
 
-      button.textContent =
-        "Sending...";
+        alert(
+          "VIP plan is currently unavailable."
+        );
+
+        return;
+
+      }
+
+
+      form.style.display =
+        "block";
+
+
+      button.style.display =
+        "none";
+
+
+      clearVipPaymentStatus();
+
+
+      await loadVipPaymentMethods();
+
+
+      form.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+    }
+
+
+    /* ===================================================
+       CLOSE VIP PAYMENT FORM
+    =================================================== */
+
+    function closeVipPaymentForm() {
+
+      const form =
+        $("vipPaymentForm");
+
+      const button =
+        $("vipJoinBtn");
+
+
+      if (form) {
+
+        form.style.display =
+          "none";
+
+      }
+
+
+      if (button) {
+
+        button.style.display =
+          "inline-flex";
+
+      }
+
+
+      clearVipPaymentStatus();
+
+
+      if ($("vipTransactionId")) {
+
+        $("vipTransactionId").value =
+          "";
+
+      }
+
+
+      if ($("vipProof")) {
+
+        $("vipProof").value =
+          "";
+
+      }
+
+
+      if ($("vipPaymentMethod")) {
+
+        $("vipPaymentMethod").value =
+          "";
+
+      }
+
+
+      showVipPaymentDetails(
+        null
+      );
+
+    }
+
+
+    /* ===================================================
+       PAYMENT STATUS
+    =================================================== */
+
+    function clearVipPaymentStatus() {
+
+      const box =
+        $("vipPaymentStatus");
+
+
+      if (!box) return;
+
+
+      box.className =
+        "payment-status";
+
+
+      box.style.display =
+        "none";
+
+
+      box.textContent =
+        "";
+
+    }
+
+
+    function showVipPaymentStatus(
+      message,
+      type
+    ) {
+
+      const box =
+        $("vipPaymentStatus");
+
+
+      if (!box) return;
+
+
+      box.className =
+        "payment-status " +
+        type;
+
+
+      box.textContent =
+        message;
+
+
+      box.style.display =
+        "block";
+
+    }
+
+
+    /* ===================================================
+       SUBMIT VIP PAYMENT
+    =================================================== */
+
+    async function submitVipPayment() {
+
+      const button =
+        $("vipPaymentSubmitBtn");
+
+
+      const select =
+        $("vipPaymentMethod");
+
+
+      const transactionInput =
+        $("vipTransactionId");
+
+
+      const proofInput =
+        $("vipProof");
+
+
+      if (!currentVipPlan) {
+
+        showVipPaymentStatus(
+          "VIP plan is unavailable. Please refresh and try again.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      const selectedId =
+        Number(
+          select?.value || 0
+        );
+
+
+      const method =
+        vipPaymentMethods.find(
+          item =>
+            Number(item.id) ===
+            selectedId
+        );
+
+
+      if (!method) {
+
+        showVipPaymentStatus(
+          "Please select a payment method.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      const transactionId =
+        transactionInput?.value.trim() ||
+        "";
+
+
+      const proof =
+        proofInput?.value.trim() ||
+        "";
+
+
+      if (!transactionId) {
+
+        showVipPaymentStatus(
+          "Please enter your transaction ID.",
+          "error"
+        );
+
+
+        transactionInput?.focus();
+
+        return;
+
+      }
+
+
+      if (transactionId.length > 100) {
+
+        showVipPaymentStatus(
+          "Transaction ID is too long.",
+          "error"
+        );
+
+        return;
+
+      }
 
 
       try {
 
-        await api(
-          "/api/business-chat",
-          {
-            method: "POST",
-            body:
-              JSON.stringify({
-                message
-              })
-          }
+        if (button) {
+
+          button.disabled =
+            true;
+
+          button.textContent =
+            "Submitting...";
+
+        }
+
+
+        clearVipPaymentStatus();
+
+
+        const data =
+          await api(
+            "/api/vip/payments",
+            {
+              method: "POST",
+
+              body:
+                JSON.stringify({
+
+                  vip_plan_id:
+                    Number(
+                      currentVipPlan.id
+                    ),
+
+                  payment_method:
+                    method.name,
+
+                  transaction_id:
+                    transactionId,
+
+                  proof:
+                    proof
+
+                })
+
+            }
+          );
+
+
+        if (!data.success) {
+
+          throw new Error(
+            data.error ||
+            "VIP payment submission failed."
+          );
+
+        }
+
+
+        showVipPaymentStatus(
+          data.message ||
+          "VIP payment submitted successfully. Please wait for admin approval.",
+          "success"
         );
 
 
-        input.value = "";
+        if (transactionInput) {
+
+          transactionInput.value =
+            "";
+
+        }
 
 
-        await loadBusinessChat();
+        if (proofInput) {
 
+          proofInput.value =
+            "";
+
+        }
+
+
+        if (select) {
+
+          select.value =
+            "";
+
+        }
+
+
+        showVipPaymentDetails(
+          null
+        );
+
+
+        if (button) {
+
+          button.textContent =
+            "Payment Submitted";
+
+          button.disabled =
+            true;
+
+        }
+
+
+        setTimeout(() => {
+
+          closeVipPaymentForm();
+
+          if (button) {
+
+            button.disabled =
+              false;
+
+            button.textContent =
+              "Join VIP";
+
+          }
+
+        }, 3000);
 
       } catch (error) {
 
-        alert(
+        console.error(
+          "VIP payment submit error:",
+          error
+        );
+
+
+        showVipPaymentStatus(
           error.message ||
-          "Could not send message."
+          "Could not submit VIP payment.",
+          "error"
         );
 
       } finally {
 
-        button.disabled = false;
+        if (
+          button &&
+          button.textContent ===
+            "Submitting..."
+        ) {
 
-        button.textContent =
-          "Send";
+          button.disabled =
+            false;
+
+          button.textContent =
+            "Submit VIP Payment";
+
+        }
 
       }
 
     }
 
+
+    /* ===================================================
+       LOGOUT
+    =================================================== */
 
     async function logout() {
 
@@ -1055,7 +1955,15 @@
           }
         );
 
-      } catch {}
+      } catch (error) {
+
+        console.error(
+          "Logout error:",
+          error
+        );
+
+      }
+
 
       location.href =
         "/login.html";
@@ -1063,12 +1971,16 @@
     }
 
 
-    if ($("chatForm")) {
+    /* ===================================================
+       EVENTS
+    =================================================== */
 
-      $("chatForm")
+    if ($("logoutBtn")) {
+
+      $("logoutBtn")
         .addEventListener(
-          "submit",
-          sendBusinessChat
+          "click",
+          logout
         );
 
     }
@@ -1085,20 +1997,84 @@
     }
 
 
-    if ($("logoutBtn")) {
+    if ($("sendChatBtn")) {
 
-      $("logoutBtn")
+      $("sendChatBtn")
         .addEventListener(
           "click",
-          logout
+          sendBusinessChat
         );
 
     }
 
 
-    /* =====================================================
+    if ($("vipJoinBtn")) {
+
+      $("vipJoinBtn")
+        .addEventListener(
+          "click",
+          openVipPaymentForm
+        );
+
+    }
+
+
+    if ($("vipPaymentCancelBtn")) {
+
+      $("vipPaymentCancelBtn")
+        .addEventListener(
+          "click",
+          closeVipPaymentForm
+        );
+
+    }
+
+
+    if ($("vipPaymentSubmitBtn")) {
+
+      $("vipPaymentSubmitBtn")
+        .addEventListener(
+          "click",
+          submitVipPayment
+        );
+
+    }
+
+
+    if ($("vipPaymentMethod")) {
+
+      $("vipPaymentMethod")
+        .addEventListener(
+          "change",
+          function () {
+
+            const selectedId =
+              Number(
+                this.value || 0
+              );
+
+
+            const method =
+              vipPaymentMethods.find(
+                item =>
+                  Number(item.id) ===
+                  selectedId
+              );
+
+
+            showVipPaymentDetails(
+              method || null
+            );
+
+          }
+        );
+
+    }
+
+
+    /* ===================================================
        INITIAL LOAD
-    ===================================================== */
+    =================================================== */
 
     loadCustomer();
 
