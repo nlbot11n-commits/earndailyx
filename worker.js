@@ -1940,7 +1940,41 @@ if (
     /* ================================================
        CREATE EARNING
     ================================================ */
+    /* =================================================
+       REQUIRE STARTED TASK ATTEMPT
+    ================================================= */
 
+    const attempt =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          user_id,
+          task_id,
+          status,
+          started_at
+        FROM task_attempts
+        WHERE
+          user_id=?
+          AND task_id=?
+          AND status='started'
+        ORDER BY id DESC
+        LIMIT 1
+      `)
+      .bind(
+        customer.id,
+        task.id
+      )
+      .first();
+
+    if (!attempt) {
+
+      return json({
+        success: false,
+        error:
+          "You must start the task before submitting it as completed."
+      }, 400);
+
+    }
     const earning =
       await createAutomaticEarning(
         env,
