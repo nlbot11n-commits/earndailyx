@@ -254,7 +254,73 @@
       padding: 15px;
       line-height: 1.7;
     }
+<!-- =====================================================
+     EARNINGS HISTORY
+===================================================== -->
 
+<section
+  id="earningsSection"
+  class="card"
+  style="
+    margin-top:20px;
+    padding:20px;
+  "
+>
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    "
+  >
+
+    <div>
+
+      <h2
+        style="
+          margin:0 0 6px;
+        "
+      >
+        💰 Earnings History
+      </h2>
+
+      <p
+        id="earningsSummary"
+        style="
+          margin:0;
+          opacity:.75;
+        "
+      >
+        Loading earnings...
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      onclick="loadEarnings()"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  <div
+    id="earningsList"
+    style="
+      margin-top:16px;
+      display:grid;
+      gap:10px;
+    "
+  >
+    Loading earnings...
+  </div>
+
+</section>
     /* ===================================================
        DAILY TASKS
     =================================================== */
