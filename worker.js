@@ -4906,6 +4906,82 @@ if (
 
 }
       /* ===================================================
+   ADMIN REFERRAL DIAGNOSTIC
+=================================================== */
+
+if (
+  url.pathname === "/api/admin/referrals-debug" &&
+  request.method === "GET"
+) {
+
+  try {
+
+    const admin =
+      await requireAdmin(
+        request,
+        env
+      );
+
+    if (!admin) {
+
+      return json({
+        success: false,
+        error:
+          "Admin authentication required."
+      }, 401);
+
+    }
+
+    const plans =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          active
+        FROM vip_plans
+        ORDER BY id ASC
+      `)
+      .all();
+
+    const commissions =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          vip_plan_id,
+          generation,
+          amount,
+          active,
+          created_at,
+          updated_at
+        FROM vip_plan_commissions
+        ORDER BY
+          vip_plan_id ASC,
+          generation ASC,
+          id ASC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      plans:
+        plans.results || [],
+      commissions:
+        commissions.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load referral diagnostic."
+    }, 500);
+
+  }
+
+}
+      /* ===================================================
    ADMIN REFERRAL COMMISSION SETTINGS
 =================================================== */
 
