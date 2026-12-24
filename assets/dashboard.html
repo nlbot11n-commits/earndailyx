@@ -431,93 +431,105 @@
 
     <!-- VIP / PLANS -->
 
-<section
-  class="section-card"
-  id="vipSection"
->
-
-  <div class="section-head">
-
-    <h2>
-      ⭐ VIP Membership
-    </h2>
-
-  </div>
-
-  <div
-    id="vipPlanBox"
-    style="
-      border:1px solid #e2e9e7;
-      border-radius:12px;
-      padding:18px;
-      background:#f8faf9;
-    "
-  >
-
-    <div
-      style="
-        font-size:18px;
-        font-weight:800;
-        margin-bottom:8px;
-      "
-    >
-      VIP 0
-    </div>
-
-    <p
-      style="
-        margin:6px 0;
-      "
-    >
-      Join VIP to continue working on EARNDAILYX.
-    </p>
-
-    <div
-      style="
-        margin-top:15px;
-        line-height:1.9;
-      "
+    <section
+      class="section-card"
+      id="vipSection"
     >
 
-      <div>
-        <strong>Price:</strong>
-        <span id="vipPrice">Loading...</span>
+      <div class="section-head">
+
+        <h2>
+          ⭐ VIP Membership
+        </h2>
+
       </div>
 
-      <div>
-        <strong>Duration:</strong>
-        <span id="vipDuration">Loading...</span>
+      <div
+        id="vipPlanBox"
+        style="
+          border:1px solid #e2e9e7;
+          border-radius:12px;
+          padding:18px;
+          background:#f8faf9;
+        "
+      >
+
+        <div
+          style="
+            font-size:18px;
+            font-weight:800;
+            margin-bottom:8px;
+          "
+          id="vipPlanName"
+        >
+          VIP 0
+        </div>
+
+        <p
+          style="
+            margin:6px 0;
+          "
+        >
+          Join VIP to continue working on EARNDAILYX.
+        </p>
+
+        <div
+          style="
+            margin-top:15px;
+            line-height:1.9;
+          "
+        >
+
+          <div>
+            <strong>Price:</strong>
+            <span id="vipPrice">
+              Loading...
+            </span>
+          </div>
+
+          <div>
+            <strong>Duration:</strong>
+            <span id="vipDuration">
+              Loading...
+            </span>
+          </div>
+
+          <div>
+            <strong>Tasks per day:</strong>
+            <span id="vipTasks">
+              Loading...
+            </span>
+          </div>
+
+          <div>
+            <strong>Reward per task:</strong>
+            <span id="vipReward">
+              Loading...
+            </span>
+          </div>
+
+        </div>
+
+        <button
+          id="vipJoinBtn"
+          class="btn primary"
+          type="button"
+          style="
+            margin-top:18px;
+            width:100%;
+            border:0;
+            cursor:pointer;
+          "
+        >
+          Join VIP
+        </button>
+
       </div>
 
-      <div>
-        <strong>Tasks per day:</strong>
-        <span id="vipTasks">Loading...</span>
-      </div>
+    </section>
 
-      <div>
-        <strong>Reward per task:</strong>
-        <span id="vipReward">Loading...</span>
-      </div>
 
-    </div>
-
-    <button
-      id="vipJoinBtn"
-      class="btn primary"
-      type="button"
-      style="
-        margin-top:18px;
-        width:100%;
-        border:0;
-        cursor:pointer;
-      "
-    >
-      Join VIP
-    </button>
-
-  </div>
-
-</section>
+    <!-- MORE FEATURES -->
 
     <section class="section-card">
 
@@ -665,6 +677,163 @@
 
         location.href =
           "/login.html";
+
+      }
+
+    }
+
+
+    /* =====================================================
+       LOAD VIP PLANS
+    ===================================================== */
+
+    async function loadVipPlans() {
+
+      try {
+
+        const data =
+          await api("/api/vip/plans");
+
+
+        if (
+          !data.success ||
+          !data.plans ||
+          !data.plans.length
+        ) {
+
+          if ($("vipPlanBox")) {
+
+            $("vipPlanBox").innerHTML = `
+              <p>
+                No VIP plan is currently available.
+              </p>
+            `;
+
+          }
+
+          return;
+
+        }
+
+
+        const plan =
+          data.plans[0];
+
+
+        if ($("vipPlanName")) {
+
+          $("vipPlanName")
+            .textContent =
+              plan.name ||
+              "VIP Plan";
+
+        }
+
+
+        if ($("vipPrice")) {
+
+          $("vipPrice")
+            .textContent =
+              "৳" +
+              Number(
+                plan.price || 0
+              ).toFixed(2);
+
+        }
+
+
+        if ($("vipDuration")) {
+
+          $("vipDuration")
+            .textContent =
+              Number(
+                plan.duration_days || 0
+              ) +
+              " days";
+
+        }
+
+
+        if ($("vipTasks")) {
+
+          $("vipTasks")
+            .textContent =
+              Number(
+                plan.tasks_per_day || 0
+              );
+
+        }
+
+
+        if ($("vipReward")) {
+
+          $("vipReward")
+            .textContent =
+              "৳" +
+              Number(
+                plan.reward_per_task || 0
+              ).toFixed(2);
+
+        }
+
+
+        const button =
+          $("vipJoinBtn");
+
+
+        if (button) {
+
+          button.dataset.planId =
+            plan.id;
+
+          button.dataset.planName =
+            plan.name || "";
+
+        }
+
+
+      } catch (error) {
+
+        console.error(
+          "VIP plan load error:",
+          error
+        );
+
+
+        if ($("vipPrice")) {
+
+          $("vipPrice")
+            .textContent =
+              "Unavailable";
+
+        }
+
+
+        if ($("vipDuration")) {
+
+          $("vipDuration")
+            .textContent =
+              "Unavailable";
+
+        }
+
+
+        if ($("vipTasks")) {
+
+          $("vipTasks")
+            .textContent =
+              "Unavailable";
+
+        }
+
+
+        if ($("vipReward")) {
+
+          $("vipReward")
+            .textContent =
+              "Unavailable";
+
+        }
 
       }
 
@@ -927,7 +1096,13 @@
     }
 
 
+    /* =====================================================
+       INITIAL LOAD
+    ===================================================== */
+
     loadCustomer();
+
+    loadVipPlans();
 
   </script>
 
