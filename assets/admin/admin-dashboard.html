@@ -15,7 +15,7 @@
     content="noindex,nofollow"
   >
 
-  <title>EARNDAILYX Admin Dashboard</title>
+  <title>EARNDAILYX Admin Control Center</title>
 
   <link
     rel="stylesheet"
@@ -29,7 +29,7 @@
 
 
   <!-- =====================================================
-       ADMIN TOPBAR
+       TOPBAR
   ====================================================== -->
 
   <header class="admin-topbar">
@@ -41,7 +41,7 @@
       </strong>
 
       <span>
-        Admin Dashboard
+        Admin Control Center
       </span>
 
     </div>
@@ -60,14 +60,14 @@
 
 
   <!-- =====================================================
-       MAIN CONTAINER
+       MAIN
   ====================================================== -->
 
   <main class="admin-container">
 
 
     <!-- ===================================================
-         WELCOME
+         WELCOME / ADMIN HEADER
     ==================================================== -->
 
     <section class="admin-welcome">
@@ -79,20 +79,31 @@
         </span>
 
         <h1>
-          Dashboard
+          Control Center
         </h1>
 
         <p>
 
-          Signed in as
+          Welcome back,
 
           <strong id="adminUsername">
             Admin
           </strong>.
 
-          Your admin session is active.
+          Manage your EARNDAILYX platform from one place.
 
         </p>
+
+      </div>
+
+
+      <div class="admin-live-indicator">
+
+        <span class="live-dot"></span>
+
+        <span>
+          System Online
+        </span>
 
       </div>
 
@@ -101,7 +112,7 @@
 
 
     <!-- ===================================================
-         ADMIN NAVIGATION
+         NAVIGATION
     ==================================================== -->
 
     <nav class="admin-nav">
@@ -112,7 +123,7 @@
         data-section="overview"
         type="button"
       >
-        Overview
+        Dashboard
       </button>
 
 
@@ -163,7 +174,7 @@
 
 
     <!-- ===================================================
-         OVERVIEW
+         DASHBOARD OVERVIEW
     ==================================================== -->
 
     <section
@@ -172,28 +183,61 @@
     >
 
 
-      <div class="section-heading">
+      <!-- PAGE HEADING -->
 
-        <h2>
-          Overview
-        </h2>
+      <div class="section-heading dashboard-heading">
 
-        <p>
-          Manage your EARNDAILYX platform.
-        </p>
+        <div>
+
+          <span class="section-kicker">
+            PLATFORM OVERVIEW
+          </span>
+
+          <h2>
+            Dashboard
+          </h2>
+
+          <p>
+            Monitor your platform and quickly access important management areas.
+          </p>
+
+        </div>
+
+
+        <button
+          id="dashboardRefreshBtn"
+          class="secondary-btn"
+          type="button"
+        >
+          ↻ Refresh
+        </button>
 
       </div>
 
 
 
+      <!-- =================================================
+           PRIMARY STATISTICS
+      ================================================== -->
+
       <div class="dashboard-cards">
 
 
+        <!-- SYSTEM -->
+
         <div class="dashboard-card">
 
-          <span class="card-label">
-            Status
-          </span>
+          <div class="dashboard-card-top">
+
+            <span class="card-label">
+              System Status
+            </span>
+
+            <span class="dashboard-icon">
+              ●
+            </span>
+
+          </div>
 
           <strong class="online-status">
             Online
@@ -207,11 +251,21 @@
 
 
 
+        <!-- ADMIN -->
+
         <div class="dashboard-card">
 
-          <span class="card-label">
-            Admin
-          </span>
+          <div class="dashboard-card-top">
+
+            <span class="card-label">
+              Administrator
+            </span>
+
+            <span class="dashboard-icon">
+              ◆
+            </span>
+
+          </div>
 
           <strong id="overviewAdmin">
             Admin
@@ -225,18 +279,56 @@
 
 
 
+        <!-- USERS -->
+
         <div class="dashboard-card">
 
-          <span class="card-label">
-            Users
-          </span>
+          <div class="dashboard-card-top">
+
+            <span class="card-label">
+              Total Users
+            </span>
+
+            <span class="dashboard-icon">
+              👥
+            </span>
+
+          </div>
 
           <strong id="userCount">
             0
           </strong>
 
           <small>
-            Registered users
+            Registered customers
+          </small>
+
+        </div>
+
+
+
+        <!-- ACTIVE USERS -->
+
+        <div class="dashboard-card">
+
+          <div class="dashboard-card-top">
+
+            <span class="card-label">
+              Active Users
+            </span>
+
+            <span class="dashboard-icon">
+              ✓
+            </span>
+
+          </div>
+
+          <strong id="activeUserCount">
+            —
+          </strong>
+
+          <small>
+            Currently active accounts
           </small>
 
         </div>
@@ -246,19 +338,364 @@
 
 
 
-      <div class="next-module">
+      <!-- =================================================
+           MANAGEMENT SUMMARY
+      ================================================== -->
 
-        <span>
-          Next
-        </span>
+      <div class="dashboard-grid">
 
-        <strong>
-          Announcements
-        </strong>
 
-        <p>
-          Publish announcements for your EARNDAILYX customers.
-        </p>
+        <!-- PLATFORM MANAGEMENT -->
+
+        <div class="management-card">
+
+
+          <div class="management-card-header">
+
+            <div>
+
+              <span class="section-kicker">
+                MANAGEMENT
+              </span>
+
+              <h3>
+                Platform Management
+              </h3>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="management-list">
+
+
+            <button
+              type="button"
+              class="management-item"
+              data-management="users"
+            >
+
+              <span class="management-item-icon">
+                👥
+              </span>
+
+              <span class="management-item-content">
+
+                <strong>
+                  User Management
+                </strong>
+
+                <small>
+                  View, search and manage customers
+                </small>
+
+              </span>
+
+              <span class="management-arrow">
+                →
+              </span>
+
+            </button>
+
+
+
+            <button
+              type="button"
+              class="management-item"
+              data-management="announcements"
+            >
+
+              <span class="management-item-icon">
+                📢
+              </span>
+
+              <span class="management-item-content">
+
+                <strong>
+                  Announcements
+                </strong>
+
+                <small>
+                  Publish updates and important notices
+                </small>
+
+              </span>
+
+              <span class="management-arrow">
+                →
+              </span>
+
+            </button>
+
+
+
+            <button
+              type="button"
+              class="management-item disabled-management"
+            >
+
+              <span class="management-item-icon">
+                ✓
+              </span>
+
+              <span class="management-item-content">
+
+                <strong>
+                  Daily Tasks
+                </strong>
+
+                <small>
+                  Manage customer tasks and rewards
+                </small>
+
+              </span>
+
+              <span class="management-status">
+                Coming Soon
+              </span>
+
+            </button>
+
+
+
+            <button
+              type="button"
+              class="management-item disabled-management"
+            >
+
+              <span class="management-item-icon">
+                ৳
+              </span>
+
+              <span class="management-item-content">
+
+                <strong>
+                  Withdrawals
+                </strong>
+
+                <small>
+                  Review and process withdrawal requests
+                </small>
+
+              </span>
+
+              <span class="management-status">
+                Coming Soon
+              </span>
+
+            </button>
+
+
+          </div>
+
+
+        </div>
+
+
+
+        <!-- ADMIN SESSION -->
+
+        <div class="management-card">
+
+
+          <div class="management-card-header">
+
+            <div>
+
+              <span class="section-kicker">
+                SECURITY
+              </span>
+
+              <h3>
+                Admin Session
+              </h3>
+
+            </div>
+
+          </div>
+
+
+
+          <div class="security-summary">
+
+
+            <div class="security-row">
+
+              <span>
+                Authentication
+              </span>
+
+              <strong class="security-good">
+                Active
+              </strong>
+
+            </div>
+
+
+            <div class="security-row">
+
+              <span>
+                Admin Account
+              </span>
+
+              <strong id="securityAdminName">
+                Admin
+              </strong>
+
+            </div>
+
+
+            <div class="security-row">
+
+              <span>
+                Backend
+              </span>
+
+              <strong class="security-good">
+                Connected
+              </strong>
+
+            </div>
+
+
+            <div class="security-row">
+
+              <span>
+                Access Level
+              </span>
+
+              <strong>
+                Administrator
+              </strong>
+
+            </div>
+
+
+          </div>
+
+
+
+          <div class="security-note">
+
+            <span>
+              🔒
+            </span>
+
+            <p>
+              Your administrator session is protected by the EARNDAILYX authentication system.
+            </p>
+
+          </div>
+
+
+        </div>
+
+
+      </div>
+
+
+
+      <!-- =================================================
+           QUICK ACTIONS
+      ================================================== -->
+
+      <div class="quick-management-card">
+
+
+        <div class="quick-management-header">
+
+          <div>
+
+            <span class="section-kicker">
+              QUICK ACTIONS
+            </span>
+
+            <h3>
+              Manage EARNDAILYX
+            </h3>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="quick-actions-grid">
+
+
+          <button
+            type="button"
+            class="quick-action"
+            data-management="users"
+          >
+
+            <span class="quick-action-icon">
+              👥
+            </span>
+
+            <span>
+              Users
+            </span>
+
+          </button>
+
+
+
+          <button
+            type="button"
+            class="quick-action"
+            data-management="announcements"
+          >
+
+            <span class="quick-action-icon">
+              📢
+            </span>
+
+            <span>
+              Announcements
+            </span>
+
+          </button>
+
+
+
+          <button
+            type="button"
+            class="quick-action disabled-management"
+          >
+
+            <span class="quick-action-icon">
+              📋
+            </span>
+
+            <span>
+              Tasks
+            </span>
+
+          </button>
+
+
+
+          <button
+            type="button"
+            class="quick-action disabled-management"
+          >
+
+            <span class="quick-action-icon">
+              💳
+            </span>
+
+            <span>
+              Withdrawals
+            </span>
+
+          </button>
+
+
+        </div>
+
 
       </div>
 
@@ -279,8 +716,11 @@
 
       <div class="section-heading users-heading">
 
-
         <div>
+
+          <span class="section-kicker">
+            CUSTOMER MANAGEMENT
+          </span>
 
           <h2>
             Users
@@ -301,15 +741,11 @@
           Refresh
         </button>
 
-
       </div>
 
 
 
-      <!-- USER FILTERS -->
-
       <div class="users-toolbar">
-
 
         <input
           type="search"
@@ -319,9 +755,7 @@
         >
 
 
-        <select
-          id="userStatusFilter"
-        >
+        <select id="userStatusFilter">
 
           <option value="all">
             All Users
@@ -337,12 +771,9 @@
 
         </select>
 
-
       </div>
 
 
-
-      <!-- USER MESSAGE -->
 
       <div
         id="usersMessage"
@@ -351,54 +782,34 @@
 
 
 
-      <!-- USERS TABLE -->
-
       <div class="users-table-wrapper">
 
-
         <table class="users-table">
-
 
           <thead>
 
             <tr>
 
-              <th>
-                ID
-              </th>
+              <th>ID</th>
 
-              <th>
-                User
-              </th>
+              <th>User</th>
 
-              <th>
-                Contact
-              </th>
+              <th>Contact</th>
 
-              <th>
-                Balance
-              </th>
+              <th>Balance</th>
 
-              <th>
-                VIP
-              </th>
+              <th>VIP</th>
 
-              <th>
-                Status
-              </th>
+              <th>Status</th>
 
-              <th>
-                Action
-              </th>
+              <th>Action</th>
 
             </tr>
 
           </thead>
 
 
-
           <tbody id="usersTableBody">
-
 
             <tr>
 
@@ -411,12 +822,9 @@
 
             </tr>
 
-
           </tbody>
 
-
         </table>
-
 
       </div>
 
@@ -437,7 +845,6 @@
 
       <div class="section-heading">
 
-
         <button
           id="backToUsersBtn"
           class="back-btn"
@@ -446,14 +853,11 @@
           ← Back to Users
         </button>
 
-
         <h2>
           User Details
         </h2>
 
-
       </div>
-
 
 
       <div
@@ -478,12 +882,13 @@
     >
 
 
-      <!-- ANNOUNCEMENT HEADER -->
-
       <div class="section-heading">
 
-
         <div>
+
+          <span class="section-kicker">
+            CUSTOMER COMMUNICATION
+          </span>
 
           <h2>
             Announcements
@@ -504,14 +909,9 @@
           + New Announcement
         </button>
 
-
       </div>
 
 
-
-      <!-- =================================================
-           ANNOUNCEMENT FORM
-      ================================================== -->
 
       <div
         id="announcementFormCard"
@@ -552,8 +952,6 @@
         >
 
 
-          <!-- EDIT ID -->
-
           <input
             type="hidden"
             id="announcementId"
@@ -561,14 +959,9 @@
           >
 
 
-
-          <!-- TITLE -->
-
           <div class="announcement-field">
 
-            <label
-              for="announcementTitle"
-            >
+            <label for="announcementTitle">
               Announcement Title
             </label>
 
@@ -584,13 +977,9 @@
 
 
 
-          <!-- MESSAGE -->
-
           <div class="announcement-field">
 
-            <label
-              for="announcementMessage"
-            >
+            <label for="announcementMessage">
               Announcement Message
             </label>
 
@@ -606,13 +995,9 @@
 
 
 
-          <!-- IMAGE URL -->
-
           <div class="announcement-field">
 
-            <label
-              for="announcementImage"
-            >
+            <label for="announcementImage">
               Image URL
             </label>
 
@@ -631,8 +1016,6 @@
 
 
 
-          <!-- IMAGE PREVIEW -->
-
           <div
             id="announcementImagePreview"
             class="announcement-image-preview hidden"
@@ -648,19 +1031,13 @@
 
 
 
-          <!-- STATUS -->
-
           <div class="announcement-field">
 
-            <label
-              for="announcementStatus"
-            >
+            <label for="announcementStatus">
               Status
             </label>
 
-            <select
-              id="announcementStatus"
-            >
+            <select id="announcementStatus">
 
               <option value="active">
                 Active — Show to customers
@@ -676,8 +1053,6 @@
 
 
 
-          <!-- FORM MESSAGE -->
-
           <div
             id="announcementFormMessage"
             class="users-message hidden"
@@ -685,10 +1060,7 @@
 
 
 
-          <!-- ACTIONS -->
-
           <div class="announcement-form-actions">
-
 
             <button
               type="button"
@@ -707,7 +1079,6 @@
               Publish Announcement
             </button>
 
-
           </div>
 
 
@@ -717,10 +1088,6 @@
       </div>
 
 
-
-      <!-- =================================================
-           ANNOUNCEMENT LIST
-      ================================================== -->
 
       <div class="announcement-list-card">
 
@@ -752,8 +1119,6 @@
 
 
 
-        <!-- ANNOUNCEMENT MESSAGE -->
-
         <div
           id="announcementsMessage"
           class="users-message hidden"
@@ -761,52 +1126,32 @@
 
 
 
-        <!-- TABLE -->
-
         <div class="users-table-wrapper">
 
-
           <table class="users-table announcement-table">
-
 
             <thead>
 
               <tr>
 
-                <th>
-                  ID
-                </th>
+                <th>ID</th>
 
-                <th>
-                  Announcement
-                </th>
+                <th>Announcement</th>
 
-                <th>
-                  Image
-                </th>
+                <th>Image</th>
 
-                <th>
-                  Status
-                </th>
+                <th>Status</th>
 
-                <th>
-                  Created
-                </th>
+                <th>Created</th>
 
-                <th>
-                  Action
-                </th>
+                <th>Action</th>
 
               </tr>
 
             </thead>
 
 
-
-            <tbody
-              id="announcementsTableBody"
-            >
-
+            <tbody id="announcementsTableBody">
 
               <tr>
 
@@ -819,12 +1164,9 @@
 
               </tr>
 
-
             </tbody>
 
-
           </table>
-
 
         </div>
 
@@ -836,6 +1178,111 @@
 
 
   </main>
+
+
+
+  <!-- =====================================================
+       DASHBOARD QUICK NAVIGATION
+  ====================================================== -->
+
+  <script>
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      function () {
+
+        const managementItems =
+          document.querySelectorAll(
+            "[data-management]"
+          );
+
+
+        managementItems.forEach(
+          function (item) {
+
+            item.addEventListener(
+              "click",
+              function () {
+
+                const target =
+                  item.dataset.management;
+
+
+                if (
+                  target === "users"
+                ) {
+
+                  const button =
+                    document.querySelector(
+                      '.nav-btn[data-section="users"]'
+                    );
+
+                  if (button) {
+                    button.click();
+                  }
+
+                  return;
+                }
+
+
+                if (
+                  target === "announcements"
+                ) {
+
+                  const button =
+                    document.querySelector(
+                      '.nav-btn[data-section="announcements"]'
+                    );
+
+                  if (button) {
+                    button.click();
+                  }
+
+                }
+
+              }
+            );
+
+          }
+        );
+
+
+        const refresh =
+          document.getElementById(
+            "dashboardRefreshBtn"
+          );
+
+
+        if (refresh) {
+
+          refresh.addEventListener(
+            "click",
+            function () {
+
+              if (
+                typeof loadAdmin ===
+                "function"
+              ) {
+                loadAdmin();
+              }
+
+
+              if (
+                typeof loadUsers ===
+                "function"
+              ) {
+                loadUsers();
+              }
+
+            }
+          );
+
+        }
+
+      }
+    );
+
+  </script>
 
 
 
