@@ -1550,9 +1550,11 @@
 <main class="container">
 
 
-  <!-- WELCOME -->
+  <!-- ===================================================
+       CUSTOMER HOME
+  =================================================== -->
 
-  <section class="hero-card">
+  <section class="customer-home-hero">
 
     <h1>
       Welcome,
@@ -1562,40 +1564,47 @@
     </h1>
 
     <p>
-      Manage your EARNDAILYX account from your dashboard.
+      Your EARNDAILYX account is ready.
+      Manage your earnings, VIP membership and daily activities from here.
     </p>
 
   </section>
 
 
-  <!-- STATS -->
+  <!-- BALANCE -->
 
-  <section class="grid">
+  <section class="customer-balance-card">
 
-    <div class="stat-card">
-
-      <div class="stat-label">
-        Balance
-      </div>
-
-      <div
-        class="stat-value"
-        id="customerBalance"
-      >
-        ৳0.00
-      </div>
-
+    <div class="customer-balance-label">
+      Available Balance
     </div>
 
+    <div
+      class="customer-balance-value"
+      id="customerBalance"
+    >
+      ৳0.00
+    </div>
 
-    <div class="stat-card">
+  </section>
 
-      <div class="stat-label">
-        VIP Plan
+
+  <!-- ACCOUNT SUMMARY -->
+
+  <section class="customer-stats-grid">
+
+    <div class="customer-mini-card">
+
+      <div class="customer-mini-icon">
+        ⭐
+      </div>
+
+      <div class="customer-mini-label">
+        VIP PLAN
       </div>
 
       <div
-        class="stat-value"
+        class="customer-mini-value"
         id="customerVip"
       >
         None
@@ -1604,14 +1613,18 @@
     </div>
 
 
-    <div class="stat-card">
+    <div class="customer-mini-card">
 
-      <div class="stat-label">
-        Referral Code
+      <div class="customer-mini-icon">
+        🔗
+      </div>
+
+      <div class="customer-mini-label">
+        REFERRAL CODE
       </div>
 
       <div
-        class="stat-value"
+        class="customer-mini-value"
         id="customerReferral"
       >
         —
@@ -1619,7 +1632,7 @@
 
     </div>
 
-    </section>
+  </section>
 
 
   <!-- ===================================================
@@ -1656,57 +1669,63 @@
     </div>
 
   </section>
-<!-- ===================================================
-     CUSTOMER QUICK ACTIONS
-=================================================== -->
 
-<section class="customer-quick-section">
 
-  <div class="customer-quick-title">
-    Quick Access
-  </div>
+  <!-- ===================================================
+       CUSTOMER QUICK ACTIONS
+  =================================================== -->
 
-  <div class="customer-quick-grid">
+  <section class="customer-quick-section">
 
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('dailyTasksSection')"
-    >
-      <span class="customer-quick-icon">🎯</span>
-      <span>Daily Tasks</span>
-    </button>
+    <div class="customer-quick-title">
+      Quick Access
+    </div>
 
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('vipSection')"
-    >
-      <span class="customer-quick-icon">⭐</span>
-      <span>VIP Membership</span>
-    </button>
+    <div class="customer-quick-grid">
 
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('referralSection')"
-    >
-      <span class="customer-quick-icon">🔗</span>
-      <span>Referrals</span>
-    </button>
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('dailyTasksSection')"
+      >
+        <span class="customer-quick-icon">🎯</span>
+        <span>Daily Tasks</span>
+      </button>
 
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('withdrawalSection')"
-    >
-      <span class="customer-quick-icon">💸</span>
-      <span>Withdraw</span>
-    </button>
 
-  </div>
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('vipSection')"
+      >
+        <span class="customer-quick-icon">⭐</span>
+        <span>VIP Membership</span>
+      </button>
 
-</section>
+
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('referralSection')"
+      >
+        <span class="customer-quick-icon">🔗</span>
+        <span>Referrals</span>
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('withdrawalSection')"
+      >
+        <span class="customer-quick-icon">💸</span>
+        <span>Withdraw</span>
+      </button>
+
+    </div>
+
+  </section>
+
 
   <!-- BUSINESS CHAT -->
 
