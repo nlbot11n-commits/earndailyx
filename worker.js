@@ -1397,7 +1397,309 @@ if (
 /* =====================================================
    CUSTOMER COMPLETE TASK
 ===================================================== */
+/* =====================================================
+   CUSTOMER START TASK
+===================================================== */
 
+if (
+  url.pathname.startsWith("/api/tasks/") &&
+  url.pathname.endsWith("/start") &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(request, env);
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Customer authentication required."
+      }, 401);
+    }
+
+    const parts =
+      url.pathname.split("/");
+
+    const taskId =
+      Number(parts[3]);
+
+    if (
+      !Number.isInteger(taskId) ||
+      taskId <= 0
+    ) {
+      return json({
+        success: false,
+        error: "Invalid task ID."
+      }, 400);
+    }
+
+
+    /* =================================================
+       ACTIVE VIP
+    ================================================= */
+
+    const vip =
+      await env.DB.prepare(`
+        SELECT
+          vm.id,
+          vm.user_id,
+          vm.vip_plan_id,
+          vm.start_at,
+          vm.expires_at,
+          vp.name AS plan_name,
+          vp.tasks_per_day,
+          vp.reward_per_task
+        FROM vip_memberships vm
+        JOIN vip_plans vp
+          ON vp.id = vm.vip_plan_id
+        WHERE
+          vm.user_id=?
+          AND vm.status='active'
+          AND vm.start_at <= ?
+          AND vm.expires_at > ?
+        ORDER BY vm.expires_at DESC
+        LIMIT 1
+      `)
+      .bind(
+        customer.id,
+        new Date().toISOString(),
+        new Date().toISOString()
+      )
+      .first();
+
+    if (!vip) {
+      return json({
+        success: false,
+        error: "Active VIP membership is required."
+      }, 403);
+    }
+
+
+    /* =================================================
+       TASK
+    ================================================= */
+
+    const task =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          title,
+          description,
+          category,
+          reward,
+          daily_limit,
+          task_link,
+          status
+        FROM tasks
+        WHERE id=?
+        LIMIT 1
+      `)
+      .bind(taskId)
+      .first();
+
+    if (!task) {
+      return json({
+        success: false,
+        error: "Task not found."
+      }, 404);
+    }
+
+    if (task.status !== "active") {
+      return json({
+        success: false,
+        error: "This task is not available."
+      }, 400);
+    }
+
+
+    /* =================================================
+       DAILY TOTAL LIMIT
+    ================================================= */
+
+    const today =
+      new Date().toISOString().slice(0, 10);
+
+    const dailyCount =
+      await env.DB.prepare(`
+        SELECT COUNT(*) AS count
+        FROM task_completions
+        WHERE
+          user_id=?
+          AND status='completed'
+          AND substr(completed_at,1,10)=?
+      `)
+      .bind(
+        customer.id,
+        today
+      )
+      .first();
+
+    const completedToday =
+      Number(dailyCount?.count || 0);
+
+    const dailyLimit =
+      Number(vip.tasks_per_day || 0);
+
+    if (
+      dailyLimit > 0 &&
+      completedToday >= dailyLimit
+    ) {
+      return json({
+        success: false,
+        error: "Your daily task limit has been reached."
+      }, 400);
+    }
+
+
+    /* =================================================
+       TASK-SPECIFIC DAILY LIMIT
+    ================================================= */
+
+    const taskCount =
+      await env.DB.prepare(`
+        SELECT COUNT(*) AS count
+        FROM task_completions
+        WHERE
+          user_id=?
+          AND task_id=?
+          AND status='completed'
+          AND substr(completed_at,1,10)=?
+      `)
+      .bind(
+        customer.id,
+        task.id,
+        today
+      )
+      .first();
+
+    const completedTaskToday =
+      Number(taskCount?.count || 0);
+
+    const taskDailyLimit =
+      Number(task.daily_limit || 1);
+
+    if (
+      taskDailyLimit > 0 &&
+      completedTaskToday >= taskDailyLimit
+    ) {
+      return json({
+        success: false,
+        error: "You have already completed this task today."
+      }, 400);
+    }
+
+
+    /* =================================================
+       EXISTING STARTED ATTEMPT
+    ================================================= */
+
+    const existingAttempt =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          task_id,
+          status,
+          started_at
+        FROM task_attempts
+        WHERE
+          user_id=?
+          AND task_id=?
+          AND status='started'
+        ORDER BY id DESC
+        LIMIT 1
+      `)
+      .bind(
+        customer.id,
+        task.id
+      )
+      .first();
+
+    if (existingAttempt) {
+
+      return json({
+        success: true,
+        message: "Task already started.",
+        attempt: {
+          id: existingAttempt.id,
+          task_id: existingAttempt.task_id,
+          status: existingAttempt.status,
+          started_at: existingAttempt.started_at
+        },
+        task: {
+          id: task.id,
+          title: task.title,
+          description: task.description,
+          category: task.category,
+          reward: Number(task.reward),
+          task_link: task.task_link
+        }
+      });
+
+    }
+
+
+    /* =================================================
+       CREATE ATTEMPT
+    ================================================= */
+
+    const result =
+      await env.DB.prepare(`
+        INSERT INTO task_attempts (
+          user_id,
+          task_id,
+          status
+        )
+        VALUES (?, ?, 'started')
+      `)
+      .bind(
+        customer.id,
+        task.id
+      )
+      .run();
+
+
+    return json({
+      success: true,
+      message: "Task started successfully.",
+      attempt: {
+        id:
+          result.meta?.last_row_id ||
+          null,
+        task_id: task.id,
+        status: "started"
+      },
+      task: {
+        id: task.id,
+        title: task.title,
+        description: task.description,
+        category: task.category,
+        reward: Number(task.reward),
+        task_link: task.task_link
+      }
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not start task."
+    }, 500);
+
+  }
+}
 if (
   url.pathname.startsWith("/api/tasks/") &&
   url.pathname.endsWith("/complete") &&
