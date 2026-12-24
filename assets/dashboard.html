@@ -748,20 +748,23 @@
     linear-gradient(
       135deg,
       var(--edx-green),
-      #0b5b51
+      var(--edx-green-2)
     );
 
   color: #fff;
 
-  border-radius: 20px;
+  border-radius: 22px;
 
-  padding: 25px 21px;
+  padding: 24px 20px;
 
   margin-bottom: 16px;
 
   position: relative;
 
   overflow: hidden;
+
+  box-shadow:
+    0 10px 28px rgba(7,59,53,.16);
 }
 
 
@@ -770,16 +773,16 @@
 
   position: absolute;
 
-  width: 150px;
-  height: 150px;
+  width: 170px;
+  height: 170px;
 
-  right: -55px;
-  top: -55px;
+  right: -65px;
+  top: -65px;
 
   border-radius: 50%;
 
   background:
-    rgba(216,180,90,.18);
+    rgba(216,180,90,.16);
 }
 
 
@@ -792,6 +795,13 @@
   font-size: 25px;
 
   font-weight: 900;
+
+  letter-spacing: -.3px;
+}
+
+
+.customer-home-hero h1 span {
+  color: var(--edx-gold);
 }
 
 
@@ -799,13 +809,14 @@
   position: relative;
   z-index: 1;
 
-  margin: 7px 0 0;
+  margin: 8px 0 0;
 
-  opacity: .85;
+  color: rgba(255,255,255,.84);
 
   font-size: 14px;
-}
 
+  line-height: 1.55;
+}
 
 /* ===================================================
    BALANCE CARD
