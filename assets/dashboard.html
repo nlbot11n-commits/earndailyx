@@ -1097,7 +1097,228 @@
   </button>
 
 </header>
+<!-- ===================================================
+     CUSTOMER 3-DOT MENU
+=================================================== -->
 
+<div
+  id="customerMenuOverlay"
+  class="customer-menu-overlay"
+  onclick="closeCustomerMenu()"
+></div>
+
+
+<aside
+  id="customerMenu"
+  class="customer-menu"
+>
+
+  <div class="customer-menu-head">
+
+    <button
+      type="button"
+      class="customer-menu-close"
+      onclick="closeCustomerMenu()"
+      aria-label="Close menu"
+    >
+      ×
+    </button>
+
+    <div class="customer-menu-title">
+      EARNDAILYX
+    </div>
+
+    <div class="customer-menu-subtitle">
+      Customer Menu
+    </div>
+
+  </div>
+
+
+  <div class="customer-menu-list">
+
+    <!-- HOME -->
+
+    <button
+      type="button"
+      class="customer-menu-item active"
+      onclick="showCustomerHome()"
+    >
+
+      <span class="customer-menu-icon">
+        🏠
+      </span>
+
+      <span>
+        Home
+      </span>
+
+    </button>
+
+
+    <!-- ANNOUNCEMENTS -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('announcementSection')"
+    >
+
+      <span class="customer-menu-icon">
+        📢
+      </span>
+
+      <span>
+        Announcements
+      </span>
+
+    </button>
+
+
+    <div class="customer-menu-divider"></div>
+
+
+    <!-- BUSINESS CHAT -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('businessChatSection')"
+    >
+
+      <span class="customer-menu-icon">
+        💬
+      </span>
+
+      <span>
+        Business Chat
+      </span>
+
+    </button>
+
+
+    <!-- VIP -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('vipSection')"
+    >
+
+      <span class="customer-menu-icon">
+        ⭐
+      </span>
+
+      <span>
+        VIP Membership
+      </span>
+
+    </button>
+
+
+    <!-- EARNINGS -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('earningsSection')"
+    >
+
+      <span class="customer-menu-icon">
+        💰
+      </span>
+
+      <span>
+        Earnings History
+      </span>
+
+    </button>
+
+
+    <!-- DAILY TASKS -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('dailyTasksSection')"
+    >
+
+      <span class="customer-menu-icon">
+        🎯
+      </span>
+
+      <span>
+        Daily Tasks
+      </span>
+
+    </button>
+
+
+    <!-- REFERRALS -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('referralSection')"
+    >
+
+      <span class="customer-menu-icon">
+        🔗
+      </span>
+
+      <span>
+        Referral System
+      </span>
+
+    </button>
+
+
+    <!-- WITHDRAWAL -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('withdrawalSection')"
+    >
+
+      <span class="customer-menu-icon">
+        💸
+      </span>
+
+      <span>
+        Withdraw Earnings
+      </span>
+
+    </button>
+
+
+    <div class="customer-menu-divider"></div>
+
+
+    <!-- LOGOUT -->
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="customerLogoutFromMenu()"
+    >
+
+      <span
+        class="customer-menu-icon"
+        style="background:#fff0f0;"
+      >
+        🚪
+      </span>
+
+      <span>
+        Logout
+      </span>
+
+    </button>
+
+  </div>
+
+</aside>
 
 <main class="container">
 
