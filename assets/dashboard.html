@@ -871,7 +871,7 @@
   display: grid;
 
   grid-template-columns:
-    repeat(2, minmax(0,1fr));
+    repeat(2, minmax(0, 1fr));
 
   gap: 12px;
 
@@ -880,41 +880,72 @@
 
 
 .customer-mini-card {
-  background: #fff;
+  position: relative;
+
+  overflow: hidden;
+
+  background: var(--edx-card);
 
   border: 1px solid var(--edx-border);
 
-  border-radius: 16px;
+  border-radius: 18px;
 
   padding: 16px;
 
+  min-height: 118px;
+
   box-shadow:
-    0 5px 16px rgba(7,59,53,.045);
+    0 7px 20px rgba(7, 59, 53, .055);
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease;
+}
+
+
+.customer-mini-card:hover {
+  transform: translateY(-2px);
+
+  border-color:
+    rgba(216,180,90,.65);
+
+  box-shadow:
+    0 11px 25px rgba(7,59,53,.09);
 }
 
 
 .customer-mini-icon {
-  width: 36px;
-  height: 36px;
+  width: 38px;
+  height: 38px;
 
-  border-radius: 10px;
+  border-radius: 12px;
 
-  background: #eef5f3;
+  background:
+    linear-gradient(
+      135deg,
+      #eef6f3,
+      #e5f0ed
+    );
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  margin-bottom: 10px;
+  margin-bottom: 11px;
+
+  font-size: 18px;
 }
 
 
 .customer-mini-label {
   color: var(--edx-muted);
 
-  font-size: 12px;
+  font-size: 11px;
 
   font-weight: 800;
+
+  letter-spacing: .2px;
 }
 
 
@@ -929,7 +960,6 @@
 
   word-break: break-word;
 }
-
 
 /* ===================================================
    ANNOUNCEMENT CARD
