@@ -610,6 +610,8 @@
 
 
 .customer-menu-head {
+  position: relative;
+
   background:
     linear-gradient(
       135deg,
@@ -619,7 +621,31 @@
 
   color: #fff;
 
-  padding: 22px 18px;
+  padding: 24px 18px 22px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 18px rgba(7,59,53,.14);
+}
+
+.customer-menu-head::after {
+  content: "";
+
+  position: absolute;
+
+  width: 130px;
+  height: 130px;
+
+  right: -55px;
+  top: -55px;
+
+  border-radius: 50%;
+
+  background:
+    rgba(216,180,90,.14);
+
+  pointer-events: none;
 }
 
 
