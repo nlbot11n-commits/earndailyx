@@ -1153,7 +1153,92 @@ export default {
 /* =====================================================
    CUSTOMER DAILY TASKS
 ===================================================== */
+/* =====================================================
+   CUSTOMER EARNINGS
+===================================================== */
 
+if (
+  url.pathname === "/api/earnings" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(request, env);
+
+    if (!customer) {
+      return json({
+        success: false,
+        error: "Customer authentication required."
+      }, 401);
+    }
+
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          task_id,
+          task_title,
+          amount,
+          status,
+          note,
+          created_at
+        FROM earnings
+        WHERE user_id=?
+        ORDER BY id DESC
+        LIMIT 100
+      `)
+      .bind(customer.id)
+      .all();
+
+
+    const earnings =
+      result.results || [];
+
+
+    const total =
+      earnings.reduce(
+        (sum, item) =>
+          sum + Number(item.amount || 0),
+        0
+      );
+
+
+    return json({
+      success: true,
+
+      summary: {
+        total_earned: total,
+        count: earnings.length
+      },
+
+      earnings
+
+    });
+
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not load earnings."
+    }, 500);
+
+  }
+}
 if (
   url.pathname === "/api/tasks" &&
   request.method === "GET"
