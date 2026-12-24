@@ -1,23 +1,13 @@
-<!doctype html>
-<html lang="en">
+<!doctype html><html lang="en"><head>  <meta charset="utf-8"><meta
+name="viewport"
+content="width=device-width,initial-scale=1"
 
-<head>
+«»
 
-  <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  >
-
-  <title>EARNDAILYX Dashboard</title>
-
-  <link
+  <title>EARNDAILYX Dashboard</title>  <link
     rel="stylesheet"
     href="/style.css"
-  >
-
-  <style>
+  >  <style>
 
     * {
       box-sizing: border-box;
@@ -254,73 +244,7 @@
       padding: 15px;
       line-height: 1.7;
     }
-<!-- =====================================================
-     EARNINGS HISTORY
-===================================================== -->
 
-<section
-  id="earningsSection"
-  class="card"
-  style="
-    margin-top:20px;
-    padding:20px;
-  "
->
-
-  <div
-    style="
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      gap:12px;
-      flex-wrap:wrap;
-    "
-  >
-
-    <div>
-
-      <h2
-        style="
-          margin:0 0 6px;
-        "
-      >
-        💰 Earnings History
-      </h2>
-
-      <p
-        id="earningsSummary"
-        style="
-          margin:0;
-          opacity:.75;
-        "
-      >
-        Loading earnings...
-      </p>
-
-    </div>
-
-    <button
-      type="button"
-      onclick="loadEarnings()"
-    >
-      Refresh
-    </button>
-
-  </div>
-
-
-  <div
-    id="earningsList"
-    style="
-      margin-top:16px;
-      display:grid;
-      gap:10px;
-    "
-  >
-    Loading earnings...
-  </div>
-
-</section>
     /* ===================================================
        DAILY TASKS
     =================================================== */
@@ -428,6 +352,45 @@
       color: #71807c;
     }
 
+    /* ===================================================
+       EARNINGS
+    =================================================== */
+
+    .earning-card {
+      padding: 15px;
+      border-radius: 12px;
+      background: #f8faf9;
+      border: 1px solid #e2e9e7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .earning-title {
+      font-weight: 800;
+    }
+
+    .earning-date {
+      margin-top: 5px;
+      font-size: 13px;
+      color: #71807c;
+    }
+
+    .earning-amount {
+      text-align: right;
+      font-weight: 900;
+      color: #17663b;
+    }
+
+    .earning-status {
+      margin-top: 4px;
+      font-size: 12px;
+      color: #71807c;
+      text-transform: capitalize;
+    }
+
     @media (max-width: 700px) {
 
       .grid {
@@ -458,511 +421,541 @@
         white-space: normal;
       }
 
+      .earning-card {
+        align-items: flex-start;
+      }
+
+      .earning-amount {
+        text-align: left;
+      }
+
     }
 
-  </style>
+  </style></head><body>  <header class="topbar"><div class="brand">
+  EARNDAILYX
+</div>
 
-</head>
+<button
+  type="button"
+  class="logout-btn"
+  id="logoutBtn"
+>
+  Logout
+</button>
 
-<body>
+  </header>  <main class="container"><!-- WELCOME -->
 
-  <header class="topbar">
+<section class="hero-card">
 
-    <div class="brand">
-      EARNDAILYX
+  <h1>
+    Welcome,
+    <span id="customerName">
+      Customer
+    </span>
+  </h1>
+
+  <p>
+    Manage your EARNDAILYX account from your dashboard.
+  </p>
+
+</section>
+
+
+<!-- STATS -->
+
+<section class="grid">
+
+  <div class="stat-card">
+
+    <div class="stat-label">
+      Balance
     </div>
+
+    <div
+      class="stat-value"
+      id="customerBalance"
+    >
+      ৳0.00
+    </div>
+
+  </div>
+
+
+  <div class="stat-card">
+
+    <div class="stat-label">
+      VIP Plan
+    </div>
+
+    <div
+      class="stat-value"
+      id="customerVip"
+    >
+      None
+    </div>
+
+  </div>
+
+
+  <div class="stat-card">
+
+    <div class="stat-label">
+      Referral Code
+    </div>
+
+    <div
+      class="stat-value"
+      id="customerReferral"
+    >
+      —
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- BUSINESS CHAT -->
+
+<section class="section-card">
+
+  <div class="section-head">
+
+    <h2>
+      💬 Business Chat
+    </h2>
 
     <button
       type="button"
-      class="logout-btn"
-      id="logoutBtn"
+      class="btn secondary"
+      id="refreshChatBtn"
     >
-      Logout
+      Refresh
     </button>
 
-  </header>
+  </div>
 
 
-  <main class="container">
+  <div
+    id="chatMessages"
+    class="info-box"
+    style="
+      min-height:90px;
+      margin-bottom:14px;
+    "
+  >
+    Loading messages...
+  </div>
 
-    <!-- WELCOME -->
 
-    <section class="hero-card">
+  <textarea
+    id="chatMessageInput"
+    placeholder="Write a message to the business..."
+    style="
+      width:100%;
+      min-height:90px;
+      border:1px solid #ccd8d5;
+      border-radius:9px;
+      padding:12px;
+      font:inherit;
+      resize:vertical;
+      margin-bottom:10px;
+    "
+  ></textarea>
 
-      <h1>
-        Welcome,
-        <span id="customerName">
-          Customer
+
+  <button
+    type="button"
+    class="btn primary"
+    id="sendChatBtn"
+  >
+    Send Message
+  </button>
+
+</section>
+
+
+<!-- VIP -->
+
+<section
+  class="section-card"
+  id="vipSection"
+>
+
+  <div class="section-head">
+
+    <h2>
+      ⭐ VIP Membership
+    </h2>
+
+  </div>
+
+
+  <div
+    id="vipPlanBox"
+    style="
+      border:1px solid #e2e9e7;
+      border-radius:12px;
+      padding:18px;
+      background:#f8faf9;
+    "
+  >
+
+    <div
+      style="
+        font-size:18px;
+        font-weight:800;
+        margin-bottom:8px;
+      "
+      id="vipPlanName"
+    >
+      VIP 0
+    </div>
+
+
+    <p style="margin:6px 0;">
+      কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
+    </p>
+
+
+    <div
+      style="
+        margin-top:15px;
+        line-height:1.9;
+      "
+    >
+
+      <div>
+        <strong>Price:</strong>
+        <span id="vipPrice">
+          Loading...
         </span>
-      </h1>
-
-      <p>
-        Manage your EARNDAILYX account from your dashboard.
-      </p>
-
-    </section>
-
-
-    <!-- STATS -->
-
-    <section class="grid">
-
-      <div class="stat-card">
-
-        <div class="stat-label">
-          Balance
-        </div>
-
-        <div
-          class="stat-value"
-          id="customerBalance"
-        >
-          ৳0.00
-        </div>
-
       </div>
 
 
-      <div class="stat-card">
-
-        <div class="stat-label">
-          VIP Plan
-        </div>
-
-        <div
-          class="stat-value"
-          id="customerVip"
-        >
-          None
-        </div>
-
+      <div>
+        <strong>Duration:</strong>
+        <span id="vipDuration">
+          Loading...
+        </span>
       </div>
 
 
-      <div class="stat-card">
-
-        <div class="stat-label">
-          Referral Code
-        </div>
-
-        <div
-          class="stat-value"
-          id="customerReferral"
-        >
-          —
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- BUSINESS CHAT -->
-
-    <section class="section-card">
-
-      <div class="section-head">
-
-        <h2>
-          💬 Business Chat
-        </h2>
-
-        <button
-          type="button"
-          class="btn secondary"
-          id="refreshChatBtn"
-        >
-          Refresh
-        </button>
-
+      <div>
+        <strong>Tasks per day:</strong>
+        <span id="vipTasks">
+          Loading...
+        </span>
       </div>
 
 
-      <div
-        id="chatMessages"
-        class="info-box"
-        style="
-          min-height:90px;
-          margin-bottom:14px;
-        "
-      >
-        Loading messages...
+      <div>
+        <strong>Reward per task:</strong>
+        <span id="vipReward">
+          Loading...
+        </span>
       </div>
 
-
-      <textarea
-        id="chatMessageInput"
-        placeholder="Write a message to the business..."
-        style="
-          width:100%;
-          min-height:90px;
-          border:1px solid #ccd8d5;
-          border-radius:9px;
-          padding:12px;
-          font:inherit;
-          resize:vertical;
-          margin-bottom:10px;
-        "
-      ></textarea>
+    </div>
 
 
-      <button
-        type="button"
-        class="btn primary"
-        id="sendChatBtn"
-      >
-        Send Message
-      </button>
+    <button
+      id="vipJoinBtn"
+      class="btn primary"
+      type="button"
+      style="
+        margin-top:18px;
+        width:100%;
+        border:0;
+        cursor:pointer;
+      "
+    >
+      Join VIP
+    </button>
 
-    </section>
 
+    <!-- VIP PAYMENT FORM -->
 
-    <!-- VIP -->
-
-    <section
-      class="section-card"
-      id="vipSection"
+    <div
+      id="vipPaymentForm"
+      class="payment-form"
     >
 
-      <div class="section-head">
-
-        <h2>
-          ⭐ VIP Membership
-        </h2>
-
-      </div>
-
-
-      <div
-        id="vipPlanBox"
+      <h3
         style="
-          border:1px solid #e2e9e7;
-          border-radius:12px;
-          padding:18px;
-          background:#f8faf9;
+          margin:0 0 8px;
+          font-size:18px;
         "
       >
+        💳 VIP Payment
+      </h3>
 
-        <div
-          style="
-            font-size:18px;
-            font-weight:800;
-            margin-bottom:8px;
-          "
-          id="vipPlanName"
-        >
-          VIP 0
-        </div>
 
-
-        <p style="margin:6px 0;">
-          কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
-        </p>
-
-
-        <div
-          style="
-            margin-top:15px;
-            line-height:1.9;
-          "
-        >
-
-          <div>
-            <strong>Price:</strong>
-            <span id="vipPrice">
-              Loading...
-            </span>
-          </div>
-
-
-          <div>
-            <strong>Duration:</strong>
-            <span id="vipDuration">
-              Loading...
-            </span>
-          </div>
-
-
-          <div>
-            <strong>Tasks per day:</strong>
-            <span id="vipTasks">
-              Loading...
-            </span>
-          </div>
-
-
-          <div>
-            <strong>Reward per task:</strong>
-            <span id="vipReward">
-              Loading...
-            </span>
-          </div>
-
-        </div>
-
-
-        <button
-          id="vipJoinBtn"
-          class="btn primary"
-          type="button"
-          style="
-            margin-top:18px;
-            width:100%;
-            border:0;
-            cursor:pointer;
-          "
-        >
-          Join VIP
-        </button>
-
-
-        <!-- VIP PAYMENT FORM -->
-
-        <div
-          id="vipPaymentForm"
-          class="payment-form"
-        >
-
-          <h3
-            style="
-              margin:0 0 8px;
-              font-size:18px;
-            "
-          >
-            💳 VIP Payment
-          </h3>
-
-
-          <p
-            style="
-              margin:0 0 16px;
-              color:#657773;
-            "
-          >
-            Send the VIP payment using one of the available
-            payment methods, then submit your transaction ID.
-          </p>
-
-
-          <!-- PAYMENT METHOD -->
-
-          <div class="form-group">
-
-            <label for="vipPaymentMethod">
-              Payment Method
-            </label>
-
-            <select
-              id="vipPaymentMethod"
-            >
-
-              <option value="">
-                Loading payment methods...
-              </option>
-
-            </select>
-
-          </div>
-
-
-          <!-- PAYMENT DETAILS -->
-
-          <div
-            id="vipPaymentDetails"
-            class="payment-details"
-          ></div>
-
-
-          <!-- TRANSACTION ID -->
-
-          <div class="form-group">
-
-            <label for="vipTransactionId">
-              Transaction ID
-            </label>
-
-            <input
-              type="text"
-              id="vipTransactionId"
-              maxlength="100"
-              placeholder="Enter your transaction ID"
-              autocomplete="off"
-            >
-
-          </div>
-
-
-          <!-- PROOF -->
-
-          <div class="form-group">
-
-            <label for="vipProof">
-              Payment Proof / Reference
-              <span
-                style="
-                  font-weight:500;
-                  color:#71807c;
-                "
-              >
-                (Optional)
-              </span>
-            </label>
-
-            <textarea
-              id="vipProof"
-              maxlength="1000"
-              placeholder="Optional payment reference or note"
-            ></textarea>
-
-          </div>
-
-
-          <div class="payment-actions">
-
-            <button
-              type="button"
-              class="btn primary"
-              id="vipPaymentSubmitBtn"
-            >
-              Submit VIP Payment
-            </button>
-
-
-            <button
-              type="button"
-              class="btn secondary"
-              id="vipPaymentCancelBtn"
-            >
-              Cancel
-            </button>
-
-          </div>
-
-
-          <div
-            id="vipPaymentStatus"
-            class="payment-status"
-          ></div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-
-    <!-- =================================================
-         DAILY TASKS
-    ================================================= -->
-
-    <section
-      class="section-card"
-      id="dailyTasksSection"
-    >
-
-      <div class="section-head">
-
-        <h2>
-          📋 Daily Tasks
-        </h2>
-
-        <button
-          type="button"
-          class="btn secondary"
-          id="refreshTasksBtn"
-        >
-          Refresh
-        </button>
-
-      </div>
-
-
-      <div
-        id="dailyTasksInfo"
+      <p
         style="
-          margin-bottom:15px;
+          margin:0 0 16px;
           color:#657773;
         "
       >
-        Loading your daily tasks...
+        Send the VIP payment using one of the available
+        payment methods, then submit your transaction ID.
+      </p>
+
+
+      <div class="form-group">
+
+        <label for="vipPaymentMethod">
+          Payment Method
+        </label>
+
+        <select
+          id="vipPaymentMethod"
+        >
+
+          <option value="">
+            Loading payment methods...
+          </option>
+
+        </select>
+
       </div>
 
 
-      <!-- DAILY PROGRESS -->
-
       <div
-        id="dailyTaskProgress"
-        class="tasks-progress"
-      >
-        <div class="task-loading">
-          Loading progress...
-        </div>
-      </div>
-
-
-      <!-- TASK LIST -->
-
-      <div
-        id="dailyTasksList"
-        style="
-          display:grid;
-          gap:12px;
-        "
-      >
-        <div class="task-loading">
-          Loading tasks...
-        </div>
-      </div>
-
-
-      <!-- TASK STATUS -->
-
-      <div
-        id="dailyTasksStatus"
-        class="task-status"
+        id="vipPaymentDetails"
+        class="payment-details"
       ></div>
 
-    </section>
 
+      <div class="form-group">
 
-    <!-- MORE FEATURES -->
+        <label for="vipTransactionId">
+          Transaction ID
+        </label>
 
-    <section class="section-card">
-
-      <div class="section-head">
-
-        <h2>
-          More Features
-        </h2>
-
-      </div>
-
-      <div class="info-box">
-
-        <div>
-          🔗 Referral System
-        </div>
-
-        <div>
-          💰 Earnings
-        </div>
-
-        <div>
-          📤 Withdrawals
-        </div>
-
-        <div>
-          📋 Daily Tasks
-        </div>
+        <input
+          type="text"
+          id="vipTransactionId"
+          maxlength="100"
+          placeholder="Enter your transaction ID"
+          autocomplete="off"
+        >
 
       </div>
 
-    </section>
 
-  </main>
+      <div class="form-group">
+
+        <label for="vipProof">
+          Payment Proof / Reference
+          <span
+            style="
+              font-weight:500;
+              color:#71807c;
+            "
+          >
+            (Optional)
+          </span>
+        </label>
+
+        <textarea
+          id="vipProof"
+          maxlength="1000"
+          placeholder="Optional payment reference or note"
+        ></textarea>
+
+      </div>
 
 
-  <script>
+      <div class="payment-actions">
+
+        <button
+          type="button"
+          class="btn primary"
+          id="vipPaymentSubmitBtn"
+        >
+          Submit VIP Payment
+        </button>
+
+
+        <button
+          type="button"
+          class="btn secondary"
+          id="vipPaymentCancelBtn"
+        >
+          Cancel
+        </button>
+
+      </div>
+
+
+      <div
+        id="vipPaymentStatus"
+        class="payment-status"
+      ></div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     EARNINGS HISTORY
+================================================= -->
+
+<section
+  class="section-card"
+  id="earningsSection"
+>
+
+  <div class="section-head">
+
+    <h2>
+      💰 Earnings History
+    </h2>
+
+    <button
+      type="button"
+      class="btn secondary"
+      id="refreshEarningsBtn"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  <div
+    id="earningsSummary"
+    style="
+      margin-bottom:15px;
+      color:#657773;
+    "
+  >
+    Loading earnings...
+  </div>
+
+
+  <div
+    id="earningsList"
+    style="
+      display:grid;
+      gap:10px;
+    "
+  >
+    <div class="task-loading">
+      Loading earnings...
+    </div>
+  </div>
+
+</section>
+
+
+<!-- =================================================
+     DAILY TASKS
+================================================= -->
+
+<section
+  class="section-card"
+  id="dailyTasksSection"
+>
+
+  <div class="section-head">
+
+    <h2>
+      📋 Daily Tasks
+    </h2>
+
+    <button
+      type="button"
+      class="btn secondary"
+      id="refreshTasksBtn"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  <div
+    id="dailyTasksInfo"
+    style="
+      margin-bottom:15px;
+      color:#657773;
+    "
+  >
+    Loading your daily tasks...
+  </div>
+
+
+  <div
+    id="dailyTaskProgress"
+    class="tasks-progress"
+  >
+    <div class="task-loading">
+      Loading progress...
+    </div>
+  </div>
+
+
+  <div
+    id="dailyTasksList"
+    style="
+      display:grid;
+      gap:12px;
+    "
+  >
+    <div class="task-loading">
+      Loading tasks...
+    </div>
+  </div>
+
+
+  <div
+    id="dailyTasksStatus"
+    class="task-status"
+  ></div>
+
+</section>
+
+
+<!-- MORE FEATURES -->
+
+<section class="section-card">
+
+  <div class="section-head">
+
+    <h2>
+      More Features
+    </h2>
+
+  </div>
+
+  <div class="info-box">
+
+    <div>
+      🔗 Referral System
+    </div>
+
+    <div>
+      💰 Earnings
+    </div>
+
+    <div>
+      📤 Withdrawals
+    </div>
+
+    <div>
+      📋 Daily Tasks
+    </div>
+
+  </div>
+
+</section>
+
+  </main>  <script>
 
     const $ =
       id => document.getElementById(id);
@@ -1123,9 +1116,7 @@
           );
 
 
-        if (
-          !data.success
-        ) {
+        if (!data.success) {
 
           throw new Error(
             data.error ||
@@ -2196,32 +2187,216 @@
 
 
     /* ===================================================
+       EARNINGS HISTORY
+    =================================================== */
+
+    async function loadEarnings() {
+
+      const summary =
+        $("earningsSummary");
+
+      const list =
+        $("earningsList");
+
+
+      if (!summary || !list) {
+        return;
+      }
+
+
+      summary.textContent =
+        "Loading earnings...";
+
+
+      list.innerHTML = `
+        <div class="task-loading">
+          Loading earnings...
+        </div>
+      `;
+
+
+      try {
+
+        const data =
+          await api(
+            "/api/earnings"
+          );
+
+
+        if (
+          !data ||
+          !data.success
+        ) {
+
+          throw new Error(
+            data?.error ||
+            "Could not load earnings."
+          );
+
+        }
+
+
+        const total =
+          Number(
+            data.summary?.total_earned || 0
+          );
+
+
+        const count =
+          Number(
+            data.summary?.count || 0
+          );
+
+
+        const earnings =
+          Array.isArray(
+            data.earnings
+          )
+            ? data.earnings
+            : [];
+
+
+        summary.textContent =
+          `Total earned: ${total} BDT • ` +
+          `${count} earning(s)`;
+
+
+        if (!earnings.length) {
+
+          list.innerHTML = `
+            <div class="task-empty">
+              No earnings yet.
+            </div>
+          `;
+
+          return;
+
+        }
+
+
+        list.innerHTML =
+          earnings
+            .map(item => {
+
+              const amount =
+                Number(
+                  item.amount || 0
+                );
+
+
+              const status =
+                String(
+                  item.status || "paid"
+                );
+
+
+              return `
+                <div class="earning-card">
+
+                  <div>
+
+                    <div class="earning-title">
+                      ${escapeHtml(
+                        item.task_title ||
+                        "Task earning"
+                      )}
+                    </div>
+
+                    <div class="earning-date">
+                      ${escapeHtml(
+                        item.created_at || ""
+                      )}
+                    </div>
+
+                  </div>
+
+
+                  <div class="earning-amount">
+
+                    +${amount} BDT
+
+                    <div class="earning-status">
+                      ${escapeHtml(status)}
+                    </div>
+
+                  </div>
+
+                </div>
+              `;
+
+            })
+            .join("");
+
+
+      } catch (error) {
+
+        console.error(
+          "Earnings load error:",
+          error
+        );
+
+
+        summary.textContent =
+          "Could not load earnings.";
+
+
+        list.innerHTML = `
+          <div
+            class="task-empty"
+            style="
+              color:#a32929;
+            "
+          >
+            ${escapeHtml(
+              error?.message ||
+              "Could not load earnings."
+            )}
+          </div>
+        `;
+
+      }
+
+    }
+
+
+    /* ===================================================
        DAILY TASKS
+    =================================================== */
+
+    let currentTask = null;
+    let currentTaskAttempt = null;
+
+
+    /* ===================================================
+       LOAD DAILY TASKS
     =================================================== */
 
     async function loadDailyTasks() {
 
-      const list =
-        $("dailyTasksList");
+      const info =
+        $("dailyTasksInfo");
 
       const progress =
         $("dailyTaskProgress");
 
-      const info =
-        $("dailyTasksInfo");
+      const list =
+        $("dailyTasksList");
 
       const status =
         $("dailyTasksStatus");
 
 
-      if (!list) return;
+      if (!list) {
+        return;
+      }
 
 
-      list.innerHTML = `
-        <div class="task-loading">
-          Loading tasks...
-        </div>
-      `;
+      if (info) {
+
+        info.textContent =
+          "Loading your daily tasks...";
+
+      }
 
 
       if (progress) {
@@ -2235,17 +2410,22 @@
       }
 
 
-      if (info) {
+      if (list) {
 
-        info.textContent =
-          "Loading your daily tasks...";
+        list.innerHTML = `
+          <div class="task-loading">
+            Loading tasks...
+          </div>
+        `;
 
       }
 
 
       if (status) {
 
-        status.textContent = "";
+        status.textContent =
+          "";
+
         status.className =
           "task-status";
 
@@ -2261,43 +2441,44 @@
 
 
         if (
+          !data ||
           !data.success
         ) {
 
           throw new Error(
-            data.error ||
-            "Could not load tasks."
+            data?.error ||
+            "Could not load daily tasks."
           );
 
         }
 
 
-        /* ==============================================
-           VIP INFORMATION
-        ============================================== */
+        const vip =
+          data.vip || {};
 
-        if (
-          data.vip &&
-          info
-        ) {
+        const daily =
+          data.daily || {};
+
+        const tasks =
+          Array.isArray(
+            data.tasks
+          )
+            ? data.tasks
+            : [];
+
+
+        if (info) {
 
           info.textContent =
-            `${data.vip.plan_name} • ` +
+            `${vip.plan_name || "VIP"} • ` +
             `${Number(
-              data.vip.reward_per_task || 0
+              vip.reward_per_task || 0
             )} BDT per task`;
 
         }
 
 
-        /* ==============================================
-           DAILY PROGRESS
-        ============================================== */
-
-        if (
-          data.daily &&
-          progress
-        ) {
+        if (progress) {
 
           progress.innerHTML = `
 
@@ -2307,16 +2488,16 @@
 
             <div>
               ${Number(
-                data.daily.completed || 0
+                daily.completed || 0
               )}
               /
               ${Number(
-                data.daily.limit || 0
+                daily.limit || 0
               )}
               tasks completed
               &nbsp;•&nbsp;
               ${Number(
-                data.daily.remaining || 0
+                daily.remaining || 0
               )}
               remaining
             </div>
@@ -2326,14 +2507,7 @@
         }
 
 
-        /* ==============================================
-           NO TASKS
-        ============================================== */
-
-        if (
-          !data.tasks ||
-          !data.tasks.length
-        ) {
+        if (!tasks.length) {
 
           list.innerHTML = `
             <div class="task-empty">
@@ -2346,12 +2520,8 @@
         }
 
 
-        /* ==============================================
-           TASK CARDS
-        ============================================== */
-
         list.innerHTML =
-          data.tasks
+          tasks
             .map(task => {
 
               const completed =
@@ -2366,39 +2536,8 @@
                 );
 
 
-              const remaining =
-                Number(
-                  task.remaining_today || 0
-                );
-
-
               const available =
                 task.available === true;
-
-
-              let buttonText =
-                "Complete Task";
-
-
-              if (
-                completed >= taskLimit
-              ) {
-
-                buttonText =
-                  "Completed Today";
-
-              }
-
-
-              if (
-                !available &&
-                completed < taskLimit
-              ) {
-
-                buttonText =
-                  "Unavailable";
-
-              }
 
 
               return `
@@ -2411,7 +2550,8 @@
 
                       <h3 class="task-title">
                         ${escapeHtml(
-                          task.title
+                          task.title ||
+                          "Task"
                         )}
                       </h3>
 
@@ -2454,24 +2594,6 @@
                   </div>
 
 
-                  ${
-                    task.task_link
-                      ? `
-                        <a
-                          class="task-link"
-                          href="${escapeHtml(
-                            task.task_link
-                          )}"
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          Open Task ↗
-                        </a>
-                      `
-                      : ""
-                  }
-
-
                   <button
                     type="button"
                     class="btn primary task-complete-btn"
@@ -2481,12 +2603,16 @@
                         : ""
                     }
                     onclick="
-                      completeDailyTask(
+                      viewDailyTask(
                         ${Number(task.id)}
                       )
                     "
                   >
-                    ${buttonText}
+                    ${
+                      available
+                        ? "View Task"
+                        : "Unavailable"
+                    }
                   </button>
 
                 </div>
@@ -2513,7 +2639,7 @@
             "
           >
             ${escapeHtml(
-              error.message ||
+              error?.message ||
               "Could not load daily tasks."
             )}
           </div>
@@ -2536,24 +2662,323 @@
 
 
     /* ===================================================
-       COMPLETE DAILY TASK
+       VIEW / START TASK
     =================================================== */
 
-    async function completeDailyTask(
+    async function viewDailyTask(
       taskId
     ) {
-
-      if (!taskId) return;
-
 
       const status =
         $("dailyTasksStatus");
 
 
-      const buttons =
-        document.querySelectorAll(
-          ".task-complete-btn"
+      try {
+
+        if (status) {
+
+          status.className =
+            "task-status";
+
+          status.textContent =
+            "Starting task...";
+
+        }
+
+
+        const data =
+          await api(
+            `/api/tasks/${Number(taskId)}/start`,
+            {
+              method: "POST"
+            }
+          );
+
+
+        if (
+          !data ||
+          !data.success
+        ) {
+
+          throw new Error(
+            data?.error ||
+            "Could not start task."
+          );
+
+        }
+
+
+        currentTask =
+          data.task || null;
+
+
+        currentTaskAttempt =
+          data.attempt || null;
+
+
+        if (!currentTask) {
+
+          throw new Error(
+            "Task information was not returned."
+          );
+
+        }
+
+
+        showTaskDetails();
+
+
+      } catch (error) {
+
+        if (status) {
+
+          status.className =
+            "task-status error";
+
+          status.textContent =
+            error?.message ||
+            "Could not start task.";
+
+        }
+
+      }
+
+    }
+
+
+    /* ===================================================
+       SHOW TASK DETAILS
+    =================================================== */
+
+    function showTaskDetails() {
+
+      if (!currentTask) {
+        return;
+      }
+
+
+      const task =
+        currentTask;
+
+
+      const description =
+        task.description ||
+        "Please complete the required action.";
+
+
+      const link =
+        String(
+          task.task_link || ""
+        ).trim();
+
+
+      const list =
+        $("dailyTasksList");
+
+
+      if (!list) {
+        return;
+      }
+
+
+      list.innerHTML = `
+
+        <div class="task-card">
+
+          <button
+            type="button"
+            class="btn secondary"
+            onclick="loadDailyTasks()"
+            style="
+              margin-bottom:18px;
+            "
+          >
+            ← Back to Tasks
+          </button>
+
+
+          <h2
+            style="
+              margin:0 0 8px;
+            "
+          >
+            ${escapeHtml(
+              task.title ||
+              "Task"
+            )}
+          </h2>
+
+
+          <div
+            style="
+              font-size:14px;
+              color:#71807c;
+              margin-bottom:16px;
+            "
+          >
+            ${escapeHtml(
+              task.category ||
+              "General"
+            )}
+          </div>
+
+
+          <div
+            style="
+              padding:16px;
+              border-radius:12px;
+              background:#f8faf9;
+              border:1px solid #e2e9e7;
+              white-space:pre-wrap;
+              line-height:1.6;
+            "
+          >
+            ${escapeHtml(
+              description
+            )}
+          </div>
+
+
+          <div
+            style="
+              margin-top:16px;
+              font-size:16px;
+            "
+          >
+            Reward:
+            <strong>
+              ${Number(
+                task.reward || 0
+              )} BDT
+            </strong>
+          </div>
+
+
+          <div
+            style="
+              margin-top:18px;
+              display:flex;
+              gap:10px;
+              flex-wrap:wrap;
+            "
+          >
+
+            ${
+              link
+                ? `
+                  <button
+                    type="button"
+                    class="btn primary"
+                    onclick="openCurrentTask()"
+                  >
+                    Open Task ↗
+                  </button>
+                `
+                : `
+                  <div
+                    style="
+                      width:100%;
+                      padding:12px;
+                      border-radius:10px;
+                      background:#fff8e8;
+                      border:1px solid #ead9a5;
+                    "
+                  >
+                    Task link is not configured yet.
+                  </div>
+                `
+            }
+
+
+            <button
+              type="button"
+              class="btn primary"
+              onclick="submitCurrentTask()"
+            >
+              Submit Completed Task
+            </button>
+
+          </div>
+
+
+          <div
+            id="currentTaskStatus"
+            class="task-status"
+          ></div>
+
+        </div>
+
+      `;
+
+    }
+
+
+    /* ===================================================
+       OPEN EXTERNAL TASK
+    =================================================== */
+
+    function openCurrentTask() {
+
+      if (!currentTask) {
+        return;
+      }
+
+
+      const link =
+        String(
+          currentTask.task_link || ""
+        ).trim();
+
+
+      if (!link) {
+
+        const status =
+          $("currentTaskStatus");
+
+
+        if (status) {
+
+          status.className =
+            "task-status error";
+
+          status.textContent =
+            "Task link is not available.";
+
+        }
+
+        return;
+
+      }
+
+
+      window.open(
+        link,
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    }
+
+
+    /* ===================================================
+       SUBMIT COMPLETED TASK
+    =================================================== */
+
+    async function submitCurrentTask() {
+
+      if (!currentTask) {
+        return;
+      }
+
+
+      const taskId =
+        Number(
+          currentTask.id
         );
+
+
+      const status =
+        $("currentTaskStatus");
 
 
       if (status) {
@@ -2562,16 +2987,9 @@
           "task-status";
 
         status.textContent =
-          "Completing task...";
+          "Submitting task...";
 
       }
-
-
-      buttons.forEach(
-        button => {
-          button.disabled = true;
-        }
-      );
 
 
       try {
@@ -2580,73 +2998,75 @@
           await api(
             `/api/tasks/${taskId}/complete`,
             {
-              method: "POST",
-
-              body:
-                JSON.stringify({})
+              method: "POST"
             }
           );
 
 
         if (
+          !data ||
           !data.success
         ) {
 
           throw new Error(
-            data.error ||
-            "Could not complete task."
+            data?.error ||
+            "Could not submit task."
           );
 
         }
 
 
+        const earned =
+          Number(
+            data.earning?.amount ||
+            currentTask.reward ||
+            0
+          );
+
+
         if (status) {
 
           status.className =
             "task-status success";
 
-          status.textContent =
-            `Task completed successfully. ` +
-            `You earned ${Number(
-              data.earning?.amount || 0
-            )} BDT.`;
+          status.innerHTML = `
+            <strong>
+              Task completed successfully.
+            </strong>
+            You earned ${earned} BDT.
+          `;
 
         }
 
 
-        /* Refresh balance */
+        currentTask =
+          null;
+
+
+        currentTaskAttempt =
+          null;
+
 
         await loadCustomer();
 
 
-        /* Refresh tasks */
-
-        await loadDailyTasks();
+        await loadEarnings();
 
 
-        /*
-         * Keep the success message after
-         * the task list refresh.
-         */
+        setTimeout(
+          () => {
 
-        if (status) {
+            loadDailyTasks();
 
-          status.className =
-            "task-status success";
-
-          status.textContent =
-            `Task completed successfully. ` +
-            `You earned ${Number(
-              data.earning?.amount || 0
-            )} BDT.`;
-
-        }
+          },
+          700
+        );
 
 
       } catch (error) {
 
         console.error(
-          "Complete task error:",
+          "Submit task error:",
           error
         );
 
@@ -2657,18 +3077,10 @@
             "task-status error";
 
           status.textContent =
-            error.message ||
-            "Could not complete task.";
+            error?.message ||
+            "Could not submit task.";
 
         }
-
-
-        /*
-         * Reload the task list so buttons
-         * return to their correct state.
-         */
-
-        await loadDailyTasks();
 
       }
 
@@ -2818,645 +3230,24 @@
     }
 
 
+    if ($("refreshEarningsBtn")) {
+
+      $("refreshEarningsBtn")
+        .addEventListener(
+          "click",
+          loadEarnings
+        );
+
+    }
+
+
     /* ===================================================
        INITIAL LOAD
     =================================================== */
-/* =====================================================
-   DAILY TASKS
-===================================================== */
 
-let currentTask = null;
-let currentTaskAttempt = null;
+    loadCustomer();
+    loadVipPlans();
+    loadDailyTasks();
+    loadEarnings();
 
-
-/* =====================================================
-   LOAD DAILY TASKS
-===================================================== */
-
-async function loadDailyTasks() {
-
-  const info =
-    $("dailyTasksInfo");
-
-  const progress =
-    $("dailyTaskProgress");
-
-  const list =
-    $("dailyTasksList");
-
-  const status =
-    $("dailyTasksStatus");
-
-  if (info) {
-    info.textContent =
-      "Loading your daily tasks...";
-  }
-
-  if (progress) {
-    progress.innerHTML =
-      "Loading progress...";
-  }
-
-  if (list) {
-    list.innerHTML =
-      "Loading tasks...";
-  }
-
-  if (status) {
-    status.textContent = "";
-  }
-
-
-  try {
-
-    const data =
-      await api("/api/tasks");
-
-    if (!data || !data.success) {
-
-      throw new Error(
-        data?.error ||
-        "Could not load daily tasks."
-      );
-
-    }
-
-
-    const vip =
-      data.vip || {};
-
-    const daily =
-      data.daily || {};
-
-    const tasks =
-      Array.isArray(data.tasks)
-        ? data.tasks
-        : [];
-
-
-    if (info) {
-
-      info.textContent =
-        `${vip.plan_name || "VIP"} • ` +
-        `${daily.remaining ?? 0} task(s) remaining today`;
-
-    }
-
-
-    if (progress) {
-
-      progress.innerHTML = `
-        <strong>Today's Progress</strong>
-        <div style="margin-top:8px;">
-          Completed:
-          <strong>${Number(daily.completed || 0)}</strong>
-          /
-          <strong>${Number(daily.limit || 0)}</strong>
-        </div>
-
-        <div style="margin-top:6px;">
-          Remaining:
-          <strong>${Number(daily.remaining || 0)}</strong>
-        </div>
-      `;
-
-    }
-
-
-    if (!tasks.length) {
-
-      if (list) {
-
-        list.innerHTML = `
-          <div
-            style="
-              padding:18px;
-              border-radius:12px;
-              background:rgba(0,0,0,.04);
-              text-align:center;
-            "
-          >
-            No daily tasks are available right now.
-          </div>
-        `;
-
-      }
-
-      return;
-    }
-
-
-    if (list) {
-
-      list.innerHTML =
-        tasks.map(task => {
-
-          const available =
-            task.available === true;
-
-          const completed =
-            Number(task.completed_today || 0);
-
-          const remaining =
-            Number(task.remaining_today || 0);
-
-          return `
-            <div
-              class="card"
-              style="
-                padding:16px;
-                border-radius:14px;
-              "
-            >
-
-              <div
-                style="
-                  display:flex;
-                  justify-content:space-between;
-                  align-items:flex-start;
-                  gap:12px;
-                  flex-wrap:wrap;
-                "
-              >
-
-                <div>
-
-                  <h3
-                    style="
-                      margin:0 0 6px;
-                    "
-                  >
-                    ${escapeHtml(task.title || "Task")}
-                  </h3>
-
-                  <div
-                    style="
-                      font-size:13px;
-                      opacity:.7;
-                    "
-                  >
-                    ${escapeHtml(task.category || "General")}
-                  </div>
-
-                </div>
-
-                <strong>
-                  ${Number(task.reward || 0)} BDT
-                </strong>
-
-              </div>
-
-
-              <p
-                style="
-                  margin:12px 0;
-                  opacity:.8;
-                "
-              >
-                ${
-                  escapeHtml(
-                    task.description ||
-                    "Complete this task to earn your reward."
-                  )
-                }
-              </p>
-
-
-              <div
-                style="
-                  font-size:13px;
-                  opacity:.7;
-                  margin-bottom:12px;
-                "
-              >
-                Completed today:
-                ${completed}/${Number(task.daily_limit || 1)}
-              </div>
-
-
-              <button
-                type="button"
-                ${
-                  available
-                    ? ""
-                    : "disabled"
-                }
-                onclick="viewDailyTask(${Number(task.id)})"
-              >
-                ${
-                  available
-                    ? "View Task"
-                    : "Unavailable"
-                }
-              </button>
-
-            </div>
-          `;
-
-        }).join("");
-
-    }
-
-
-  } catch (error) {
-
-    if (info) {
-
-      info.textContent =
-        "Could not load daily tasks.";
-
-    }
-
-    if (list) {
-
-      list.innerHTML = `
-        <div
-          style="
-            padding:18px;
-            border-radius:12px;
-            background:rgba(255,0,0,.06);
-          "
-        >
-          ${escapeHtml(
-            error?.message ||
-            "Could not load daily tasks."
-          )}
-        </div>
-      `;
-
-    }
-
-  }
-
-}
-
-
-/* =====================================================
-   VIEW TASK
-===================================================== */
-
-async function viewDailyTask(taskId) {
-
-  const status =
-    $("dailyTasksStatus");
-
-  try {
-
-    if (status) {
-      status.textContent =
-        "Starting task...";
-    }
-
-
-    const data =
-      await api(
-        `/api/tasks/${Number(taskId)}/start`,
-        {
-          method: "POST"
-        }
-      );
-
-
-    if (!data || !data.success) {
-
-      throw new Error(
-        data?.error ||
-        "Could not start task."
-      );
-
-    }
-
-
-    currentTask =
-      data.task || null;
-
-    currentTaskAttempt =
-      data.attempt || null;
-
-
-    if (!currentTask) {
-
-      throw new Error(
-        "Task information was not returned."
-      );
-
-    }
-
-
-    showTaskDetails();
-
-
-  } catch (error) {
-
-    if (status) {
-
-      status.textContent =
-        error?.message ||
-        "Could not start task.";
-
-    }
-
-  }
-
-}
-
-
-/* =====================================================
-   SHOW TASK DETAILS
-===================================================== */
-
-function showTaskDetails() {
-
-  if (!currentTask) {
-    return;
-  }
-
-
-  const task =
-    currentTask;
-
-
-  const description =
-    task.description ||
-    "Please complete the required action."
-
-
-  const link =
-    String(
-      task.task_link || ""
-    ).trim();
-
-
-  const list =
-    $("dailyTasksList");
-
-
-  if (!list) {
-    return;
-  }
-
-
-  list.innerHTML = `
-
-    <div
-      class="card"
-      style="
-        padding:20px;
-        border-radius:14px;
-      "
-    >
-
-      <button
-        type="button"
-        onclick="loadDailyTasks()"
-        style="
-          margin-bottom:18px;
-        "
-      >
-        ← Back to Tasks
-      </button>
-
-
-      <h2
-        style="
-          margin:0 0 8px;
-        "
-      >
-        ${escapeHtml(task.title || "Task")}
-      </h2>
-
-
-      <div
-        style="
-          font-size:14px;
-          opacity:.7;
-          margin-bottom:16px;
-        "
-      >
-        ${escapeHtml(task.category || "General")}
-      </div>
-
-
-      <div
-        style="
-          padding:16px;
-          border-radius:12px;
-          background:rgba(0,0,0,.04);
-          white-space:pre-wrap;
-          line-height:1.6;
-        "
-      >
-        ${escapeHtml(description)}
-      </div>
-
-
-      <div
-        style="
-          margin-top:16px;
-          font-size:16px;
-        "
-      >
-        Reward:
-        <strong>
-          ${Number(task.reward || 0)} BDT
-        </strong>
-      </div>
-
-
-      <div
-        style="
-          margin-top:18px;
-          display:flex;
-          gap:10px;
-          flex-wrap:wrap;
-        "
-      >
-
-        ${
-          link
-            ? `
-              <button
-                type="button"
-                onclick="openCurrentTask()"
-              >
-                Open Task ↗
-              </button>
-            `
-            : `
-              <div
-                style="
-                  width:100%;
-                  padding:12px;
-                  border-radius:10px;
-                  background:rgba(255,165,0,.10);
-                "
-              >
-                Task link is not configured yet.
-              </div>
-            `
-        }
-
-
-        <button
-          type="button"
-          onclick="submitCurrentTask()"
-        >
-          Submit Completed Task
-        </button>
-
-      </div>
-
-
-      <div
-        id="currentTaskStatus"
-        style="
-          margin-top:14px;
-          font-size:14px;
-        "
-      ></div>
-
-    </div>
-
-  `;
-
-}
-
-
-/* =====================================================
-   OPEN EXTERNAL TASK
-===================================================== */
-
-function openCurrentTask() {
-
-  if (!currentTask) {
-    return;
-  }
-
-
-  const link =
-    String(
-      currentTask.task_link || ""
-    ).trim();
-
-
-  if (!link) {
-
-    const status =
-      $("currentTaskStatus");
-
-    if (status) {
-
-      status.textContent =
-        "Task link is not available.";
-
-    }
-
-    return;
-  }
-
-
-  window.open(
-    link,
-    "_blank",
-    "noopener,noreferrer"
-  );
-
-}
-
-
-/* =====================================================
-   SUBMIT COMPLETED TASK
-===================================================== */
-
-async function submitCurrentTask() {
-
-  if (!currentTask) {
-    return;
-  }
-
-
-  const status =
-    $("currentTaskStatus");
-
-
-  if (status) {
-
-    status.textContent =
-      "Submitting task...";
-
-  }
-
-
-  try {
-
-    const data =
-      await api(
-        `/api/tasks/${Number(currentTask.id)}/complete`,
-        {
-          method: "POST"
-        }
-      );
-
-
-    if (!data || !data.success) {
-
-      throw new Error(
-        data?.error ||
-        "Could not submit task."
-      );
-
-    }
-
-
-    if (status) {
-
-      status.innerHTML = `
-        <strong>
-          Task completed successfully.
-        </strong>
-        You earned
-        ${Number(data.earning?.amount || currentTask.reward || 0)}
-        BDT.
-      `;
-
-    }
-
-
-    currentTask = null;
-    currentTaskAttempt = null;
-
-
-    setTimeout(
-      () => {
-
-        loadCustomer();
-        loadDailyTasks();
-
-      },
-      700
-    );
-
-
-  } catch (error) {
-
-    if (status) {
-
-      status.textContent =
-        error?.message ||
-        "Could not submit task.";
-
-    }
-
-  }
-
-  }
-loadCustomer();
-loadVipPlans();
-loadDailyTasks();
-loadEarnings();
-
-  </script>
-
-</body>
-
-</html>
+  </script></body></html>
