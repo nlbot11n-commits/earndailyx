@@ -70,21 +70,18 @@ const $ = id => document.getElementById(id);
 async function api(url, options={}) {
   const response = await fetch(url,{credentials:"include",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
   let data=null; try { data=await response.json(); } catch {}
-  if(!response.ok) throw new Error(data?.error || `Request failed (${response.status})`);
+  if(!response.ok){
+    const error = new Error(data?.error || `Request failed (${response.status})`);
+    error.status = response.status;
+    throw error;
+  }
   return data;
 }
 function escapeHtml(value){return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
 async function ensureCustomer(){
-  for(let attempt=1;attempt<=3;attempt++){
-    try{
-      const data=await api("/api/me");
-      if(data?.success && data?.user) return data.user;
-    }catch(error){ if(attempt===3) console.error("Customer auth check failed:",error); }
-    if(attempt<3) await new Promise(resolve=>setTimeout(resolve,350));
-  }
-  window.location.href="/login.html";
-  return null;
+  return true;
 }
+
 function goHome(){ window.location.href="/dashboard.html"; }
 
 let currentTask = null;
@@ -108,6 +105,10 @@ async function loadDailyTasks(){
     }).join("");
   }catch(error){
     console.error("Daily tasks error:",error);
+    if(error?.status===401){
+      window.location.href="/login.html";
+      return;
+    }
     list.innerHTML=`<div class="task-empty" style="color:#a32929;">${escapeHtml(error.message||"Could not load daily tasks.")}</div>`;
     progress.innerHTML='<div class="task-loading">Daily task information unavailable.</div>';
   }
@@ -146,11 +147,9 @@ async function submitCurrentTask(){
   }catch(error){status.className="task-status error";status.textContent=error.message||"Could not submit task.";}
 }
 
-(async function init(){
-  const user=await ensureCustomer();
-  if(!user) return;
-  await loadDailyTasks();
-})();
+// Load the task API directly. This avoids an extra /api/me request and
+// makes the task page appear faster on mobile connections.
+loadDailyTasks();
 $("refreshTasksBtn")?.addEventListener("click",loadDailyTasks);
 </script>
 </body>
