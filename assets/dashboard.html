@@ -2685,83 +2685,138 @@
 
   async function loadCustomer() {
 
-    try {
+    /*
+      The dashboard home is already visible while the
+      customer data is being requested. We retry /api/me
+      a few times so a fresh login/navigation does not
+      incorrectly send the customer back to login.
+    */
 
-      const data =
-        await api(
-          "/api/me"
+    let data = null;
+    let lastError = null;
+
+    for (
+      let attempt = 1;
+      attempt <= 3;
+      attempt++
+    ) {
+
+      try {
+
+        data =
+          await api(
+            "/api/me"
+          );
+
+        if (
+          data &&
+          data.success &&
+          data.user
+        ) {
+          break;
+        }
+
+        lastError =
+          new Error(
+            (data && data.error) ||
+            "Customer session unavailable."
+          );
+
+      } catch (error) {
+
+        lastError = error;
+
+      }
+
+      if (attempt < 3) {
+
+        await new Promise(
+          resolve =>
+            setTimeout(
+              resolve,
+              350
+            )
         );
 
-
-      if (
-        !data ||
-        !data.success ||
-        !data.user
-      ) {
-
-        location.href =
-          "/login.html";
-
-        return;
-
       }
 
-
-      const user =
-        data.user;
+    }
 
 
-      if ($("customerName")) {
-
-        $("customerName").textContent =
-          user.username ||
-          "Customer";
-
-      }
-
-
-      if ($("customerBalance")) {
-
-        $("customerBalance").textContent =
-          "৳" +
-          Number(
-            user.balance || 0
-          ).toFixed(2);
-
-      }
-
-
-      if ($("customerVip")) {
-
-        $("customerVip").textContent =
-          user.vip_plan ||
-          "None";
-
-      }
-
-
-      if ($("customerReferral")) {
-
-        $("customerReferral").textContent =
-          user.referral_code ||
-          "—";
-
-      }
-
-
-      await loadBusinessChat();
-
-    } catch (error) {
+    if (
+      !data ||
+      !data.success ||
+      !data.user
+    ) {
 
       console.error(
         "Customer load error:",
-        error
+        lastError
       );
 
       location.href =
         "/login.html";
 
+      return;
+
     }
+
+
+    const user =
+      data.user;
+
+
+    if ($("customerName")) {
+
+      $("customerName").textContent =
+        user.username ||
+        "Customer";
+
+    }
+
+
+    if ($("customerBalance")) {
+
+      $("customerBalance").textContent =
+        "৳" +
+        Number(
+          user.balance || 0
+        ).toFixed(2);
+
+    }
+
+
+    if ($("customerVip")) {
+
+      $("customerVip").textContent =
+        user.vip_plan ||
+        "None";
+
+    }
+
+
+    if ($("customerReferral")) {
+
+      $("customerReferral").textContent =
+        user.referral_code ||
+        "—";
+
+    }
+
+
+    /*
+      Do not block the homepage while Business Chat loads.
+      Chat can populate independently in the background.
+    */
+
+    loadBusinessChat().catch(
+      error => {
+        console.error(
+          "Business chat load error:",
+          error
+        );
+      }
+    );
 
   }
 
@@ -5818,9 +5873,31 @@ function customerLogoutFromMenu() {
      loadTasks(), or loadReferralSettings() here.
   ===================================================== */
 
-loadCustomer();
+/*
+  CUSTOMER DASHBOARD INITIALIZATION
+
+  Show Home immediately so the customer never needs
+  to refresh the page just to see the main dashboard.
+  Customer data is then loaded in the background.
+*/
 
 showCustomerHome();
+
+loadCustomer();
+
+/*
+  Also restore Home when the browser returns this page
+  from its back/forward cache.
+*/
+
+window.addEventListener(
+  "pageshow",
+  function () {
+
+    showCustomerHome();
+
+  }
+);
   
 </script>
 
