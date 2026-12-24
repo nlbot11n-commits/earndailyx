@@ -23,2570 +23,881 @@
       box-sizing: border-box;
     }
 
+    :root {
+      --edx-green: #073b35;
+      --edx-green-2: #0b5149;
+      --edx-gold: #d8b45a;
+      --edx-bg: #f4f7f6;
+      --edx-card: #ffffff;
+      --edx-text: #17332f;
+      --edx-muted: #6a7b77;
+      --edx-border: #e2e9e7;
+    }
+
+    html,
     body {
       margin: 0;
-      background: #f4f7f6;
-      color: #17332f;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+    }
+
+    body {
+      background: var(--edx-bg);
+      color: var(--edx-text);
       font-family:
         Inter,
-        system-ui,
         -apple-system,
         BlinkMacSystemFont,
         "Segoe UI",
+        Roboto,
+        Arial,
         sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .topbar {
-      background: #073b35;
-      color: #fff;
-      padding: 16px 20px;
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .customer-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+
+      height: 64px;
+
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+
+      padding:
+        0
+        max(16px, calc((100vw - 620px) / 2));
+
+      background: #ffffff;
+
+      border-bottom: 1px solid var(--edx-border);
+
+      box-shadow:
+        0 2px 12px rgba(7, 59, 53, 0.05);
     }
 
-    .brand {
-      font-weight: 900;
-      letter-spacing: .5px;
+    .customer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      min-width: 0;
     }
 
-    .logout-btn {
-      border: 1px solid rgba(255,255,255,.35);
-      background: transparent;
-      color: #fff;
-      border-radius: 8px;
-      padding: 9px 14px;
+    .customer-brand-mark {
+      width: 38px;
+      height: 38px;
+
+      flex: 0 0 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      background: var(--edx-green);
+
+      color: var(--edx-gold);
+
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .customer-brand-text {
+      color: var(--edx-green);
+
+      font-size: 17px;
+      font-weight: 800;
+
+      letter-spacing: 0.4px;
+
+      white-space: nowrap;
+    }
+
+    .customer-menu-btn {
+      width: 42px;
+      height: 42px;
+
+      border: 0;
+      border-radius: 12px;
+
+      background: #f1f5f4;
+
+      color: var(--edx-green);
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
       cursor: pointer;
-      font-weight: 700;
+
+      font-size: 24px;
+      font-weight: 800;
+
+      transition:
+        transform 0.15s ease,
+        background 0.15s ease;
+    }
+
+    .customer-menu-btn:active {
+      transform: scale(0.94);
+    }
+
+    .customer-menu-btn:hover {
+      background: #e7efed;
+    }
+
+    .customer-menu-overlay {
+      position: fixed;
+      inset: 0;
+
+      z-index: 1998;
+
+      background: rgba(0, 0, 0, 0.35);
+
+      opacity: 0;
+      visibility: hidden;
+
+      transition:
+        opacity 0.18s ease,
+        visibility 0.18s ease;
+    }
+
+    .customer-menu-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .customer-menu {
+      position: fixed;
+
+      top: 0;
+      right: 0;
+
+      width: min(88vw, 360px);
+      height: 100vh;
+
+      z-index: 1999;
+
+      background: #ffffff;
+
+      box-shadow:
+        -10px 0 30px rgba(0, 0, 0, 0.12);
+
+      transform: translateX(100%);
+
+      transition:
+        transform 0.2s ease;
+
+      display: flex;
+      flex-direction: column;
+
+      overflow-y: auto;
+    }
+
+    .customer-menu.open {
+      transform: translateX(0);
+    }
+
+    .customer-menu-header {
+      min-height: 76px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      padding: 16px 18px;
+
+      background: var(--edx-green);
+
+      color: #ffffff;
+    }
+
+    .customer-menu-title {
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .customer-menu-subtitle {
+      margin-top: 3px;
+
+      color: rgba(255,255,255,0.72);
+
+      font-size: 12px;
+    }
+
+    .customer-menu-close {
+      width: 38px;
+      height: 38px;
+
+      border: 0;
+      border-radius: 10px;
+
+      background: rgba(255,255,255,0.12);
+
+      color: #ffffff;
+
+      font-size: 22px;
+
+      cursor: pointer;
+    }
+
+    .customer-menu-list {
+      padding: 12px;
+    }
+
+    .customer-menu-item {
+      width: 100%;
+
+      display: flex;
+      align-items: center;
+
+      gap: 13px;
+
+      padding: 14px 13px;
+
+      margin-bottom: 6px;
+
+      border: 0;
+      border-radius: 13px;
+
+      background: transparent;
+
+      color: var(--edx-text);
+
+      text-align: left;
+
+      cursor: pointer;
+
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .customer-menu-item:hover {
+      background: #f2f6f5;
+    }
+
+    .customer-menu-icon {
+      width: 38px;
+      height: 38px;
+
+      flex: 0 0 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      background: #edf4f2;
+
+      color: var(--edx-green);
+
+      font-size: 18px;
+    }
+
+    .customer-menu-item.logout {
+      color: #b42318;
+    }
+
+    .customer-menu-item.logout .customer-menu-icon {
+      background: #fff0ee;
+      color: #b42318;
     }
 
     .container {
-      width: min(100%, 980px);
+      width: 100%;
+      max-width: 620px;
+
       margin: 0 auto;
-      padding: 20px;
+
+      padding:
+        18px
+        16px
+        35px;
     }
 
     .hero-card {
-      background: #073b35;
-      color: #fff;
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 18px;
+      position: relative;
+
+      overflow: hidden;
+
+      padding: 24px 20px;
+
+      border-radius: 22px;
+
+      background:
+        linear-gradient(
+          135deg,
+          var(--edx-green),
+          var(--edx-green-2)
+        );
+
+      color: #ffffff;
+
+      box-shadow:
+        0 12px 30px rgba(7, 59, 53, 0.16);
     }
 
-    .hero-card h1 {
-      margin: 0 0 8px;
-      font-size: 26px;
+    .hero-card::after {
+      content: "";
+
+      position: absolute;
+
+      width: 150px;
+      height: 150px;
+
+      right: -65px;
+      top: -65px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(216,180,90,0.12);
     }
 
-    .hero-card p {
-      margin: 0;
-      opacity: .9;
+    .hero-small {
+      position: relative;
+      z-index: 1;
+
+      margin-bottom: 5px;
+
+      color: rgba(255,255,255,0.72);
+
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hero-name {
+      position: relative;
+      z-index: 1;
+
+      font-size: 25px;
+      font-weight: 800;
+
+      line-height: 1.2;
+
+      word-break: break-word;
+    }
+
+    .hero-status {
+      position: relative;
+      z-index: 1;
+
+      margin-top: 9px;
+
+      color: rgba(255,255,255,0.78);
+
+      font-size: 12px;
     }
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3,minmax(0,1fr));
-      gap: 14px;
-      margin-bottom: 18px;
+
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+
+      margin-top: 14px;
     }
 
     .stat-card {
-      background: #fff;
-      border: 1px solid #e2e9e7;
-      border-radius: 14px;
-      padding: 18px;
+      min-width: 0;
+
+      padding: 17px;
+
+      border: 1px solid var(--edx-border);
+
+      border-radius: 17px;
+
+      background: var(--edx-card);
+
+      box-shadow:
+        0 5px 18px rgba(7, 59, 53, 0.045);
+    }
+
+    .stat-card.balance-card {
+      grid-column: 1 / -1;
+
+      background:
+        linear-gradient(
+          135deg,
+          #ffffff,
+          #f7faf9
+        );
     }
 
     .stat-label {
-      font-size: 13px;
-      color: #6a7b77;
-      margin-bottom: 8px;
+      color: var(--edx-muted);
+
+      font-size: 12px;
+      font-weight: 650;
     }
 
     .stat-value {
-      font-size: 21px;
-      font-weight: 900;
-      word-break: break-word;
-    }
+      margin-top: 6px;
 
-    .section-card {
-      background: #fff;
-      border: 1px solid #e2e9e7;
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 18px;
-    }
+      color: var(--edx-green);
 
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 15px;
-    }
-
-    .section-head h2 {
-      margin: 0;
       font-size: 20px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 10px 16px;
-      border-radius: 9px;
       font-weight: 800;
-      cursor: pointer;
-      font-family: inherit;
+
+      overflow-wrap: anywhere;
     }
 
-    .btn.primary {
-      background: #073b35;
-      color: #fff;
-      border: 1px solid #073b35;
+    .balance-value {
+      font-size: 29px;
     }
 
-    .btn.secondary {
-      background: #fff;
-      color: #073b35;
-      border: 1px solid #cfd9d6;
-    }
-
-    .btn:disabled {
-      opacity: .6;
-      cursor: not-allowed;
-    }
-
-    .info-box {
-      background: #f8faf9;
-      border: 1px solid #e2e9e7;
-      border-radius: 12px;
-      padding: 15px;
-      line-height: 1.7;
-    }
-
-    .payment-form {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid #e2e9e7;
-    }
-
-    .form-group {
-      margin-bottom: 15px;
-    }
-
-    .form-group label {
-      display: block;
-      font-weight: 800;
-      margin-bottom: 7px;
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
-      width: 100%;
-      border: 1px solid #ccd8d5;
-      border-radius: 9px;
-      padding: 12px;
-      font: inherit;
-      background: #fff;
-      color: #17332f;
-      outline: none;
-    }
-
-    .form-group textarea {
-      min-height: 90px;
-      resize: vertical;
-    }
-
-    .payment-details {
-      display: none;
-      background: #f4f7f6;
-      border: 1px solid #dfe8e5;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 16px;
-      line-height: 1.8;
-    }
-
-    .payment-status {
-      display: none;
+    .customer-announcement {
       margin-top: 14px;
-      padding: 12px;
-      border-radius: 9px;
-      font-weight: 700;
-      line-height: 1.5;
+
+      padding: 16px 17px;
+
+      border: 1px solid #eadcae;
+
+      border-radius: 17px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #fffdf5,
+          #fffaf0
+        );
     }
 
-    .payment-status.success {
-      display: block;
-      background: #e9f7ef;
-      color: #17663b;
-      border: 1px solid #b9dfc8;
-    }
-
-    .payment-status.error {
-      display: block;
-      background: #fff0f0;
-      color: #a32929;
-      border: 1px solid #efc1c1;
-    }
-
-    .payment-actions {
+    .announcement-title {
       display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .tasks-progress {
-      background: #f8faf9;
-      border: 1px solid #e2e9e7;
-      border-radius: 12px;
-      padding: 15px;
-      margin-bottom: 16px;
-    }
-
-    .task-card {
-      background: #fff;
-      border: 1px solid #e2e9e7;
-      border-radius: 14px;
-      padding: 17px;
-    }
-
-    .task-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
-
-    .task-title {
-      margin: 0 0 5px;
-      font-size: 18px;
-      font-weight: 900;
-    }
-
-    .task-category {
-      font-size: 13px;
-      color: #71807c;
-    }
-
-    .task-reward {
-      white-space: nowrap;
-      font-size: 16px;
-      font-weight: 900;
-      color: #073b35;
-    }
-
-    .task-description {
-      margin: 13px 0 0;
-      color: #536560;
-      line-height: 1.6;
-    }
-
-    .task-meta {
-      margin-top: 12px;
-      font-size: 13px;
-      color: #71807c;
-    }
-
-    .task-complete-btn {
-      width: 100%;
-      margin-top: 14px;
-    }
-
-    .task-status {
-      margin-top: 14px;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .task-status.success {
-      color: #17663b;
-    }
-
-    .task-status.error {
-      color: #a32929;
-    }
-
-    .task-empty {
-      padding: 20px;
-      text-align: center;
-      color: #71807c;
-      background: #f8faf9;
-      border: 1px solid #e2e9e7;
-      border-radius: 12px;
-    }
-
-    .task-loading {
-      padding: 15px;
-      color: #71807c;
-    }
-
-    .earning-card {
-      padding: 15px;
-      border-radius: 12px;
-      background: #f8faf9;
-      border: 1px solid #e2e9e7;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
 
-    .earning-title {
-      font-weight: 800;
-    }
-
-    .earning-date {
-      margin-top: 5px;
-      font-size: 13px;
-      color: #71807c;
-    }
-
-    .earning-amount {
-      text-align: right;
-      font-weight: 900;
-      color: #17663b;
-    }
-
-    .earning-status {
-      margin-top: 4px;
-      font-size: 12px;
-      color: #71807c;
-      text-transform: capitalize;
-    }
-
-    .referral-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 13px 14px;
-      margin-bottom: 8px;
-      border-radius: 10px;
-      background: #f4f7f6;
-    }
-
-    @media (max-width:700px) {
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .container {
-        padding: 14px;
-      }
-
-      .hero-card {
-        padding: 20px;
-      }
-
-      .section-card {
-        padding: 16px;
-      }
-
-      .payment-actions .btn {
-        width: 100%;
-      }
-
-      .task-card-top {
-        flex-direction: column;
-      }
-
-      .task-reward {
-        white-space: normal;
-      }
-
-      .earning-card {
-        align-items: flex-start;
-      }
-
-      .earning-amount {
-        text-align: left;
-      }
-
-      .referral-row {
-        align-items: flex-start;
-      }
-
-    }
-
-    /* ===================================================
-   EARNDAILYX CUSTOMER MOBILE UI
-=================================================== */
-
-:root {
-  --edx-green: #073b35;
-  --edx-green-2: #0b5149;
-  --edx-gold: #d8b45a;
-  --edx-bg: #f4f7f6;
-  --edx-card: #ffffff;
-  --edx-text: #17332f;
-  --edx-muted: #6a7b77;
-  --edx-border: #e2e9e7;
-}
-
-
-/* ===================================================
-   NEW CUSTOMER HEADER
-=================================================== */
-
-.customer-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 1000;
-
-  min-height: 64px;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--edx-green),
-      var(--edx-green-2)
-    );
-
-  color: #fff;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-
-  padding: 10px 16px;
-
-  box-shadow:
-    0 3px 14px rgba(7,59,53,.16);
-}
-
-
-.customer-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-
-  min-width: 0;
-}
-
-
-.customer-brand-mark {
-  width: 38px;
-  height: 38px;
-
-  border-radius: 11px;
-
-  background: var(--edx-gold);
-
-  color: var(--edx-green);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 17px;
-  font-weight: 1000;
-
-  box-shadow:
-    0 4px 10px rgba(0,0,0,.12);
-}
-
-
-.customer-brand-text {
-  font-size: 18px;
-  font-weight: 950;
-  letter-spacing: .7px;
-}
-
-
-.customer-menu-btn {
-  width: 44px;
-  height: 44px;
-
-  border: 1px solid rgba(255,255,255,.30);
-
-  border-radius: 14px;
-
-  background: rgba(255,255,255,.12);
-
-  color: #fff;
-
-  font-size: 27px;
-  font-weight: 800;
-  line-height: 1;
-
-  cursor: pointer;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  padding: 0;
-
-  box-shadow:
-    0 4px 12px rgba(0,0,0,.10);
-
-  transition:
-    transform .18s ease,
-    background .18s ease,
-    border-color .18s ease;
-}
-
-.customer-menu-btn:hover {
-  background: rgba(255,255,255,.18);
-
-  border-color:
-    rgba(255,255,255,.45);
-}
-
-.customer-menu-btn:active {
-  transform: scale(.94);
-}
-
-
-/* ===================================================
-   CUSTOMER MENU OVERLAY
-=================================================== */
-
-.customer-menu-overlay {
-  position: fixed;
-
-  inset: 0;
-
-  background: rgba(0,0,0,.38);
-
-  z-index: 1998;
-
-  display: none;
-}
-
-
-.customer-menu-overlay.active {
-  display: block;
-}
-
-
-/* ===================================================
-   CUSTOMER MENU PANEL
-=================================================== */
-
-.customer-menu {
-  position: fixed;
-
-  top: 0;
-  right: 0;
-
-  width: min(88vw, 360px);
-  height: 100vh;
-
-  background: #fff;
-
-  z-index: 1999;
-
-  transform: translateX(105%);
-
-  transition:
-    transform .28s cubic-bezier(.22,.61,.36,1);
-
-  box-shadow:
-    -10px 0 32px rgba(0,0,0,.16);
-
-  overflow-y: auto;
-
-  overscroll-behavior: contain;
-
-  -webkit-overflow-scrolling: touch;
-
-  scrollbar-width: thin;
-}
-
-.customer-menu::-webkit-scrollbar {
-  width: 5px;
-}
-
-.customer-menu::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.customer-menu::-webkit-scrollbar-thumb {
-  background: #cbd8d4;
-
-  border-radius: 999px;
-}
-
-.customer-menu::-webkit-scrollbar-thumb:hover {
-  background: #aebfba;
-}
-
-.customer-menu.active {
-  transform: translateX(0);
-}
-
-
-.customer-menu-head {
-  position: relative;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--edx-green),
-      var(--edx-green-2)
-    );
-
-  color: #fff;
-
-  padding: 24px 18px 22px;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 6px 18px rgba(7,59,53,.14);
-}
-
-.customer-menu-head::after {
-  content: "";
-
-  position: absolute;
-
-  width: 130px;
-  height: 130px;
-
-  right: -55px;
-  top: -55px;
-
-  border-radius: 50%;
-
-  background:
-    rgba(216,180,90,.14);
-
-  pointer-events: none;
-}
-
-
-.customer-menu-title {
-  position: relative;
-
-  z-index: 1;
-
-  font-size: 21px;
-
-  font-weight: 950;
-
-  letter-spacing: .2px;
-}
-
-.customer-menu-subtitle {
-  position: relative;
-
-  z-index: 1;
-
-  margin-top: 6px;
-
-  font-size: 13px;
-
-  opacity: .82;
-
-  letter-spacing: .2px;
-}
-
-
-.customer-menu-close {
-  position: relative;
-
-  z-index: 2;
-
-  float: right;
-
-  width: 40px;
-  height: 40px;
-
-  border: 1px solid rgba(255,255,255,.30);
-
-  border-radius: 12px;
-
-  background: rgba(255,255,255,.10);
-
-  color: #fff;
-
-  font-size: 24px;
-
-  font-weight: 500;
-
-  line-height: 1;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  cursor: pointer;
-
-  padding: 0;
-
-  transition:
-    background .18s ease,
-    border-color .18s ease,
-    transform .18s ease;
-}
-
-.customer-menu-close:hover {
-  background: rgba(255,255,255,.18);
-
-  border-color:
-    rgba(255,255,255,.48);
-}
-
-.customer-menu-close:active {
-  transform: scale(.92);
-}
-
-
-.customer-menu-list {
-  padding: 14px 12px 24px;
-
-  display: flex;
-
-  flex-direction: column;
-
-  gap: 4px;
-}
-
-  .customer-menu-item {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    min-height: 58px;
-    padding: 10px 12px;
-    margin-bottom: 6px;
-    border: 1px solid transparent;
-    border-radius: 15px;
-    background: #fff;
-    color: var(--edx-text);
-    text-align: left;
-    font: inherit;
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-    transition:
-      background .18s ease,
-      border-color .18s ease,
-      transform .18s ease,
-      box-shadow .18s ease,
-      padding-left .18s ease;
-  }
-
-  .customer-menu-item:hover {
-    background: #f4f7f6;
-    border-color: rgba(7,59,53,.08);
-    padding-left: 15px;
-  }
-
-  .customer-menu-item:active {
-    transform: scale(.985);
-    background: #eef5f3;
-  }
-
-  .customer-menu-icon {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-    border-radius: 12px;
-    background: #eef5f3;
-    color: var(--edx-green);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    transition:
-      background .18s ease,
-      color .18s ease,
-      transform .18s ease;
-  }
-
-  .customer-menu-item:hover .customer-menu-icon {
-    transform: scale(1.04);
-  }
-
-  .customer-menu-item.active {
-    background: linear-gradient(135deg,#edf7f4,#e6f2ef);
-    border-color: rgba(7,59,53,.10);
-    color: var(--edx-green);
-    box-shadow: 0 5px 14px rgba(7,59,53,.06);
-  }
-
-  .customer-menu-item.active .customer-menu-icon {
-    background: var(--edx-green);
-    color: #fff;
-    box-shadow: 0 4px 10px rgba(7,59,53,.16);
-  }
-
-.customer-menu-divider {
-  height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      var(--edx-border),
-      transparent
-    );
-
-  margin: 10px 8px;
-}
-
-
-/* ===================================================
-   HOME HERO
-=================================================== */
-
-.customer-home-hero {
-  background:
-    linear-gradient(
-      135deg,
-      var(--edx-green),
-      var(--edx-green-2)
-    );
-
-  color: #fff;
-
-  border-radius: 22px;
-
-  padding: 24px 20px;
-
-  margin-bottom: 16px;
-
-  position: relative;
-
-  overflow: hidden;
-
-  box-shadow:
-    0 10px 28px rgba(7,59,53,.16);
-}
-
-
-.customer-home-hero::after {
-  content: "";
-
-  position: absolute;
-
-  width: 170px;
-  height: 170px;
-
-  right: -65px;
-  top: -65px;
-
-  border-radius: 50%;
-
-  background:
-    rgba(216,180,90,.16);
-}
-
-
-.customer-home-hero h1 {
-  position: relative;
-  z-index: 1;
-
-  margin: 0;
-
-  font-size: 25px;
-
-  font-weight: 900;
-
-  letter-spacing: -.3px;
-}
-
-
-.customer-home-hero h1 span {
-  color: var(--edx-gold);
-}
-
-
-.customer-home-hero p {
-  position: relative;
-  z-index: 1;
-
-  margin: 8px 0 0;
-
-  color: rgba(255,255,255,.84);
-
-  font-size: 14px;
-
-  line-height: 1.55;
-}
-
-/* ===================================================
-   BALANCE CARD
-=================================================== */
-
-.customer-balance-card {
-  background:
-    linear-gradient(
-      135deg,
-      #ffffff,
-      #f8fbfa
-    );
-
-  border: 1px solid var(--edx-border);
-
-  border-radius: 18px;
-
-  padding: 20px;
-
-  margin-bottom: 14px;
-
-  box-shadow:
-    0 6px 20px rgba(7,59,53,.06);
-}
-
-
-.customer-balance-label {
-  color: var(--edx-muted);
-
-  font-size: 13px;
-
-  font-weight: 800;
-}
-
-
-.customer-balance-value {
-  margin-top: 5px;
-
-  color: var(--edx-green);
-
-  font-size: 31px;
-
-  font-weight: 950;
-}
-
-
-/* ===================================================
-   QUICK STAT CARDS
-=================================================== */
-
-.customer-stats-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0, 1fr));
-
-  gap: 12px;
-
-  margin-bottom: 16px;
-}
-
-
-.customer-mini-card {
-  position: relative;
-
-  overflow: hidden;
-
-  background: var(--edx-card);
-
-  border: 1px solid var(--edx-border);
-
-  border-radius: 18px;
-
-  padding: 16px;
-
-  min-height: 118px;
-
-  box-shadow:
-    0 7px 20px rgba(7, 59, 53, .055);
-
-  transition:
-    transform .18s ease,
-    box-shadow .18s ease,
-    border-color .18s ease;
-}
-
-
-.customer-mini-card:hover {
-  transform: translateY(-2px);
-
-  border-color:
-    rgba(216,180,90,.65);
-
-  box-shadow:
-    0 11px 25px rgba(7,59,53,.09);
-}
-
-
-.customer-mini-icon {
-  width: 38px;
-  height: 38px;
-
-  border-radius: 12px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #eef6f3,
-      #e5f0ed
-    );
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  margin-bottom: 11px;
-
-  font-size: 18px;
-}
-
-
-.customer-mini-label {
-  color: var(--edx-muted);
-
-  font-size: 11px;
-
-  font-weight: 800;
-
-  letter-spacing: .2px;
-}
-
-
-.customer-mini-value {
-  margin-top: 5px;
-
-  font-size: 17px;
-
-  font-weight: 900;
-
-  color: var(--edx-text);
-
-  word-break: break-word;
-}
-
-/* ===================================================
-   ANNOUNCEMENT CARD
-=================================================== */
-
-.customer-announcement {
-  position: relative;
-
-  overflow: hidden;
-
-  background:
-    linear-gradient(
-      135deg,
-      #fffdf6,
-      #fffaf0
-    );
-
-  border: 1px solid #eadcae;
-
-  border-radius: 18px;
-
-  padding: 17px;
-
-  margin-bottom: 16px;
-
-  box-shadow:
-    0 7px 20px rgba(120, 95, 20, .055);
-}
-
-
-.customer-announcement::after {
-  content: "";
-
-  position: absolute;
-
-  width: 90px;
-  height: 90px;
-
-  right: -35px;
-  bottom: -35px;
-
-  border-radius: 50%;
-
-  background:
-    rgba(216,180,90,.12);
-}
-
-
-.customer-announcement-head {
-  position: relative;
-  z-index: 1;
-
-  display: flex;
-
-  align-items: center;
-
-  gap: 10px;
-
-  font-weight: 900;
-
-  color: var(--edx-green);
-
-  font-size: 15px;
-}
-
-
-.customer-announcement-icon {
-  width: 40px;
-  height: 40px;
-
-  flex-shrink: 0;
-
-  border-radius: 12px;
-
-  background: var(--edx-gold);
-
-  color: var(--edx-green);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  font-size: 18px;
-
-  box-shadow:
-    0 4px 10px rgba(216,180,90,.22);
-}
-
-
-.customer-announcement-text {
-  position: relative;
-  z-index: 1;
-
-  margin-top: 11px;
-
-  color: #5e665f;
-
-  line-height: 1.65;
-
-  font-size: 14px;
-}
-
-/* ===================================================
-   QUICK ACCESS
-=================================================== */
-
-.customer-quick-title {
-  margin: 2px 2px 10px;
-
-  color: var(--edx-text);
-
-  font-size: 15px;
-
-  font-weight: 900;
-
-  letter-spacing: .1px;
-}
-
-
-.customer-quick-grid {
-  display: grid;
-
-  grid-template-columns:
-    repeat(2, minmax(0,1fr));
-
-  gap: 10px;
-
-  margin-bottom: 18px;
-}
-
-
-.customer-quick-btn {
-  border: 1px solid var(--edx-border);
-  background: var(--edx-card);
-  border-radius: 18px;
-  min-height: 92px;
-  padding: 16px 12px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  gap: 9px;
-
-  color: var(--edx-text);
-  font-size: 13px;
-  font-weight: 700;
-
-  cursor: pointer;
-
-  box-shadow:
-    0 6px 18px rgba(7, 59, 53, 0.06);
-
-  transition:
-    transform 0.18s ease,
-    box-shadow 0.18s ease,
-    border-color 0.18s ease;
-}
-
-.customer-quick-btn:hover {
-  transform: translateY(-2px);
-
-  border-color: var(--edx-gold);
-
-  box-shadow:
-    0 10px 24px rgba(7, 59, 53, 0.10);
-}
-
-.customer-quick-btn:active {
-  transform: scale(0.97);
-}
-
-.customer-quick-icon {
-  width: 42px;
-  height: 42px;
-
-  border-radius: 14px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  background: #eef6f3;
-
-  font-size: 20px;
-}
-
-
-.customer-quick-btn:active {
-  transform: scale(.98);
-}
-
-
-/* ===================================================
-   MOBILE
-=================================================== */
-
-@media (max-width:700px) {
-
-  .customer-topbar {
-    padding:
-      9px
-      13px;
-  }
-
-  .customer-brand-text {
-    font-size: 17px;
-  }
-
-  .customer-home-hero {
-    border-radius: 17px;
-    padding: 22px 18px;
-  }
-
-  .customer-home-hero h1 {
-    font-size: 23px;
-  }
-
-  .customer-balance-value {
-    font-size: 29px;
-  }
-
-}
-
-
-@media (min-width:701px) {
-
-  .customer-menu {
-    width: 380px;
-  }
-
-    }
-  
-  /* ===================================================
-     HOME-ONLY CUSTOMER APP LAYOUT
-     =================================================== */
-
-  .customer-module {
-    display: none !important;
-  }
-
-  .customer-topbar {
-    position: sticky;
-    top: 0;
-    z-index: 1500;
-    min-height: 66px;
-    padding: 13px 16px;
-    background: #073b35;
-    box-shadow: 0 8px 24px rgba(7,59,53,.14);
-  }
-
-  .customer-brand {
-    gap: 10px;
-  }
-
-  .customer-brand-mark {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-    background: linear-gradient(135deg,#d8b45a,#f0d58a);
-    color: #073b35;
-    box-shadow: 0 5px 14px rgba(0,0,0,.14);
-  }
-
-  .customer-brand-text {
-    font-size: 15px;
-    letter-spacing: .7px;
-  }
-
-  .customer-menu-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 13px;
-    border: 1px solid rgba(255,255,255,.22);
-    background: rgba(255,255,255,.10);
-    color: #fff;
-    font-size: 27px;
-    line-height: 1;
-  }
-
-  .container {
-    width: min(100%, 620px);
-    padding: 18px 14px 34px;
-  }
-
-  .hero-card {
-    margin-bottom: 14px;
-    padding: 22px 20px;
-    border-radius: 22px;
-    background: linear-gradient(135deg,#073b35,#0b4b43);
-    color: #fff;
-    box-shadow: 0 12px 30px rgba(7,59,53,.16);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-card::after {
-    content: "";
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    right: -55px;
-    top: -55px;
-    border-radius: 50%;
-    background: rgba(216,180,90,.15);
-  }
-
-  .hero-card h1 {
-    position: relative;
-    z-index: 1;
-    margin: 0 0 7px;
-    font-size: clamp(22px,6vw,30px);
-    line-height: 1.15;
-  }
-
-  .hero-card p {
-    position: relative;
-    z-index: 1;
-    margin: 0;
-    color: rgba(255,255,255,.78);
-    font-size: 13px;
-    line-height: 1.55;
-  }
-
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-    margin-bottom: 14px;
-  }
-
-  .stat-card {
-    min-height: 92px;
-    padding: 16px;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid #e5ebe9;
-    box-shadow: 0 7px 20px rgba(7,59,53,.06);
-  }
-
-  .stat-card:first-child {
-    grid-column: 1 / -1;
-    background: linear-gradient(135deg,#fff,#f5faf8);
-    border-color: rgba(216,180,90,.30);
-  }
-
-  .stat-label {
-    color: #71807c;
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 7px;
-  }
-
-  .stat-value {
-    color: #073b35;
-    font-size: 20px;
-    font-weight: 900;
-    overflow-wrap: anywhere;
-  }
-
-  .stat-card:first-child .stat-value {
-    font-size: 29px;
-    color: #073b35;
-  }
-
-  .customer-announcement {
-    margin: 0 0 16px;
-    padding: 16px;
-    border-radius: 18px;
-    background: #fff;
-    border: 1px solid #e5ebe9;
-    box-shadow: 0 7px 20px rgba(7,59,53,.05);
-  }
-
-  .customer-announcement-head {
-    font-weight: 900;
-    color: #073b35;
-  }
-
-  .customer-announcement-icon {
-    background: #fff7df;
-    color: #9a741c;
-  }
-
-  .customer-announcement-text {
-    margin-top: 9px;
-    color: #596b67;
-    font-size: 13px;
-    line-height: 1.6;
-  }
-
-  .customer-quick-section {
-    margin-top: 0;
-  }
-
-  .customer-quick-title {
-    margin: 0 0 10px;
-    color: #073b35;
-    font-size: 16px;
-    font-weight: 900;
-  }
-
-  .customer-quick-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  .customer-quick-btn {
-    min-height: 86px;
-    padding: 14px;
-    border: 1px solid #e5ebe9;
-    border-radius: 18px;
-    background: #fff;
-    color: #17332f;
-    box-shadow: 0 7px 20px rgba(7,59,53,.055);
-    font-weight: 900;
-    transition: transform .16s ease, box-shadow .16s ease;
-  }
-
-  .customer-quick-btn:active {
-    transform: scale(.975);
-  }
-
-  .customer-quick-icon {
-    width: 42px;
-    height: 42px;
-    margin-bottom: 8px;
-    border-radius: 13px;
-    background: #eef5f3;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-  }
-
-  @media (max-width: 390px) {
-    .container {
-      padding-left: 11px;
-      padding-right: 11px;
-    }
-
-    .grid {
       gap: 8px;
+
+      color: #70591d;
+
+      font-size: 14px;
+      font-weight: 800;
     }
 
-    .stat-card {
-      padding: 14px;
+    .announcement-text {
+      margin-top: 7px;
+
+      color: #695f48;
+
+      font-size: 13px;
+
+      line-height: 1.55;
+    }
+
+    .customer-quick-section {
+      margin-top: 19px;
+    }
+
+    .customer-section-title {
+      margin-bottom: 11px;
+
+      color: var(--edx-green);
+
+      font-size: 16px;
+      font-weight: 800;
     }
 
     .customer-quick-grid {
-      gap: 8px;
-    }
-  }
+      display: grid;
 
-</style>
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      gap: 11px;
+    }
+
+    .customer-quick-btn {
+      min-height: 92px;
+
+      padding: 14px;
+
+      border: 1px solid var(--edx-border);
+
+      border-radius: 17px;
+
+      background: #ffffff;
+
+      color: var(--edx-text);
+
+      text-align: left;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 5px 16px rgba(7, 59, 53, 0.045);
+
+      transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    .customer-quick-btn:active {
+      transform: scale(0.98);
+    }
+
+    .customer-quick-icon {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 9px;
+
+      border-radius: 11px;
+
+      background: #edf4f2;
+
+      color: var(--edx-green);
+
+      font-size: 18px;
+    }
+
+    .customer-quick-title {
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    .customer-quick-subtitle {
+      margin-top: 3px;
+
+      color: var(--edx-muted);
+
+      font-size: 10px;
+    }
+
+    @media (max-width: 390px) {
+
+      .container {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .customer-brand-text {
+        font-size: 15px;
+      }
+
+      .hero-card {
+        padding: 21px 17px;
+      }
+
+      .hero-name {
+        font-size: 23px;
+      }
+
+      .stat-card {
+        padding: 14px;
+      }
+
+      .balance-value {
+        font-size: 26px;
+      }
+
+      .customer-quick-grid {
+        gap: 9px;
+      }
+
+      .customer-quick-btn {
+        min-height: 86px;
+        padding: 12px;
+      }
+
+    }
+
+  </style>
 
 </head>
 
+
 <body>
 
-<header class="customer-topbar">
 
-  <div class="customer-brand">
+  <!-- =====================================================
+       CUSTOMER TOPBAR
+  ====================================================== -->
 
-    <div class="customer-brand-mark">
-      E
+  <header class="customer-topbar">
+
+    <div class="customer-brand">
+
+      <div class="customer-brand-mark">
+        E
+      </div>
+
+      <div class="customer-brand-text">
+        EARNDAILYX
+      </div>
+
     </div>
 
-    <div class="customer-brand-text">
-      EARNDAILYX
-    </div>
 
-  </div>
+    <button
+      type="button"
+      class="customer-menu-btn"
+      onclick="openCustomerMenu()"
+      aria-label="Open menu"
+    >
+      ⋮
+    </button>
 
-  <button
-    type="button"
-    class="customer-menu-btn"
-    onclick="openCustomerMenu()"
-    aria-label="Open customer menu"
+  </header>
+
+
+  <!-- =====================================================
+       MENU OVERLAY
+  ====================================================== -->
+
+  <div
+    id="customerMenuOverlay"
+    class="customer-menu-overlay"
+    onclick="closeCustomerMenu()"
+  ></div>
+
+
+  <!-- =====================================================
+       CUSTOMER MENU
+  ====================================================== -->
+
+  <aside
+    id="customerMenu"
+    class="customer-menu"
   >
-    ⋮
-  </button>
 
-</header>
-<!-- ===================================================
-     CUSTOMER 3-DOT MENU
-=================================================== -->
+    <div class="customer-menu-header">
 
-<div
-  id="customerMenuOverlay"
-  class="customer-menu-overlay"
-  onclick="closeCustomerMenu()"
-></div>
+      <div>
 
+        <div class="customer-menu-title">
+          EARNDAILYX
+        </div>
 
-<aside
-  id="customerMenu"
-  class="customer-menu"
->
+        <div class="customer-menu-subtitle">
+          Customer Panel
+        </div>
 
-  <div class="customer-menu-head">
+      </div>
 
-    <button
-      type="button"
-      class="customer-menu-close"
-      onclick="closeCustomerMenu()"
-      aria-label="Close menu"
-    >
-      ×
-    </button>
 
-    <div class="customer-menu-title">
-      EARNDAILYX
-    </div>
-
-    <div class="customer-menu-subtitle">
-      Customer Menu
-    </div>
-
-  </div>
-
-
-  <div class="customer-menu-list">
-
-    <!-- HOME -->
-
-    <button
-      type="button"
-      class="customer-menu-item active"
-      onclick="showCustomerHome()"
-    >
-
-      <span class="customer-menu-icon">
-        🏠
-      </span>
-
-      <span>
-        Home
-      </span>
-
-    </button>
-
-
-    <!-- ANNOUNCEMENTS -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('announcementSection')"
-    >
-
-      <span class="customer-menu-icon">
-        📢
-      </span>
-
-      <span>
-        Announcements
-      </span>
-
-    </button>
-
-
-    <div class="customer-menu-divider"></div>
-
-
-    <!-- BUSINESS CHAT -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('businessChatSection')"
-    >
-
-      <span class="customer-menu-icon">
-        💬
-      </span>
-
-      <span>
-        Business Chat
-      </span>
-
-    </button>
-
-
-    <!-- VIP -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('vipSection')"
-    >
-
-      <span class="customer-menu-icon">
-        ⭐
-      </span>
-
-      <span>
-        VIP Membership
-      </span>
-
-    </button>
-
-
-    <!-- EARNINGS -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('earningsSection')"
-    >
-
-      <span class="customer-menu-icon">
-        💰
-      </span>
-
-      <span>
-        Earnings History
-      </span>
-
-    </button>
-
-
-    <!-- DAILY TASKS -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('dailyTasksSection')"
-    >
-
-      <span class="customer-menu-icon">
-        🎯
-      </span>
-
-      <span>
-        Daily Tasks
-      </span>
-
-    </button>
-
-
-    <!-- REFERRALS -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('referralSection')"
-    >
-
-      <span class="customer-menu-icon">
-        🔗
-      </span>
-
-      <span>
-        Referral System
-      </span>
-
-    </button>
-
-
-    <!-- WITHDRAWAL -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="showCustomerModule('withdrawalSection')"
-    >
-
-      <span class="customer-menu-icon">
-        💸
-      </span>
-
-      <span>
-        Withdraw Earnings
-      </span>
-
-    </button>
-
-
-    <div class="customer-menu-divider"></div>
-
-
-    <!-- LOGOUT -->
-
-    <button
-      type="button"
-      class="customer-menu-item"
-      onclick="customerLogoutFromMenu()"
-    >
-
-      <span
-        class="customer-menu-icon"
-        style="background:#fff0f0;"
+      <button
+        type="button"
+        class="customer-menu-close"
+        onclick="closeCustomerMenu()"
+        aria-label="Close menu"
       >
-        🚪
-      </span>
+        ×
+      </button>
 
-      <span>
-        Logout
-      </span>
-
-    </button>
-
-  </div>
-
-</aside>
-
-<main class="container">
+    </div>
 
 
-  <!-- WELCOME -->
+    <div class="customer-menu-list">
 
-  <section class="hero-card">
 
-    <h1>
-      Welcome,
-      <span id="customerName">
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('announcementSection')"
+      >
+
+        <span class="customer-menu-icon">
+          🔔
+        </span>
+
+        <span>
+          Announcements
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('businessChatSection')"
+      >
+
+        <span class="customer-menu-icon">
+          💬
+        </span>
+
+        <span>
+          Business Chat
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('vipSection')"
+      >
+
+        <span class="customer-menu-icon">
+          👑
+        </span>
+
+        <span>
+          VIP Membership
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('earningsSection')"
+      >
+
+        <span class="customer-menu-icon">
+          💰
+        </span>
+
+        <span>
+          Earnings History
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('dailyTasksSection')"
+      >
+
+        <span class="customer-menu-icon">
+          ✓
+        </span>
+
+        <span>
+          Daily Tasks
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('referralSection')"
+      >
+
+        <span class="customer-menu-icon">
+          👥
+        </span>
+
+        <span>
+          Referral System
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item"
+        onclick="showCustomerModule('withdrawalSection')"
+      >
+
+        <span class="customer-menu-icon">
+          💳
+        </span>
+
+        <span>
+          Withdraw Earnings
+        </span>
+
+      </button>
+
+
+      <button
+        type="button"
+        class="customer-menu-item logout"
+        onclick="logout()"
+      >
+
+        <span class="customer-menu-icon">
+          ↪
+        </span>
+
+        <span>
+          Logout
+        </span>
+
+      </button>
+
+
+    </div>
+
+  </aside>
+
+
+  <!-- =====================================================
+       HOME
+  ====================================================== -->
+
+  <main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero-card">
+
+      <div class="hero-small">
+        Welcome back
+      </div>
+
+      <div
+        id="customerName"
+        class="hero-name"
+      >
         Customer
-      </span>
-    </h1>
-
-    <p>
-      Manage your EARNDAILYX account from your dashboard.
-    </p>
-
-  </section>
-
-
-  <!-- STATS -->
-
-  <section class="grid">
-
-    <div class="stat-card">
-
-      <div class="stat-label">
-        Balance
       </div>
 
-      <div
-        class="stat-value"
-        id="customerBalance"
-      >
-        ৳0.00
+      <div class="hero-status">
+        Your EARNDAILYX account is active.
       </div>
-
-    </div>
-
-
-    <div class="stat-card">
-
-      <div class="stat-label">
-        VIP Plan
-      </div>
-
-      <div
-        class="stat-value"
-        id="customerVip"
-      >
-        None
-      </div>
-
-    </div>
-
-
-    <div class="stat-card">
-
-      <div class="stat-label">
-        Referral Code
-      </div>
-
-      <div
-        class="stat-value"
-        id="customerReferral"
-      >
-        —
-      </div>
-
-    </div>
 
     </section>
 
 
-  <!-- ===================================================
-       CUSTOMER HOME ANNOUNCEMENT
-  =================================================== -->
+    <!-- ===================================================
+         STATS
+    ==================================================== -->
 
-  <section
-    id="announcementSection"
-    class="customer-announcement"
-  >
+    <section class="grid">
 
-    <div class="customer-announcement-head">
 
-      <div class="customer-announcement-icon">
-        📢
-      </div>
-
-      <div>
-        Announcements
-      </div>
-
-    </div>
-
-
-    <div class="customer-announcement-text">
-
-      Welcome to EARNDAILYX.
-
-      <br>
-
-      Important announcements and platform
-      updates will appear here.
-
-    </div>
-
-  </section>
-<!-- ===================================================
-     CUSTOMER QUICK ACTIONS
-=================================================== -->
-
-<section class="customer-quick-section">
-
-  <div class="customer-quick-title">
-    Quick Access
-  </div>
-
-  <div class="customer-quick-grid">
-
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('dailyTasksSection')"
-    >
-      <span class="customer-quick-icon">🎯</span>
-      <span>Daily Tasks</span>
-    </button>
-
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('vipSection')"
-    >
-      <span class="customer-quick-icon">⭐</span>
-      <span>VIP Membership</span>
-    </button>
-
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('referralSection')"
-    >
-      <span class="customer-quick-icon">🔗</span>
-      <span>Referrals</span>
-    </button>
-
-    <button
-      type="button"
-      class="customer-quick-btn"
-      onclick="showCustomerModule('withdrawalSection')"
-    >
-      <span class="customer-quick-icon">💸</span>
-      <span>Withdraw</span>
-    </button>
-
-  </div>
-
-</section>
-
-  <!-- BUSINESS CHAT -->
-
-<section
-  class="section-card customer-module"
-  id="businessChatSection"
->
-
-    <div class="section-head">
-
-      <h2>
-        💬 Business Chat
-      </h2>
-
-      <button
-        type="button"
-        class="btn secondary"
-        id="refreshChatBtn"
-      >
-        Refresh
-      </button>
-
-    </div>
-
-    <div
-      id="chatMessages"
-      class="info-box"
-      style="min-height:90px;margin-bottom:14px;"
-    >
-      Loading messages...
-    </div>
-
-    <textarea
-      id="chatMessageInput"
-      placeholder="Write a message to the business..."
-      style="
-        width:100%;
-        min-height:90px;
-        border:1px solid #ccd8d5;
-        border-radius:9px;
-        padding:12px;
-        font:inherit;
-        resize:vertical;
-        margin-bottom:10px;
-      "
-    ></textarea>
-
-    <button
-      type="button"
-      class="btn primary"
-      id="sendChatBtn"
-    >
-      Send Message
-    </button>
-
-  </section>
-
-
-  <!-- VIP -->
-
-  <section
-   class="section-card customer-module"
-    id="vipSection"
-  >
-
-    <div class="section-head">
-
-      <h2>
-        ⭐ VIP Membership
-      </h2>
-
-    </div>
-
-
-    <div
-      id="vipPlanBox"
-      style="
-        border:1px solid #e2e9e7;
-        border-radius:12px;
-        padding:18px;
-        background:#f8faf9;
-      "
-    >
-
-      <div
-        id="vipPlanName"
-        style="
-          font-size:18px;
-          font-weight:800;
-          margin-bottom:8px;
-        "
-      >
-        VIP 0
-      </div>
-
-
-      <p style="margin:6px 0;">
-        কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
-      </p>
-
-
-      <div
-        style="
-          margin-top:15px;
-          line-height:1.9;
-        "
-      >
-
-        <div>
-          <strong>Price:</strong>
-          <span id="vipPrice">
-            Loading...
-          </span>
-        </div>
-
-        <div>
-          <strong>Duration:</strong>
-          <span id="vipDuration">
-            Loading...
-          </span>
-        </div>
-
-        <div>
-          <strong>Tasks per day:</strong>
-          <span id="vipTasks">
-            Loading...
-          </span>
-        </div>
-
-        <div>
-          <strong>Reward per task:</strong>
-          <span id="vipReward">
-            Loading...
-          </span>
-        </div>
-
-      </div>
-
-
-      <button
-        id="vipJoinBtn"
-        class="btn primary"
-        type="button"
-        style="
-          margin-top:18px;
-          width:100%;
-        "
-      >
-        Join VIP
-      </button>
-
-
-      <!-- VIP PAYMENT -->
-
-      <div
-        id="vipPaymentForm"
-        class="payment-form"
-      >
-
-        <h3
-          style="
-            margin:0 0 8px;
-            font-size:18px;
-          "
-        >
-          💳 VIP Payment
-        </h3>
-
-        <p
-          style="
-            margin:0 0 16px;
-            color:#657773;
-          "
-        >
-          Send the VIP payment using one of the available
-          payment methods, then submit your transaction ID.
-        </p>
-
-
-        <div class="form-group">
-
-          <label for="vipPaymentMethod">
-            Payment Method
-          </label>
-
-          <select id="vipPaymentMethod">
-
-            <option value="">
-              Loading payment methods...
-            </option>
-
-          </select>
-
-        </div>
-
-
-        <div
-          id="vipPaymentDetails"
-          class="payment-details"
-        ></div>
-
-
-        <div class="form-group">
-
-          <label for="vipTransactionId">
-            Transaction ID
-          </label>
-
-          <input
-            type="text"
-            id="vipTransactionId"
-            maxlength="100"
-            placeholder="Enter your transaction ID"
-            autocomplete="off"
-          >
-
-        </div>
-
-
-        <div class="form-group">
-
-          <label for="vipProof">
-            Payment Proof / Reference
-            <span
-              style="
-                font-weight:500;
-                color:#71807c;
-              "
-            >
-              (Optional)
-            </span>
-          </label>
-
-          <textarea
-            id="vipProof"
-            maxlength="1000"
-            placeholder="Optional payment reference or note"
-          ></textarea>
-
-        </div>
-
-
-        <div class="payment-actions">
-
-          <button
-            type="button"
-            class="btn primary"
-            id="vipPaymentSubmitBtn"
-          >
-            Submit VIP Payment
-          </button>
-
-          <button
-            type="button"
-            class="btn secondary"
-            id="vipPaymentCancelBtn"
-          >
-            Cancel
-          </button>
-
-        </div>
-
-
-        <div
-          id="vipPaymentStatus"
-          class="payment-status"
-        ></div>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- EARNINGS -->
-
-  <section
-  class="section-card customer-module"
-  id="earningsSection"
->
-    <div class="section-head">
-
-      <h2>
-        💰 Earnings History
-      </h2>
-
-      <button
-        type="button"
-        class="btn secondary"
-        id="refreshEarningsBtn"
-      >
-        Refresh
-      </button>
-
-    </div>
-
-
-    <div
-      id="earningsSummary"
-      style="
-        margin-bottom:15px;
-        color:#657773;
-      "
-    >
-      Loading earnings...
-    </div>
-
-
-    <div
-      id="earningsList"
-      style="
-        display:grid;
-        gap:10px;
-      "
-    >
-      <div class="task-loading">
-        Loading earnings...
-      </div>
-    </div>
-
-  </section>
-
-
-  <!-- DAILY TASKS -->
-
-  <section
-  class="section-card customer-module"
-  id="dailyTasksSection"
->
-
-    <div class="section-head">
-
-      <h2>
-        📋 Daily Tasks
-      </h2>
-
-      <button
-        type="button"
-        class="btn secondary"
-        id="refreshTasksBtn"
-      >
-        Refresh
-      </button>
-
-    </div>
-
-
-    <div
-      id="dailyTasksInfo"
-      style="
-        margin-bottom:15px;
-        color:#657773;
-      "
-    >
-      Loading your daily tasks...
-    </div>
-
-
-    <div
-      id="dailyTaskProgress"
-      class="tasks-progress"
-    >
-      <div class="task-loading">
-        Loading progress...
-      </div>
-    </div>
-
-
-    <div
-      id="dailyTasksList"
-      style="
-        display:grid;
-        gap:12px;
-      "
-    >
-      <div class="task-loading">
-        Loading tasks...
-      </div>
-    </div>
-
-
-    <div
-      id="dailyTasksStatus"
-      class="task-status"
-    ></div>
-
-  </section>
-
-
-  <!-- REFERRAL SYSTEM -->
-
-<section
-  class="section-card customer-module"
-  id="referralSection"
->
-
-    <div class="section-head">
-
-      <div>
-
-        <h2>
-          🔗 Referral System
-        </h2>
-
-        <p>
-          Invite users and earn commissions when they activate VIP.
-        </p>
-
-      </div>
-
-      <button
-        type="button"
-        class="btn secondary"
-        onclick="loadReferrals()"
-      >
-        🔄 Refresh
-      </button>
-
-    </div>
-
-
-    <!-- CODE -->
-
-    <div class="info-box">
-
-      <strong>
-        Your Referral Code
-      </strong>
-
-      <div
-        id="referralCode"
-        style="
-          margin-top:8px;
-          font-size:22px;
-          font-weight:800;
-          letter-spacing:1px;
-        "
-      >
-        Loading...
-      </div>
-
-      <button
-        type="button"
-        class="btn secondary"
-        onclick="copyReferralCode()"
-        style="margin-top:10px;"
-      >
-        📋 Copy Code
-      </button>
-
-    </div>
-
-
-    <!-- LINK -->
-
-    <div
-      style="
-        margin-top:14px;
-        padding:15px;
-        border-radius:12px;
-        background:#f4f7f6;
-      "
-    >
-
-      <div
-        style="
-          font-weight:800;
-          margin-bottom:8px;
-        "
-      >
-        🔗 Your Referral Link
-      </div>
-
-      <div
-        id="referralLink"
-        style="
-          word-break:break-all;
-          font-size:14px;
-          margin-bottom:10px;
-        "
-      >
-        Loading...
-      </div>
-
-      <button
-        type="button"
-        class="btn primary"
-        onclick="copyReferralLink()"
-      >
-        📋 Copy Referral Link
-      </button>
-
-    </div>
-
-
-    <!-- REFERRAL STATS -->
-
-    <div
-      class="grid"
-      style="margin-top:16px;"
-    >
-
-      <div class="stat-card">
+      <div class="stat-card balance-card">
 
         <div class="stat-label">
-          👥 Total Referrals
+          Available Balance
         </div>
 
         <div
-          class="stat-value"
-          id="totalReferrals"
-        >
-          0
-        </div>
-
-      </div>
-
-
-      <div class="stat-card">
-
-        <div class="stat-label">
-          ⭐ Valid VIP Referrals
-        </div>
-
-        <div
-          class="stat-value"
-          id="validVipReferrals"
-        >
-          0
-        </div>
-
-      </div>
-
-
-      <div class="stat-card">
-
-        <div class="stat-label">
-          💰 Referral Earnings
-        </div>
-
-        <div
-          class="stat-value"
-          id="referralEarnings"
-        >
-          ৳0.00
-        </div>
-
-      </div>
-
-    </div>
-
-
-    <!-- LEVELS -->
-
-    <div style="margin-top:20px;">
-
-      <h3>
-        🏆 Referral Commission Levels
-      </h3>
-
-      <div
-        id="referralLevels"
-        style="margin-top:12px;"
-      >
-        Loading...
-      </div>
-
-    </div>
-
-
-    <!-- USERS -->
-
-    <div style="margin-top:24px;">
-
-      <h3>
-        👥 My Referrals
-      </h3>
-
-      <div
-        id="referralUsers"
-        style="margin-top:12px;"
-      >
-        Loading...
-      </div>
-
-    </div>
-
-
-    <!-- HISTORY -->
-
-    <div style="margin-top:24px;">
-
-      <h3>
-        📜 Commission History
-      </h3>
-
-      <div
-        id="referralHistory"
-        style="margin-top:12px;"
-      >
-        Loading...
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- WITHDRAWAL SYSTEM -->
-
-<section
-  class="section-card customer-module"
-  id="withdrawalSection"
->
-
-    <div class="section-head">
-
-      <div>
-
-        <h2>
-          💸 Withdraw Earnings
-        </h2>
-
-        <p>
-          Withdraw your earned balance after meeting the withdrawal requirements.
-        </p>
-
-      </div>
-
-      <button
-        type="button"
-        class="btn secondary"
-        onclick="loadWithdrawals()"
-      >
-        🔄 Refresh
-      </button>
-
-    </div>
-
-
-    <!-- WITHDRAWAL STATUS -->
-
-    <div
-      class="grid"
-      style="margin-top:16px;"
-    >
-
-      <div class="stat-card">
-
-        <div class="stat-label">
-          💰 Available Balance
-        </div>
-
-        <div
-          class="stat-value"
-          id="withdrawalBalance"
+          id="customerBalance"
+          class="stat-value balance-value"
         >
           ৳0.00
         </div>
@@ -2597,14 +908,14 @@
       <div class="stat-card">
 
         <div class="stat-label">
-          ⭐ Valid VIP Referrals
+          VIP Plan
         </div>
 
         <div
+          id="customerVip"
           class="stat-value"
-          id="withdrawalReferralCount"
         >
-          0 / 7
+          None
         </div>
 
       </div>
@@ -2613,3534 +924,596 @@
       <div class="stat-card">
 
         <div class="stat-label">
-          📌 Withdrawal Status
+          Referral Code
         </div>
 
         <div
+          id="customerReferral"
           class="stat-value"
-          id="withdrawalEligibilityStatus"
-          style="font-size:16px;"
         >
-          Checking...
+          —
         </div>
 
       </div>
 
-    </div>
+
+    </section>
 
 
-    <!-- ELIGIBILITY MESSAGE -->
+    <!-- ===================================================
+         ANNOUNCEMENT
+    ==================================================== -->
 
-    <div
-      id="withdrawalEligibilityMessage"
-      class="info-box"
-      style="margin-top:16px;"
-    >
-      Checking withdrawal eligibility...
-    </div>
-
-
-    <!-- WITHDRAWAL FORM -->
-
-    <div
-      id="withdrawalForm"
-      style="margin-top:20px;"
+    <section
+      id="announcementSection"
+      class="customer-announcement"
     >
 
-      <h3>
-        📝 Request Withdrawal
-      </h3>
+      <div class="announcement-title">
+        <span>📢</span>
+        <span>Announcement</span>
+      </div>
+
+      <div class="announcement-text">
+        Welcome to EARNDAILYX. Use the menu or Quick Access
+        to manage your account, tasks, VIP membership,
+        referrals and withdrawals.
+      </div>
+
+    </section>
 
 
-      <div
-        style="
-          display:grid;
-          gap:12px;
-          margin-top:12px;
-        "
-      >
+    <!-- ===================================================
+         QUICK ACCESS
+    ==================================================== -->
 
-        <!-- PAYMENT METHOD -->
+    <section class="customer-quick-section">
 
-        <div>
-
-          <label
-            for="withdrawalPaymentMethod"
-            style="font-weight:700;display:block;margin-bottom:6px;"
-          >
-            Payment Method
-          </label>
-
-          <select
-            id="withdrawalPaymentMethod"
-            style="width:100%;padding:12px;border:1px solid #d9e2df;border-radius:10px;"
-          >
-
-            <option value="">
-              Select Payment Method
-            </option>
-
-            <option value="Bkash">
-              Bkash
-            </option>
-
-            <option value="Nagad">
-              Nagad
-            </option>
-
-            <option value="Bank">
-              Bank
-            </option>
-
-            <option value="Rocket">
-              Rocket
-            </option>
-
-            <option value="Upay">
-              Upay
-            </option>
-
-          </select>
-
-        </div>
+      <div class="customer-section-title">
+        Quick Access
+      </div>
 
 
-        <!-- ACCOUNT NUMBER -->
+      <div class="customer-quick-grid">
 
-        <div>
-
-          <label
-            for="withdrawalAccountNumber"
-            style="font-weight:700;display:block;margin-bottom:6px;"
-          >
-            Account Number
-          </label>
-
-          <input
-            type="text"
-            id="withdrawalAccountNumber"
-            placeholder="Enter payment account number"
-            autocomplete="off"
-            style="width:100%;padding:12px;border:1px solid #d9e2df;border-radius:10px;"
-          >
-
-        </div>
-
-
-        <!-- ACCOUNT NAME -->
-
-        <div>
-
-          <label
-            for="withdrawalAccountName"
-            style="font-weight:700;display:block;margin-bottom:6px;"
-          >
-            Account Name
-          </label>
-
-          <input
-            type="text"
-            id="withdrawalAccountName"
-            placeholder="Enter account holder name"
-            autocomplete="name"
-            style="width:100%;padding:12px;border:1px solid #d9e2df;border-radius:10px;"
-          >
-
-        </div>
-
-
-        <!-- AMOUNT -->
-
-        <div>
-
-          <label
-            for="withdrawalAmount"
-            style="font-weight:700;display:block;margin-bottom:6px;"
-          >
-            Withdrawal Amount
-          </label>
-
-          <input
-            type="number"
-            id="withdrawalAmount"
-            placeholder="Enter amount"
-            min="0"
-            step="0.01"
-            inputmode="decimal"
-            style="width:100%;padding:12px;border:1px solid #d9e2df;border-radius:10px;"
-          >
-
-        </div>
-
-
-        <!-- SUBMIT -->
 
         <button
           type="button"
-          class="btn primary"
-          id="withdrawalSubmitBtn"
-          onclick="submitWithdrawal()"
+          class="customer-quick-btn"
+          onclick="showCustomerModule('dailyTasksSection')"
         >
-          💸 Submit Withdrawal Request
+
+          <div class="customer-quick-icon">
+            ✓
+          </div>
+
+          <div class="customer-quick-title">
+            Daily Tasks
+          </div>
+
+          <div class="customer-quick-subtitle">
+            Complete today's tasks
+          </div>
+
         </button>
 
+
+        <button
+          type="button"
+          class="customer-quick-btn"
+          onclick="showCustomerModule('vipSection')"
+        >
+
+          <div class="customer-quick-icon">
+            👑
+          </div>
+
+          <div class="customer-quick-title">
+            VIP Membership
+          </div>
+
+          <div class="customer-quick-subtitle">
+            Manage your VIP
+          </div>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="customer-quick-btn"
+          onclick="showCustomerModule('referralSection')"
+        >
+
+          <div class="customer-quick-icon">
+            👥
+          </div>
+
+          <div class="customer-quick-title">
+            Referrals
+          </div>
+
+          <div class="customer-quick-subtitle">
+            Invite and earn
+          </div>
+
+        </button>
+
+
+        <button
+          type="button"
+          class="customer-quick-btn"
+          onclick="showCustomerModule('withdrawalSection')"
+        >
+
+          <div class="customer-quick-icon">
+            💳
+          </div>
+
+          <div class="customer-quick-title">
+            Withdraw
+          </div>
+
+          <div class="customer-quick-subtitle">
+            Withdraw earnings
+          </div>
+
+        </button>
+
+
       </div>
 
-    </div>
+    </section>
 
 
-    <!-- WITHDRAWAL HISTORY -->
-
-    <div style="margin-top:28px;">
-
-      <div
-        style="
-          display:flex;
-          align-items:center;
-          justify-content:space-between;
-          gap:10px;
-          flex-wrap:wrap;
-        "
-      >
-
-        <h3 style="margin:0;">
-          📜 Withdrawal History
-        </h3>
-
-      </div>
+  </main>
 
 
-      <div
-        id="withdrawalHistory"
-        style="margin-top:12px;"
-      >
-        Loading...
-      </div>
+  <!-- =====================================================
+       HOME SCRIPT
+       ONLY HOME-NEEDED JAVASCRIPT
+  ====================================================== -->
 
-    </div>
-
-  </section>
+  <script>
 
 
-</main>
+    /* =====================================================
+       SHORT DOM HELPER
+    ====================================================== */
+
+    const $ = id =>
+      document.getElementById(id);
 
 
-<script>
+    /* =====================================================
+       API HELPER
+    ====================================================== */
 
-  /* =====================================================
-     BASIC HELPERS
-  ===================================================== */
-
-  const $ =
-    id => document.getElementById(id);
-
-
-  async function api(
-    url,
-    options = {}
-  ) {
-
-    const response =
-      await fetch(
-        url,
-        {
-          credentials: "include",
-          ...options,
-
-          headers: {
-            "Content-Type":
-              "application/json",
-
-            ...(options.headers || {})
-          }
-        }
-      );
-
-
-    let data = null;
-
-
-    try {
-
-      data =
-        await response.json();
-
-    } catch {}
-
-
-    if (!response.ok) {
-
-      throw new Error(
-        data?.error ||
-        `Request failed (${response.status})`
-      );
-
-    }
-
-
-    return data;
-
-  }
-
-
-  function escapeHtml(value) {
-
-    return String(
-      value ?? ""
-    )
-    .replace(
-      /[&<>"']/g,
-      char => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-      }[char])
-    );
-
-  }
-
-
-  /* =====================================================
-     CUSTOMER
-  ===================================================== */
-
-  async function loadCustomer() {
-
-    /*
-      The dashboard home is already visible while the
-      customer data is being requested. We retry /api/me
-      a few times so a fresh login/navigation does not
-      incorrectly send the customer back to login.
-    */
-
-    let data = null;
-    let lastError = null;
-
-    for (
-      let attempt = 1;
-      attempt <= 3;
-      attempt++
+    async function api(
+      url,
+      options = {}
     ) {
+
+      const config = {
+        credentials: "include",
+        ...options,
+        headers: {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        }
+      };
+
+
+      const response =
+        await fetch(
+          url,
+          config
+        );
+
+
+      let data = null;
+
 
       try {
 
         data =
-          await api(
-            "/api/me"
-          );
-
-        if (
-          data &&
-          data.success &&
-          data.user
-        ) {
-          break;
-        }
-
-        lastError =
-          new Error(
-            (data && data.error) ||
-            "Customer session unavailable."
-          );
+          await response.json();
 
       } catch (error) {
 
-        lastError = error;
+        data = {
+          success: false,
+          error: "Invalid server response."
+        };
 
       }
 
-      if (attempt < 3) {
 
-        await new Promise(
-          resolve =>
-            setTimeout(
-              resolve,
-              350
-            )
+      return data;
+
+    }
+
+
+    /* =====================================================
+       CUSTOMER LOAD
+       ONLY ONE API REQUEST ON HOME
+    ====================================================== */
+
+    async function loadCustomer() {
+
+      let data = null;
+
+      let lastError = null;
+
+
+      /*
+       * Retry is intentionally kept.
+       * This helps immediately after a fresh login.
+       */
+
+      for (
+        let attempt = 1;
+        attempt <= 3;
+        attempt++
+      ) {
+
+        try {
+
+          data =
+            await api(
+              "/api/me"
+            );
+
+
+          if (
+            data &&
+            data.success &&
+            data.user
+          ) {
+
+            break;
+
+          }
+
+
+          lastError =
+            new Error(
+              (
+                data &&
+                data.error
+              ) ||
+              "Customer session unavailable."
+            );
+
+        } catch (error) {
+
+          lastError = error;
+
+        }
+
+
+        if (
+          attempt < 3
+        ) {
+
+          await new Promise(
+            resolve =>
+              setTimeout(
+                resolve,
+                300
+              )
+          );
+
+        }
+
+      }
+
+
+      /*
+       * Invalid session
+       */
+
+      if (
+        !data ||
+        !data.success ||
+        !data.user
+      ) {
+
+        console.error(
+          "Customer load error:",
+          lastError
         );
+
+        location.href =
+          "/login.html";
+
+        return;
+
+      }
+
+
+      const user =
+        data.user;
+
+
+      /*
+       * Username
+       */
+
+      if (
+        $("customerName")
+      ) {
+
+        $("customerName")
+          .textContent =
+          user.username ||
+          "Customer";
+
+      }
+
+
+      /*
+       * Balance
+       */
+
+      if (
+        $("customerBalance")
+      ) {
+
+        $("customerBalance")
+          .textContent =
+          "৳" +
+          Number(
+            user.balance || 0
+          ).toFixed(2);
+
+      }
+
+
+      /*
+       * VIP
+       */
+
+      if (
+        $("customerVip")
+      ) {
+
+        $("customerVip")
+          .textContent =
+          user.vip_plan ||
+          "None";
+
+      }
+
+
+      /*
+       * Referral code
+       */
+
+      if (
+        $("customerReferral")
+      ) {
+
+        $("customerReferral")
+          .textContent =
+          user.referral_code ||
+          "—";
 
       }
 
     }
 
 
-    if (
-      !data ||
-      !data.success ||
-      !data.user
+    /* =====================================================
+       CUSTOMER MENU
+    ====================================================== */
+
+    function openCustomerMenu() {
+
+      const menu =
+        $("customerMenu");
+
+      const overlay =
+        $("customerMenuOverlay");
+
+
+      if (menu) {
+
+        menu.classList.add(
+          "open"
+        );
+
+      }
+
+
+      if (overlay) {
+
+        overlay.classList.add(
+          "open"
+        );
+
+      }
+
+
+      document.body.style.overflow =
+        "hidden";
+
+    }
+
+
+    function closeCustomerMenu() {
+
+      const menu =
+        $("customerMenu");
+
+      const overlay =
+        $("customerMenuOverlay");
+
+
+      if (menu) {
+
+        menu.classList.remove(
+          "open"
+        );
+
+      }
+
+
+      if (overlay) {
+
+        overlay.classList.remove(
+          "open"
+        );
+
+      }
+
+
+      document.body.style.overflow =
+        "";
+
+    }
+
+
+    /* =====================================================
+       SEPARATE CUSTOMER PAGES
+    ====================================================== */
+
+    function showCustomerModule(
+      sectionId
     ) {
 
-      console.error(
-        "Customer load error:",
-        lastError
-      );
+      const routes = {
+
+        announcementSection:
+          "/announcements.html",
+
+        businessChatSection:
+          "/business-chat.html",
+
+        vipSection:
+          "/vip.html",
+
+        earningsSection:
+          "/earnings.html",
+
+        dailyTasksSection:
+          "/daily-tasks.html",
+
+        referralSection:
+          "/referrals.html",
+
+        withdrawalSection:
+          "/withdraw.html"
+
+      };
+
+
+      const route =
+        routes[sectionId];
+
+
+      closeCustomerMenu();
+
+
+      if (route) {
+
+        window.location.href =
+          route;
+
+      }
+
+    }
+
+
+    /* =====================================================
+       HOME STATE
+    ====================================================== */
+
+    function showCustomerHome() {
+
+      closeCustomerMenu();
+
+    }
+
+
+    /* =====================================================
+       LOGOUT
+    ====================================================== */
+
+    async function logout() {
+
+      try {
+
+        await api(
+          "/api/logout",
+          {
+            method: "POST"
+          }
+        );
+
+      } catch (error) {
+
+        console.error(
+          "Logout error:",
+          error
+        );
+
+      }
+
 
       location.href =
         "/login.html";
 
-      return;
-
     }
 
 
-    const user =
-      data.user;
-
-
-    if ($("customerName")) {
-
-      $("customerName").textContent =
-        user.username ||
-        "Customer";
-
-    }
-
-
-    if ($("customerBalance")) {
-
-      $("customerBalance").textContent =
-        "৳" +
-        Number(
-          user.balance || 0
-        ).toFixed(2);
-
-    }
-
-
-    if ($("customerVip")) {
-
-      $("customerVip").textContent =
-        user.vip_plan ||
-        "None";
-
-    }
-
-
-    if ($("customerReferral")) {
-
-      $("customerReferral").textContent =
-        user.referral_code ||
-        "—";
-
-    }
-
-
-    /*
-      Do not block the homepage while Business Chat loads.
-      Chat can populate independently in the background.
-    */
-
-    /*
-      Load the customer dashboard modules after /api/me
-      succeeds. These requests run in parallel so the
-      homepage does not appear with "Loading..." forever
-      and the customer does not need to refresh the page.
-    */
-    const initialLoads = [
-      ["Business Chat", loadBusinessChat],
-      ["VIP", loadVipPlans],
-      ["Earnings", loadEarnings],
-      ["Daily Tasks", loadDailyTasks],
-      ["Referrals", loadReferrals],
-      ["Withdrawals", loadWithdrawals]
-    ];
-
-    await Promise.allSettled(
-      initialLoads.map(
-        async ([name, loader]) => {
-          try {
-            await loader();
-          } catch (error) {
-            console.error(
-              `${name} initial load error:`,
-              error
-            );
-          }
-        }
-      )
-    );
-
-  }
-
-
-  /* =====================================================
-     BUSINESS CHAT
-  ===================================================== */
-
-  async function loadBusinessChat() {
-
-    const box =
-      $("chatMessages");
-
-
-    if (!box) return;
-
-
-    try {
-
-      const data =
-        await api(
-          "/api/business-chat"
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not load messages."
-        );
-
-      }
-
-
-      const messages =
-        Array.isArray(data.messages)
-          ? data.messages
-          : [];
-
-
-      if (!messages.length) {
-
-        box.innerHTML = `
-          <div
-            style="
-              color:#71807c;
-              text-align:center;
-              padding:15px;
-            "
-          >
-            No messages yet.
-          </div>
-        `;
-
-        return;
-
-      }
-
-
-      box.innerHTML =
-        messages
-          .map(message => {
-
-            const sender =
-              message.sender_type === "admin"
-                ? "Business"
-                : "You";
-
-
-            return `
-              <div
-                style="
-                  padding:10px 0;
-                  border-bottom:1px solid #e5ebe9;
-                "
-              >
-
-                <div
-                  style="
-                    font-weight:800;
-                    margin-bottom:4px;
-                  "
-                >
-                  ${sender}
-                </div>
-
-                <div>
-                  ${escapeHtml(
-                    message.message || ""
-                  )}
-                </div>
-
-              </div>
-            `;
-
-          })
-          .join("");
-
-
-    } catch (error) {
-
-      console.error(
-        "Business chat error:",
-        error
-      );
-
-
-      box.innerHTML = `
-        <div style="color:#a32929;">
-          Could not load business chat.
-        </div>
-      `;
-
-    }
-
-  }
-
-
-  async function sendBusinessChat() {
-
-    const input =
-      $("chatMessageInput");
-
-    const button =
-      $("sendChatBtn");
-
-
-    if (!input) return;
-
-
-    const message =
-      input.value.trim();
-
-
-    if (!message) {
-
-      alert(
-        "Please write a message."
-      );
-
-      return;
-
-    }
-
-
-    try {
-
-      if (button) {
-
-        button.disabled = true;
-
-        button.textContent =
-          "Sending...";
-
-      }
-
-
-      const data =
-        await api(
-          "/api/business-chat",
-          {
-            method: "POST",
-
-            body:
-              JSON.stringify({
-                message
-              })
-          }
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not send message."
-        );
-
-      }
-
-
-      input.value = "";
-
-      await loadBusinessChat();
-
-    } catch (error) {
-
-      alert(
-        error.message ||
-        "Could not send message."
-      );
-
-    } finally {
-
-      if (button) {
-
-        button.disabled = false;
-
-        button.textContent =
-          "Send Message";
-
-      }
-
-    }
-
-  }
-
-
-  /* =====================================================
-     VIP PLAN
-  ===================================================== */
-
-  let currentVipPlan = null;
-
-  let vipPaymentMethods = [];
-
-
-  async function loadVipPlans() {
-
-    try {
-
-      const data =
-        await api(
-          "/api/vip/plans"
-        );
-
-
-      if (
-        !data.success ||
-        !Array.isArray(data.plans) ||
-        !data.plans.length
-      ) {
-
-        $("vipPlanName").textContent =
-          "No VIP Plan";
-
-        $("vipPrice").textContent =
-          "Unavailable";
-
-        $("vipDuration").textContent =
-          "Unavailable";
-
-        $("vipTasks").textContent =
-          "Unavailable";
-
-        $("vipReward").textContent =
-          "Unavailable";
-
-        return;
-
-      }
-
-
-      const plan =
-        data.plans[0];
-
-
-      currentVipPlan =
-        plan;
-
-
-      $("vipPlanName").textContent =
-        plan.name ||
-        "VIP Plan";
-
-
-      $("vipPrice").textContent =
-        "৳" +
-        Number(
-          plan.price || 0
-        ).toFixed(2);
-
-
-      $("vipDuration").textContent =
-        Number(
-          plan.duration_days || 0
-        ) +
-        " days";
-
-
-      $("vipTasks").textContent =
-        Number(
-          plan.tasks_per_day || 0
-        );
-
-
-      $("vipReward").textContent =
-        "৳" +
-        Number(
-          plan.reward_per_task || 0
-        ).toFixed(2);
-
-    } catch (error) {
-
-      console.error(
-        "VIP plan error:",
-        error
-      );
-
-      $("vipPrice").textContent =
-        "Unavailable";
-
-      $("vipDuration").textContent =
-        "Unavailable";
-
-      $("vipTasks").textContent =
-        "Unavailable";
-
-      $("vipReward").textContent =
-        "Unavailable";
-
-    }
-
-  }
-
-
-  /* =====================================================
-     PAYMENT METHODS
-  ===================================================== */
-
-  async function loadVipPaymentMethods() {
-
-    const select =
-      $("vipPaymentMethod");
-
-
-    if (!select) return;
-
-
-    try {
-
-      select.disabled = true;
-
-      select.innerHTML = `
-        <option value="">
-          Loading payment methods...
-        </option>
-      `;
-
-
-      const data =
-        await api(
-          "/api/payment-methods"
-        );
-
-
-      if (
-        !data.success ||
-        !Array.isArray(data.methods) ||
-        !data.methods.length
-      ) {
-
-        vipPaymentMethods = [];
-
-        select.innerHTML = `
-          <option value="">
-            No payment methods available
-          </option>
-        `;
-
-        showVipPaymentDetails(
-          null
-        );
-
-        return;
-
-      }
-
-
-      vipPaymentMethods =
-        data.methods;
-
-
-      select.innerHTML = `
-        <option value="">
-          Select payment method
-        </option>
-      `;
-
-
-      vipPaymentMethods.forEach(
-        method => {
-
-          const option =
-            document.createElement(
-              "option"
-            );
-
-          option.value =
-            String(method.id);
-
-          option.textContent =
-            method.name ||
-            "Payment Method";
-
-          select.appendChild(
-            option
-          );
-
-        }
-      );
-
-
-      select.disabled = false;
-
-
-      if (
-        vipPaymentMethods.length === 1
-      ) {
-
-        select.value =
-          String(
-            vipPaymentMethods[0].id
-          );
-
-        showVipPaymentDetails(
-          vipPaymentMethods[0]
-        );
-
-      }
-
-    } catch (error) {
-
-      console.error(
-        "Payment methods error:",
-        error
-      );
-
-
-      select.innerHTML = `
-        <option value="">
-          Could not load payment methods
-        </option>
-      `;
-
-
-      showVipPaymentDetails(
-        null
-      );
-
-    }
-
-  }
-
-
-  function showVipPaymentDetails(
-    method
-  ) {
-
-    const box =
-      $("vipPaymentDetails");
-
-
-    if (!box) return;
-
-
-    if (!method) {
-
-      box.style.display =
-        "none";
-
-      box.innerHTML = "";
-
-      return;
-
-    }
-
-
-    let html = `
-      <div
-        style="font-weight:900;margin-bottom:6px;"
-      >
-        ${escapeHtml(
-          method.name ||
-          "Payment Method"
-        )}
-      </div>
-    `;
-
-
-    if (method.account_name) {
-
-      html += `
-        <div>
-          <strong>Account Name:</strong>
-          ${escapeHtml(
-            method.account_name
-          )}
-        </div>
-      `;
-
-    }
-
-
-    if (method.account_number) {
-
-      html += `
-        <div>
-          <strong>Account Number:</strong>
-          ${escapeHtml(
-            method.account_number
-          )}
-        </div>
-      `;
-
-    }
-
-
-    if (method.bank_name) {
-
-      html += `
-        <div>
-          <strong>Bank:</strong>
-          ${escapeHtml(
-            method.bank_name
-          )}
-        </div>
-      `;
-
-    }
-
-
-    if (method.branch_name) {
-
-      html += `
-        <div>
-          <strong>Branch:</strong>
-          ${escapeHtml(
-            method.branch_name
-          )}
-        </div>
-      `;
-
-    }
-
-
-    if (method.routing_number) {
-
-      html += `
-        <div>
-          <strong>Routing Number:</strong>
-          ${escapeHtml(
-            method.routing_number
-          )}
-        </div>
-      `;
-
-    }
-
-
-    if (method.instructions) {
-
-      html += `
-        <div style="margin-top:8px;">
-          <strong>Instructions:</strong><br>
-          ${escapeHtml(
-            method.instructions
-          )}
-        </div>
-      `;
-
-    }
-
-
-    box.innerHTML =
-      html;
-
-    box.style.display =
-      "block";
-
-  }
-
-
-  /* =====================================================
-     VIP PAYMENT FORM
-  ===================================================== */
-
-  async function openVipPaymentForm() {
-
-    if (!currentVipPlan) {
-
-      await loadVipPlans();
-
-    }
-
-
-    if (!currentVipPlan) {
-
-      alert(
-        "VIP plan is currently unavailable."
-      );
-
-      return;
-
-    }
-
-
-    $("vipPaymentForm").style.display =
-      "block";
-
-    $("vipJoinBtn").style.display =
-      "none";
-
-
-    clearVipPaymentStatus();
-
-    await loadVipPaymentMethods();
-
-
-    $("vipPaymentForm")
-      .scrollIntoView({
-        behavior:"smooth",
-        block:"start"
-      });
-
-  }
-
-
-  function closeVipPaymentForm() {
-
-    $("vipPaymentForm").style.display =
-      "none";
-
-    $("vipJoinBtn").style.display =
-      "inline-flex";
-
-
-    clearVipPaymentStatus();
-
-
-    $("vipTransactionId").value =
-      "";
-
-    $("vipProof").value =
-      "";
-
-    $("vipPaymentMethod").value =
-      "";
-
-
-    showVipPaymentDetails(
-      null
-    );
-
-  }
-
-
-  function clearVipPaymentStatus() {
-
-    const box =
-      $("vipPaymentStatus");
-
-
-    if (!box) return;
-
-
-    box.className =
-      "payment-status";
-
-    box.style.display =
-      "none";
-
-    box.textContent =
-      "";
-
-  }
-
-
-  function showVipPaymentStatus(
-    message,
-    type
-  ) {
-
-    const box =
-      $("vipPaymentStatus");
-
-
-    if (!box) return;
-
-
-    box.className =
-      "payment-status " +
-      type;
-
-    box.textContent =
-      message;
-
-    box.style.display =
-      "block";
-
-  }
-
-
-  async function submitVipPayment() {
-
-    const button =
-      $("vipPaymentSubmitBtn");
-
-
-    if (!currentVipPlan) {
-
-      showVipPaymentStatus(
-        "VIP plan is unavailable.",
-        "error"
-      );
-
-      return;
-
-    }
-
-
-    const selectedId =
-      Number(
-        $("vipPaymentMethod")?.value || 0
-      );
-
-
-    const method =
-      vipPaymentMethods.find(
-        item =>
-          Number(item.id) ===
-          selectedId
-      );
-
-
-    if (!method) {
-
-      showVipPaymentStatus(
-        "Please select a payment method.",
-        "error"
-      );
-
-      return;
-
-    }
-
-
-    const transactionId =
-      $("vipTransactionId")
-        .value
-        .trim();
-
-
-    const proof =
-      $("vipProof")
-        .value
-        .trim();
-
-
-    if (!transactionId) {
-
-      showVipPaymentStatus(
-        "Please enter your transaction ID.",
-        "error"
-      );
-
-      return;
-
-    }
-
-
-    try {
-
-      button.disabled =
-        true;
-
-      button.textContent =
-        "Submitting...";
-
-
-      clearVipPaymentStatus();
-
-
-      const data =
-        await api(
-          "/api/vip/payments",
-          {
-            method:"POST",
-
-            body:
-              JSON.stringify({
-
-                vip_plan_id:
-                  Number(
-                    currentVipPlan.id
-                  ),
-
-                payment_method:
-                  method.name,
-
-                transaction_id:
-                  transactionId,
-
-                proof:
-                  proof
-
-              })
-          }
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "VIP payment submission failed."
-        );
-
-      }
-
-
-      showVipPaymentStatus(
-        data.message ||
-        "VIP payment submitted successfully. Please wait for admin approval.",
-        "success"
-      );
-
-
-      $("vipTransactionId").value =
-        "";
-
-      $("vipProof").value =
-        "";
-
-      $("vipPaymentMethod").value =
-        "";
-
-      showVipPaymentDetails(
-        null
-      );
-
-
-      button.textContent =
-        "Payment Submitted";
-
-
-      setTimeout(
-        () => {
-
-          button.disabled =
-            false;
-
-          button.textContent =
-            "Submit VIP Payment";
-
-          closeVipPaymentForm();
-
-        },
-        2500
-      );
-
-    } catch (error) {
-
-      console.error(
-        "VIP payment error:",
-        error
-      );
-
-
-      showVipPaymentStatus(
-        error.message ||
-        "Could not submit VIP payment.",
-        "error"
-      );
-
-
-      button.disabled =
-        false;
-
-      button.textContent =
-        "Submit VIP Payment";
-
-    }
-
-  }
-
-
-  /* =====================================================
-     EARNINGS
-  ===================================================== */
-
-  async function loadEarnings() {
-
-    const summary =
-      $("earningsSummary");
-
-    const list =
-      $("earningsList");
-
-
-    if (!summary || !list) return;
-
-
-    summary.textContent =
-      "Loading earnings...";
-
-
-    list.innerHTML = `
-      <div class="task-loading">
-        Loading earnings...
-      </div>
-    `;
-
-
-    try {
-
-      const data =
-        await api(
-          "/api/earnings"
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not load earnings."
-        );
-
-      }
-
-
-      const total =
-        Number(
-          data.summary?.total_earned || 0
-        );
-
-
-      const count =
-        Number(
-          data.summary?.count || 0
-        );
-
-
-      const earnings =
-        Array.isArray(data.earnings)
-          ? data.earnings
-          : [];
-
-
-      summary.textContent =
-        `Total earned: ${total} BDT • ${count} earning(s)`;
-
-
-      if (!earnings.length) {
-
-        list.innerHTML = `
-          <div class="task-empty">
-            No earnings yet.
-          </div>
-        `;
-
-        return;
-
-      }
-
-
-      list.innerHTML =
-        earnings
-          .map(item => {
-
-            const amount =
-              Number(
-                item.amount || 0
-              );
-
-
-            return `
-              <div class="earning-card">
-
-                <div>
-
-                  <div class="earning-title">
-                    ${escapeHtml(
-                      item.task_title ||
-                      "Task earning"
-                    )}
-                  </div>
-
-                  <div class="earning-date">
-                    ${escapeHtml(
-                      item.created_at || ""
-                    )}
-                  </div>
-
-                </div>
-
-                <div class="earning-amount">
-
-                  +${amount} BDT
-
-                  <div class="earning-status">
-                    ${escapeHtml(
-                      item.status ||
-                      "paid"
-                    )}
-                  </div>
-
-                </div>
-
-              </div>
-            `;
-
-          })
-          .join("");
-
-    } catch (error) {
-
-      console.error(
-        "Earnings error:",
-        error
-      );
-
-
-      summary.textContent =
-        "Could not load earnings.";
-
-
-      list.innerHTML = `
-        <div
-          class="task-empty"
-          style="color:#a32929;"
-        >
-          ${escapeHtml(
-            error.message ||
-            "Could not load earnings."
-          )}
-        </div>
-      `;
-
-    }
-
-  }
-
-
-  /* =====================================================
-     DAILY TASKS
-  ===================================================== */
-
-  let currentTask = null;
-
-
-  async function loadDailyTasks() {
-
-    const info =
-      $("dailyTasksInfo");
-
-    const progress =
-      $("dailyTaskProgress");
-
-    const list =
-      $("dailyTasksList");
-
-
-    if (!list) return;
-
-
-    info.textContent =
-      "Loading your daily tasks...";
-
-
-    progress.innerHTML = `
-      <div class="task-loading">
-        Loading progress...
-      </div>
-    `;
-
-
-    list.innerHTML = `
-      <div class="task-loading">
-        Loading tasks...
-      </div>
-    `;
-
-
-    try {
-
-      const data =
-        await api(
-          "/api/tasks"
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not load daily tasks."
-        );
-
-      }
-
-
-      const vip =
-        data.vip || {};
-
-      const daily =
-        data.daily || {};
-
-      const tasks =
-        Array.isArray(data.tasks)
-          ? data.tasks
-          : [];
-
-
-      info.textContent =
-        `${vip.plan_name || "VIP"} • ` +
-        `${Number(
-          vip.reward_per_task || 0
-        )} BDT per task`;
-
-
-      progress.innerHTML = `
-
-        <strong>
-          Today's Progress
-        </strong>
-
-        <div style="margin-top:5px;">
-          ${Number(
-            daily.completed || 0
-          )}
-          /
-          ${Number(
-            daily.limit || 0
-          )}
-          tasks completed
-          &nbsp;•&nbsp;
-          ${Number(
-            daily.remaining || 0
-          )}
-          remaining
-        </div>
-
-      `;
-
-
-      if (!tasks.length) {
-
-        list.innerHTML = `
-          <div class="task-empty">
-            No daily tasks are available right now.
-          </div>
-        `;
-
-        return;
-
-      }
-
-
-      list.innerHTML =
-        tasks
-          .map(task => {
-
-            const completed =
-              Number(
-                task.completed_today || 0
-              );
-
-
-            const limit =
-              Number(
-                task.daily_limit || 1
-              );
-
-
-            const available =
-              task.available === true;
-
-
-            return `
-
-              <div class="task-card">
-
-                <div class="task-card-top">
-
-                  <div>
-
-                    <h3 class="task-title">
-                      ${escapeHtml(
-                        task.title ||
-                        "Task"
-                      )}
-                    </h3>
-
-                    <div class="task-category">
-                      ${escapeHtml(
-                        task.category ||
-                        "General"
-                      )}
-                    </div>
-
-                  </div>
-
-                  <div class="task-reward">
-                    ${Number(
-                      task.reward || 0
-                    )} BDT
-                  </div>
-
-                </div>
-
-
-                ${
-                  task.description
-                    ? `
-                      <p class="task-description">
-                        ${escapeHtml(
-                          task.description
-                        )}
-                      </p>
-                    `
-                    : ""
-                }
-
-
-                <div class="task-meta">
-
-                  Completed today:
-                  ${completed}/${limit}
-
-                </div>
-
-
-                <button
-                  type="button"
-                  class="btn primary task-complete-btn"
-                  ${
-                    !available
-                      ? "disabled"
-                      : ""
-                  }
-                  onclick="
-                    viewDailyTask(
-                      ${Number(task.id)}
-                    )
-                  "
-                >
-                  ${
-                    available
-                      ? "View Task"
-                      : "Unavailable"
-                  }
-                </button>
-
-              </div>
-
-            `;
-
-          })
-          .join("");
-
-
-    } catch (error) {
-
-      console.error(
-        "Daily tasks error:",
-        error
-      );
-
-
-      list.innerHTML = `
-        <div
-          class="task-empty"
-          style="color:#a32929;"
-        >
-          ${escapeHtml(
-            error.message ||
-            "Could not load daily tasks."
-          )}
-        </div>
-      `;
-
-
-      progress.innerHTML = `
-        <div class="task-loading">
-          Daily task information unavailable.
-        </div>
-      `;
-
-    }
-
-  }
-
-
-  /* =====================================================
-     START TASK
-  ===================================================== */
-
-  async function viewDailyTask(
-    taskId
-  ) {
-
-    const status =
-      $("dailyTasksStatus");
-
-
-    status.textContent =
-      "Starting task...";
-
-
-    status.className =
-      "task-status";
-
-
-    try {
-
-      const data =
-        await api(
-          `/api/tasks/${Number(taskId)}/start`,
-          {
-            method:"POST"
-          }
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not start task."
-        );
-
-      }
-
-
-      currentTask =
-        data.task || null;
-
-
-      if (!currentTask) {
-
-        throw new Error(
-          "Task information was not returned."
-        );
-
-      }
-
-
-      showTaskDetails();
-
-    } catch (error) {
-
-      status.className =
-        "task-status error";
-
-      status.textContent =
-        error.message ||
-        "Could not start task.";
-
-    }
-
-  }
-
-
-  /* =====================================================
-     TASK DETAILS
-  ===================================================== */
-
-  function showTaskDetails() {
-
-    if (!currentTask) return;
-
-
-    const task =
-      currentTask;
-
-
-    const link =
-      String(
-        task.task_link || ""
-      ).trim();
-
-
-    $("dailyTasksList").innerHTML = `
-
-      <div class="task-card">
-
-        <button
-          type="button"
-          class="btn secondary"
-          onclick="loadDailyTasks()"
-          style="margin-bottom:18px;"
-        >
-          ← Back to Tasks
-        </button>
-
-
-        <h2 style="margin:0 0 8px;">
-
-          ${escapeHtml(
-            task.title ||
-            "Task"
-          )}
-
-        </h2>
-
-
-        <div
-          style="
-            font-size:14px;
-            color:#71807c;
-            margin-bottom:16px;
-          "
-        >
-
-          ${escapeHtml(
-            task.category ||
-            "General"
-          )}
-
-        </div>
-
-
-        <div
-          style="
-            padding:16px;
-            border-radius:12px;
-            background:#f8faf9;
-            border:1px solid #e2e9e7;
-            white-space:pre-wrap;
-            line-height:1.6;
-          "
-        >
-
-          ${escapeHtml(
-            task.description ||
-            "Please complete the required action."
-          )}
-
-        </div>
-
-
-        <div
-          style="
-            margin-top:16px;
-            font-size:16px;
-          "
-        >
-
-          Reward:
-
-          <strong>
-            ${Number(
-              task.reward || 0
-            )} BDT
-          </strong>
-
-        </div>
-
-
-        <div
-          style="
-            margin-top:18px;
-            display:flex;
-            gap:10px;
-            flex-wrap:wrap;
-          "
-        >
-
-          ${
-            link
-              ? `
-                <button
-                  type="button"
-                  class="btn primary"
-                  onclick="openCurrentTask()"
-                >
-                  Open Task ↗
-                </button>
-              `
-              : `
-                <div
-                  style="
-                    width:100%;
-                    padding:12px;
-                    border-radius:10px;
-                    background:#fff8e8;
-                    border:1px solid #ead9a5;
-                  "
-                >
-                  Task link is not configured yet.
-                </div>
-              `
-          }
-
-
-          <button
-            type="button"
-            class="btn primary"
-            onclick="submitCurrentTask()"
-          >
-            Submit Completed Task
-          </button>
-
-        </div>
-
-
-        <div
-          id="currentTaskStatus"
-          class="task-status"
-        ></div>
-
-      </div>
-
-    `;
-
-  }
-
-
-  /* =====================================================
-     OPEN TASK
-  ===================================================== */
-
-  function openCurrentTask() {
-
-    if (!currentTask) return;
-
-
-    const link =
-      String(
-        currentTask.task_link || ""
-      ).trim();
-
-
-    if (!link) {
-
-      const status =
-        $("currentTaskStatus");
-
-
-      status.className =
-        "task-status error";
-
-      status.textContent =
-        "Task link is not available.";
-
-      return;
-
-    }
-
-
-    window.open(
-      link,
-      "_blank",
-      "noopener,noreferrer"
-    );
-
-  }
-
-
-  /* =====================================================
-     COMPLETE TASK
-  ===================================================== */
-
-  async function submitCurrentTask() {
-
-    if (!currentTask) return;
-
-
-    const status =
-      $("currentTaskStatus");
-
-
-    status.className =
-      "task-status";
-
-    status.textContent =
-      "Submitting task...";
-
-
-    try {
-
-      const data =
-        await api(
-          `/api/tasks/${Number(
-            currentTask.id
-          )}/complete`,
-          {
-            method:"POST"
-          }
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not submit task."
-        );
-
-      }
-
-
-      const earned =
-        Number(
-          data.earning?.amount ||
-          currentTask.reward ||
-          0
-        );
-
-
-      status.className =
-        "task-status success";
-
-
-      status.innerHTML = `
-        <strong>
-          Task completed successfully.
-        </strong>
-        You earned ${earned} BDT.
-      `;
-
-
-      currentTask =
-        null;
-
-
-      await loadCustomer();
-
-      await loadEarnings();
-
-
-      setTimeout(
-        () => {
-          loadDailyTasks();
-        },
-        700
-      );
-
-
-    } catch (error) {
-
-      console.error(
-        "Submit task error:",
-        error
-      );
-
-
-      status.className =
-        "task-status error";
-
-      status.textContent =
-        error.message ||
-        "Could not submit task.";
-
-    }
-
-  }
-
-
-  /* =====================================================
-     REFERRALS
-  ===================================================== */
-
-  async function loadReferrals() {
-
-    const codeEl =
-      $("referralCode");
-
-    const linkEl =
-      $("referralLink");
-
-    const totalEl =
-      $("totalReferrals");
-
-    const validEl =
-      $("validVipReferrals");
-
-    const earningsEl =
-      $("referralEarnings");
-
-    const levelsEl =
-      $("referralLevels");
-
-    const usersEl =
-      $("referralUsers");
-
-    const historyEl =
-      $("referralHistory");
-
-
-    try {
-
-      const data =
-        await api(
-          "/api/referrals"
-        );
-
-
-      if (!data.success) {
-
-        throw new Error(
-          data.error ||
-          "Could not load referral information."
-        );
-
-      }
-
-
-      const referral =
-        data.referral || {};
-
-
-      const code =
-        referral.code || "";
-
-
-      if (codeEl) {
-
-        codeEl.textContent =
-          code ||
-          "Not available";
-
-      }
-
-
-      if (linkEl) {
-
-        linkEl.textContent =
-          code
-            ? `${window.location.origin}/register.html?ref=${encodeURIComponent(code)}`
-            : "Not available";
-
-      }
-
-
-      if (totalEl) {
-
-        totalEl.textContent =
-          Number(
-            referral.total_referrals || 0
-          );
-
-      }
-
-
-      if (validEl) {
-
-        validEl.textContent =
-          Number(
-            referral.valid_vip_referrals || 0
-          );
-
-      }
-
-
-      if (earningsEl) {
-
-        earningsEl.textContent =
-          `৳${Number(
-            referral.total_earnings || 0
-          ).toFixed(2)}`;
-
-      }
-
-
-      /* LEVELS */
-
-      const levels =
-        Array.isArray(data.levels)
-          ? data.levels
-          : [];
-
-
-      const levelMap = {};
-
-
-      levels.forEach(
-        level => {
-
-          levelMap[
-            Number(level.generation)
-          ] = level;
-
-        }
-      );
-
-
-      const defaultAmounts = {
-        1:30,
-        2:8,
-        3:3,
-        4:1
-      };
-
-
-      if (levelsEl) {
-
-        levelsEl.innerHTML =
-          [1,2,3,4]
-            .map(
-              generation => {
-
-                const level =
-                  levelMap[generation] ||
-                  {};
-
-                const count =
-                  Number(
-                    level.count || 0
-                  );
-
-                const total =
-                  Number(
-                    level.total || 0
-                  );
-
-
-                return `
-
-                  <div class="referral-row">
-
-                    <div>
-
-                      <strong>
-                        Level ${generation}
-                      </strong>
-
-                      <div
-                        style="
-                          font-size:13px;
-                          margin-top:4px;
-                          opacity:.75;
-                        "
-                      >
-                        ${defaultAmounts[generation]}
-                        BDT per approved VIP
-                      </div>
-
-                    </div>
-
-
-                    <div style="text-align:right;">
-
-                      <strong>
-                        ${count}
-                      </strong>
-
-                      <div
-                        style="
-                          font-size:13px;
-                          opacity:.75;
-                        "
-                      >
-                        ৳${total.toFixed(2)}
-                      </div>
-
-                    </div>
-
-                  </div>
-
-                `;
-
-              }
-            )
-            .join("");
-
-      }
-
-
-      /* REFERRED USERS */
-
-      const referrals =
-        Array.isArray(data.referrals)
-          ? data.referrals
-          : [];
-
-
-      if (usersEl) {
-
-        if (!referrals.length) {
-
-          usersEl.innerHTML = `
-            <div class="task-empty">
-              No referrals yet.
-            </div>
-          `;
-
-        } else {
-
-          usersEl.innerHTML =
-            referrals
-              .map(
-                user => {
-
-                  const valid =
-                    Number(
-                      user.valid_vip
-                    ) === 1;
-
-
-                  return `
-
-                    <div class="referral-row">
-
-                      <div>
-
-                        <strong>
-                          ${escapeHtml(
-                            user.username ||
-                            "User"
-                          )}
-                        </strong>
-
-                        <div
-                          style="
-                            font-size:13px;
-                            margin-top:4px;
-                            opacity:.7;
-                          "
-                        >
-                          ${escapeHtml(
-                            user.referral_code ||
-                            ""
-                          )}
-                        </div>
-
-                      </div>
-
-
-                      <div
-                        style="
-                          font-weight:800;
-                          font-size:13px;
-                        "
-                      >
-
-                        ${
-                          valid
-                            ? "⭐ VIP Valid"
-                            : "⏳ Not VIP"
-                        }
-
-                      </div>
-
-                    </div>
-
-                  `;
-
-                }
-              )
-              .join("");
+    /* =====================================================
+       ESC KEY CLOSE MENU
+    ====================================================== */
+
+    document.addEventListener(
+      "keydown",
+      function (event) {
+
+        if (
+          event.key === "Escape"
+        ) {
+
+          closeCustomerMenu();
 
         }
 
       }
-
-
-      /* COMMISSION HISTORY */
-
-      const commissions =
-        Array.isArray(data.commissions)
-          ? data.commissions
-          : [];
-
-
-      if (historyEl) {
-
-        if (!commissions.length) {
-
-          historyEl.innerHTML = `
-            <div class="task-empty">
-              No commission history yet.
-            </div>
-          `;
-
-        } else {
-
-          historyEl.innerHTML =
-            commissions
-              .map(
-                item => {
-
-                  const generation =
-                    Number(
-                      item.generation || 0
-                    );
-
-                  const amount =
-                    Number(
-                      item.amount || 0
-                    );
-
-
-                  return `
-
-                    <div class="referral-row">
-
-                      <div>
-
-                        <strong>
-                          Level ${generation}
-                        </strong>
-
-                        <div
-                          style="
-                            font-size:13px;
-                            margin-top:4px;
-                            opacity:.7;
-                          "
-                        >
-                          ${escapeHtml(
-                            item.source_username ||
-                            "Referral user"
-                          )}
-                        </div>
-
-                      </div>
-
-
-                      <div
-                        style="
-                          text-align:right;
-                          font-weight:800;
-                        "
-                      >
-
-                        <div>
-                          +৳${amount.toFixed(2)}
-                        </div>
-
-                        <div
-                          style="
-                            font-size:12px;
-                            opacity:.65;
-                          "
-                        >
-                          ${escapeHtml(
-                            item.status ||
-                            "paid"
-                          )}
-                        </div>
-
-                      </div>
-
-                    </div>
-
-                  `;
-
-                }
-              )
-              .join("");
-
-        }
-
-      }
-
-    } catch (error) {
-
-      console.error(
-        "Referral load error:",
-        error
-      );
-
-
-      if (levelsEl) {
-
-        levelsEl.innerHTML = `
-          <div class="task-empty">
-            Could not load referral levels.
-          </div>
-        `;
-
-      }
-
-
-      if (usersEl) {
-
-        usersEl.innerHTML = `
-          <div class="task-empty">
-            Could not load referrals.
-          </div>
-        `;
-
-      }
-
-
-      if (historyEl) {
-
-        historyEl.innerHTML = `
-          <div class="task-empty">
-            Could not load commission history.
-          </div>
-        `;
-
-      }
-
-    }
-
-  }
-
-
-  /* =====================================================
-     COPY REFERRAL CODE
-  ===================================================== */
-
-  async function copyReferralCode() {
-
-    const element =
-      $("referralCode");
-
-
-    const code =
-      element
-        ? element.textContent.trim()
-        : "";
-
-
-    if (
-      !code ||
-      code === "Loading..." ||
-      code === "Not available"
-    ) {
-
-      return;
-
-    }
-
-
-    try {
-
-      await navigator.clipboard.writeText(
-        code
-      );
-
-      alert(
-        "Referral code copied."
-      );
-
-    } catch {
-
-      alert(
-        "Could not copy referral code."
-      );
-
-    }
-
-  }
-
-
-  /* =====================================================
-     COPY REFERRAL LINK
-  ===================================================== */
-
-  async function copyReferralLink() {
-
-    const element =
-      $("referralLink");
-
-
-    const link =
-      element
-        ? element.textContent.trim()
-        : "";
-
-
-    if (
-      !link ||
-      link === "Loading..." ||
-      link === "Not available"
-    ) {
-
-      return;
-
-    }
-
-
-    try {
-
-      await navigator.clipboard.writeText(
-        link
-      );
-
-      alert(
-        "Referral link copied."
-      );
-
-    } catch {
-
-      alert(
-        "Could not copy referral link."
-      );
-
-    }
-
-  }
-
-/* ===================================================
-   CUSTOMER WITHDRAWAL SYSTEM
-=================================================== */
-
-async function loadWithdrawalEligibility() {
-
-  const statusEl =
-    document.getElementById(
-      "withdrawalEligibilityStatus"
-    );
-
-  const messageEl =
-    document.getElementById(
-      "withdrawalEligibilityMessage"
-    );
-
-  const balanceEl =
-    document.getElementById(
-      "withdrawalBalance"
-    );
-
-  const referralEl =
-    document.getElementById(
-      "withdrawalReferralCount"
-    );
-
-  if (!statusEl || !messageEl) {
-    return;
-  }
-
-  try {
-
-    const response =
-      await api(
-        "/api/withdrawal/eligibility"
-      );
-
-    if (!response.success) {
-
-      throw new Error(
-        response.error ||
-        "Failed to check withdrawal eligibility."
-      );
-
-    }
-
-    const eligibility =
-      response.eligibility || {};
-
-    const balance =
-      Number(
-        eligibility.balance || 0
-      );
-
-    const referralCount =
-      Number(
-        eligibility.referral_count || 0
-      );
-
-    const requiredReferrals =
-      Number(
-        eligibility.required_referrals || 7
-      );
-
-    if (balanceEl) {
-
-      balanceEl.textContent =
-        "৳" +
-        balance.toFixed(2);
-
-    }
-
-    if (referralEl) {
-
-      referralEl.textContent =
-        referralCount +
-        " / " +
-        requiredReferrals;
-
-    }
-
-    if (eligibility.eligible) {
-
-      statusEl.textContent =
-        "Eligible";
-
-      messageEl.innerHTML =
-        "✅ You are eligible to withdraw your earnings.";
-
-    } else {
-
-      statusEl.textContent =
-        "Not Eligible";
-
-      messageEl.innerHTML =
-        "⚠️ " +
-        escapeHtml(
-          eligibility.reason ||
-          "You are not currently eligible to withdraw."
-        );
-
-    }
-
-  } catch (error) {
-
-    console.error(
-      "Withdrawal eligibility error:",
-      error
-    );
-
-    statusEl.textContent =
-      "Unavailable";
-
-    messageEl.innerHTML =
-      "⚠️ " +
-      escapeHtml(
-        error.message ||
-        "Failed to check withdrawal eligibility."
-      );
-
-  }
-
-}
-
-
-/* ===================================================
-   LOAD WITHDRAWAL HISTORY
-=================================================== */
-
-async function loadWithdrawals() {
-
-  const historyEl =
-    document.getElementById(
-      "withdrawalHistory"
-    );
-
-  if (!historyEl) {
-    return;
-  }
-
-  await loadWithdrawalEligibility();
-
-  historyEl.innerHTML =
-    "Loading...";
-
-  try {
-
-    const response =
-      await api(
-        "/api/withdrawals"
-      );
-
-    if (!response.success) {
-
-      throw new Error(
-        response.error ||
-        "Failed to load withdrawals."
-      );
-
-    }
-
-    const withdrawals =
-      Array.isArray(
-        response.withdrawals
-      )
-        ? response.withdrawals
-        : [];
-
-    if (!withdrawals.length) {
-
-      historyEl.innerHTML = `
-        <div class="info-box">
-          No withdrawal requests yet.
-        </div>
-      `;
-
-      return;
-
-    }
-
-    historyEl.innerHTML =
-      withdrawals
-        .map(
-          withdrawal =>
-            renderWithdrawalHistory(
-              withdrawal
-            )
-        )
-        .join("");
-
-  } catch (error) {
-
-    console.error(
-      "Withdrawal history error:",
-      error
-    );
-
-    historyEl.innerHTML = `
-      <div class="info-box">
-        ⚠️ ${escapeHtml(
-          error.message ||
-          "Failed to load withdrawal history."
-        )}
-      </div>
-    `;
-
-  }
-
-}
-
-
-/* ===================================================
-   RENDER WITHDRAWAL
-=================================================== */
-
-function renderWithdrawalHistory(
-  withdrawal
-) {
-
-  const status =
-    String(
-      withdrawal.status ||
-      "pending"
-    ).toLowerCase();
-
-  const amount =
-    Number(
-      withdrawal.amount || 0
-    );
-
-  const paymentMethod =
-    withdrawal.payment_method ||
-    "";
-
-  const accountNumber =
-    withdrawal.account_number ||
-    "";
-
-  const accountName =
-    withdrawal.account_name ||
-    "";
-
-  const requestedAt =
-    withdrawal.requested_at ||
-    withdrawal.created_at ||
-    "";
-
-  const adminNote =
-    withdrawal.admin_note ||
-    "";
-
-  let statusText =
-    "Pending";
-
-  if (status === "approved") {
-    statusText = "Approved";
-  }
-
-  if (status === "rejected") {
-    statusText = "Rejected";
-  }
-
-  if (status === "cancelled") {
-    statusText = "Cancelled";
-  }
-
-  let cancelButton = "";
-
-  if (status === "pending") {
-
-    cancelButton = `
-      <button
-        type="button"
-        class="btn secondary"
-        onclick="cancelWithdrawal(${Number(
-          withdrawal.id
-        )})"
-        style="margin-top:10px;"
-      >
-        ❌ Cancel Request
-      </button>
-    `;
-
-  }
-
-  return `
-    <div
-      class="info-box"
-      style="margin-bottom:12px;"
-    >
-
-      <div
-        style="
-          display:flex;
-          justify-content:space-between;
-          align-items:center;
-          gap:10px;
-          flex-wrap:wrap;
-        "
-      >
-
-        <strong>
-          Withdrawal #${Number(
-            withdrawal.id
-          )}
-        </strong>
-
-        <strong>
-          ${escapeHtml(
-            statusText
-          )}
-        </strong>
-
-      </div>
-
-      <div style="margin-top:10px;">
-
-        <div>
-          💰 Amount:
-          <strong>
-            ৳${amount.toFixed(2)}
-          </strong>
-        </div>
-
-        <div style="margin-top:5px;">
-          💳 Method:
-          ${escapeHtml(
-            paymentMethod
-          )}
-        </div>
-
-        <div style="margin-top:5px;">
-          📱 Account:
-          ${escapeHtml(
-            accountNumber
-          )}
-        </div>
-
-        <div style="margin-top:5px;">
-          👤 Name:
-          ${escapeHtml(
-            accountName
-          )}
-        </div>
-
-        <div style="margin-top:5px;">
-          🕒 Requested:
-          ${escapeHtml(
-            requestedAt
-          )}
-        </div>
-
-        ${
-          adminNote
-            ? `
-              <div style="margin-top:8px;">
-                📝 Admin Note:
-                ${escapeHtml(
-                  adminNote
-                )}
-              </div>
-            `
-            : ""
-        }
-
-        ${cancelButton}
-
-      </div>
-
-    </div>
-  `;
-
-}
-
-
-/* ===================================================
-   SUBMIT WITHDRAWAL
-=================================================== */
-
-async function submitWithdrawal() {
-
-  const button =
-    document.getElementById(
-      "withdrawalSubmitBtn"
-    );
-
-  const paymentMethod =
-    document.getElementById(
-      "withdrawalPaymentMethod"
-    )?.value.trim();
-
-  const accountNumber =
-    document.getElementById(
-      "withdrawalAccountNumber"
-    )?.value.trim();
-
-  const accountName =
-    document.getElementById(
-      "withdrawalAccountName"
-    )?.value.trim();
-
-  const amount =
-    document.getElementById(
-      "withdrawalAmount"
-    )?.value;
-
-  if (!paymentMethod) {
-
-    alert(
-      "Please select a payment method."
-    );
-
-    return;
-
-  }
-
-  if (!accountNumber) {
-
-    alert(
-      "Please enter your account number."
-    );
-
-    return;
-
-  }
-
-  if (!accountName) {
-
-    alert(
-      "Please enter the account name."
-    );
-
-    return;
-
-  }
-
-  if (!amount || Number(amount) <= 0) {
-
-    alert(
-      "Please enter a valid withdrawal amount."
-    );
-
-    return;
-
-  }
-
-  try {
-
-    if (button) {
-
-      button.disabled = true;
-
-      button.textContent =
-        "Submitting...";
-
-    }
-
-    const response =
-      await api(
-        "/api/withdrawals",
-        {
-          method: "POST",
-
-          headers: {
-            "Content-Type":
-              "application/json"
-          },
-
-          body: JSON.stringify({
-
-            amount:
-              Number(amount),
-
-            payment_method:
-              paymentMethod,
-
-            account_number:
-              accountNumber,
-
-            account_name:
-              accountName
-
-          })
-
-        }
-      );
-
-    if (!response.success) {
-
-      throw new Error(
-        response.error ||
-        "Failed to submit withdrawal."
-      );
-
-    }
-
-    alert(
-      response.message ||
-      "Withdrawal request submitted successfully."
-    );
-
-    document.getElementById(
-      "withdrawalAmount"
-    ).value = "";
-
-    document.getElementById(
-      "withdrawalAccountNumber"
-    ).value = "";
-
-    document.getElementById(
-      "withdrawalAccountName"
-    ).value = "";
-
-    document.getElementById(
-      "withdrawalPaymentMethod"
-    ).value = "";
-
-    await loadWithdrawals();
-
-  } catch (error) {
-
-    console.error(
-      "Withdrawal submission error:",
-      error
-    );
-
-    alert(
-      error.message ||
-      "Failed to submit withdrawal."
-    );
-
-  } finally {
-
-    if (button) {
-
-      button.disabled = false;
-
-      button.textContent =
-        "💸 Submit Withdrawal Request";
-
-    }
-
-  }
-
-}
-
-
-/* ===================================================
-   CANCEL WITHDRAWAL
-=================================================== */
-
-async function cancelWithdrawal(
-  withdrawalId
-) {
-
-  if (!withdrawalId) {
-    return;
-  }
-
-  const confirmed =
-    confirm(
-      "Are you sure you want to cancel this withdrawal request?"
-    );
-
-  if (!confirmed) {
-    return;
-  }
-
-  try {
-
-    const response =
-      await api(
-        `/api/withdrawals/${Number(
-          withdrawalId
-        )}/cancel`,
-        {
-          method: "POST"
-        }
-      );
-
-    if (!response.success) {
-
-      throw new Error(
-        response.error ||
-        "Failed to cancel withdrawal."
-      );
-
-    }
-
-    alert(
-      response.message ||
-      "Withdrawal cancelled successfully."
-    );
-
-    await loadWithdrawals();
-
-  } catch (error) {
-
-    console.error(
-      "Withdrawal cancellation error:",
-      error
-    );
-
-    alert(
-      error.message ||
-      "Failed to cancel withdrawal."
-    );
-
-  }
-
-}
-/* ===================================================
-   CUSTOMER 3-DOT MENU
-=================================================== */
-
-function openCustomerMenu() {
-
-  const menu =
-    document.getElementById(
-      "customerMenu"
-    );
-
-  const overlay =
-    document.getElementById(
-      "customerMenuOverlay"
-    );
-
-  if (menu) {
-    menu.classList.add("active");
-  }
-
-  if (overlay) {
-    overlay.classList.add("active");
-  }
-
-}
-
-
-function closeCustomerMenu() {
-
-  const menu =
-    document.getElementById(
-      "customerMenu"
-    );
-
-  const overlay =
-    document.getElementById(
-      "customerMenuOverlay"
-    );
-
-  if (menu) {
-    menu.classList.remove("active");
-  }
-
-  if (overlay) {
-    overlay.classList.remove("active");
-  }
-
-}
-
-
-function showCustomerHome() {
-
-  const modules =
-    document.querySelectorAll(
-      ".customer-module"
-    );
-
-  modules.forEach(
-    module => {
-      module.style.display = "none";
-    }
-  );
-
-  const announcement =
-    document.getElementById(
-      "announcementSection"
-    );
-
-  if (announcement) {
-    announcement.style.display = "";
-  }
-
-  closeCustomerMenu();
-
-}
-
-
-function showCustomerModule(
-  sectionId
-) {
-
-  const routes = {
-    announcementSection: "/announcements.html",
-    businessChatSection: "/business-chat.html",
-    vipSection: "/vip.html",
-    earningsSection: "/earnings.html",
-    dailyTasksSection: "/daily-tasks.html",
-    referralSection: "/referrals.html",
-    withdrawalSection: "/withdraw.html"
-  };
-
-  const route =
-    routes[sectionId];
-
-  closeCustomerMenu();
-
-  if (route) {
-    window.location.href = route;
-  }
-
-}
-
-
-function customerLogoutFromMenu() {
-
-  closeCustomerMenu();
-
-  if (
-    typeof logoutCustomer === "function"
-  ) {
-    logoutCustomer();
-    return;
-  }
-
-  if (
-    typeof logout === "function"
-  ) {
-    logout();
-    return;
-  }
-
-  window.location.href =
-    "/login.html";
-
-}
-
-  /* =====================================================
-     LOGOUT
-  ===================================================== */
-
-  async function logout() {
-
-    try {
-
-      await api(
-        "/api/logout",
-        {
-          method:"POST"
-        }
-      );
-
-    } catch (error) {
-
-      console.error(
-        "Logout error:",
-        error
-      );
-
-    }
-
-
-    location.href =
-      "/login.html";
-
-  }
-
-
-  /* =====================================================
-     EVENTS
-  ===================================================== */
-
-  $("logoutBtn")
-    ?.addEventListener(
-      "click",
-      logout
     );
 
 
-  $("refreshChatBtn")
-    ?.addEventListener(
-      "click",
-      loadBusinessChat
-    );
-
-
-  $("sendChatBtn")
-    ?.addEventListener(
-      "click",
-      sendBusinessChat
-    );
-
-
-  $("vipJoinBtn")
-    ?.addEventListener(
-      "click",
-      openVipPaymentForm
-    );
-
-
-  $("vipPaymentCancelBtn")
-    ?.addEventListener(
-      "click",
-      closeVipPaymentForm
-    );
-
-
-  $("vipPaymentSubmitBtn")
-    ?.addEventListener(
-      "click",
-      submitVipPayment
-    );
-
-
-  $("vipPaymentMethod")
-    ?.addEventListener(
-      "change",
-      function () {
-
-        const selectedId =
-          Number(
-            this.value || 0
-          );
-
-
-        const method =
-          vipPaymentMethods.find(
-            item =>
-              Number(item.id) ===
-              selectedId
-          );
-
-
-        showVipPaymentDetails(
-          method || null
-        );
-
-      }
-    );
-
-
-  $("refreshTasksBtn")
-    ?.addEventListener(
-      "click",
-      loadDailyTasks
-    );
-
-
-  $("refreshEarningsBtn")
-    ?.addEventListener(
-      "click",
-      loadEarnings
-    );
-
-
-  /* =====================================================
-     CUSTOMER DASHBOARD INITIAL LOAD
-
-     IMPORTANT:
-     These are CUSTOMER functions only.
-     Do NOT put loadAdmin(), loadUsers(),
-     loadTasks(), or loadReferralSettings() here.
-  ===================================================== */
-
-/*
-  CUSTOMER DASHBOARD INITIALIZATION
-
-  Show Home immediately so the customer never needs
-  to refresh the page just to see the main dashboard.
-  Customer data is then loaded in the background.
-*/
-
-showCustomerHome();
-
-loadCustomer();
-
-/*
-  Also restore Home when the browser returns this page
-  from its back/forward cache.
-*/
-
-window.addEventListener(
-  "pageshow",
-  function () {
+    /* =====================================================
+       INITIALIZATION
+    ====================================================== */
 
     showCustomerHome();
 
-  }
-);
-  
-</script>
+    loadCustomer();
+
+
+    /*
+     * Keep the existing pageshow
+     * behavior for browser navigation.
+     */
+
+    window.addEventListener(
+      "pageshow",
+      function () {
+
+        showCustomerHome();
+
+      }
+    );
+
+
+  </script>
+
 
 </body>
+
 </html>
