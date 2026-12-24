@@ -4100,7 +4100,35 @@ if ($("mobileReferrals")) {
     );
 
 }
+if ($("chatNav")) {
 
+  $("chatNav")
+    .addEventListener(
+      "click",
+      openBusinessChat
+    );
+
+}
+
+if ($("mobileChat")) {
+
+  $("mobileChat")
+    .addEventListener(
+      "click",
+      openBusinessChat
+    );
+
+}
+
+if ($("businessChatRefreshBtn")) {
+
+  $("businessChatRefreshBtn")
+    .addEventListener(
+      "click",
+      loadBusinessChat
+    );
+
+}
 if ($("saveReferralSettingsBtn")) {
 
   $("saveReferralSettingsBtn")
@@ -4116,10 +4144,6 @@ if ($("saveReferralSettingsBtn")) {
     ========================= */
 
     const futureButtons = {
-
-      chatNav:
-        "Business Chat",
-
       announcementsNav:
         "Announcements",
 
