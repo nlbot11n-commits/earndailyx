@@ -7635,7 +7635,74 @@ if (
   }
 
 }
+/* =====================================================
+   CUSTOMER ANNOUNCEMENTS
+===================================================== */
 
+if (
+  url.pathname === "/api/announcements" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(
+        request,
+        env
+      );
+
+    if (!customer) {
+      return json({
+        success: false,
+        error:
+          "Customer authentication required."
+      }, 401);
+    }
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          title,
+          message,
+          image_url,
+          created_at
+        FROM announcements
+        WHERE status='active'
+        ORDER BY
+          datetime(created_at) DESC,
+          id DESC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      announcements:
+        result.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Failed to load announcements."
+    }, 500);
+
+  }
+
+}
       /* ===================================================
          ADMIN API FALLBACK
       =================================================== */
