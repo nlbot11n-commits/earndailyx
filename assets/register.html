@@ -1,1 +1,492 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Register - EARNDAILYX</title><link rel="stylesheet" href="/style.css"></head><body><main class="hero"><h1>Create Account</h1><p>Registration will be connected in the next phase.</p><a class="btn" href="/">Back Home</a></main></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>Create Account - EARNDAILYX</title>
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+  >
+
+</head>
+
+
+<body>
+
+  <main class="hero">
+
+    <h1>
+      Create Account
+    </h1>
+
+    <p>
+      Join EARNDAILYX and start your journey.
+    </p>
+
+
+    <form
+      id="registerForm"
+      style="
+        max-width:420px;
+        margin:25px auto;
+        text-align:left;
+      "
+    >
+
+
+      <!-- USERNAME -->
+
+      <label
+        for="username"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Username
+      </label>
+
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        placeholder="Choose a username"
+        minlength="3"
+        maxlength="50"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <!-- EMAIL -->
+
+      <label
+        for="email"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Email
+      </label>
+
+      <input
+        id="email"
+        name="email"
+        type="email"
+        autocomplete="email"
+        placeholder="Enter your email"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <!-- PHONE -->
+
+      <label
+        for="phone"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Phone
+      </label>
+
+      <input
+        id="phone"
+        name="phone"
+        type="tel"
+        autocomplete="tel"
+        placeholder="01XXXXXXXXX"
+        maxlength="20"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <!-- PASSWORD -->
+
+      <label
+        for="password"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Password
+      </label>
+
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Create a password"
+        minlength="6"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <!-- CONFIRM PASSWORD -->
+
+      <label
+        for="confirmPassword"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Confirm Password
+      </label>
+
+      <input
+        id="confirmPassword"
+        name="confirmPassword"
+        type="password"
+        autocomplete="new-password"
+        placeholder="Confirm your password"
+        minlength="6"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <!-- REFERRAL -->
+
+      <label
+        for="referralCode"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Referral Code
+        <span
+          style="
+            font-weight:400;
+            opacity:.65;
+          "
+        >
+          (Optional)
+        </span>
+      </label>
+
+      <input
+        id="referralCode"
+        name="referralCode"
+        type="text"
+        placeholder="Enter referral code"
+        maxlength="100"
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:18px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+          text-transform:uppercase;
+        "
+      >
+
+
+      <!-- SUBMIT -->
+
+      <button
+        id="registerBtn"
+        class="btn primary"
+        type="submit"
+        style="
+          width:100%;
+          border:0;
+          cursor:pointer;
+        "
+      >
+        Create Account
+      </button>
+
+
+      <!-- MESSAGE -->
+
+      <div
+        id="registerMessage"
+        style="
+          margin-top:15px;
+          text-align:center;
+          font-weight:600;
+          line-height:1.5;
+        "
+      ></div>
+
+
+    </form>
+
+
+    <p>
+
+      Already have an account?
+
+      <a href="/login.html">
+        Login
+      </a>
+
+    </p>
+
+
+    <a
+      class="btn"
+      href="/"
+    >
+      Back Home
+    </a>
+
+
+  </main>
+
+
+  <script>
+
+    const registerForm =
+      document.getElementById(
+        "registerForm"
+      );
+
+
+    const registerBtn =
+      document.getElementById(
+        "registerBtn"
+      );
+
+
+    const registerMessage =
+      document.getElementById(
+        "registerMessage"
+      );
+
+
+    registerForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const username =
+          document
+            .getElementById("username")
+            .value
+            .trim();
+
+
+        const email =
+          document
+            .getElementById("email")
+            .value
+            .trim();
+
+
+        const phone =
+          document
+            .getElementById("phone")
+            .value
+            .trim();
+
+
+        const password =
+          document
+            .getElementById("password")
+            .value;
+
+
+        const confirmPassword =
+          document
+            .getElementById("confirmPassword")
+            .value;
+
+
+        const referralCode =
+          document
+            .getElementById("referralCode")
+            .value
+            .trim()
+            .toUpperCase();
+
+
+        registerMessage.textContent = "";
+
+
+        if (
+          password !==
+          confirmPassword
+        ) {
+
+          registerMessage.textContent =
+            "Passwords do not match.";
+
+          return;
+
+        }
+
+
+        if (password.length < 6) {
+
+          registerMessage.textContent =
+            "Password must be at least 6 characters.";
+
+          return;
+
+        }
+
+
+        registerBtn.disabled = true;
+
+        registerBtn.textContent =
+          "Creating Account...";
+
+
+        try {
+
+          const response =
+            await fetch(
+              "/api/register",
+              {
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                credentials: "include",
+
+                body:
+                  JSON.stringify({
+                    username,
+                    email,
+                    phone,
+                    password,
+                    referral_code:
+                      referralCode
+                  })
+              }
+            );
+
+
+          let data = null;
+
+
+          try {
+
+            data =
+              await response.json();
+
+          } catch {}
+
+
+          if (
+            !response.ok ||
+            !data?.success
+          ) {
+
+            throw new Error(
+              data?.error ||
+              "Registration failed."
+            );
+
+          }
+
+
+          registerMessage.textContent =
+            "Account created successfully. Redirecting to login...";
+
+
+          registerForm.reset();
+
+
+          setTimeout(
+            function() {
+
+              location.href =
+                "/login.html";
+
+            },
+            800
+          );
+
+
+        } catch (error) {
+
+          registerMessage.textContent =
+            error.message ||
+            "Could not create account.";
+
+        } finally {
+
+          registerBtn.disabled =
+            false;
+
+          registerBtn.textContent =
+            "Create Account";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>
