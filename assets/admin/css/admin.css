@@ -2002,3 +2002,101 @@ td small {
     border-radius: 16px;
   }
 }
+/* =========================================================
+   EARNDAILYX DASHBOARD HTML COMPATIBILITY FIX
+========================================================= */
+
+.admin-app{
+  min-height:100vh;
+}
+
+.admin-sidebar{
+  width:260px;
+}
+
+.sidebar-brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-mark{
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  border-radius:12px;
+  background:#d8b45a;
+  color:#062d28;
+  font-size:13px;
+  font-weight:900;
+}
+
+.brand-text strong{
+  display:block;
+  color:#fff;
+  font-size:15px;
+  font-weight:900;
+  letter-spacing:.08em;
+}
+
+.brand-text span{
+  display:block;
+  margin-top:4px;
+  color:#e5c875;
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.13em;
+}
+
+.sidebar-admin{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin:18px 14px;
+  padding:12px;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;
+  background:rgba(255,255,255,.05);
+}
+
+.admin-avatar{
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  flex:0 0 auto;
+  border-radius:50%;
+  background:#d8b45a;
+  color:#062d28;
+  font-size:14px;
+  font-weight:900;
+}
+
+.sidebar-admin strong{
+  display:block;
+  color:#fff;
+  font-size:13px;
+}
+
+.sidebar-admin span{
+  display:block;
+  margin-top:3px;
+  color:rgba(255,255,255,.58);
+  font-size:10px;
+}
+
+.sidebar-label{
+  padding:12px 22px 8px;
+  color:rgba(255,255,255,.38);
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:.15em;
+}
+
+@media(max-width:800px){
+  .admin-sidebar{
+    width:270px;
+  }
+}
