@@ -923,37 +923,211 @@ content="width=device-width,initial-scale=1"
 
 <!-- MORE FEATURES -->
 
-<section class="section-card">
+<section class="section-card" id="referralSection">  <div class="section-head"><div>
+  <h2>🔗 Referral System</h2>
+  <p>
+    Invite users and earn commissions when they activate VIP.
+  </p>
+</div>
 
-  <div class="section-head">
+<button
+  type="button"
+  onclick="loadReferrals()"
+  style="
+    border:none;
+    border-radius:10px;
+    padding:10px 14px;
+    background:#073b35;
+    color:#fff;
+    cursor:pointer;
+    font-weight:700;
+  "
+>
+  🔄 Refresh
+</button>
 
-    <h2>
-      More Features
-    </h2>
+  </div>  <!-- REFERRAL CODE -->  <div class="info-box"><div>
 
+  <strong>
+    Your Referral Code
+  </strong>
+
+  <div
+    id="referralCode"
+    style="
+      margin-top:8px;
+      font-size:22px;
+      font-weight:800;
+      letter-spacing:1px;
+    "
+  >
+    Loading...
   </div>
 
-  <div class="info-box">
+</div>
 
-    <div>
-      🔗 Referral System
-    </div>
 
-    <div>
-      💰 Earnings
-    </div>
+<button
+  type="button"
+  onclick="copyReferralCode()"
+  style="
+    border:none;
+    border-radius:10px;
+    padding:10px 14px;
+    background:#d8b45a;
+    color:#073b35;
+    cursor:pointer;
+    font-weight:800;
+  "
+>
+  📋 Copy Code
+</button>
 
-    <div>
-      📤 Withdrawals
-    </div>
+  </div>  <!-- REFERRAL LINK -->  <div
+    style="
+      margin-top:14px;
+      padding:15px;
+      border-radius:12px;
+      background:#f4f7f6;
+    "
+  ><div
+  style="
+    font-weight:800;
+    margin-bottom:8px;
+  "
+>
+  🔗 Your Referral Link
+</div>
 
-    <div>
-      📋 Daily Tasks
-    </div>
+<div
+  id="referralLink"
+  style="
+    word-break:break-all;
+    font-size:14px;
+    margin-bottom:10px;
+  "
+>
+  Loading...
+</div>
 
+<button
+  type="button"
+  onclick="copyReferralLink()"
+  style="
+    border:none;
+    border-radius:10px;
+    padding:10px 14px;
+    background:#073b35;
+    color:#fff;
+    cursor:pointer;
+    font-weight:700;
+  "
+>
+  📋 Copy Referral Link
+</button>
+
+  </div>  <!-- REFERRAL STATS -->  <div
+    class="stats-grid"
+    style="margin-top:16px;"
+  ><div class="stat-card">
+
+  <div class="stat-label">
+    👥 Total Referrals
   </div>
 
-</section>
+  <div
+    class="stat-value"
+    id="totalReferrals"
+  >
+    0
+  </div>
+
+</div>
+
+
+<div class="stat-card">
+
+  <div class="stat-label">
+    ⭐ Valid VIP Referrals
+  </div>
+
+  <div
+    class="stat-value"
+    id="validVipReferrals"
+  >
+    0
+  </div>
+
+</div>
+
+
+<div class="stat-card">
+
+  <div class="stat-label">
+    💰 Referral Earnings
+  </div>
+
+  <div
+    class="stat-value"
+    id="referralEarnings"
+  >
+    ৳0.00
+  </div>
+
+</div>
+
+  </div>  <!-- LEVEL COMMISSIONS -->  <div
+    style="
+      margin-top:20px;
+    "
+  ><h3>
+  🏆 Referral Commission Levels
+</h3>
+
+<div
+  id="referralLevels"
+  style="
+    margin-top:12px;
+  "
+>
+  Loading...
+</div>
+
+  </div>  <!-- REFERRED USERS -->  <div
+    style="
+      margin-top:24px;
+    "
+  ><h3>
+  👥 My Referrals
+</h3>
+
+<div
+  id="referralUsers"
+  style="
+    margin-top:12px;
+  "
+>
+  Loading...
+</div>
+
+  </div>  <!-- COMMISSION HISTORY -->  <div
+    style="
+      margin-top:24px;
+    "
+  ><h3>
+  📜 Commission History
+</h3>
+
+<div
+  id="referralHistory"
+  style="
+    margin-top:12px;
+  "
+>
+  Loading...
+</div>
+
+  </div></section>
 
   </main>  <script>
 
