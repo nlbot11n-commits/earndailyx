@@ -381,8 +381,8 @@ img {
 
 .admin-main {
   min-height: 100vh;
-
   margin-left: 260px;
+  width: calc(100% - 260px);
 }
 
 
