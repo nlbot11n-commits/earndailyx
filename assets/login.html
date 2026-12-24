@@ -1,1 +1,287 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Login - EARNDAILYX</title><link rel="stylesheet" href="/style.css"></head><body><main class="hero"><h1>Login</h1><p>Customer login will be connected in the next phase.</p><a class="btn" href="/">Back Home</a></main></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>Login - EARNDAILYX</title>
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+  >
+
+</head>
+
+
+<body>
+
+  <main class="hero">
+
+    <h1>
+      Welcome Back
+    </h1>
+
+    <p>
+      Login to your EARNDAILYX account.
+    </p>
+
+
+    <form
+      id="loginForm"
+      style="
+        max-width:420px;
+        margin:25px auto;
+        text-align:left;
+      "
+    >
+
+      <label
+        for="username"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Username
+      </label>
+
+      <input
+        id="username"
+        name="username"
+        type="text"
+        autocomplete="username"
+        placeholder="Enter username"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <label
+        for="password"
+        style="
+          display:block;
+          margin-bottom:7px;
+          font-weight:700;
+        "
+      >
+        Password
+      </label>
+
+      <input
+        id="password"
+        name="password"
+        type="password"
+        autocomplete="current-password"
+        placeholder="Enter password"
+        required
+        style="
+          width:100%;
+          padding:12px;
+          margin-bottom:15px;
+          border:1px solid #d7e1de;
+          border-radius:8px;
+          font:inherit;
+        "
+      >
+
+
+      <button
+        id="loginBtn"
+        class="btn primary"
+        type="submit"
+        style="
+          width:100%;
+          border:0;
+          cursor:pointer;
+        "
+      >
+        Login
+      </button>
+
+
+      <div
+        id="loginMessage"
+        style="
+          margin-top:15px;
+          text-align:center;
+          font-weight:600;
+        "
+      ></div>
+
+    </form>
+
+
+    <p>
+
+      Don't have an account?
+
+      <a href="/register.html">
+        Create Account
+      </a>
+
+    </p>
+
+
+    <a
+      class="btn"
+      href="/"
+    >
+      Back Home
+    </a>
+
+  </main>
+
+
+  <script>
+
+    const loginForm =
+      document.getElementById(
+        "loginForm"
+      );
+
+    const loginBtn =
+      document.getElementById(
+        "loginBtn"
+      );
+
+    const loginMessage =
+      document.getElementById(
+        "loginMessage"
+      );
+
+
+    loginForm.addEventListener(
+      "submit",
+      async function(event) {
+
+        event.preventDefault();
+
+
+        const username =
+          document
+            .getElementById("username")
+            .value
+            .trim();
+
+        const password =
+          document
+            .getElementById("password")
+            .value;
+
+
+        if (!username || !password) {
+
+          loginMessage.textContent =
+            "Please enter username and password.";
+
+          return;
+
+        }
+
+
+        loginBtn.disabled = true;
+
+        loginBtn.textContent =
+          "Logging in...";
+
+        loginMessage.textContent =
+          "";
+
+
+        try {
+
+          const response =
+            await fetch(
+              "/api/login",
+              {
+                method: "POST",
+
+                credentials: "include",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body:
+                  JSON.stringify({
+                    username,
+                    password
+                  })
+              }
+            );
+
+
+          let data = null;
+
+          try {
+
+            data =
+              await response.json();
+
+          } catch {}
+
+
+          if (!response.ok || !data?.success) {
+
+            throw new Error(
+              data?.error ||
+              "Invalid username or password."
+            );
+
+          }
+
+
+          loginMessage.textContent =
+            "Login successful. Redirecting...";
+
+
+          setTimeout(
+            function() {
+
+              location.href =
+                "/dashboard.html";
+
+            },
+            300
+          );
+
+
+        } catch (error) {
+
+          loginMessage.textContent =
+            error.message ||
+            "Login failed.";
+
+        } finally {
+
+          loginBtn.disabled = false;
+
+          loginBtn.textContent =
+            "Login";
+
+        }
+
+      }
+    );
+
+  </script>
+
+</body>
+
+</html>
