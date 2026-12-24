@@ -1,13 +1,23 @@
-<!doctype html><html lang="en"><head>  <meta charset="utf-8"><meta
-name="viewport"
-content="width=device-width,initial-scale=1"
+<!doctype html>
+<html lang="en">
 
-«»
+<head>
 
-  <title>EARNDAILYX Dashboard</title>  <link
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>EARNDAILYX Dashboard</title>
+
+  <link
     rel="stylesheet"
     href="/style.css"
-  >  <style>
+  >
+
+  <style>
 
     * {
       box-sizing: border-box;
@@ -28,7 +38,7 @@ content="width=device-width,initial-scale=1"
 
     .topbar {
       background: #073b35;
-      color: #ffffff;
+      color: #fff;
       padding: 16px 20px;
       display: flex;
       align-items: center;
@@ -44,7 +54,7 @@ content="width=device-width,initial-scale=1"
     .logout-btn {
       border: 1px solid rgba(255,255,255,.35);
       background: transparent;
-      color: #ffffff;
+      color: #fff;
       border-radius: 8px;
       padding: 9px 14px;
       cursor: pointer;
@@ -59,7 +69,7 @@ content="width=device-width,initial-scale=1"
 
     .hero-card {
       background: #073b35;
-      color: #ffffff;
+      color: #fff;
       border-radius: 16px;
       padding: 24px;
       margin-bottom: 18px;
@@ -77,14 +87,13 @@ content="width=device-width,initial-scale=1"
 
     .grid {
       display: grid;
-      grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3,minmax(0,1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
 
     .stat-card {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e2e9e7;
       border-radius: 14px;
       padding: 18px;
@@ -103,7 +112,7 @@ content="width=device-width,initial-scale=1"
     }
 
     .section-card {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e2e9e7;
       border-radius: 16px;
       padding: 20px;
@@ -137,12 +146,12 @@ content="width=device-width,initial-scale=1"
 
     .btn.primary {
       background: #073b35;
-      color: #ffffff;
+      color: #fff;
       border: 1px solid #073b35;
     }
 
     .btn.secondary {
-      background: #ffffff;
+      background: #fff;
       color: #073b35;
       border: 1px solid #cfd9d6;
     }
@@ -150,6 +159,14 @@ content="width=device-width,initial-scale=1"
     .btn:disabled {
       opacity: .6;
       cursor: not-allowed;
+    }
+
+    .info-box {
+      background: #f8faf9;
+      border: 1px solid #e2e9e7;
+      border-radius: 12px;
+      padding: 15px;
+      line-height: 1.7;
     }
 
     .payment-form {
@@ -177,15 +194,9 @@ content="width=device-width,initial-scale=1"
       border-radius: 9px;
       padding: 12px;
       font: inherit;
-      background: #ffffff;
+      background: #fff;
       color: #17332f;
       outline: none;
-    }
-
-    .form-group input:focus,
-    .form-group select:focus,
-    .form-group textarea:focus {
-      border-color: #073b35;
     }
 
     .form-group textarea {
@@ -194,18 +205,13 @@ content="width=device-width,initial-scale=1"
     }
 
     .payment-details {
+      display: none;
       background: #f4f7f6;
       border: 1px solid #dfe8e5;
       border-radius: 12px;
       padding: 15px;
       margin-bottom: 16px;
       line-height: 1.8;
-      display: none;
-    }
-
-    .payment-details-title {
-      font-weight: 900;
-      margin-bottom: 6px;
     }
 
     .payment-status {
@@ -237,18 +243,6 @@ content="width=device-width,initial-scale=1"
       flex-wrap: wrap;
     }
 
-    .info-box {
-      background: #f8faf9;
-      border: 1px solid #e2e9e7;
-      border-radius: 12px;
-      padding: 15px;
-      line-height: 1.7;
-    }
-
-    /* ===================================================
-       DAILY TASKS
-    =================================================== */
-
     .tasks-progress {
       background: #f8faf9;
       border: 1px solid #e2e9e7;
@@ -257,13 +251,8 @@ content="width=device-width,initial-scale=1"
       margin-bottom: 16px;
     }
 
-    .tasks-progress-title {
-      font-weight: 900;
-      margin-bottom: 5px;
-    }
-
     .task-card {
-      background: #ffffff;
+      background: #fff;
       border: 1px solid #e2e9e7;
       border-radius: 14px;
       padding: 17px;
@@ -306,18 +295,6 @@ content="width=device-width,initial-scale=1"
       color: #71807c;
     }
 
-    .task-link {
-      display: inline-flex;
-      margin-top: 12px;
-      color: #073b35;
-      font-weight: 800;
-      text-decoration: none;
-    }
-
-    .task-link:hover {
-      text-decoration: underline;
-    }
-
     .task-complete-btn {
       width: 100%;
       margin-top: 14px;
@@ -351,10 +328,6 @@ content="width=device-width,initial-scale=1"
       padding: 15px;
       color: #71807c;
     }
-
-    /* ===================================================
-       EARNINGS
-    =================================================== */
 
     .earning-card {
       padding: 15px;
@@ -391,7 +364,18 @@ content="width=device-width,initial-scale=1"
       text-transform: capitalize;
     }
 
-    @media (max-width: 700px) {
+    .referral-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      margin-bottom: 8px;
+      border-radius: 10px;
+      background: #f4f7f6;
+    }
+
+    @media (max-width:700px) {
 
       .grid {
         grid-template-columns: 1fr;
@@ -429,1541 +413,1242 @@ content="width=device-width,initial-scale=1"
         text-align: left;
       }
 
+      .referral-row {
+        align-items: flex-start;
+      }
+
     }
 
-  </style></head><body>  <header class="topbar"><div class="brand">
-  EARNDAILYX
-</div>
+  </style>
 
-<button
-  type="button"
-  class="logout-btn"
-  id="logoutBtn"
->
-  Logout
-</button>
+</head>
 
-  </header>  <main class="container"><!-- WELCOME -->
+<body>
 
-<section class="hero-card">
+<header class="topbar">
 
-  <h1>
-    Welcome,
-    <span id="customerName">
-      Customer
-    </span>
-  </h1>
-
-  <p>
-    Manage your EARNDAILYX account from your dashboard.
-  </p>
-
-</section>
-
-
-<!-- STATS -->
-
-<section class="grid">
-
-  <div class="stat-card">
-
-    <div class="stat-label">
-      Balance
-    </div>
-
-    <div
-      class="stat-value"
-      id="customerBalance"
-    >
-      ৳0.00
-    </div>
-
+  <div class="brand">
+    EARNDAILYX
   </div>
-
-
-  <div class="stat-card">
-
-    <div class="stat-label">
-      VIP Plan
-    </div>
-
-    <div
-      class="stat-value"
-      id="customerVip"
-    >
-      None
-    </div>
-
-  </div>
-
-
-  <div class="stat-card">
-
-    <div class="stat-label">
-      Referral Code
-    </div>
-
-    <div
-      class="stat-value"
-      id="customerReferral"
-    >
-      —
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- BUSINESS CHAT -->
-
-<section class="section-card">
-
-  <div class="section-head">
-
-    <h2>
-      💬 Business Chat
-    </h2>
-
-    <button
-      type="button"
-      class="btn secondary"
-      id="refreshChatBtn"
-    >
-      Refresh
-    </button>
-
-  </div>
-
-
-  <div
-    id="chatMessages"
-    class="info-box"
-    style="
-      min-height:90px;
-      margin-bottom:14px;
-    "
-  >
-    Loading messages...
-  </div>
-
-
-  <textarea
-    id="chatMessageInput"
-    placeholder="Write a message to the business..."
-    style="
-      width:100%;
-      min-height:90px;
-      border:1px solid #ccd8d5;
-      border-radius:9px;
-      padding:12px;
-      font:inherit;
-      resize:vertical;
-      margin-bottom:10px;
-    "
-  ></textarea>
-
 
   <button
     type="button"
-    class="btn primary"
-    id="sendChatBtn"
+    class="logout-btn"
+    id="logoutBtn"
   >
-    Send Message
+    Logout
   </button>
 
-</section>
+</header>
 
 
-<!-- VIP -->
-
-<section
-  class="section-card"
-  id="vipSection"
->
-
-  <div class="section-head">
-
-    <h2>
-      ⭐ VIP Membership
-    </h2>
-
-  </div>
+<main class="container">
 
 
-  <div
-    id="vipPlanBox"
-    style="
-      border:1px solid #e2e9e7;
-      border-radius:12px;
-      padding:18px;
-      background:#f8faf9;
-    "
-  >
+  <!-- WELCOME -->
 
-    <div
-      style="
-        font-size:18px;
-        font-weight:800;
-        margin-bottom:8px;
-      "
-      id="vipPlanName"
-    >
-      VIP 0
-    </div>
+  <section class="hero-card">
 
+    <h1>
+      Welcome,
+      <span id="customerName">
+        Customer
+      </span>
+    </h1>
 
-    <p style="margin:6px 0;">
-      কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
+    <p>
+      Manage your EARNDAILYX account from your dashboard.
     </p>
 
+  </section>
 
-    <div
-      style="
-        margin-top:15px;
-        line-height:1.9;
-      "
-    >
 
-      <div>
-        <strong>Price:</strong>
-        <span id="vipPrice">
-          Loading...
-        </span>
+  <!-- STATS -->
+
+  <section class="grid">
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Balance
       </div>
 
-
-      <div>
-        <strong>Duration:</strong>
-        <span id="vipDuration">
-          Loading...
-        </span>
-      </div>
-
-
-      <div>
-        <strong>Tasks per day:</strong>
-        <span id="vipTasks">
-          Loading...
-        </span>
-      </div>
-
-
-      <div>
-        <strong>Reward per task:</strong>
-        <span id="vipReward">
-          Loading...
-        </span>
+      <div
+        class="stat-value"
+        id="customerBalance"
+      >
+        ৳0.00
       </div>
 
     </div>
 
 
-    <button
-      id="vipJoinBtn"
-      class="btn primary"
-      type="button"
-      style="
-        margin-top:18px;
-        width:100%;
-        border:0;
-        cursor:pointer;
-      "
-    >
-      Join VIP
-    </button>
+    <div class="stat-card">
+
+      <div class="stat-label">
+        VIP Plan
+      </div>
+
+      <div
+        class="stat-value"
+        id="customerVip"
+      >
+        None
+      </div>
+
+    </div>
 
 
-    <!-- VIP PAYMENT FORM -->
+    <div class="stat-card">
+
+      <div class="stat-label">
+        Referral Code
+      </div>
+
+      <div
+        class="stat-value"
+        id="customerReferral"
+      >
+        —
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- BUSINESS CHAT -->
+
+  <section class="section-card">
+
+    <div class="section-head">
+
+      <h2>
+        💬 Business Chat
+      </h2>
+
+      <button
+        type="button"
+        class="btn secondary"
+        id="refreshChatBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
 
     <div
-      id="vipPaymentForm"
-      class="payment-form"
+      id="chatMessages"
+      class="info-box"
+      style="min-height:90px;margin-bottom:14px;"
+    >
+      Loading messages...
+    </div>
+
+    <textarea
+      id="chatMessageInput"
+      placeholder="Write a message to the business..."
+      style="
+        width:100%;
+        min-height:90px;
+        border:1px solid #ccd8d5;
+        border-radius:9px;
+        padding:12px;
+        font:inherit;
+        resize:vertical;
+        margin-bottom:10px;
+      "
+    ></textarea>
+
+    <button
+      type="button"
+      class="btn primary"
+      id="sendChatBtn"
+    >
+      Send Message
+    </button>
+
+  </section>
+
+
+  <!-- VIP -->
+
+  <section
+    class="section-card"
+    id="vipSection"
+  >
+
+    <div class="section-head">
+
+      <h2>
+        ⭐ VIP Membership
+      </h2>
+
+    </div>
+
+
+    <div
+      id="vipPlanBox"
+      style="
+        border:1px solid #e2e9e7;
+        border-radius:12px;
+        padding:18px;
+        background:#f8faf9;
+      "
     >
 
-      <h3
+      <div
+        id="vipPlanName"
         style="
-          margin:0 0 8px;
           font-size:18px;
+          font-weight:800;
+          margin-bottom:8px;
         "
       >
-        💳 VIP Payment
-      </h3>
+        VIP 0
+      </div>
 
 
-      <p
-        style="
-          margin:0 0 16px;
-          color:#657773;
-        "
-      >
-        Send the VIP payment using one of the available
-        payment methods, then submit your transaction ID.
+      <p style="margin:6px 0;">
+        কাজ চালিয়ে যেতে ভিআইপি হিসাবে যোগ দিন।
       </p>
 
 
-      <div class="form-group">
-
-        <label for="vipPaymentMethod">
-          Payment Method
-        </label>
-
-        <select
-          id="vipPaymentMethod"
-        >
-
-          <option value="">
-            Loading payment methods...
-          </option>
-
-        </select>
-
-      </div>
-
-
       <div
-        id="vipPaymentDetails"
-        class="payment-details"
-      ></div>
+        style="
+          margin-top:15px;
+          line-height:1.9;
+        "
+      >
 
-
-      <div class="form-group">
-
-        <label for="vipTransactionId">
-          Transaction ID
-        </label>
-
-        <input
-          type="text"
-          id="vipTransactionId"
-          maxlength="100"
-          placeholder="Enter your transaction ID"
-          autocomplete="off"
-        >
-
-      </div>
-
-
-      <div class="form-group">
-
-        <label for="vipProof">
-          Payment Proof / Reference
-          <span
-            style="
-              font-weight:500;
-              color:#71807c;
-            "
-          >
-            (Optional)
+        <div>
+          <strong>Price:</strong>
+          <span id="vipPrice">
+            Loading...
           </span>
-        </label>
+        </div>
 
-        <textarea
-          id="vipProof"
-          maxlength="1000"
-          placeholder="Optional payment reference or note"
-        ></textarea>
+        <div>
+          <strong>Duration:</strong>
+          <span id="vipDuration">
+            Loading...
+          </span>
+        </div>
 
-      </div>
+        <div>
+          <strong>Tasks per day:</strong>
+          <span id="vipTasks">
+            Loading...
+          </span>
+        </div>
 
-
-      <div class="payment-actions">
-
-        <button
-          type="button"
-          class="btn primary"
-          id="vipPaymentSubmitBtn"
-        >
-          Submit VIP Payment
-        </button>
-
-
-        <button
-          type="button"
-          class="btn secondary"
-          id="vipPaymentCancelBtn"
-        >
-          Cancel
-        </button>
+        <div>
+          <strong>Reward per task:</strong>
+          <span id="vipReward">
+            Loading...
+          </span>
+        </div>
 
       </div>
 
+
+      <button
+        id="vipJoinBtn"
+        class="btn primary"
+        type="button"
+        style="
+          margin-top:18px;
+          width:100%;
+        "
+      >
+        Join VIP
+      </button>
+
+
+      <!-- VIP PAYMENT -->
 
       <div
-        id="vipPaymentStatus"
-        class="payment-status"
-      ></div>
+        id="vipPaymentForm"
+        class="payment-form"
+      >
 
-    </div>
+        <h3
+          style="
+            margin:0 0 8px;
+            font-size:18px;
+          "
+        >
+          💳 VIP Payment
+        </h3>
 
-  </div>
+        <p
+          style="
+            margin:0 0 16px;
+            color:#657773;
+          "
+        >
+          Send the VIP payment using one of the available
+          payment methods, then submit your transaction ID.
+        </p>
 
-</section>
 
+        <div class="form-group">
 
-<!-- =================================================
-     EARNINGS HISTORY
-================================================= -->
+          <label for="vipPaymentMethod">
+            Payment Method
+          </label>
 
-<section
-  class="section-card"
-  id="earningsSection"
->
+          <select id="vipPaymentMethod">
 
-  <div class="section-head">
+            <option value="">
+              Loading payment methods...
+            </option>
 
-    <h2>
-      💰 Earnings History
-    </h2>
+          </select>
 
-    <button
-      type="button"
-      class="btn secondary"
-      id="refreshEarningsBtn"
-    >
-      Refresh
-    </button>
+        </div>
 
-  </div>
 
+        <div
+          id="vipPaymentDetails"
+          class="payment-details"
+        ></div>
 
-  <div
-    id="earningsSummary"
-    style="
-      margin-bottom:15px;
-      color:#657773;
-    "
-  >
-    Loading earnings...
-  </div>
 
+        <div class="form-group">
 
-  <div
-    id="earningsList"
-    style="
-      display:grid;
-      gap:10px;
-    "
-  >
-    <div class="task-loading">
-      Loading earnings...
-    </div>
-  </div>
+          <label for="vipTransactionId">
+            Transaction ID
+          </label>
 
-</section>
+          <input
+            type="text"
+            id="vipTransactionId"
+            maxlength="100"
+            placeholder="Enter your transaction ID"
+            autocomplete="off"
+          >
 
+        </div>
 
-<!-- =================================================
-     DAILY TASKS
-================================================= -->
 
-<section
-  class="section-card"
-  id="dailyTasksSection"
->
+        <div class="form-group">
 
-  <div class="section-head">
-
-    <h2>
-      📋 Daily Tasks
-    </h2>
-
-    <button
-      type="button"
-      class="btn secondary"
-      id="refreshTasksBtn"
-    >
-      Refresh
-    </button>
-
-  </div>
-
-
-  <div
-    id="dailyTasksInfo"
-    style="
-      margin-bottom:15px;
-      color:#657773;
-    "
-  >
-    Loading your daily tasks...
-  </div>
-
-
-  <div
-    id="dailyTaskProgress"
-    class="tasks-progress"
-  >
-    <div class="task-loading">
-      Loading progress...
-    </div>
-  </div>
-
-
-  <div
-    id="dailyTasksList"
-    style="
-      display:grid;
-      gap:12px;
-    "
-  >
-    <div class="task-loading">
-      Loading tasks...
-    </div>
-  </div>
-
-
-  <div
-    id="dailyTasksStatus"
-    class="task-status"
-  ></div>
-
-</section>
-
-
-<!-- MORE FEATURES -->
-
-<section class="section-card" id="referralSection">  <div class="section-head"><div>
-  <h2>🔗 Referral System</h2>
-  <p>
-    Invite users and earn commissions when they activate VIP.
-  </p>
-</div>
-
-<button
-  type="button"
-  onclick="loadReferrals()"
-  style="
-    border:none;
-    border-radius:10px;
-    padding:10px 14px;
-    background:#073b35;
-    color:#fff;
-    cursor:pointer;
-    font-weight:700;
-  "
->
-  🔄 Refresh
-</button>
-
-  </div>  <!-- REFERRAL CODE -->  <div class="info-box"><div>
-
-  <strong>
-    Your Referral Code
-  </strong>
-
-  <div
-    id="referralCode"
-    style="
-      margin-top:8px;
-      font-size:22px;
-      font-weight:800;
-      letter-spacing:1px;
-    "
-  >
-    Loading...
-  </div>
-
-</div>
-
-
-<button
-  type="button"
-  onclick="copyReferralCode()"
-  style="
-    border:none;
-    border-radius:10px;
-    padding:10px 14px;
-    background:#d8b45a;
-    color:#073b35;
-    cursor:pointer;
-    font-weight:800;
-  "
->
-  📋 Copy Code
-</button>
-
-  </div>  <!-- REFERRAL LINK -->  <div
-    style="
-      margin-top:14px;
-      padding:15px;
-      border-radius:12px;
-      background:#f4f7f6;
-    "
-  ><div
-  style="
-    font-weight:800;
-    margin-bottom:8px;
-  "
->
-  🔗 Your Referral Link
-</div>
-
-<div
-  id="referralLink"
-  style="
-    word-break:break-all;
-    font-size:14px;
-    margin-bottom:10px;
-  "
->
-  Loading...
-</div>
-
-<button
-  type="button"
-  onclick="copyReferralLink()"
-  style="
-    border:none;
-    border-radius:10px;
-    padding:10px 14px;
-    background:#073b35;
-    color:#fff;
-    cursor:pointer;
-    font-weight:700;
-  "
->
-  📋 Copy Referral Link
-</button>
-
-  </div>  <!-- REFERRAL STATS -->  <div
-    class="stats-grid"
-    style="margin-top:16px;"
-  ><div class="stat-card">
-
-  <div class="stat-label">
-    👥 Total Referrals
-  </div>
-
-  <div
-    class="stat-value"
-    id="totalReferrals"
-  >
-    0
-  </div>
-
-</div>
-
-
-<div class="stat-card">
-
-  <div class="stat-label">
-    ⭐ Valid VIP Referrals
-  </div>
-
-  <div
-    class="stat-value"
-    id="validVipReferrals"
-  >
-    0
-  </div>
-
-</div>
-
-
-<div class="stat-card">
-
-  <div class="stat-label">
-    💰 Referral Earnings
-  </div>
-
-  <div
-    class="stat-value"
-    id="referralEarnings"
-  >
-    ৳0.00
-  </div>
-
-</div>
-
-  </div>  <!-- LEVEL COMMISSIONS -->  <div
-    style="
-      margin-top:20px;
-    "
-  ><h3>
-  🏆 Referral Commission Levels
-</h3>
-
-<div
-  id="referralLevels"
-  style="
-    margin-top:12px;
-  "
->
-  Loading...
-</div>
-
-  </div>  <!-- REFERRED USERS -->  <div
-    style="
-      margin-top:24px;
-    "
-  ><h3>
-  👥 My Referrals
-</h3>
-
-<div
-  id="referralUsers"
-  style="
-    margin-top:12px;
-  "
->
-  Loading...
-</div>
-
-  </div>  <!-- COMMISSION HISTORY -->  <div
-    style="
-      margin-top:24px;
-    "
-  ><h3>
-  📜 Commission History
-</h3>
-
-<div
-  id="referralHistory"
-  style="
-    margin-top:12px;
-  "
->
-  Loading...
-</div>
-
-  </div></section>
-
-  </main>  <script>
-
-    const $ =
-      id => document.getElementById(id);
-
-
-    /* ===================================================
-       API HELPER
-    =================================================== */
-
-    async function api(
-      url,
-      options = {}
-    ) {
-
-      const response =
-        await fetch(
-          url,
-          {
-            credentials: "include",
-            ...options,
-
-            headers: {
-              "Content-Type":
-                "application/json",
-
-              ...(options.headers || {})
-            }
-          }
-        );
-
-
-      let data = null;
-
-      try {
-
-        data =
-          await response.json();
-
-      } catch {}
-
-
-      if (!response.ok) {
-
-        throw new Error(
-          data?.error ||
-          `Request failed (${response.status})`
-        );
-
-      }
-
-
-      return data;
-
-    }
-
-
-    /* ===================================================
-       CUSTOMER
-    =================================================== */
-
-    async function loadCustomer() {
-
-      try {
-
-        const data =
-          await api("/api/me");
-
-
-        if (
-          !data.success ||
-          !data.user
-        ) {
-
-          location.href =
-            "/login.html";
-
-          return;
-
-        }
-
-
-        const user =
-          data.user;
-
-
-        if ($("customerName")) {
-
-          $("customerName").textContent =
-            user.username ||
-            "Customer";
-
-        }
-
-
-        if ($("customerBalance")) {
-
-          $("customerBalance").textContent =
-            "৳" +
-            Number(
-              user.balance || 0
-            ).toFixed(2);
-
-        }
-
-
-        if ($("customerVip")) {
-
-          $("customerVip").textContent =
-            user.vip_plan ||
-            "None";
-
-        }
-
-
-        if ($("customerReferral")) {
-
-          $("customerReferral").textContent =
-            user.referral_code ||
-            "—";
-
-        }
-
-
-        await loadBusinessChat();
-
-      } catch (error) {
-
-        console.error(
-          "Customer load error:",
-          error
-        );
-
-        location.href =
-          "/login.html";
-
-      }
-
-    }
-
-
-    /* ===================================================
-       BUSINESS CHAT
-    =================================================== */
-
-    async function loadBusinessChat() {
-
-      const box =
-        $("chatMessages");
-
-      if (!box) return;
-
-
-      try {
-
-        const data =
-          await api(
-            "/api/business-chat"
-          );
-
-
-        if (!data.success) {
-
-          throw new Error(
-            data.error ||
-            "Could not load messages."
-          );
-
-        }
-
-
-        const messages =
-          data.messages || [];
-
-
-        if (!messages.length) {
-
-          box.innerHTML = `
-            <div
+          <label for="vipProof">
+            Payment Proof / Reference
+            <span
               style="
+                font-weight:500;
                 color:#71807c;
-                text-align:center;
-                padding:15px;
               "
             >
-              No messages yet.
-            </div>
-          `;
+              (Optional)
+            </span>
+          </label>
+
+          <textarea
+            id="vipProof"
+            maxlength="1000"
+            placeholder="Optional payment reference or note"
+          ></textarea>
 
-          return;
-
-        }
-
-
-        box.innerHTML =
-          messages
-            .map(message => {
-
-              const sender =
-                message.sender_type === "admin"
-                  ? "Business"
-                  : "You";
-
-              const text =
-                String(
-                  message.message || ""
-                )
-                .replace(
-                  /[&<>"']/g,
-                  char => ({
-                    "&":"&amp;",
-                    "<":"&lt;",
-                    ">":"&gt;",
-                    '"':"&quot;",
-                    "'":"&#039;"
-                  }[char])
-                );
-
-
-              return `
-                <div
-                  style="
-                    padding:10px 0;
-                    border-bottom:1px solid #e5ebe9;
-                  "
-                >
-
-                  <div
-                    style="
-                      font-weight:800;
-                      margin-bottom:4px;
-                    "
-                  >
-                    ${sender}
-                  </div>
-
-                  <div>
-                    ${text}
-                  </div>
-
-                </div>
-              `;
-
-            })
-            .join("");
-
-      } catch (error) {
-
-        console.error(
-          "Business chat load error:",
-          error
-        );
-
-        box.innerHTML = `
-          <div
-            style="
-              color:#a32929;
-            "
-          >
-            Could not load business chat.
-          </div>
-        `;
-
-      }
-
-    }
-
-
-    async function sendBusinessChat() {
-
-      const input =
-        $("chatMessageInput");
-
-      const button =
-        $("sendChatBtn");
-
-
-      if (!input) return;
-
-
-      const message =
-        input.value.trim();
-
-
-      if (!message) {
-
-        alert(
-          "Please write a message."
-        );
-
-        return;
-
-      }
-
-
-      try {
-
-        if (button) {
-
-          button.disabled = true;
-          button.textContent =
-            "Sending...";
-
-        }
-
-
-        const data =
-          await api(
-            "/api/business-chat",
-            {
-              method: "POST",
-
-              body:
-                JSON.stringify({
-                  message
-                })
-            }
-          );
-
-
-        if (!data.success) {
-
-          throw new Error(
-            data.error ||
-            "Could not send message."
-          );
-
-        }
-
-
-        input.value = "";
-
-        await loadBusinessChat();
-
-      } catch (error) {
-
-        alert(
-          error.message ||
-          "Could not send message."
-        );
-
-      } finally {
-
-        if (button) {
-
-          button.disabled = false;
-          button.textContent =
-            "Send Message";
-
-        }
-
-      }
-
-    }
-
-
-    /* ===================================================
-       VIP PLAN
-    =================================================== */
-
-    let currentVipPlan = null;
-
-
-    async function loadVipPlans() {
-
-      try {
-
-        const data =
-          await api(
-            "/api/vip/plans"
-          );
-
-
-        if (
-          !data.success ||
-          !data.plans ||
-          !data.plans.length
-        ) {
-
-          if ($("vipPlanBox")) {
-
-            $("vipPlanBox").innerHTML = `
-              <p>
-                No VIP plan is currently available.
-              </p>
-            `;
-
-          }
-
-          return;
-
-        }
-
-
-        const plan =
-          data.plans[0];
-
-
-        currentVipPlan =
-          plan;
-
-
-        if ($("vipPlanName")) {
-
-          $("vipPlanName").textContent =
-            plan.name ||
-            "VIP Plan";
-
-        }
-
-
-        if ($("vipPrice")) {
-
-          $("vipPrice").textContent =
-            "৳" +
-            Number(
-              plan.price || 0
-            ).toFixed(2);
-
-        }
-
-
-        if ($("vipDuration")) {
-
-          $("vipDuration").textContent =
-            Number(
-              plan.duration_days || 0
-            ) +
-            " days";
-
-        }
-
-
-        if ($("vipTasks")) {
-
-          $("vipTasks").textContent =
-            Number(
-              plan.tasks_per_day || 0
-            );
-
-        }
-
-
-        if ($("vipReward")) {
-
-          $("vipReward").textContent =
-            "৳" +
-            Number(
-              plan.reward_per_task || 0
-            ).toFixed(2);
-
-        }
-
-
-        const button =
-          $("vipJoinBtn");
-
-
-        if (button) {
-
-          button.dataset.planId =
-            plan.id;
-
-          button.dataset.planName =
-            plan.name || "";
-
-        }
-
-      } catch (error) {
-
-        console.error(
-          "VIP plan load error:",
-          error
-        );
-
-
-        if ($("vipPrice")) {
-
-          $("vipPrice").textContent =
-            "Unavailable";
-
-        }
-
-
-        if ($("vipDuration")) {
-
-          $("vipDuration").textContent =
-            "Unavailable";
-
-        }
-
-
-        if ($("vipTasks")) {
-
-          $("vipTasks").textContent =
-            "Unavailable";
-
-        }
-
-
-        if ($("vipReward")) {
-
-          $("vipReward").textContent =
-            "Unavailable";
-
-        }
-
-      }
-
-    }
-
-
-    /* ===================================================
-       PAYMENT METHODS
-    =================================================== */
-
-    let vipPaymentMethods = [];
-
-
-    async function loadVipPaymentMethods() {
-
-      const select =
-        $("vipPaymentMethod");
-
-
-      if (!select) return;
-
-
-      try {
-
-        select.disabled = true;
-
-        select.innerHTML = `
-          <option value="">
-            Loading payment methods...
-          </option>
-        `;
-
-
-        const data =
-          await api(
-            "/api/payment-methods"
-          );
-
-
-        if (
-          !data.success ||
-          !data.methods ||
-          !data.methods.length
-        ) {
-
-          vipPaymentMethods = [];
-
-
-          select.innerHTML = `
-            <option value="">
-              No payment methods available
-            </option>
-          `;
-
-
-          showVipPaymentDetails(
-            null
-          );
-
-          return;
-
-        }
-
-
-        vipPaymentMethods =
-          data.methods;
-
-
-        select.innerHTML = `
-          <option value="">
-            Select payment method
-          </option>
-        `;
-
-
-        vipPaymentMethods
-          .forEach(method => {
-
-            const option =
-              document.createElement(
-                "option"
-              );
-
-
-            option.value =
-              String(method.id);
-
-
-            option.textContent =
-              method.name ||
-              "Payment Method";
-
-
-            select.appendChild(
-              option
-            );
-
-          });
-
-
-        select.disabled = false;
-
-
-        if (
-          vipPaymentMethods.length === 1
-        ) {
-
-          select.value =
-            String(
-              vipPaymentMethods[0].id
-            );
-
-
-          showVipPaymentDetails(
-            vipPaymentMethods[0]
-          );
-
-        }
-
-      } catch (error) {
-
-        console.error(
-          "Payment methods load error:",
-          error
-        );
-
-
-        select.innerHTML = `
-          <option value="">
-            Could not load payment methods
-          </option>
-        `;
-
-
-        showVipPaymentDetails(
-          null
-        );
-
-      }
-
-    }
-
-
-    /* ===================================================
-       PAYMENT METHOD DETAILS
-    =================================================== */
-
-    function showVipPaymentDetails(
-      method
-    ) {
-
-      const box =
-        $("vipPaymentDetails");
-
-
-      if (!box) return;
-
-
-      if (!method) {
-
-        box.style.display =
-          "none";
-
-        box.innerHTML = "";
-
-        return;
-
-      }
-
-
-      let html = `
-        <div
-          class="payment-details-title"
-        >
-          ${escapeHtml(
-            method.name || "Payment Method"
-          )}
         </div>
-      `;
 
 
-      if (method.account_name) {
+        <div class="payment-actions">
 
-        html += `
-          <div>
-            <strong>Account Name:</strong>
-            ${escapeHtml(
-              method.account_name
-            )}
-          </div>
-        `;
-
-      }
-
-
-      if (method.account_number) {
-
-        html += `
-          <div>
-            <strong>Account Number:</strong>
-            ${escapeHtml(
-              method.account_number
-            )}
-          </div>
-        `;
-
-      }
-
-
-      if (method.bank_name) {
-
-        html += `
-          <div>
-            <strong>Bank:</strong>
-            ${escapeHtml(
-              method.bank_name
-            )}
-          </div>
-        `;
-
-      }
-
-
-      if (method.branch_name) {
-
-        html += `
-          <div>
-            <strong>Branch:</strong>
-            ${escapeHtml(
-              method.branch_name
-            )}
-          </div>
-        `;
-
-      }
-
-
-      if (method.routing_number) {
-
-        html += `
-          <div>
-            <strong>Routing Number:</strong>
-            ${escapeHtml(
-              method.routing_number
-            )}
-          </div>
-        `;
-
-      }
-
-
-      if (method.instructions) {
-
-        html += `
-          <div
-            style="
-              margin-top:8px;
-            "
+          <button
+            type="button"
+            class="btn primary"
+            id="vipPaymentSubmitBtn"
           >
-            <strong>Instructions:</strong><br>
-            ${escapeHtml(
-              method.instructions
-            )}
-          </div>
-        `;
+            Submit VIP Payment
+          </button>
 
-      }
+          <button
+            type="button"
+            class="btn secondary"
+            id="vipPaymentCancelBtn"
+          >
+            Cancel
+          </button>
 
-
-      box.innerHTML =
-        html;
-
-
-      box.style.display =
-        "block";
-
-    }
+        </div>
 
 
-    function escapeHtml(
-      value
-    ) {
+        <div
+          id="vipPaymentStatus"
+          class="payment-status"
+        ></div>
 
-      return String(
-        value ?? ""
-      )
-      .replace(
-        /[&<>"']/g,
-        char => ({
-          "&":"&amp;",
-          "<":"&lt;",
-          ">":"&gt;",
-          '"':"&quot;",
-          "'":"&#039;"
-        }[char])
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EARNINGS -->
+
+  <section
+    class="section-card"
+    id="earningsSection"
+  >
+
+    <div class="section-head">
+
+      <h2>
+        💰 Earnings History
+      </h2>
+
+      <button
+        type="button"
+        class="btn secondary"
+        id="refreshEarningsBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+
+    <div
+      id="earningsSummary"
+      style="
+        margin-bottom:15px;
+        color:#657773;
+      "
+    >
+      Loading earnings...
+    </div>
+
+
+    <div
+      id="earningsList"
+      style="
+        display:grid;
+        gap:10px;
+      "
+    >
+      <div class="task-loading">
+        Loading earnings...
+      </div>
+    </div>
+
+  </section>
+
+
+  <!-- DAILY TASKS -->
+
+  <section
+    class="section-card"
+    id="dailyTasksSection"
+  >
+
+    <div class="section-head">
+
+      <h2>
+        📋 Daily Tasks
+      </h2>
+
+      <button
+        type="button"
+        class="btn secondary"
+        id="refreshTasksBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+
+    <div
+      id="dailyTasksInfo"
+      style="
+        margin-bottom:15px;
+        color:#657773;
+      "
+    >
+      Loading your daily tasks...
+    </div>
+
+
+    <div
+      id="dailyTaskProgress"
+      class="tasks-progress"
+    >
+      <div class="task-loading">
+        Loading progress...
+      </div>
+    </div>
+
+
+    <div
+      id="dailyTasksList"
+      style="
+        display:grid;
+        gap:12px;
+      "
+    >
+      <div class="task-loading">
+        Loading tasks...
+      </div>
+    </div>
+
+
+    <div
+      id="dailyTasksStatus"
+      class="task-status"
+    ></div>
+
+  </section>
+
+
+  <!-- REFERRAL SYSTEM -->
+
+  <section
+    class="section-card"
+    id="referralSection"
+  >
+
+    <div class="section-head">
+
+      <div>
+
+        <h2>
+          🔗 Referral System
+        </h2>
+
+        <p>
+          Invite users and earn commissions when they activate VIP.
+        </p>
+
+      </div>
+
+      <button
+        type="button"
+        class="btn secondary"
+        onclick="loadReferrals()"
+      >
+        🔄 Refresh
+      </button>
+
+    </div>
+
+
+    <!-- CODE -->
+
+    <div class="info-box">
+
+      <strong>
+        Your Referral Code
+      </strong>
+
+      <div
+        id="referralCode"
+        style="
+          margin-top:8px;
+          font-size:22px;
+          font-weight:800;
+          letter-spacing:1px;
+        "
+      >
+        Loading...
+      </div>
+
+      <button
+        type="button"
+        class="btn secondary"
+        onclick="copyReferralCode()"
+        style="margin-top:10px;"
+      >
+        📋 Copy Code
+      </button>
+
+    </div>
+
+
+    <!-- LINK -->
+
+    <div
+      style="
+        margin-top:14px;
+        padding:15px;
+        border-radius:12px;
+        background:#f4f7f6;
+      "
+    >
+
+      <div
+        style="
+          font-weight:800;
+          margin-bottom:8px;
+        "
+      >
+        🔗 Your Referral Link
+      </div>
+
+      <div
+        id="referralLink"
+        style="
+          word-break:break-all;
+          font-size:14px;
+          margin-bottom:10px;
+        "
+      >
+        Loading...
+      </div>
+
+      <button
+        type="button"
+        class="btn primary"
+        onclick="copyReferralLink()"
+      >
+        📋 Copy Referral Link
+      </button>
+
+    </div>
+
+
+    <!-- REFERRAL STATS -->
+
+    <div
+      class="grid"
+      style="margin-top:16px;"
+    >
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          👥 Total Referrals
+        </div>
+
+        <div
+          class="stat-value"
+          id="totalReferrals"
+        >
+          0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          ⭐ Valid VIP Referrals
+        </div>
+
+        <div
+          class="stat-value"
+          id="validVipReferrals"
+        >
+          0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          💰 Referral Earnings
+        </div>
+
+        <div
+          class="stat-value"
+          id="referralEarnings"
+        >
+          ৳0.00
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- LEVELS -->
+
+    <div style="margin-top:20px;">
+
+      <h3>
+        🏆 Referral Commission Levels
+      </h3>
+
+      <div
+        id="referralLevels"
+        style="margin-top:12px;"
+      >
+        Loading...
+      </div>
+
+    </div>
+
+
+    <!-- USERS -->
+
+    <div style="margin-top:24px;">
+
+      <h3>
+        👥 My Referrals
+      </h3>
+
+      <div
+        id="referralUsers"
+        style="margin-top:12px;"
+      >
+        Loading...
+      </div>
+
+    </div>
+
+
+    <!-- HISTORY -->
+
+    <div style="margin-top:24px;">
+
+      <h3>
+        📜 Commission History
+      </h3>
+
+      <div
+        id="referralHistory"
+        style="margin-top:12px;"
+      >
+        Loading...
+      </div>
+
+    </div>
+
+  </section>
+
+
+</main>
+
+
+<script>
+
+  /* =====================================================
+     BASIC HELPERS
+  ===================================================== */
+
+  const $ =
+    id => document.getElementById(id);
+
+
+  async function api(
+    url,
+    options = {}
+  ) {
+
+    const response =
+      await fetch(
+        url,
+        {
+          credentials: "include",
+          ...options,
+
+          headers: {
+            "Content-Type":
+              "application/json",
+
+            ...(options.headers || {})
+          }
+        }
+      );
+
+
+    let data = null;
+
+
+    try {
+
+      data =
+        await response.json();
+
+    } catch {}
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        data?.error ||
+        `Request failed (${response.status})`
       );
 
     }
 
 
-    /* ===================================================
-       OPEN VIP PAYMENT FORM
-    =================================================== */
+    return data;
 
-    async function openVipPaymentForm() {
-
-      const form =
-        $("vipPaymentForm");
-
-      const button =
-        $("vipJoinBtn");
+  }
 
 
-      if (!form || !button) {
+  function escapeHtml(value) {
+
+    return String(
+      value ?? ""
+    )
+    .replace(
+      /[&<>"']/g,
+      char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      }[char])
+    );
+
+  }
+
+
+  /* =====================================================
+     CUSTOMER
+  ===================================================== */
+
+  async function loadCustomer() {
+
+    try {
+
+      const data =
+        await api(
+          "/api/me"
+        );
+
+
+      if (
+        !data ||
+        !data.success ||
+        !data.user
+      ) {
+
+        location.href =
+          "/login.html";
+
         return;
-      }
-
-
-      if (!currentVipPlan) {
-
-        await loadVipPlans();
 
       }
 
 
-      if (!currentVipPlan) {
+      const user =
+        data.user;
 
-        alert(
-          "VIP plan is currently unavailable."
+
+      if ($("customerName")) {
+
+        $("customerName").textContent =
+          user.username ||
+          "Customer";
+
+      }
+
+
+      if ($("customerBalance")) {
+
+        $("customerBalance").textContent =
+          "৳" +
+          Number(
+            user.balance || 0
+          ).toFixed(2);
+
+      }
+
+
+      if ($("customerVip")) {
+
+        $("customerVip").textContent =
+          user.vip_plan ||
+          "None";
+
+      }
+
+
+      if ($("customerReferral")) {
+
+        $("customerReferral").textContent =
+          user.referral_code ||
+          "—";
+
+      }
+
+
+      await loadBusinessChat();
+
+    } catch (error) {
+
+      console.error(
+        "Customer load error:",
+        error
+      );
+
+      location.href =
+        "/login.html";
+
+    }
+
+  }
+
+
+  /* =====================================================
+     BUSINESS CHAT
+  ===================================================== */
+
+  async function loadBusinessChat() {
+
+    const box =
+      $("chatMessages");
+
+
+    if (!box) return;
+
+
+    try {
+
+      const data =
+        await api(
+          "/api/business-chat"
+        );
+
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not load messages."
+        );
+
+      }
+
+
+      const messages =
+        Array.isArray(data.messages)
+          ? data.messages
+          : [];
+
+
+      if (!messages.length) {
+
+        box.innerHTML = `
+          <div
+            style="
+              color:#71807c;
+              text-align:center;
+              padding:15px;
+            "
+          >
+            No messages yet.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      box.innerHTML =
+        messages
+          .map(message => {
+
+            const sender =
+              message.sender_type === "admin"
+                ? "Business"
+                : "You";
+
+
+            return `
+              <div
+                style="
+                  padding:10px 0;
+                  border-bottom:1px solid #e5ebe9;
+                "
+              >
+
+                <div
+                  style="
+                    font-weight:800;
+                    margin-bottom:4px;
+                  "
+                >
+                  ${sender}
+                </div>
+
+                <div>
+                  ${escapeHtml(
+                    message.message || ""
+                  )}
+                </div>
+
+              </div>
+            `;
+
+          })
+          .join("");
+
+
+    } catch (error) {
+
+      console.error(
+        "Business chat error:",
+        error
+      );
+
+
+      box.innerHTML = `
+        <div style="color:#a32929;">
+          Could not load business chat.
+        </div>
+      `;
+
+    }
+
+  }
+
+
+  async function sendBusinessChat() {
+
+    const input =
+      $("chatMessageInput");
+
+    const button =
+      $("sendChatBtn");
+
+
+    if (!input) return;
+
+
+    const message =
+      input.value.trim();
+
+
+    if (!message) {
+
+      alert(
+        "Please write a message."
+      );
+
+      return;
+
+    }
+
+
+    try {
+
+      if (button) {
+
+        button.disabled = true;
+
+        button.textContent =
+          "Sending...";
+
+      }
+
+
+      const data =
+        await api(
+          "/api/business-chat",
+          {
+            method: "POST",
+
+            body:
+              JSON.stringify({
+                message
+              })
+          }
+        );
+
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not send message."
+        );
+
+      }
+
+
+      input.value = "";
+
+      await loadBusinessChat();
+
+    } catch (error) {
+
+      alert(
+        error.message ||
+        "Could not send message."
+      );
+
+    } finally {
+
+      if (button) {
+
+        button.disabled = false;
+
+        button.textContent =
+          "Send Message";
+
+      }
+
+    }
+
+  }
+
+
+  /* =====================================================
+     VIP PLAN
+  ===================================================== */
+
+  let currentVipPlan = null;
+
+  let vipPaymentMethods = [];
+
+
+  async function loadVipPlans() {
+
+    try {
+
+      const data =
+        await api(
+          "/api/vip/plans"
+        );
+
+
+      if (
+        !data.success ||
+        !Array.isArray(data.plans) ||
+        !data.plans.length
+      ) {
+
+        $("vipPlanName").textContent =
+          "No VIP Plan";
+
+        $("vipPrice").textContent =
+          "Unavailable";
+
+        $("vipDuration").textContent =
+          "Unavailable";
+
+        $("vipTasks").textContent =
+          "Unavailable";
+
+        $("vipReward").textContent =
+          "Unavailable";
+
+        return;
+
+      }
+
+
+      const plan =
+        data.plans[0];
+
+
+      currentVipPlan =
+        plan;
+
+
+      $("vipPlanName").textContent =
+        plan.name ||
+        "VIP Plan";
+
+
+      $("vipPrice").textContent =
+        "৳" +
+        Number(
+          plan.price || 0
+        ).toFixed(2);
+
+
+      $("vipDuration").textContent =
+        Number(
+          plan.duration_days || 0
+        ) +
+        " days";
+
+
+      $("vipTasks").textContent =
+        Number(
+          plan.tasks_per_day || 0
+        );
+
+
+      $("vipReward").textContent =
+        "৳" +
+        Number(
+          plan.reward_per_task || 0
+        ).toFixed(2);
+
+    } catch (error) {
+
+      console.error(
+        "VIP plan error:",
+        error
+      );
+
+      $("vipPrice").textContent =
+        "Unavailable";
+
+      $("vipDuration").textContent =
+        "Unavailable";
+
+      $("vipTasks").textContent =
+        "Unavailable";
+
+      $("vipReward").textContent =
+        "Unavailable";
+
+    }
+
+  }
+
+
+  /* =====================================================
+     PAYMENT METHODS
+  ===================================================== */
+
+  async function loadVipPaymentMethods() {
+
+    const select =
+      $("vipPaymentMethod");
+
+
+    if (!select) return;
+
+
+    try {
+
+      select.disabled = true;
+
+      select.innerHTML = `
+        <option value="">
+          Loading payment methods...
+        </option>
+      `;
+
+
+      const data =
+        await api(
+          "/api/payment-methods"
+        );
+
+
+      if (
+        !data.success ||
+        !Array.isArray(data.methods) ||
+        !data.methods.length
+      ) {
+
+        vipPaymentMethods = [];
+
+        select.innerHTML = `
+          <option value="">
+            No payment methods available
+          </option>
+        `;
+
+        showVipPaymentDetails(
+          null
         );
 
         return;
@@ -1971,82 +1656,71 @@ content="width=device-width,initial-scale=1"
       }
 
 
-      form.style.display =
-        "block";
+      vipPaymentMethods =
+        data.methods;
 
 
-      button.style.display =
-        "none";
+      select.innerHTML = `
+        <option value="">
+          Select payment method
+        </option>
+      `;
 
 
-      clearVipPaymentStatus();
+      vipPaymentMethods.forEach(
+        method => {
+
+          const option =
+            document.createElement(
+              "option"
+            );
+
+          option.value =
+            String(method.id);
+
+          option.textContent =
+            method.name ||
+            "Payment Method";
+
+          select.appendChild(
+            option
+          );
+
+        }
+      );
 
 
-      await loadVipPaymentMethods();
+      select.disabled = false;
 
 
-      form.scrollIntoView({
-        behavior: "smooth",
-        block: "start"
-      });
+      if (
+        vipPaymentMethods.length === 1
+      ) {
 
-    }
+        select.value =
+          String(
+            vipPaymentMethods[0].id
+          );
 
-
-    /* ===================================================
-       CLOSE VIP PAYMENT FORM
-    =================================================== */
-
-    function closeVipPaymentForm() {
-
-      const form =
-        $("vipPaymentForm");
-
-      const button =
-        $("vipJoinBtn");
-
-
-      if (form) {
-
-        form.style.display =
-          "none";
-
-      }
-
-
-      if (button) {
-
-        button.style.display =
-          "inline-flex";
-
-      }
-
-
-      clearVipPaymentStatus();
-
-
-      if ($("vipTransactionId")) {
-
-        $("vipTransactionId").value =
-          "";
+        showVipPaymentDetails(
+          vipPaymentMethods[0]
+        );
 
       }
 
+    } catch (error) {
 
-      if ($("vipProof")) {
-
-        $("vipProof").value =
-          "";
-
-      }
+      console.error(
+        "Payment methods error:",
+        error
+      );
 
 
-      if ($("vipPaymentMethod")) {
-
-        $("vipPaymentMethod").value =
-          "";
-
-      }
+      select.innerHTML = `
+        <option value="">
+          Could not load payment methods
+        </option>
+      `;
 
 
       showVipPaymentDetails(
@@ -2055,297 +1729,402 @@ content="width=device-width,initial-scale=1"
 
     }
 
-
-    /* ===================================================
-       PAYMENT STATUS
-    =================================================== */
-
-    function clearVipPaymentStatus() {
-
-      const box =
-        $("vipPaymentStatus");
+  }
 
 
-      if (!box) return;
+  function showVipPaymentDetails(
+    method
+  ) {
+
+    const box =
+      $("vipPaymentDetails");
 
 
-      box.className =
-        "payment-status";
+    if (!box) return;
 
+
+    if (!method) {
 
       box.style.display =
         "none";
 
+      box.innerHTML = "";
 
-      box.textContent =
-        "";
-
-    }
-
-
-    function showVipPaymentStatus(
-      message,
-      type
-    ) {
-
-      const box =
-        $("vipPaymentStatus");
-
-
-      if (!box) return;
-
-
-      box.className =
-        "payment-status " +
-        type;
-
-
-      box.textContent =
-        message;
-
-
-      box.style.display =
-        "block";
+      return;
 
     }
 
 
-    /* ===================================================
-       SUBMIT VIP PAYMENT
-    =================================================== */
+    let html = `
+      <div
+        style="font-weight:900;margin-bottom:6px;"
+      >
+        ${escapeHtml(
+          method.name ||
+          "Payment Method"
+        )}
+      </div>
+    `;
 
-    async function submitVipPayment() {
 
-      const button =
-        $("vipPaymentSubmitBtn");
+    if (method.account_name) {
 
+      html += `
+        <div>
+          <strong>Account Name:</strong>
+          ${escapeHtml(
+            method.account_name
+          )}
+        </div>
+      `;
 
-      const select =
-        $("vipPaymentMethod");
+    }
 
 
-      const transactionInput =
-        $("vipTransactionId");
+    if (method.account_number) {
 
+      html += `
+        <div>
+          <strong>Account Number:</strong>
+          ${escapeHtml(
+            method.account_number
+          )}
+        </div>
+      `;
 
-      const proofInput =
-        $("vipProof");
+    }
 
 
-      if (!currentVipPlan) {
+    if (method.bank_name) {
 
-        showVipPaymentStatus(
-          "VIP plan is unavailable. Please refresh and try again.",
-          "error"
-        );
+      html += `
+        <div>
+          <strong>Bank:</strong>
+          ${escapeHtml(
+            method.bank_name
+          )}
+        </div>
+      `;
 
-        return;
+    }
 
-      }
 
+    if (method.branch_name) {
 
-      const selectedId =
-        Number(
-          select?.value || 0
-        );
+      html += `
+        <div>
+          <strong>Branch:</strong>
+          ${escapeHtml(
+            method.branch_name
+          )}
+        </div>
+      `;
 
+    }
 
-      const method =
-        vipPaymentMethods.find(
-          item =>
-            Number(item.id) ===
-            selectedId
-        );
 
+    if (method.routing_number) {
 
-      if (!method) {
+      html += `
+        <div>
+          <strong>Routing Number:</strong>
+          ${escapeHtml(
+            method.routing_number
+          )}
+        </div>
+      `;
 
-        showVipPaymentStatus(
-          "Please select a payment method.",
-          "error"
-        );
+    }
 
-        return;
 
-      }
+    if (method.instructions) {
 
+      html += `
+        <div style="margin-top:8px;">
+          <strong>Instructions:</strong><br>
+          ${escapeHtml(
+            method.instructions
+          )}
+        </div>
+      `;
 
-      const transactionId =
-        transactionInput?.value.trim() ||
-        "";
+    }
 
 
-      const proof =
-        proofInput?.value.trim() ||
-        "";
+    box.innerHTML =
+      html;
 
+    box.style.display =
+      "block";
 
-      if (!transactionId) {
+  }
 
-        showVipPaymentStatus(
-          "Please enter your transaction ID.",
-          "error"
-        );
 
+  /* =====================================================
+     VIP PAYMENT FORM
+  ===================================================== */
 
-        transactionInput?.focus();
+  async function openVipPaymentForm() {
 
-        return;
+    if (!currentVipPlan) {
 
-      }
+      await loadVipPlans();
 
+    }
 
-      if (transactionId.length > 100) {
 
-        showVipPaymentStatus(
-          "Transaction ID is too long.",
-          "error"
-        );
+    if (!currentVipPlan) {
 
-        return;
+      alert(
+        "VIP plan is currently unavailable."
+      );
 
-      }
+      return;
 
+    }
 
-      try {
 
-        if (button) {
+    $("vipPaymentForm").style.display =
+      "block";
 
-          button.disabled =
-            true;
+    $("vipJoinBtn").style.display =
+      "none";
 
-          button.textContent =
-            "Submitting...";
 
-        }
+    clearVipPaymentStatus();
 
+    await loadVipPaymentMethods();
 
-        clearVipPaymentStatus();
 
+    $("vipPaymentForm")
+      .scrollIntoView({
+        behavior:"smooth",
+        block:"start"
+      });
 
-        const data =
-          await api(
-            "/api/vip/payments",
-            {
-              method: "POST",
+  }
 
-              body:
-                JSON.stringify({
 
-                  vip_plan_id:
-                    Number(
-                      currentVipPlan.id
-                    ),
+  function closeVipPaymentForm() {
 
-                  payment_method:
-                    method.name,
+    $("vipPaymentForm").style.display =
+      "none";
 
-                  transaction_id:
-                    transactionId,
+    $("vipJoinBtn").style.display =
+      "inline-flex";
 
-                  proof:
-                    proof
 
-                })
+    clearVipPaymentStatus();
 
-            }
-          );
 
+    $("vipTransactionId").value =
+      "";
 
-        if (!data.success) {
+    $("vipProof").value =
+      "";
 
-          throw new Error(
-            data.error ||
-            "VIP payment submission failed."
-          );
+    $("vipPaymentMethod").value =
+      "";
 
-        }
 
+    showVipPaymentDetails(
+      null
+    );
 
-        showVipPaymentStatus(
-          data.message ||
-          "VIP payment submitted successfully. Please wait for admin approval.",
-          "success"
-        );
+  }
 
 
-        if (transactionInput) {
+  function clearVipPaymentStatus() {
 
-          transactionInput.value =
-            "";
+    const box =
+      $("vipPaymentStatus");
 
-        }
 
+    if (!box) return;
 
-        if (proofInput) {
 
-          proofInput.value =
-            "";
+    box.className =
+      "payment-status";
 
-        }
+    box.style.display =
+      "none";
 
+    box.textContent =
+      "";
 
-        if (select) {
+  }
 
-          select.value =
-            "";
 
-        }
+  function showVipPaymentStatus(
+    message,
+    type
+  ) {
 
+    const box =
+      $("vipPaymentStatus");
 
-        showVipPaymentDetails(
-          null
-        );
 
+    if (!box) return;
 
-        if (button) {
 
-          button.textContent =
-            "Payment Submitted";
+    box.className =
+      "payment-status " +
+      type;
 
-          button.disabled =
-            true;
+    box.textContent =
+      message;
 
-        }
+    box.style.display =
+      "block";
 
+  }
 
-        setTimeout(() => {
 
-          closeVipPaymentForm();
+  async function submitVipPayment() {
 
-          if (button) {
+    const button =
+      $("vipPaymentSubmitBtn");
 
-            button.disabled =
-              false;
 
-            button.textContent =
-              "Join VIP";
+    if (!currentVipPlan) {
 
+      showVipPaymentStatus(
+        "VIP plan is unavailable.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    const selectedId =
+      Number(
+        $("vipPaymentMethod")?.value || 0
+      );
+
+
+    const method =
+      vipPaymentMethods.find(
+        item =>
+          Number(item.id) ===
+          selectedId
+      );
+
+
+    if (!method) {
+
+      showVipPaymentStatus(
+        "Please select a payment method.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    const transactionId =
+      $("vipTransactionId")
+        .value
+        .trim();
+
+
+    const proof =
+      $("vipProof")
+        .value
+        .trim();
+
+
+    if (!transactionId) {
+
+      showVipPaymentStatus(
+        "Please enter your transaction ID.",
+        "error"
+      );
+
+      return;
+
+    }
+
+
+    try {
+
+      button.disabled =
+        true;
+
+      button.textContent =
+        "Submitting...";
+
+
+      clearVipPaymentStatus();
+
+
+      const data =
+        await api(
+          "/api/vip/payments",
+          {
+            method:"POST",
+
+            body:
+              JSON.stringify({
+
+                vip_plan_id:
+                  Number(
+                    currentVipPlan.id
+                  ),
+
+                payment_method:
+                  method.name,
+
+                transaction_id:
+                  transactionId,
+
+                proof:
+                  proof
+
+              })
           }
-
-        }, 3000);
-
-      } catch (error) {
-
-        console.error(
-          "VIP payment submit error:",
-          error
         );
 
 
-        showVipPaymentStatus(
-          error.message ||
-          "Could not submit VIP payment.",
-          "error"
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "VIP payment submission failed."
         );
 
-      } finally {
+      }
 
-        if (
-          button &&
-          button.textContent ===
-            "Submitting..."
-        ) {
+
+      showVipPaymentStatus(
+        data.message ||
+        "VIP payment submitted successfully. Please wait for admin approval.",
+        "success"
+      );
+
+
+      $("vipTransactionId").value =
+        "";
+
+      $("vipProof").value =
+        "";
+
+      $("vipPaymentMethod").value =
+        "";
+
+      showVipPaymentDetails(
+        null
+      );
+
+
+      button.textContent =
+        "Payment Submitted";
+
+
+      setTimeout(
+        () => {
 
           button.disabled =
             false;
@@ -2353,1660 +2132,1484 @@ content="width=device-width,initial-scale=1"
           button.textContent =
             "Submit VIP Payment";
 
-        }
+          closeVipPaymentForm();
 
-      }
+        },
+        2500
+      );
+
+    } catch (error) {
+
+      console.error(
+        "VIP payment error:",
+        error
+      );
+
+
+      showVipPaymentStatus(
+        error.message ||
+        "Could not submit VIP payment.",
+        "error"
+      );
+
+
+      button.disabled =
+        false;
+
+      button.textContent =
+        "Submit VIP Payment";
 
     }
 
-
-    /* ===================================================
-       EARNINGS HISTORY
-    =================================================== */
-
-    async function loadEarnings() {
-
-      const summary =
-        $("earningsSummary");
-
-      const list =
-        $("earningsList");
+  }
 
 
-      if (!summary || !list) {
-        return;
+  /* =====================================================
+     EARNINGS
+  ===================================================== */
+
+  async function loadEarnings() {
+
+    const summary =
+      $("earningsSummary");
+
+    const list =
+      $("earningsList");
+
+
+    if (!summary || !list) return;
+
+
+    summary.textContent =
+      "Loading earnings...";
+
+
+    list.innerHTML = `
+      <div class="task-loading">
+        Loading earnings...
+      </div>
+    `;
+
+
+    try {
+
+      const data =
+        await api(
+          "/api/earnings"
+        );
+
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not load earnings."
+        );
+
       }
+
+
+      const total =
+        Number(
+          data.summary?.total_earned || 0
+        );
+
+
+      const count =
+        Number(
+          data.summary?.count || 0
+        );
+
+
+      const earnings =
+        Array.isArray(data.earnings)
+          ? data.earnings
+          : [];
 
 
       summary.textContent =
-        "Loading earnings...";
+        `Total earned: ${total} BDT • ${count} earning(s)`;
+
+
+      if (!earnings.length) {
+
+        list.innerHTML = `
+          <div class="task-empty">
+            No earnings yet.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      list.innerHTML =
+        earnings
+          .map(item => {
+
+            const amount =
+              Number(
+                item.amount || 0
+              );
+
+
+            return `
+              <div class="earning-card">
+
+                <div>
+
+                  <div class="earning-title">
+                    ${escapeHtml(
+                      item.task_title ||
+                      "Task earning"
+                    )}
+                  </div>
+
+                  <div class="earning-date">
+                    ${escapeHtml(
+                      item.created_at || ""
+                    )}
+                  </div>
+
+                </div>
+
+                <div class="earning-amount">
+
+                  +${amount} BDT
+
+                  <div class="earning-status">
+                    ${escapeHtml(
+                      item.status ||
+                      "paid"
+                    )}
+                  </div>
+
+                </div>
+
+              </div>
+            `;
+
+          })
+          .join("");
+
+    } catch (error) {
+
+      console.error(
+        "Earnings error:",
+        error
+      );
+
+
+      summary.textContent =
+        "Could not load earnings.";
 
 
       list.innerHTML = `
-        <div class="task-loading">
-          Loading earnings...
+        <div
+          class="task-empty"
+          style="color:#a32929;"
+        >
+          ${escapeHtml(
+            error.message ||
+            "Could not load earnings."
+          )}
         </div>
       `;
 
+    }
 
-      try {
-
-        const data =
-          await api(
-            "/api/earnings"
-          );
+  }
 
 
-        if (
-          !data ||
-          !data.success
-        ) {
+  /* =====================================================
+     DAILY TASKS
+  ===================================================== */
 
-          throw new Error(
-            data?.error ||
-            "Could not load earnings."
-          );
-
-        }
+  let currentTask = null;
 
 
-        const total =
-          Number(
-            data.summary?.total_earned || 0
-          );
+  async function loadDailyTasks() {
+
+    const info =
+      $("dailyTasksInfo");
+
+    const progress =
+      $("dailyTaskProgress");
+
+    const list =
+      $("dailyTasksList");
 
 
-        const count =
-          Number(
-            data.summary?.count || 0
-          );
+    if (!list) return;
 
 
-        const earnings =
-          Array.isArray(
-            data.earnings
-          )
-            ? data.earnings
-            : [];
+    info.textContent =
+      "Loading your daily tasks...";
 
 
-        summary.textContent =
-          `Total earned: ${total} BDT • ` +
-          `${count} earning(s)`;
+    progress.innerHTML = `
+      <div class="task-loading">
+        Loading progress...
+      </div>
+    `;
 
 
-        if (!earnings.length) {
-
-          list.innerHTML = `
-            <div class="task-empty">
-              No earnings yet.
-            </div>
-          `;
-
-          return;
-
-        }
+    list.innerHTML = `
+      <div class="task-loading">
+        Loading tasks...
+      </div>
+    `;
 
 
-        list.innerHTML =
-          earnings
-            .map(item => {
+    try {
 
-              const amount =
-                Number(
-                  item.amount || 0
-                );
+      const data =
+        await api(
+          "/api/tasks"
+        );
 
 
-              const status =
-                String(
-                  item.status || "paid"
-                );
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not load daily tasks."
+        );
+
+      }
 
 
-              return `
-                <div class="earning-card">
+      const vip =
+        data.vip || {};
+
+      const daily =
+        data.daily || {};
+
+      const tasks =
+        Array.isArray(data.tasks)
+          ? data.tasks
+          : [];
+
+
+      info.textContent =
+        `${vip.plan_name || "VIP"} • ` +
+        `${Number(
+          vip.reward_per_task || 0
+        )} BDT per task`;
+
+
+      progress.innerHTML = `
+
+        <strong>
+          Today's Progress
+        </strong>
+
+        <div style="margin-top:5px;">
+          ${Number(
+            daily.completed || 0
+          )}
+          /
+          ${Number(
+            daily.limit || 0
+          )}
+          tasks completed
+          &nbsp;•&nbsp;
+          ${Number(
+            daily.remaining || 0
+          )}
+          remaining
+        </div>
+
+      `;
+
+
+      if (!tasks.length) {
+
+        list.innerHTML = `
+          <div class="task-empty">
+            No daily tasks are available right now.
+          </div>
+        `;
+
+        return;
+
+      }
+
+
+      list.innerHTML =
+        tasks
+          .map(task => {
+
+            const completed =
+              Number(
+                task.completed_today || 0
+              );
+
+
+            const limit =
+              Number(
+                task.daily_limit || 1
+              );
+
+
+            const available =
+              task.available === true;
+
+
+            return `
+
+              <div class="task-card">
+
+                <div class="task-card-top">
 
                   <div>
 
-                    <div class="earning-title">
+                    <h3 class="task-title">
                       ${escapeHtml(
-                        item.task_title ||
-                        "Task earning"
+                        task.title ||
+                        "Task"
                       )}
-                    </div>
+                    </h3>
 
-                    <div class="earning-date">
+                    <div class="task-category">
                       ${escapeHtml(
-                        item.created_at || ""
+                        task.category ||
+                        "General"
                       )}
                     </div>
 
                   </div>
 
-
-                  <div class="earning-amount">
-
-                    +${amount} BDT
-
-                    <div class="earning-status">
-                      ${escapeHtml(status)}
-                    </div>
-
+                  <div class="task-reward">
+                    ${Number(
+                      task.reward || 0
+                    )} BDT
                   </div>
 
                 </div>
-              `;
 
-            })
-            .join("");
 
-
-      } catch (error) {
-
-        console.error(
-          "Earnings load error:",
-          error
-        );
-
-
-        summary.textContent =
-          "Could not load earnings.";
-
-
-        list.innerHTML = `
-          <div
-            class="task-empty"
-            style="
-              color:#a32929;
-            "
-          >
-            ${escapeHtml(
-              error?.message ||
-              "Could not load earnings."
-            )}
-          </div>
-        `;
-
-      }
-
-    }
-
-
-    /* ===================================================
-       DAILY TASKS
-    =================================================== */
-
-    let currentTask = null;
-    let currentTaskAttempt = null;
-
-
-    /* ===================================================
-       LOAD DAILY TASKS
-    =================================================== */
-
-    async function loadDailyTasks() {
-
-      const info =
-        $("dailyTasksInfo");
-
-      const progress =
-        $("dailyTaskProgress");
-
-      const list =
-        $("dailyTasksList");
-
-      const status =
-        $("dailyTasksStatus");
-
-
-      if (!list) {
-        return;
-      }
-
-
-      if (info) {
-
-        info.textContent =
-          "Loading your daily tasks...";
-
-      }
-
-
-      if (progress) {
-
-        progress.innerHTML = `
-          <div class="task-loading">
-            Loading progress...
-          </div>
-        `;
-
-      }
-
-
-      if (list) {
-
-        list.innerHTML = `
-          <div class="task-loading">
-            Loading tasks...
-          </div>
-        `;
-
-      }
-
-
-      if (status) {
-
-        status.textContent =
-          "";
-
-        status.className =
-          "task-status";
-
-      }
-
-
-      try {
-
-        const data =
-          await api(
-            "/api/tasks"
-          );
-
-
-        if (
-          !data ||
-          !data.success
-        ) {
-
-          throw new Error(
-            data?.error ||
-            "Could not load daily tasks."
-          );
-
-        }
-
-
-        const vip =
-          data.vip || {};
-
-        const daily =
-          data.daily || {};
-
-        const tasks =
-          Array.isArray(
-            data.tasks
-          )
-            ? data.tasks
-            : [];
-
-
-        if (info) {
-
-          info.textContent =
-            `${vip.plan_name || "VIP"} • ` +
-            `${Number(
-              vip.reward_per_task || 0
-            )} BDT per task`;
-
-        }
-
-
-        if (progress) {
-
-          progress.innerHTML = `
-
-            <div class="tasks-progress-title">
-              Today's Progress
-            </div>
-
-            <div>
-              ${Number(
-                daily.completed || 0
-              )}
-              /
-              ${Number(
-                daily.limit || 0
-              )}
-              tasks completed
-              &nbsp;•&nbsp;
-              ${Number(
-                daily.remaining || 0
-              )}
-              remaining
-            </div>
-
-          `;
-
-        }
-
-
-        if (!tasks.length) {
-
-          list.innerHTML = `
-            <div class="task-empty">
-              No daily tasks are available right now.
-            </div>
-          `;
-
-          return;
-
-        }
-
-
-        list.innerHTML =
-          tasks
-            .map(task => {
-
-              const completed =
-                Number(
-                  task.completed_today || 0
-                );
-
-
-              const taskLimit =
-                Number(
-                  task.daily_limit || 1
-                );
-
-
-              const available =
-                task.available === true;
-
-
-              return `
-
-                <div class="task-card">
-
-                  <div class="task-card-top">
-
-                    <div>
-
-                      <h3 class="task-title">
+                ${
+                  task.description
+                    ? `
+                      <p class="task-description">
                         ${escapeHtml(
-                          task.title ||
-                          "Task"
+                          task.description
                         )}
-                      </h3>
-
-                      <div class="task-category">
-                        ${escapeHtml(
-                          task.category ||
-                          "General"
-                        )}
-                      </div>
-
-                    </div>
-
-                    <div class="task-reward">
-                      ${Number(
-                        task.reward || 0
-                      )} BDT
-                    </div>
-
-                  </div>
+                      </p>
+                    `
+                    : ""
+                }
 
 
+                <div class="task-meta">
+
+                  Completed today:
+                  ${completed}/${limit}
+
+                </div>
+
+
+                <button
+                  type="button"
+                  class="btn primary task-complete-btn"
                   ${
-                    task.description
-                      ? `
-                        <p class="task-description">
-                          ${escapeHtml(
-                            task.description
-                          )}
-                        </p>
-                      `
+                    !available
+                      ? "disabled"
                       : ""
                   }
-
-
-                  <div class="task-meta">
-                    Completed today:
-                    ${completed}
-                    /
-                    ${taskLimit}
-                  </div>
-
-
-                  <button
-                    type="button"
-                    class="btn primary task-complete-btn"
-                    ${
-                      !available
-                        ? "disabled"
-                        : ""
-                    }
-                    onclick="
-                      viewDailyTask(
-                        ${Number(task.id)}
-                      )
-                    "
-                  >
-                    ${
-                      available
-                        ? "View Task"
-                        : "Unavailable"
-                    }
-                  </button>
-
-                </div>
-
-              `;
-
-            })
-            .join("");
-
-
-      } catch (error) {
-
-        console.error(
-          "Daily tasks load error:",
-          error
-        );
-
-
-        list.innerHTML = `
-          <div
-            class="task-empty"
-            style="
-              color:#a32929;
-            "
-          >
-            ${escapeHtml(
-              error?.message ||
-              "Could not load daily tasks."
-            )}
-          </div>
-        `;
-
-
-        if (progress) {
-
-          progress.innerHTML = `
-            <div class="task-loading">
-              Daily task information unavailable.
-            </div>
-          `;
-
-        }
-
-      }
-
-    }
-
-
-    /* ===================================================
-       VIEW / START TASK
-    =================================================== */
-
-    async function viewDailyTask(
-      taskId
-    ) {
-
-      const status =
-        $("dailyTasksStatus");
-
-
-      try {
-
-        if (status) {
-
-          status.className =
-            "task-status";
-
-          status.textContent =
-            "Starting task...";
-
-        }
-
-
-        const data =
-          await api(
-            `/api/tasks/${Number(taskId)}/start`,
-            {
-              method: "POST"
-            }
-          );
-
-
-        if (
-          !data ||
-          !data.success
-        ) {
-
-          throw new Error(
-            data?.error ||
-            "Could not start task."
-          );
-
-        }
-
-
-        currentTask =
-          data.task || null;
-
-
-        currentTaskAttempt =
-          data.attempt || null;
-
-
-        if (!currentTask) {
-
-          throw new Error(
-            "Task information was not returned."
-          );
-
-        }
-
-
-        showTaskDetails();
-
-
-      } catch (error) {
-
-        if (status) {
-
-          status.className =
-            "task-status error";
-
-          status.textContent =
-            error?.message ||
-            "Could not start task.";
-
-        }
-
-      }
-
-    }
-
-
-    /* ===================================================
-       SHOW TASK DETAILS
-    =================================================== */
-
-    function showTaskDetails() {
-
-      if (!currentTask) {
-        return;
-      }
-
-
-      const task =
-        currentTask;
-
-
-      const description =
-        task.description ||
-        "Please complete the required action.";
-
-
-      const link =
-        String(
-          task.task_link || ""
-        ).trim();
-
-
-      const list =
-        $("dailyTasksList");
-
-
-      if (!list) {
-        return;
-      }
+                  onclick="
+                    viewDailyTask(
+                      ${Number(task.id)}
+                    )
+                  "
+                >
+                  ${
+                    available
+                      ? "View Task"
+                      : "Unavailable"
+                  }
+                </button>
+
+              </div>
+
+            `;
+
+          })
+          .join("");
+
+
+    } catch (error) {
+
+      console.error(
+        "Daily tasks error:",
+        error
+      );
 
 
       list.innerHTML = `
-
-        <div class="task-card">
-
-          <button
-            type="button"
-            class="btn secondary"
-            onclick="loadDailyTasks()"
-            style="
-              margin-bottom:18px;
-            "
-          >
-            ← Back to Tasks
-          </button>
-
-
-          <h2
-            style="
-              margin:0 0 8px;
-            "
-          >
-            ${escapeHtml(
-              task.title ||
-              "Task"
-            )}
-          </h2>
-
-
-          <div
-            style="
-              font-size:14px;
-              color:#71807c;
-              margin-bottom:16px;
-            "
-          >
-            ${escapeHtml(
-              task.category ||
-              "General"
-            )}
-          </div>
-
-
-          <div
-            style="
-              padding:16px;
-              border-radius:12px;
-              background:#f8faf9;
-              border:1px solid #e2e9e7;
-              white-space:pre-wrap;
-              line-height:1.6;
-            "
-          >
-            ${escapeHtml(
-              description
-            )}
-          </div>
-
-
-          <div
-            style="
-              margin-top:16px;
-              font-size:16px;
-            "
-          >
-            Reward:
-            <strong>
-              ${Number(
-                task.reward || 0
-              )} BDT
-            </strong>
-          </div>
-
-
-          <div
-            style="
-              margin-top:18px;
-              display:flex;
-              gap:10px;
-              flex-wrap:wrap;
-            "
-          >
-
-            ${
-              link
-                ? `
-                  <button
-                    type="button"
-                    class="btn primary"
-                    onclick="openCurrentTask()"
-                  >
-                    Open Task ↗
-                  </button>
-                `
-                : `
-                  <div
-                    style="
-                      width:100%;
-                      padding:12px;
-                      border-radius:10px;
-                      background:#fff8e8;
-                      border:1px solid #ead9a5;
-                    "
-                  >
-                    Task link is not configured yet.
-                  </div>
-                `
-            }
-
-
-            <button
-              type="button"
-              class="btn primary"
-              onclick="submitCurrentTask()"
-            >
-              Submit Completed Task
-            </button>
-
-          </div>
-
-
-          <div
-            id="currentTaskStatus"
-            class="task-status"
-          ></div>
-
+        <div
+          class="task-empty"
+          style="color:#a32929;"
+        >
+          ${escapeHtml(
+            error.message ||
+            "Could not load daily tasks."
+          )}
         </div>
+      `;
 
+
+      progress.innerHTML = `
+        <div class="task-loading">
+          Daily task information unavailable.
+        </div>
       `;
 
     }
 
+  }
 
-    /* ===================================================
-       OPEN EXTERNAL TASK
-    =================================================== */
 
-    function openCurrentTask() {
+  /* =====================================================
+     START TASK
+  ===================================================== */
+
+  async function viewDailyTask(
+    taskId
+  ) {
+
+    const status =
+      $("dailyTasksStatus");
+
+
+    status.textContent =
+      "Starting task...";
+
+
+    status.className =
+      "task-status";
+
+
+    try {
+
+      const data =
+        await api(
+          `/api/tasks/${Number(taskId)}/start`,
+          {
+            method:"POST"
+          }
+        );
+
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not start task."
+        );
+
+      }
+
+
+      currentTask =
+        data.task || null;
+
 
       if (!currentTask) {
-        return;
-      }
 
-
-      const link =
-        String(
-          currentTask.task_link || ""
-        ).trim();
-
-
-      if (!link) {
-
-        const status =
-          $("currentTaskStatus");
-
-
-        if (status) {
-
-          status.className =
-            "task-status error";
-
-          status.textContent =
-            "Task link is not available.";
-
-        }
-
-        return;
+        throw new Error(
+          "Task information was not returned."
+        );
 
       }
 
 
-      window.open(
-        link,
-        "_blank",
-        "noopener,noreferrer"
-      );
+      showTaskDetails();
+
+    } catch (error) {
+
+      status.className =
+        "task-status error";
+
+      status.textContent =
+        error.message ||
+        "Could not start task.";
 
     }
 
-
-    /* ===================================================
-       SUBMIT COMPLETED TASK
-    =================================================== */
-
-    async function submitCurrentTask() {
-
-      if (!currentTask) {
-        return;
-      }
+  }
 
 
-      const taskId =
-        Number(
-          currentTask.id
-        );
+  /* =====================================================
+     TASK DETAILS
+  ===================================================== */
 
+  function showTaskDetails() {
+
+    if (!currentTask) return;
+
+
+    const task =
+      currentTask;
+
+
+    const link =
+      String(
+        task.task_link || ""
+      ).trim();
+
+
+    $("dailyTasksList").innerHTML = `
+
+      <div class="task-card">
+
+        <button
+          type="button"
+          class="btn secondary"
+          onclick="loadDailyTasks()"
+          style="margin-bottom:18px;"
+        >
+          ← Back to Tasks
+        </button>
+
+
+        <h2 style="margin:0 0 8px;">
+
+          ${escapeHtml(
+            task.title ||
+            "Task"
+          )}
+
+        </h2>
+
+
+        <div
+          style="
+            font-size:14px;
+            color:#71807c;
+            margin-bottom:16px;
+          "
+        >
+
+          ${escapeHtml(
+            task.category ||
+            "General"
+          )}
+
+        </div>
+
+
+        <div
+          style="
+            padding:16px;
+            border-radius:12px;
+            background:#f8faf9;
+            border:1px solid #e2e9e7;
+            white-space:pre-wrap;
+            line-height:1.6;
+          "
+        >
+
+          ${escapeHtml(
+            task.description ||
+            "Please complete the required action."
+          )}
+
+        </div>
+
+
+        <div
+          style="
+            margin-top:16px;
+            font-size:16px;
+          "
+        >
+
+          Reward:
+
+          <strong>
+            ${Number(
+              task.reward || 0
+            )} BDT
+          </strong>
+
+        </div>
+
+
+        <div
+          style="
+            margin-top:18px;
+            display:flex;
+            gap:10px;
+            flex-wrap:wrap;
+          "
+        >
+
+          ${
+            link
+              ? `
+                <button
+                  type="button"
+                  class="btn primary"
+                  onclick="openCurrentTask()"
+                >
+                  Open Task ↗
+                </button>
+              `
+              : `
+                <div
+                  style="
+                    width:100%;
+                    padding:12px;
+                    border-radius:10px;
+                    background:#fff8e8;
+                    border:1px solid #ead9a5;
+                  "
+                >
+                  Task link is not configured yet.
+                </div>
+              `
+          }
+
+
+          <button
+            type="button"
+            class="btn primary"
+            onclick="submitCurrentTask()"
+          >
+            Submit Completed Task
+          </button>
+
+        </div>
+
+
+        <div
+          id="currentTaskStatus"
+          class="task-status"
+        ></div>
+
+      </div>
+
+    `;
+
+  }
+
+
+  /* =====================================================
+     OPEN TASK
+  ===================================================== */
+
+  function openCurrentTask() {
+
+    if (!currentTask) return;
+
+
+    const link =
+      String(
+        currentTask.task_link || ""
+      ).trim();
+
+
+    if (!link) {
 
       const status =
         $("currentTaskStatus");
 
 
-      if (status) {
+      status.className =
+        "task-status error";
 
-        status.className =
-          "task-status";
+      status.textContent =
+        "Task link is not available.";
 
-        status.textContent =
-          "Submitting task...";
-
-      }
-
-
-      try {
-
-        const data =
-          await api(
-            `/api/tasks/${taskId}/complete`,
-            {
-              method: "POST"
-            }
-          );
-
-
-        if (
-          !data ||
-          !data.success
-        ) {
-
-          throw new Error(
-            data?.error ||
-            "Could not submit task."
-          );
-
-        }
-
-
-        const earned =
-          Number(
-            data.earning?.amount ||
-            currentTask.reward ||
-            0
-          );
-
-
-        if (status) {
-
-          status.className =
-            "task-status success";
-
-          status.innerHTML = `
-            <strong>
-              Task completed successfully.
-            </strong>
-            You earned ${earned} BDT.
-          `;
-
-        }
-
-
-        currentTask =
-          null;
-
-
-        currentTaskAttempt =
-          null;
-
-
-        await loadCustomer();
-
-
-        await loadEarnings();
-
-
-        setTimeout(
-          () => {
-
-            loadDailyTasks();
-
-          },
-          700
-        );
-
-
-      } catch (error) {
-
-        console.error(
-          "Submit task error:",
-          error
-        );
-
-
-        if (status) {
-
-          status.className =
-            "task-status error";
-
-          status.textContent =
-            error?.message ||
-            "Could not submit task.";
-
-        }
-
-      }
+      return;
 
     }
 
 
-    /* ===================================================
-       LOGOUT
-    =================================================== */
+    window.open(
+      link,
+      "_blank",
+      "noopener,noreferrer"
+    );
 
-    async function logout() {
+  }
 
-      try {
 
+  /* =====================================================
+     COMPLETE TASK
+  ===================================================== */
+
+  async function submitCurrentTask() {
+
+    if (!currentTask) return;
+
+
+    const status =
+      $("currentTaskStatus");
+
+
+    status.className =
+      "task-status";
+
+    status.textContent =
+      "Submitting task...";
+
+
+    try {
+
+      const data =
         await api(
-          "/api/logout",
+          `/api/tasks/${Number(
+            currentTask.id
+          )}/complete`,
           {
-            method: "POST"
+            method:"POST"
           }
         );
 
-      } catch (error) {
 
-        console.error(
-          "Logout error:",
-          error
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not submit task."
         );
 
       }
 
 
-      location.href =
-        "/login.html";
-
-    }
-
-
-    /* ===================================================
-       EVENTS
-    =================================================== */
-
-    if ($("logoutBtn")) {
-
-      $("logoutBtn")
-        .addEventListener(
-          "click",
-          logout
+      const earned =
+        Number(
+          data.earning?.amount ||
+          currentTask.reward ||
+          0
         );
 
-    }
 
+      status.className =
+        "task-status success";
 
-    if ($("refreshChatBtn")) {
 
-      $("refreshChatBtn")
-        .addEventListener(
-          "click",
-          loadBusinessChat
-        );
-
-    }
-
-
-    if ($("sendChatBtn")) {
-
-      $("sendChatBtn")
-        .addEventListener(
-          "click",
-          sendBusinessChat
-        );
-
-    }
-
-
-    if ($("vipJoinBtn")) {
-
-      $("vipJoinBtn")
-        .addEventListener(
-          "click",
-          openVipPaymentForm
-        );
-
-    }
-
-
-    if ($("vipPaymentCancelBtn")) {
-
-      $("vipPaymentCancelBtn")
-        .addEventListener(
-          "click",
-          closeVipPaymentForm
-        );
-
-    }
-
-
-    if ($("vipPaymentSubmitBtn")) {
-
-      $("vipPaymentSubmitBtn")
-        .addEventListener(
-          "click",
-          submitVipPayment
-        );
-
-    }
-
-
-    if ($("vipPaymentMethod")) {
-
-      $("vipPaymentMethod")
-        .addEventListener(
-          "change",
-          function () {
-
-            const selectedId =
-              Number(
-                this.value || 0
-              );
-
-
-            const method =
-              vipPaymentMethods.find(
-                item =>
-                  Number(item.id) ===
-                  selectedId
-              );
-
-
-            showVipPaymentDetails(
-              method || null
-            );
-
-          }
-        );
-
-    }
-
-
-    if ($("refreshTasksBtn")) {
-
-      $("refreshTasksBtn")
-        .addEventListener(
-          "click",
-          loadDailyTasks
-        );
-
-    }
-
-
-    if ($("refreshEarningsBtn")) {
-
-      $("refreshEarningsBtn")
-        .addEventListener(
-          "click",
-          loadEarnings
-        );
-
-    }
-
-
-    /* ===================================================
-       INITIAL LOAD
-    =================================================== */
-
-loadAdmin();
-loadUsers();
-loadTasks();
-loadReferralSettings();
-loadReferrals();
-    
-/* =====================================================
-REFERRAL SYSTEM
-===================================================== */
-
-async function loadReferrals() {
-
-const codeEl =
-document.getElementById("referralCode");
-
-const linkEl =
-document.getElementById("referralLink");
-
-const totalEl =
-document.getElementById("totalReferrals");
-
-const validEl =
-document.getElementById("validVipReferrals");
-
-const earningsEl =
-document.getElementById("referralEarnings");
-
-const levelsEl =
-document.getElementById("referralLevels");
-
-const usersEl =
-document.getElementById("referralUsers");
-
-const historyEl =
-document.getElementById("referralHistory");
-
-try {
-
-const response =
-  await fetch(
-    "/api/referrals",
-    {
-      method: "GET",
-      credentials: "include"
-    }
-  );
-
-
-const data =
-  await response.json();
-
-
-if (!response.ok || !data.success) {
-
-  throw new Error(
-    data.error ||
-    "Could not load referral information."
-  );
-
-}
-
-
-/* -----------------------------------------------
-   REFERRAL SUMMARY
------------------------------------------------- */
-
-const referral =
-  data.referral || {};
-
-
-const referralCode =
-  referral.code || "";
-
-
-if (codeEl) {
-
-  codeEl.textContent =
-    referralCode || "Not available";
-
-}
-
-
-if (linkEl) {
-
-  const link =
-    referralCode
-      ? `${window.location.origin}/register.html?ref=${encodeURIComponent(referralCode)}`
-      : "";
-
-  linkEl.textContent =
-    link || "Not available";
-
-}
-
-
-if (totalEl) {
-
-  totalEl.textContent =
-    Number(
-      referral.total_referrals || 0
-    );
-
-}
-
-
-if (validEl) {
-
-  validEl.textContent =
-    Number(
-      referral.valid_vip_referrals || 0
-    );
-
-}
-
-
-if (earningsEl) {
-
-  earningsEl.textContent =
-    `৳${Number(
-      referral.total_earnings || 0
-    ).toFixed(2)}`;
-
-}
-
-
-/* -----------------------------------------------
-   LEVEL SUMMARY
------------------------------------------------- */
-
-const levels =
-  Array.isArray(data.levels)
-    ? data.levels
-    : [];
-
-
-const levelMap = {};
-
-levels.forEach(level => {
-
-  levelMap[
-    Number(level.generation)
-  ] = level;
-
-});
-
-
-const defaultAmounts = {
-  1: 30,
-  2: 8,
-  3: 3,
-  4: 1
-};
-
-
-if (levelsEl) {
-
-  levelsEl.innerHTML = [1, 2, 3, 4]
-    .map(generation => {
-
-      const level =
-        levelMap[generation] || {};
-
-      const count =
-        Number(level.count || 0);
-
-      const total =
-        Number(level.total || 0);
-
-      return `
-        <div
-          style="
-            display:flex;
-            justify-content:space-between;
-            align-items:center;
-            gap:12px;
-            padding:13px 14px;
-            margin-bottom:8px;
-            border-radius:10px;
-            background:#f4f7f6;
-          "
-        >
-
-          <div>
-
-            <strong>
-              Level ${generation}
-            </strong>
-
-            <div
-              style="
-                font-size:13px;
-                margin-top:4px;
-                opacity:.75;
-              "
-            >
-              ${defaultAmounts[generation]} BDT per approved VIP
-            </div>
-
-          </div>
-
-          <div
-            style="
-              text-align:right;
-            "
-          >
-
-            <strong>
-              ${count}
-            </strong>
-
-            <div
-              style="
-                font-size:13px;
-                opacity:.75;
-              "
-            >
-              ৳${total.toFixed(2)}
-            </div>
-
-          </div>
-
-        </div>
+      status.innerHTML = `
+        <strong>
+          Task completed successfully.
+        </strong>
+        You earned ${earned} BDT.
       `;
 
-    })
-    .join("");
 
-}
-
-
-/* -----------------------------------------------
-   REFERRED USERS
------------------------------------------------- */
-
-const referrals =
-  Array.isArray(data.referrals)
-    ? data.referrals
-    : [];
+      currentTask =
+        null;
 
 
-if (usersEl) {
+      await loadCustomer();
 
-  if (!referrals.length) {
-
-    usersEl.innerHTML = `
-      <div
-        style="
-          padding:16px;
-          text-align:center;
-          border-radius:10px;
-          background:#f4f7f6;
-          opacity:.75;
-        "
-      >
-        No referrals yet.
-      </div>
-    `;
-
-  } else {
-
-    usersEl.innerHTML =
-      referrals
-        .map(user => {
-
-          const valid =
-            Number(user.valid_vip) === 1;
+      await loadEarnings();
 
 
-          return `
-            <div
-              style="
-                display:flex;
-                justify-content:space-between;
-                align-items:center;
-                gap:12px;
-                padding:13px 14px;
-                margin-bottom:8px;
-                border-radius:10px;
-                background:#f4f7f6;
-              "
-            >
-
-              <div>
-
-                <strong>
-                  ${escapeHtml(
-                    user.username || "User"
-                  )}
-                </strong>
-
-                <div
-                  style="
-                    font-size:13px;
-                    margin-top:4px;
-                    opacity:.7;
-                  "
-                >
-                  ${escapeHtml(
-                    user.referral_code || ""
-                  )}
-                </div>
-
-              </div>
+      setTimeout(
+        () => {
+          loadDailyTasks();
+        },
+        700
+      );
 
 
-              <div
-                style="
-                  font-weight:800;
-                  font-size:13px;
-                "
-              >
+    } catch (error) {
 
-                ${
-                  valid
-                    ? "⭐ VIP Valid"
-                    : "⏳ Not VIP"
+      console.error(
+        "Submit task error:",
+        error
+      );
+
+
+      status.className =
+        "task-status error";
+
+      status.textContent =
+        error.message ||
+        "Could not submit task.";
+
+    }
+
+  }
+
+
+  /* =====================================================
+     REFERRALS
+  ===================================================== */
+
+  async function loadReferrals() {
+
+    const codeEl =
+      $("referralCode");
+
+    const linkEl =
+      $("referralLink");
+
+    const totalEl =
+      $("totalReferrals");
+
+    const validEl =
+      $("validVipReferrals");
+
+    const earningsEl =
+      $("referralEarnings");
+
+    const levelsEl =
+      $("referralLevels");
+
+    const usersEl =
+      $("referralUsers");
+
+    const historyEl =
+      $("referralHistory");
+
+
+    try {
+
+      const data =
+        await api(
+          "/api/referrals"
+        );
+
+
+      if (!data.success) {
+
+        throw new Error(
+          data.error ||
+          "Could not load referral information."
+        );
+
+      }
+
+
+      const referral =
+        data.referral || {};
+
+
+      const code =
+        referral.code || "";
+
+
+      if (codeEl) {
+
+        codeEl.textContent =
+          code ||
+          "Not available";
+
+      }
+
+
+      if (linkEl) {
+
+        linkEl.textContent =
+          code
+            ? `${window.location.origin}/register.html?ref=${encodeURIComponent(code)}`
+            : "Not available";
+
+      }
+
+
+      if (totalEl) {
+
+        totalEl.textContent =
+          Number(
+            referral.total_referrals || 0
+          );
+
+      }
+
+
+      if (validEl) {
+
+        validEl.textContent =
+          Number(
+            referral.valid_vip_referrals || 0
+          );
+
+      }
+
+
+      if (earningsEl) {
+
+        earningsEl.textContent =
+          `৳${Number(
+            referral.total_earnings || 0
+          ).toFixed(2)}`;
+
+      }
+
+
+      /* LEVELS */
+
+      const levels =
+        Array.isArray(data.levels)
+          ? data.levels
+          : [];
+
+
+      const levelMap = {};
+
+
+      levels.forEach(
+        level => {
+
+          levelMap[
+            Number(level.generation)
+          ] = level;
+
+        }
+      );
+
+
+      const defaultAmounts = {
+        1:30,
+        2:8,
+        3:3,
+        4:1
+      };
+
+
+      if (levelsEl) {
+
+        levelsEl.innerHTML =
+          [1,2,3,4]
+            .map(
+              generation => {
+
+                const level =
+                  levelMap[generation] ||
+                  {};
+
+                const count =
+                  Number(
+                    level.count || 0
+                  );
+
+                const total =
+                  Number(
+                    level.total || 0
+                  );
+
+
+                return `
+
+                  <div class="referral-row">
+
+                    <div>
+
+                      <strong>
+                        Level ${generation}
+                      </strong>
+
+                      <div
+                        style="
+                          font-size:13px;
+                          margin-top:4px;
+                          opacity:.75;
+                        "
+                      >
+                        ${defaultAmounts[generation]}
+                        BDT per approved VIP
+                      </div>
+
+                    </div>
+
+
+                    <div style="text-align:right;">
+
+                      <strong>
+                        ${count}
+                      </strong>
+
+                      <div
+                        style="
+                          font-size:13px;
+                          opacity:.75;
+                        "
+                      >
+                        ৳${total.toFixed(2)}
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                `;
+
+              }
+            )
+            .join("");
+
+      }
+
+
+      /* REFERRED USERS */
+
+      const referrals =
+        Array.isArray(data.referrals)
+          ? data.referrals
+          : [];
+
+
+      if (usersEl) {
+
+        if (!referrals.length) {
+
+          usersEl.innerHTML = `
+            <div class="task-empty">
+              No referrals yet.
+            </div>
+          `;
+
+        } else {
+
+          usersEl.innerHTML =
+            referrals
+              .map(
+                user => {
+
+                  const valid =
+                    Number(
+                      user.valid_vip
+                    ) === 1;
+
+
+                  return `
+
+                    <div class="referral-row">
+
+                      <div>
+
+                        <strong>
+                          ${escapeHtml(
+                            user.username ||
+                            "User"
+                          )}
+                        </strong>
+
+                        <div
+                          style="
+                            font-size:13px;
+                            margin-top:4px;
+                            opacity:.7;
+                          "
+                        >
+                          ${escapeHtml(
+                            user.referral_code ||
+                            ""
+                          )}
+                        </div>
+
+                      </div>
+
+
+                      <div
+                        style="
+                          font-weight:800;
+                          font-size:13px;
+                        "
+                      >
+
+                        ${
+                          valid
+                            ? "⭐ VIP Valid"
+                            : "⏳ Not VIP"
+                        }
+
+                      </div>
+
+                    </div>
+
+                  `;
+
                 }
+              )
+              .join("");
 
-              </div>
+        }
 
+      }
+
+
+      /* COMMISSION HISTORY */
+
+      const commissions =
+        Array.isArray(data.commissions)
+          ? data.commissions
+          : [];
+
+
+      if (historyEl) {
+
+        if (!commissions.length) {
+
+          historyEl.innerHTML = `
+            <div class="task-empty">
+              No commission history yet.
             </div>
           `;
 
-        })
-        .join("");
+        } else {
+
+          historyEl.innerHTML =
+            commissions
+              .map(
+                item => {
+
+                  const generation =
+                    Number(
+                      item.generation || 0
+                    );
+
+                  const amount =
+                    Number(
+                      item.amount || 0
+                    );
+
+
+                  return `
+
+                    <div class="referral-row">
+
+                      <div>
+
+                        <strong>
+                          Level ${generation}
+                        </strong>
+
+                        <div
+                          style="
+                            font-size:13px;
+                            margin-top:4px;
+                            opacity:.7;
+                          "
+                        >
+                          ${escapeHtml(
+                            item.source_username ||
+                            "Referral user"
+                          )}
+                        </div>
+
+                      </div>
+
+
+                      <div
+                        style="
+                          text-align:right;
+                          font-weight:800;
+                        "
+                      >
+
+                        <div>
+                          +৳${amount.toFixed(2)}
+                        </div>
+
+                        <div
+                          style="
+                            font-size:12px;
+                            opacity:.65;
+                          "
+                        >
+                          ${escapeHtml(
+                            item.status ||
+                            "paid"
+                          )}
+                        </div>
+
+                      </div>
+
+                    </div>
+
+                  `;
+
+                }
+              )
+              .join("");
+
+        }
+
+      }
+
+    } catch (error) {
+
+      console.error(
+        "Referral load error:",
+        error
+      );
+
+
+      if (levelsEl) {
+
+        levelsEl.innerHTML = `
+          <div class="task-empty">
+            Could not load referral levels.
+          </div>
+        `;
+
+      }
+
+
+      if (usersEl) {
+
+        usersEl.innerHTML = `
+          <div class="task-empty">
+            Could not load referrals.
+          </div>
+        `;
+
+      }
+
+
+      if (historyEl) {
+
+        historyEl.innerHTML = `
+          <div class="task-empty">
+            Could not load commission history.
+          </div>
+        `;
+
+      }
+
+    }
 
   }
 
-}
+
+  /* =====================================================
+     COPY REFERRAL CODE
+  ===================================================== */
+
+  async function copyReferralCode() {
+
+    const element =
+      $("referralCode");
 
 
-/* -----------------------------------------------
-   COMMISSION HISTORY
------------------------------------------------- */
-
-const commissions =
-  Array.isArray(data.commissions)
-    ? data.commissions
-    : [];
+    const code =
+      element
+        ? element.textContent.trim()
+        : "";
 
 
-if (historyEl) {
+    if (
+      !code ||
+      code === "Loading..." ||
+      code === "Not available"
+    ) {
 
-  if (!commissions.length) {
+      return;
 
-    historyEl.innerHTML = `
-      <div
-        style="
-          padding:16px;
-          text-align:center;
-          border-radius:10px;
-          background:#f4f7f6;
-          opacity:.75;
-        "
-      >
-        No commission history yet.
-      </div>
-    `;
-
-  } else {
-
-    historyEl.innerHTML =
-      commissions
-        .map(item => {
-
-          const generation =
-            Number(
-              item.generation || 0
-            );
-
-          const amount =
-            Number(
-              item.amount || 0
-            );
+    }
 
 
-          return `
-            <div
-              style="
-                display:flex;
-                justify-content:space-between;
-                align-items:center;
-                gap:12px;
-                padding:13px 14px;
-                margin-bottom:8px;
-                border-radius:10px;
-                background:#f4f7f6;
-              "
-            >
+    try {
 
-              <div>
+      await navigator.clipboard.writeText(
+        code
+      );
 
-                <strong>
-                  Level ${generation}
-                </strong>
+      alert(
+        "Referral code copied."
+      );
 
-                <div
-                  style="
-                    font-size:13px;
-                    margin-top:4px;
-                    opacity:.7;
-                  "
-                >
-                  ${escapeHtml(
-                    item.source_username ||
-                    "Referral user"
-                  )}
-                </div>
+    } catch {
 
-              </div>
+      alert(
+        "Could not copy referral code."
+      );
 
-
-              <div
-                style="
-                  text-align:right;
-                  font-weight:800;
-                "
-              >
-
-                <div>
-                  +৳${amount.toFixed(2)}
-                </div>
-
-                <div
-                  style="
-                    font-size:12px;
-                    opacity:.65;
-                  "
-                >
-                  ${escapeHtml(
-                    item.status || "paid"
-                  )}
-                </div>
-
-              </div>
-
-            </div>
-          `;
-
-        })
-        .join("");
+    }
 
   }
 
-}
 
-} catch (error) {
+  /* =====================================================
+     COPY REFERRAL LINK
+  ===================================================== */
 
-console.error(
-  "Referral load error:",
-  error
-);
+  async function copyReferralLink() {
 
-
-if (levelsEl) {
-
-  levelsEl.innerHTML = `
-    <div
-      style="
-        padding:14px;
-        border-radius:10px;
-        background:#fff3f3;
-      "
-    >
-      Could not load referral levels.
-    </div>
-  `;
-
-}
+    const element =
+      $("referralLink");
 
 
-if (usersEl) {
-
-  usersEl.innerHTML = `
-    <div
-      style="
-        padding:14px;
-        border-radius:10px;
-        background:#fff3f3;
-      "
-    >
-      Could not load referrals.
-    </div>
-  `;
-
-}
+    const link =
+      element
+        ? element.textContent.trim()
+        : "";
 
 
-if (historyEl) {
+    if (
+      !link ||
+      link === "Loading..." ||
+      link === "Not available"
+    ) {
 
-  historyEl.innerHTML = `
-    <div
-      style="
-        padding:14px;
-        border-radius:10px;
-        background:#fff3f3;
-      "
-    >
-      Could not load commission history.
-    </div>
-  `;
+      return;
 
-}
+    }
 
-}
 
-}
+    try {
 
-/* =====================================================
-COPY REFERRAL CODE
-===================================================== */
+      await navigator.clipboard.writeText(
+        link
+      );
 
-async function copyReferralCode() {
+      alert(
+        "Referral link copied."
+      );
 
-const element =
-document.getElementById("referralCode");
+    } catch {
 
-const code =
-element
-? element.textContent.trim()
-: "";
+      alert(
+        "Could not copy referral link."
+      );
 
-if (!code || code === "Loading..." || code === "Not available") {
-return;
-}
+    }
 
-try {
+  }
 
-await navigator.clipboard.writeText(code);
 
-alert("Referral code copied.");
+  /* =====================================================
+     LOGOUT
+  ===================================================== */
 
-} catch (error) {
+  async function logout() {
 
-alert("Could not copy referral code.");
+    try {
 
-}
+      await api(
+        "/api/logout",
+        {
+          method:"POST"
+        }
+      );
 
-}
+    } catch (error) {
 
-/* =====================================================
-COPY REFERRAL LINK
-===================================================== */
+      console.error(
+        "Logout error:",
+        error
+      );
 
-async function copyReferralLink() {
+    }
 
-const element =
-document.getElementById("referralLink");
 
-const link =
-element
-? element.textContent.trim()
-: "";
+    location.href =
+      "/login.html";
 
-if (
-!link ||
-link === "Loading..." ||
-link === "Not available"
-) {
-return;
-}
+  }
 
-try {
 
-await navigator.clipboard.writeText(link);
+  /* =====================================================
+     EVENTS
+  ===================================================== */
 
-alert("Referral link copied.");
+  $("logoutBtn")
+    ?.addEventListener(
+      "click",
+      logout
+    );
 
-} catch (error) {
 
-alert("Could not copy referral link.");
+  $("refreshChatBtn")
+    ?.addEventListener(
+      "click",
+      loadBusinessChat
+    );
 
-}
 
-}
+  $("sendChatBtn")
+    ?.addEventListener(
+      "click",
+      sendBusinessChat
+    );
 
-/* =====================================================
-SAFE HTML ESCAPE
-===================================================== */
 
-function escapeHtml(value) {
+  $("vipJoinBtn")
+    ?.addEventListener(
+      "click",
+      openVipPaymentForm
+    );
 
-return String(value ?? "")
-.replace(/&/g, "&")
-.replace(/</g, "<")
-.replace(/>/g, ">")
-.replace(/"/g, """)
-.replace(/'/g, "'");
 
-}
-  </script></body></html>
+  $("vipPaymentCancelBtn")
+    ?.addEventListener(
+      "click",
+      closeVipPaymentForm
+    );
+
+
+  $("vipPaymentSubmitBtn")
+    ?.addEventListener(
+      "click",
+      submitVipPayment
+    );
+
+
+  $("vipPaymentMethod")
+    ?.addEventListener(
+      "change",
+      function () {
+
+        const selectedId =
+          Number(
+            this.value || 0
+          );
+
+
+        const method =
+          vipPaymentMethods.find(
+            item =>
+              Number(item.id) ===
+              selectedId
+          );
+
+
+        showVipPaymentDetails(
+          method || null
+        );
+
+      }
+    );
+
+
+  $("refreshTasksBtn")
+    ?.addEventListener(
+      "click",
+      loadDailyTasks
+    );
+
+
+  $("refreshEarningsBtn")
+    ?.addEventListener(
+      "click",
+      loadEarnings
+    );
+
+
+  /* =====================================================
+     CUSTOMER DASHBOARD INITIAL LOAD
+
+     IMPORTANT:
+     These are CUSTOMER functions only.
+     Do NOT put loadAdmin(), loadUsers(),
+     loadTasks(), or loadReferralSettings() here.
+  ===================================================== */
+
+  loadCustomer();
+  loadVipPlans();
+  loadEarnings();
+  loadDailyTasks();
+  loadReferrals();
+
+</script>
+
+</body>
+</html>
