@@ -1,1 +1,1276 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX</title><link rel="stylesheet" href="/style.css"></head><body><header class="topbar"><div class="brand">EARNDAILYX</div><a href="/admin/" class="admin-link">Admin</a></header><main class="hero"><div class="badge">NEW PLATFORM</div><h1>Earn Daily.<br>Build Your Future.</h1><p>EARNDAILYX is a fresh earning platform. Features will be built and tested step by step.</p><div class="actions"><a class="btn primary" href="/register.html">Create Account</a><a class="btn" href="/login.html">Login</a></div></main><section class="cards"><article><strong>Tasks</strong><span>Complete daily tasks.</span></article><article><strong>Rewards</strong><span>Earn rewards from approved activity.</span></article><article><strong>Referrals</strong><span>Referral features will be added next.</span></article></section></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>EARNDAILYX — Earn Daily</title>
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+  >
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+
+      background:
+        linear-gradient(
+          180deg,
+          #f4f7f6 0%,
+          #ffffff 55%,
+          #f4f7f6 100%
+        );
+
+      color: #073b35;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* =====================================================
+       TOPBAR
+    ===================================================== */
+
+    .landing-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+
+      width: 100%;
+
+      background:
+        rgba(7, 59, 53, 0.96);
+
+      backdrop-filter: blur(14px);
+
+      border-bottom:
+        1px solid
+        rgba(216, 180, 90, 0.18);
+
+      padding:
+        14px
+        18px;
+    }
+
+    .landing-nav {
+      width: min(1120px, 100%);
+      margin: 0 auto;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      gap: 14px;
+    }
+
+    .landing-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+
+      flex: 0 0 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 12px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #d8b45a,
+          #f0d88a
+        );
+
+      color: #073b35;
+
+      font-size: 20px;
+      font-weight: 900;
+
+      box-shadow:
+        0 5px 18px
+        rgba(216, 180, 90, 0.22);
+    }
+
+    .brand-name {
+      color: #ffffff;
+
+      font-size: 17px;
+      font-weight: 900;
+
+      letter-spacing: 0.6px;
+      white-space: nowrap;
+    }
+
+    .admin-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+
+      min-height: 38px;
+
+      padding:
+        8px
+        13px;
+
+      border-radius: 10px;
+
+      border:
+        1px solid
+        rgba(216, 180, 90, 0.42);
+
+      color: #f4d985;
+
+      font-size: 12px;
+      font-weight: 800;
+
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .admin-link:hover {
+      background:
+        rgba(216, 180, 90, 0.10);
+
+      transform:
+        translateY(-1px);
+    }
+
+    /* =====================================================
+       HERO
+    ===================================================== */
+
+    .landing-hero {
+      position: relative;
+      overflow: hidden;
+
+      padding:
+        62px
+        20px
+        55px;
+    }
+
+    .hero-glow {
+      position: absolute;
+
+      width: 260px;
+      height: 260px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(216, 180, 90, 0.14);
+
+      filter: blur(30px);
+
+      top: -100px;
+      right: -90px;
+
+      pointer-events: none;
+    }
+
+    .hero-glow-two {
+      position: absolute;
+
+      width: 220px;
+      height: 220px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(7, 59, 53, 0.08);
+
+      filter: blur(35px);
+
+      bottom: -100px;
+      left: -80px;
+
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+
+      width: min(760px, 100%);
+      margin: 0 auto;
+
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+
+      padding:
+        8px
+        13px;
+
+      border-radius: 999px;
+
+      background:
+        rgba(216, 180, 90, 0.14);
+
+      border:
+        1px solid
+        rgba(216, 180, 90, 0.42);
+
+      color: #94731e;
+
+      font-size: 11px;
+      font-weight: 900;
+
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      content: "";
+
+      width: 7px;
+      height: 7px;
+
+      border-radius: 50%;
+
+      background: #d8b45a;
+
+      box-shadow:
+        0 0 0 4px
+        rgba(216, 180, 90, 0.12);
+    }
+
+    .hero-title {
+      margin:
+        22px
+        0
+        18px;
+
+      color: #073b35;
+
+      font-size:
+        clamp(40px, 10vw, 72px);
+
+      line-height: 1.02;
+
+      letter-spacing: -2px;
+
+      font-weight: 950;
+    }
+
+    .hero-title .gold {
+      color: #b28a25;
+    }
+
+    .hero-description {
+      max-width: 590px;
+
+      margin:
+        0 auto;
+
+      color: #61736f;
+
+      font-size:
+        clamp(15px, 3.8vw, 18px);
+
+      line-height: 1.7;
+    }
+
+    /* =====================================================
+       ACTION BUTTONS
+    ===================================================== */
+
+    .landing-actions {
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 12px;
+
+      width: min(420px, 100%);
+
+      margin:
+        30px
+        auto
+        0;
+    }
+
+    .landing-btn {
+      min-height: 54px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 15px;
+
+      padding:
+        14px
+        20px;
+
+      font-size: 15px;
+      font-weight: 850;
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+    }
+
+    .landing-btn:hover {
+      transform:
+        translateY(-2px);
+    }
+
+    .landing-btn.primary {
+      background:
+        linear-gradient(
+          135deg,
+          #073b35,
+          #0b5149
+        );
+
+      color: #ffffff;
+
+      box-shadow:
+        0 12px 28px
+        rgba(7, 59, 53, 0.20);
+    }
+
+    .landing-btn.primary:hover {
+      box-shadow:
+        0 16px 32px
+        rgba(7, 59, 53, 0.26);
+    }
+
+    .landing-btn.secondary {
+      background: #ffffff;
+
+      color: #073b35;
+
+      border:
+        1px solid
+        #d7e2df;
+
+      box-shadow:
+        0 8px 22px
+        rgba(7, 59, 53, 0.06);
+    }
+
+    .landing-btn.secondary:hover {
+      border-color: #d8b45a;
+      background: #fffdf6;
+    }
+
+    /* =====================================================
+       TRUST STRIP
+    ===================================================== */
+
+    .trust-strip {
+      width: min(920px, calc(100% - 32px));
+
+      margin:
+        0 auto
+        28px;
+
+      padding:
+        16px;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 10px;
+
+      background: #ffffff;
+
+      border:
+        1px solid
+        #e3ebe9;
+
+      border-radius: 18px;
+
+      box-shadow:
+        0 12px 35px
+        rgba(7, 59, 53, 0.06);
+    }
+
+    .trust-item {
+      text-align: center;
+
+      padding:
+        7px
+        4px;
+    }
+
+    .trust-icon {
+      width: 36px;
+      height: 36px;
+
+      margin:
+        0 auto
+        7px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border-radius: 11px;
+
+      background:
+        rgba(7, 59, 53, 0.07);
+
+      color: #073b35;
+
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .trust-title {
+      display: block;
+
+      color: #073b35;
+
+      font-size: 12px;
+      font-weight: 850;
+    }
+
+    .trust-text {
+      display: block;
+
+      margin-top: 3px;
+
+      color: #80918e;
+
+      font-size: 10px;
+      line-height: 1.4;
+    }
+
+    /* =====================================================
+       FEATURES
+    ===================================================== */
+
+    .features-section {
+      padding:
+        30px
+        18px
+        65px;
+    }
+
+    .section-heading {
+      width: min(720px, 100%);
+
+      margin:
+        0 auto
+        25px;
+
+      text-align: center;
+    }
+
+    .section-kicker {
+      display: block;
+
+      margin-bottom: 7px;
+
+      color: #b28a25;
+
+      font-size: 11px;
+      font-weight: 900;
+
+      letter-spacing: 1.4px;
+
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      margin: 0;
+
+      color: #073b35;
+
+      font-size:
+        clamp(26px, 7vw, 38px);
+
+      line-height: 1.15;
+
+      font-weight: 900;
+    }
+
+    .section-description {
+      margin:
+        10px
+        auto
+        0;
+
+      max-width: 570px;
+
+      color: #71817e;
+
+      font-size: 14px;
+
+      line-height: 1.65;
+    }
+
+    .feature-grid {
+      width: min(1050px, 100%);
+
+      margin: 0 auto;
+
+      display: grid;
+
+      grid-template-columns:
+        repeat(3, 1fr);
+
+      gap: 15px;
+    }
+
+    .feature-card {
+      position: relative;
+
+      padding:
+        24px
+        20px;
+
+      background: #ffffff;
+
+      border:
+        1px solid
+        #e3ebe9;
+
+      border-radius: 19px;
+
+      box-shadow:
+        0 10px 30px
+        rgba(7, 59, 53, 0.055);
+
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    .feature-card:hover {
+      transform:
+        translateY(-4px);
+
+      box-shadow:
+        0 16px 35px
+        rgba(7, 59, 53, 0.10);
+    }
+
+    .feature-number {
+      position: absolute;
+
+      top: 17px;
+      right: 18px;
+
+      color: #d7e0de;
+
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .feature-icon {
+      width: 45px;
+      height: 45px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 16px;
+
+      border-radius: 14px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #073b35,
+          #0b5149
+        );
+
+      color: #f4d985;
+
+      font-size: 19px;
+      font-weight: 900;
+
+      box-shadow:
+        0 8px 18px
+        rgba(7, 59, 53, 0.14);
+    }
+
+    .feature-card strong {
+      display: block;
+
+      color: #073b35;
+
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .feature-card span {
+      display: block;
+
+      margin-top: 7px;
+
+      color: #71817e;
+
+      font-size: 13px;
+
+      line-height: 1.6;
+    }
+
+    /* =====================================================
+       CTA
+    ===================================================== */
+
+    .bottom-cta {
+      width: min(920px, calc(100% - 32px));
+
+      margin:
+        0 auto
+        60px;
+
+      padding:
+        34px
+        22px;
+
+      text-align: center;
+
+      border-radius: 24px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #073b35,
+          #0b5149
+        );
+
+      box-shadow:
+        0 18px 45px
+        rgba(7, 59, 53, 0.18);
+
+      overflow: hidden;
+
+      position: relative;
+    }
+
+    .bottom-cta::after {
+      content: "";
+
+      position: absolute;
+
+      width: 180px;
+      height: 180px;
+
+      border-radius: 50%;
+
+      background:
+        rgba(216, 180, 90, 0.13);
+
+      right: -70px;
+      top: -90px;
+    }
+
+    .bottom-cta h2 {
+      position: relative;
+      z-index: 2;
+
+      margin: 0;
+
+      color: #ffffff;
+
+      font-size:
+        clamp(24px, 6vw, 34px);
+
+      font-weight: 900;
+    }
+
+    .bottom-cta p {
+      position: relative;
+      z-index: 2;
+
+      max-width: 550px;
+
+      margin:
+        10px
+        auto
+        22px;
+
+      color:
+        rgba(255,255,255,0.75);
+
+      font-size: 14px;
+
+      line-height: 1.6;
+    }
+
+    .cta-button {
+      position: relative;
+      z-index: 2;
+
+      display: inline-flex;
+
+      min-height: 48px;
+
+      align-items: center;
+      justify-content: center;
+
+      padding:
+        12px
+        22px;
+
+      border-radius: 13px;
+
+      background:
+        linear-gradient(
+          135deg,
+          #d8b45a,
+          #f0d88a
+        );
+
+      color: #073b35;
+
+      font-size: 14px;
+      font-weight: 900;
+
+      box-shadow:
+        0 9px 22px
+        rgba(0,0,0,0.14);
+    }
+
+    /* =====================================================
+       FOOTER
+    ===================================================== */
+
+    .landing-footer {
+      padding:
+        24px
+        18px
+        30px;
+
+      text-align: center;
+
+      border-top:
+        1px solid
+        #e1e9e7;
+
+      color: #80918e;
+
+      font-size: 11px;
+
+      line-height: 1.7;
+    }
+
+    .footer-brand {
+      display: block;
+
+      margin-bottom: 5px;
+
+      color: #073b35;
+
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* =====================================================
+       DESKTOP
+    ===================================================== */
+
+    @media (min-width: 700px) {
+
+      .landing-topbar {
+        padding:
+          15px
+          28px;
+      }
+
+      .landing-hero {
+        padding:
+          95px
+          28px
+          80px;
+      }
+
+      .landing-actions {
+        flex-direction: row;
+        width: min(500px, 100%);
+      }
+
+      .landing-btn {
+        flex: 1;
+      }
+
+      .features-section {
+        padding-left: 28px;
+        padding-right: 28px;
+      }
+
+      .bottom-cta {
+        padding:
+          48px
+          30px;
+      }
+
+    }
+
+    @media (max-width: 620px) {
+
+      .trust-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .trust-item {
+        display: grid;
+
+        grid-template-columns:
+          38px
+          1fr;
+
+        grid-template-rows:
+          auto
+          auto;
+
+        column-gap: 10px;
+
+        text-align: left;
+
+        align-items: center;
+      }
+
+      .trust-icon {
+        grid-row: 1 / 3;
+
+        margin: 0;
+      }
+
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+
+  <!-- =====================================================
+       TOPBAR
+  ====================================================== -->
+
+  <header class="landing-topbar">
+
+    <nav class="landing-nav">
+
+      <a
+        href="/"
+        class="landing-brand"
+        aria-label="EARNDAILYX Home"
+      >
+
+        <span class="brand-mark">
+          E
+        </span>
+
+        <span class="brand-name">
+          EARNDAILYX
+        </span>
+
+      </a>
+
+
+      <a
+        href="/admin/"
+        class="admin-link"
+      >
+        Admin
+      </a>
+
+    </nav>
+
+  </header>
+
+
+  <!-- =====================================================
+       HERO
+  ====================================================== -->
+
+  <main>
+
+    <section class="landing-hero">
+
+      <div class="hero-glow"></div>
+      <div class="hero-glow-two"></div>
+
+
+      <div class="hero-content">
+
+        <span class="hero-badge">
+          EARNDAILYX PLATFORM
+        </span>
+
+
+        <h1 class="hero-title">
+
+          Earn Daily.<br>
+
+          <span class="gold">
+            Build Your Future.
+          </span>
+
+        </h1>
+
+
+        <p class="hero-description">
+
+          Complete daily activities, earn rewards,
+          grow through referrals, and manage your
+          earnings from one simple platform.
+
+        </p>
+
+
+        <div class="landing-actions">
+
+          <a
+            href="/register.html"
+            class="landing-btn primary"
+          >
+            Create Account
+          </a>
+
+
+          <a
+            href="/login.html"
+            class="landing-btn secondary"
+          >
+            Login
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         TRUST STRIP
+    ==================================================== -->
+
+    <section class="trust-strip">
+
+      <div class="trust-item">
+
+        <div class="trust-icon">
+          ✓
+        </div>
+
+        <div>
+
+          <span class="trust-title">
+            Daily Tasks
+          </span>
+
+          <span class="trust-text">
+            Complete available activities
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="trust-item">
+
+        <div class="trust-icon">
+          ৳
+        </div>
+
+        <div>
+
+          <span class="trust-title">
+            Earn Rewards
+          </span>
+
+          <span class="trust-text">
+            Receive approved earnings
+          </span>
+
+        </div>
+
+      </div>
+
+
+      <div class="trust-item">
+
+        <div class="trust-icon">
+          ↗
+        </div>
+
+        <div>
+
+          <span class="trust-title">
+            Referral Growth
+          </span>
+
+          <span class="trust-text">
+            Grow through valid referrals
+          </span>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         FEATURES
+    ==================================================== -->
+
+    <section class="features-section">
+
+      <div class="section-heading">
+
+        <span class="section-kicker">
+          PLATFORM FEATURES
+        </span>
+
+        <h2 class="section-title">
+          Everything in one place
+        </h2>
+
+        <p class="section-description">
+          EARNDAILYX brings your daily activities,
+          rewards, VIP membership and referral
+          system together in one clean dashboard.
+        </p>
+
+      </div>
+
+
+      <div class="feature-grid">
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            01
+          </span>
+
+          <div class="feature-icon">
+            ✓
+          </div>
+
+          <strong>
+            Daily Tasks
+          </strong>
+
+          <span>
+            Complete available daily tasks
+            and receive approved rewards.
+          </span>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            02
+          </span>
+
+          <div class="feature-icon">
+            ৳
+          </div>
+
+          <strong>
+            Earnings
+          </strong>
+
+          <span>
+            Track your earned rewards and
+            view your complete earnings history.
+          </span>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            03
+          </span>
+
+          <div class="feature-icon">
+            V
+          </div>
+
+          <strong>
+            VIP Membership
+          </strong>
+
+          <span>
+            Join an available VIP plan and
+            unlock your platform activities.
+          </span>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            04
+          </span>
+
+          <div class="feature-icon">
+            ↗
+          </div>
+
+          <strong>
+            Referral System
+          </strong>
+
+          <span>
+            Invite people directly and earn
+            commissions from valid VIP referrals.
+          </span>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            05
+          </span>
+
+          <div class="feature-icon">
+            $
+          </div>
+
+          <strong>
+            Withdrawals
+          </strong>
+
+          <span>
+            Manage your withdrawal requests
+            when your account becomes eligible.
+          </span>
+
+        </article>
+
+
+        <article class="feature-card">
+
+          <span class="feature-number">
+            06
+          </span>
+
+          <div class="feature-icon">
+            ?
+          </div>
+
+          <strong>
+            Business Support
+          </strong>
+
+          <span>
+            Contact the business through the
+            built-in customer chat system.
+          </span>
+
+        </article>
+
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         CTA
+    ==================================================== -->
+
+    <section class="bottom-cta">
+
+      <h2>
+        Ready to get started?
+      </h2>
+
+      <p>
+        Create your EARNDAILYX account and
+        start your journey today.
+      </p>
+
+      <a
+        href="/register.html"
+        class="cta-button"
+      >
+        Create Your Account
+      </a>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       FOOTER
+  ====================================================== -->
+
+  <footer class="landing-footer">
+
+    <span class="footer-brand">
+      EARNDAILYX
+    </span>
+
+    Earn Daily. Build Your Future.
+
+  </footer>
+
+
+</body>
+
+</html>
