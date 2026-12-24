@@ -1110,7 +1110,553 @@ export default {
       });
 
     }
+/* =====================================================
+   CUSTOMER DAILY TASKS
+===================================================== */
 
+if (
+  url.pathname === "/api/tasks" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const customer =
+      await getCustomer(request, env);
+
+    if (!customer) {
+
+      return json({
+        success: false,
+        error: "Customer authentication required."
+      }, 401);
+
+    }
+
+
+    /* ================================================
+       ACTIVE VIP MEMBERSHIP
+    ================================================ */
+
+    const membership =
+      await env.DB.prepare(`
+        SELECT
+          m.id,
+          m.user_id,
+          m.vip_plan_id,
+          m.start_at,
+          m.expires_at,
+          m.status,
+          p.name AS plan_name,
+          p.tasks_per_day,
+          p.reward_per_task
+        FROM vip_memberships m
+        JOIN vip_plans p
+          ON p.id = m.vip_plan_id
+        WHERE
+          m.user_id = ?
+          AND m.status = 'active'
+          AND datetime(m.expires_at) > datetime('now')
+        ORDER BY datetime(m.expires_at) DESC
+        LIMIT 1
+      `)
+      .bind(customer.id)
+      .first();
+
+
+    if (!membership) {
+
+      return json({
+        success: false,
+        error:
+          "Active VIP membership is required to access tasks."
+      }, 403);
+
+    }
+
+
+    /* ================================================
+       TODAY'S TOTAL COMPLETIONS
+    ================================================ */
+
+    const todayResult =
+      await env.DB.prepare(`
+        SELECT
+          COUNT(*) AS count
+        FROM task_completions
+        WHERE
+          user_id = ?
+          AND status = 'completed'
+          AND date(completed_at) = date('now')
+      `)
+      .bind(customer.id)
+      .first();
+
+
+    const completedToday =
+      Number(
+        todayResult?.count || 0
+      );
+
+
+    const dailyLimit =
+      Number(
+        membership.tasks_per_day || 0
+      );
+
+
+    const remainingToday =
+      Math.max(
+        0,
+        dailyLimit - completedToday
+      );
+
+
+    /* ================================================
+       ACTIVE TASKS
+    ================================================ */
+
+    const result =
+      await env.DB.prepare(`
+        SELECT
+          t.id,
+          t.title,
+          t.description,
+          t.category,
+          t.reward,
+          t.daily_limit,
+          t.task_link,
+          t.status,
+
+          (
+            SELECT COUNT(*)
+            FROM task_completions tc
+            WHERE
+              tc.user_id = ?
+              AND tc.task_id = t.id
+              AND tc.status = 'completed'
+              AND date(tc.completed_at) = date('now')
+          ) AS completed_today
+
+        FROM tasks t
+
+        WHERE
+          t.status = 'active'
+
+        ORDER BY
+          t.id ASC
+      `)
+      .bind(customer.id)
+      .all();
+
+
+    const tasks =
+      (result.results || [])
+      .map(task => {
+
+        const completedForTask =
+          Number(
+            task.completed_today || 0
+          );
+
+        const taskDailyLimit =
+          Number(
+            task.daily_limit || 1
+          );
+
+        return {
+          id: task.id,
+          title: task.title,
+          description: task.description,
+          category: task.category,
+          reward: Number(task.reward || 0),
+          daily_limit: taskDailyLimit,
+          task_link: task.task_link,
+          completed_today:
+            completedForTask,
+          remaining_today:
+            Math.max(
+              0,
+              taskDailyLimit -
+              completedForTask
+            ),
+          available:
+            remainingToday > 0 &&
+            completedForTask <
+              taskDailyLimit
+        };
+
+      });
+
+
+    return json({
+      success: true,
+
+      vip: {
+        plan_id:
+          membership.vip_plan_id,
+
+        plan_name:
+          membership.plan_name,
+
+        start_at:
+          membership.start_at,
+
+        expires_at:
+          membership.expires_at,
+
+        tasks_per_day:
+          dailyLimit,
+
+        reward_per_task:
+          Number(
+            membership.reward_per_task || 0
+          )
+      },
+
+      daily: {
+        completed:
+          completedToday,
+
+        limit:
+          dailyLimit,
+
+        remaining:
+          remainingToday
+      },
+
+      tasks
+
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not load tasks."
+    }, 500);
+
+  }
+
+}
+
+
+/* =====================================================
+   CUSTOMER COMPLETE TASK
+===================================================== */
+
+if (
+  url.pathname.startsWith("/api/tasks/") &&
+  url.pathname.endsWith("/complete") &&
+  request.method === "POST"
+) {
+
+  if (!env.DB) {
+
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+
+    const customer =
+      await getCustomer(request, env);
+
+    if (!customer) {
+
+      return json({
+        success: false,
+        error:
+          "Customer authentication required."
+      }, 401);
+
+    }
+
+
+    /* ================================================
+       TASK ID
+    ================================================ */
+
+    const parts =
+      url.pathname.split("/");
+
+    const taskId =
+      Number(
+        parts[3]
+      );
+
+
+    if (
+      !Number.isInteger(taskId) ||
+      taskId <= 0
+    ) {
+
+      return json({
+        success: false,
+        error: "Invalid task ID."
+      }, 400);
+
+    }
+
+
+    /* ================================================
+       ACTIVE VIP
+    ================================================ */
+
+    const membership =
+      await env.DB.prepare(`
+        SELECT
+          m.id,
+          m.vip_plan_id,
+          m.start_at,
+          m.expires_at,
+          m.status,
+          p.name AS plan_name,
+          p.tasks_per_day,
+          p.reward_per_task
+        FROM vip_memberships m
+        JOIN vip_plans p
+          ON p.id = m.vip_plan_id
+        WHERE
+          m.user_id = ?
+          AND m.status = 'active'
+          AND datetime(m.expires_at) > datetime('now')
+        ORDER BY datetime(m.expires_at) DESC
+        LIMIT 1
+      `)
+      .bind(customer.id)
+      .first();
+
+
+    if (!membership) {
+
+      return json({
+        success: false,
+        error:
+          "Active VIP membership is required."
+      }, 403);
+
+    }
+
+
+    /* ================================================
+       TOTAL DAILY LIMIT
+    ================================================ */
+
+    const todayResult =
+      await env.DB.prepare(`
+        SELECT
+          COUNT(*) AS count
+        FROM task_completions
+        WHERE
+          user_id = ?
+          AND status = 'completed'
+          AND date(completed_at) = date('now')
+      `)
+      .bind(customer.id)
+      .first();
+
+
+    const completedToday =
+      Number(
+        todayResult?.count || 0
+      );
+
+
+    const tasksPerDay =
+      Number(
+        membership.tasks_per_day || 0
+      );
+
+
+    if (
+      completedToday >=
+      tasksPerDay
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "Your daily task limit has been reached."
+      }, 400);
+
+    }
+
+
+    /* ================================================
+       TASK
+    ================================================ */
+
+    const task =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          title,
+          description,
+          category,
+          reward,
+          daily_limit,
+          task_link,
+          status
+        FROM tasks
+        WHERE id = ?
+        LIMIT 1
+      `)
+      .bind(taskId)
+      .first();
+
+
+    if (!task) {
+
+      return json({
+        success: false,
+        error: "Task not found."
+      }, 404);
+
+    }
+
+
+    if (
+      task.status !== "active"
+    ) {
+
+      return json({
+        success: false,
+        error: "This task is inactive."
+      }, 400);
+
+    }
+
+
+    /* ================================================
+       TASK DAILY LIMIT
+    ================================================ */
+
+    const taskToday =
+      await env.DB.prepare(`
+        SELECT
+          COUNT(*) AS count
+        FROM task_completions
+        WHERE
+          user_id = ?
+          AND task_id = ?
+          AND status = 'completed'
+          AND date(completed_at) = date('now')
+      `)
+      .bind(
+        customer.id,
+        task.id
+      )
+      .first();
+
+
+    const completedForTask =
+      Number(
+        taskToday?.count || 0
+      );
+
+
+    const taskDailyLimit =
+      Number(
+        task.daily_limit || 1
+      );
+
+
+    if (
+      completedForTask >=
+      taskDailyLimit
+    ) {
+
+      return json({
+        success: false,
+        error:
+          "This task's daily limit has been reached."
+      }, 400);
+
+    }
+
+
+    /* ================================================
+       CREATE EARNING
+    ================================================ */
+
+    const earning =
+      await createAutomaticEarning(
+        env,
+        customer.id,
+        task.id,
+        "Customer completed daily task"
+      );
+
+
+    return json({
+
+      success: true,
+
+      message:
+        "Task completed successfully.",
+
+      task: {
+        id:
+          task.id,
+
+        title:
+          task.title,
+
+        reward:
+          Number(
+            earning.amount || 0
+          )
+      },
+
+      earning: {
+        id:
+          earning.earningId,
+
+        amount:
+          Number(
+            earning.amount || 0
+          )
+      },
+
+      completion: {
+        id:
+          earning.completionId
+      }
+
+    }, 201);
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not complete task."
+    }, 500);
+
+  }
+
+}
 
     /* =====================================================
        ADMIN API
