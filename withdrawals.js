@@ -11,149 +11,124 @@ const WITHDRAWAL_STATUSES = [
   "cancelled"
 ];
 
-
 /* =========================================================
    WITHDRAWAL DATABASE SCHEMA
 ========================================================= */
 
 export async function ensureWithdrawalSchema(env) {
-
   await env.DB.prepare(`
     CREATE TABLE IF NOT EXISTS withdrawals(
-
       id INTEGER PRIMARY KEY AUTOINCREMENT,
-
       user_id INTEGER NOT NULL,
-
       username TEXT NOT NULL DEFAULT '',
-
       amount REAL NOT NULL DEFAULT 0,
-
       payment_method TEXT NOT NULL DEFAULT '',
-
       account_number TEXT NOT NULL DEFAULT '',
-
       account_name TEXT NOT NULL DEFAULT '',
-
       status TEXT NOT NULL DEFAULT 'pending',
-
       admin_note TEXT NOT NULL DEFAULT '',
-
       requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
       reviewed_at TEXT,
-
       reviewed_by INTEGER,
-
       created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
       updated_at TEXT
-
     )
   `).run();
 
-
   await env.DB.prepare(`
-    CREATE INDEX IF NOT EXISTS
-    idx_withdrawals_user
+    CREATE INDEX IF NOT EXISTS idx_withdrawals_user
     ON withdrawals(user_id)
   `).run();
 
-
   await env.DB.prepare(`
-    CREATE INDEX IF NOT EXISTS
-    idx_withdrawals_status
+    CREATE INDEX IF NOT EXISTS idx_withdrawals_status
     ON withdrawals(status)
   `).run();
 
-
   await env.DB.prepare(`
-    CREATE INDEX IF NOT EXISTS
-    idx_withdrawals_created
+    CREATE INDEX IF NOT EXISTS idx_withdrawals_created
     ON withdrawals(created_at)
   `).run();
-
 }
-
 
 /* =========================================================
    STATUS HELPERS
 ========================================================= */
 
 export function withdrawalStatuses() {
-
-  return [
-    ...WITHDRAWAL_STATUSES
-  ];
-
+  return [...WITHDRAWAL_STATUSES];
 }
-
 
 export function validWithdrawalStatus(status) {
-
   return WITHDRAWAL_STATUSES.includes(
-    String(status || "")
-      .trim()
-      .toLowerCase()
+    String(status || "").trim().toLowerCase()
   );
-
 }
 
-
 /* =========================================================
-   COUNT VALID VIP REFERRALS
+   COUNT VALID LEVEL 1 VIP REFERRALS
 =========================================================
 
-   A valid referral means:
+   IMPORTANT BUSINESS RULE:
 
-   The referred user has an approved VIP payment.
+   Withdrawal eligibility requires at least 7 VALID LEVEL 1
+   referrals.
 
-   DISTINCT source users are counted so one user cannot
-   be counted multiple times.
+   A valid Level 1 referral is:
+
+   1. A user directly referred by this user.
+   2. That referred user has an approved VIP payment.
+   3. The related referral commission is paid.
+   4. The commission generation is Level 1.
+
+   Level 2, Level 3 and Level 4 referrals
+   are NOT counted.
 ========================================================= */
 
-export async function getValidVipReferralCount(
-  env,
-  userId
-) {
+export async function getValidVipReferralCount(env, userId) {
+  const numericUserId = Number(userId);
 
-  const row =
-    await env.DB.prepare(`
-      SELECT
-        COUNT(
-          DISTINCT rc.source_user_id
-        ) AS count
+  const row = await env.DB.prepare(`
+    SELECT
+      COUNT(DISTINCT rc.source_user_id) AS count
 
-      FROM referral_commissions rc
+    FROM referral_commissions rc
 
-      WHERE
-        rc.user_id=?
+    JOIN users source_user
+      ON source_user.id = rc.source_user_id
 
-        AND rc.status='paid'
+    WHERE
+      rc.user_id = ?
 
-        AND EXISTS (
+      AND rc.generation = 1
 
-          SELECT 1
+      AND rc.status = 'paid'
 
-          FROM vip_payments vp
+      AND source_user.referred_by = ?
 
-          WHERE
-            vp.id=rc.vip_payment_id
+      AND EXISTS (
+        SELECT 1
 
-            AND vp.status='approved'
+        FROM vip_payments vp
 
-        )
-    `)
-      .bind(Number(userId))
-      .first();
+        WHERE
+          vp.id = rc.vip_payment_id
 
+          AND vp.user_id = rc.source_user_id
+
+          AND vp.status = 'approved'
+      )
+  `)
+    .bind(
+      numericUserId,
+      numericUserId
+    )
+    .first();
 
   return Number(
     row?.count || 0
   );
-
 }
-
 
 /* =========================================================
    CHECK WITHDRAWAL ELIGIBILITY
@@ -163,156 +138,88 @@ export async function getWithdrawalEligibility(
   env,
   userId
 ) {
+  const numericUserId = Number(userId);
 
-  const user =
-    await env.DB.prepare(`
-      SELECT
-        id,
-        username,
-        balance,
-        status
+  const user = await env.DB.prepare(`
+    SELECT
+      id,
+      username,
+      balance,
+      status
 
-      FROM users
+    FROM users
 
-      WHERE id=?
-    `)
-      .bind(Number(userId))
-      .first();
-
+    WHERE id = ?
+  `)
+    .bind(numericUserId)
+    .first();
 
   if (!user) {
-
     return {
-
       eligible: false,
-
-      reason:
-        "User not found.",
-
+      reason: "User not found.",
       referral_count: 0,
-
-      required_referrals:
-        WITHDRAWAL_MIN_REFERRALS,
-
+      required_referrals: WITHDRAWAL_MIN_REFERRALS,
       balance: 0
-
     };
-
   }
-
 
   const referralCount =
     await getValidVipReferralCount(
       env,
-      Number(userId)
+      numericUserId
     );
 
+  const balance =
+    Number(user.balance || 0);
 
   if (user.status !== "active") {
-
     return {
-
       eligible: false,
-
-      reason:
-        "User account is not active.",
-
-      referral_count:
-        referralCount,
-
-      required_referrals:
-        WITHDRAWAL_MIN_REFERRALS,
-
-      balance:
-        Number(user.balance || 0)
-
+      reason: "User account is not active.",
+      referral_count: referralCount,
+      required_referrals: WITHDRAWAL_MIN_REFERRALS,
+      balance
     };
-
   }
-
 
   if (
     referralCount <
     WITHDRAWAL_MIN_REFERRALS
   ) {
-
     return {
-
       eligible: false,
-
       reason:
         "You need at least " +
         WITHDRAWAL_MIN_REFERRALS +
-        " valid VIP referrals to withdraw.",
-
-      referral_count:
-        referralCount,
-
-      required_referrals:
-        WITHDRAWAL_MIN_REFERRALS,
-
-      balance:
-        Number(user.balance || 0)
-
+        " valid Level 1 VIP referrals to withdraw.",
+      referral_count: referralCount,
+      required_referrals: WITHDRAWAL_MIN_REFERRALS,
+      balance
     };
-
   }
 
-
-  if (
-    Number(user.balance || 0) <= 0
-  ) {
-
+  if (balance <= 0) {
     return {
-
       eligible: false,
-
-      reason:
-        "Insufficient balance.",
-
-      referral_count:
-        referralCount,
-
-      required_referrals:
-        WITHDRAWAL_MIN_REFERRALS,
-
-      balance:
-        Number(user.balance || 0)
-
+      reason: "Insufficient balance.",
+      referral_count: referralCount,
+      required_referrals: WITHDRAWAL_MIN_REFERRALS,
+      balance
     };
-
   }
-
 
   return {
-
     eligible: true,
-
     reason: "",
-
-    referral_count:
-      referralCount,
-
-    required_referrals:
-      WITHDRAWAL_MIN_REFERRALS,
-
-    balance:
-      Number(user.balance || 0)
-
+    referral_count: referralCount,
+    required_referrals: WITHDRAWAL_MIN_REFERRALS,
+    balance
   };
-
 }
-
 
 /* =========================================================
    CREATE WITHDRAWAL REQUEST
-=========================================================
-
-   IMPORTANT:
-
-   Balance is NOT deducted when a withdrawal is created.
-
-   Balance is deducted only after admin approval.
 ========================================================= */
 
 export async function createWithdrawal(
@@ -325,77 +232,56 @@ export async function createWithdrawal(
     accountName
   }
 ) {
-
   const numericUserId =
     Number(userId);
 
   const numericAmount =
     Number(amount);
 
-
   if (
-    !Number.isInteger(
-      numericUserId
-    ) ||
+    !Number.isInteger(numericUserId) ||
     numericUserId < 1
   ) {
-
     throw new Error(
       "Invalid user ID."
     );
-
   }
 
-
   if (
-    !Number.isFinite(
-      numericAmount
-    ) ||
+    !Number.isFinite(numericAmount) ||
     numericAmount <= 0
   ) {
-
     throw new Error(
       "Withdrawal amount must be greater than 0."
     );
-
   }
-
 
   const method =
     String(
       paymentMethod || ""
     ).trim();
 
-
   const number =
     String(
       accountNumber || ""
     ).trim();
-
 
   const name =
     String(
       accountName || ""
     ).trim();
 
-
   if (!method) {
-
     throw new Error(
       "Payment method is required."
     );
-
   }
 
-
   if (!number) {
-
     throw new Error(
       "Payment account number is required."
     );
-
   }
-
 
   const eligibility =
     await getWithdrawalEligibility(
@@ -403,17 +289,11 @@ export async function createWithdrawal(
       numericUserId
     );
 
-
-  if (
-    !eligibility.eligible
-  ) {
-
+  if (!eligibility.eligible) {
     throw new Error(
       eligibility.reason
     );
-
   }
-
 
   if (
     numericAmount >
@@ -421,18 +301,10 @@ export async function createWithdrawal(
       eligibility.balance || 0
     )
   ) {
-
     throw new Error(
       "Withdrawal amount exceeds available balance."
     );
-
   }
-
-
-  /*
-     Only one pending withdrawal
-     is allowed at a time.
-  */
 
   const pending =
     await env.DB.prepare(`
@@ -441,24 +313,20 @@ export async function createWithdrawal(
       FROM withdrawals
 
       WHERE
-        user_id=?
+        user_id = ?
 
-        AND status='pending'
+        AND status = 'pending'
 
       LIMIT 1
     `)
       .bind(numericUserId)
       .first();
 
-
   if (pending) {
-
     throw new Error(
       "You already have a pending withdrawal request."
     );
-
   }
-
 
   const user =
     await env.DB.prepare(`
@@ -469,43 +337,30 @@ export async function createWithdrawal(
 
       FROM users
 
-      WHERE id=?
+      WHERE id = ?
     `)
       .bind(numericUserId)
       .first();
 
-
   if (!user) {
-
     throw new Error(
       "User not found."
     );
-
   }
-
 
   const result =
     await env.DB.prepare(`
       INSERT INTO withdrawals(
-
         user_id,
-
         username,
-
         amount,
-
         payment_method,
-
         account_number,
-
         account_name,
-
         status
-
       )
 
       VALUES(
-
         ?,
         ?,
         ?,
@@ -513,39 +368,24 @@ export async function createWithdrawal(
         ?,
         ?,
         ?
-
       )
     `)
       .bind(
-
         user.id,
-
         user.username,
-
         numericAmount,
-
         method,
-
         number,
-
         name,
-
         "pending"
-
       )
       .run();
 
-
-  const withdrawalId =
-    Number(
-      result.meta.last_row_id
-    );
-
-
   return {
-
     id:
-      withdrawalId,
+      Number(
+        result.meta.last_row_id
+      ),
 
     user_id:
       user.id,
@@ -567,20 +407,11 @@ export async function createWithdrawal(
 
     status:
       "pending"
-
   };
-
 }
-
 
 /* =========================================================
    APPROVE WITHDRAWAL
-=========================================================
-
-   Balance is deducted only once.
-
-   The pending-status check prevents
-   repeated approval.
 ========================================================= */
 
 export async function approveWithdrawal(
@@ -589,39 +420,29 @@ export async function approveWithdrawal(
   adminId,
   adminNote = ""
 ) {
-
   const id =
     Number(withdrawalId);
 
   const reviewerId =
     Number(adminId);
 
-
   if (
     !Number.isInteger(id) ||
     id < 1
   ) {
-
     throw new Error(
       "Invalid withdrawal ID."
     );
-
   }
 
-
   if (
-    !Number.isInteger(
-      reviewerId
-    ) ||
+    !Number.isInteger(reviewerId) ||
     reviewerId < 1
   ) {
-
     throw new Error(
       "Invalid admin ID."
     );
-
   }
-
 
   const withdrawal =
     await env.DB.prepare(`
@@ -629,55 +450,39 @@ export async function approveWithdrawal(
 
       FROM withdrawals
 
-      WHERE id=?
+      WHERE id = ?
     `)
       .bind(id)
       .first();
 
-
   if (!withdrawal) {
-
     throw new Error(
       "Withdrawal request not found."
     );
-
   }
-
 
   if (
     withdrawal.status !==
     "pending"
   ) {
-
     throw new Error(
       "Only pending withdrawals can be approved."
     );
-
   }
-
 
   const amount =
     Number(
       withdrawal.amount || 0
     );
 
-
   if (
     !Number.isFinite(amount) ||
     amount <= 0
   ) {
-
     throw new Error(
       "Invalid withdrawal amount."
     );
-
   }
-
-
-  /*
-     Deduct balance only when enough
-     balance exists.
-  */
 
   const balanceUpdate =
     await env.DB.prepare(`
@@ -692,132 +497,91 @@ export async function approveWithdrawal(
         AND balance >= ?
     `)
       .bind(
-
         amount,
-
         Number(
           withdrawal.user_id
         ),
-
         amount
-
       )
       .run();
-
 
   if (
     Number(
       balanceUpdate.meta?.changes || 0
     ) !== 1
   ) {
-
     throw new Error(
       "Insufficient user balance."
     );
-
   }
-
 
   const note =
     String(
       adminNote || ""
     ).trim();
 
-
   const update =
     await env.DB.prepare(`
       UPDATE withdrawals
 
       SET
-
-        status='approved',
-
-        admin_note=?,
-
-        reviewed_at=CURRENT_TIMESTAMP,
-
-        reviewed_by=?,
-
-        updated_at=CURRENT_TIMESTAMP
+        status = 'approved',
+        admin_note = ?,
+        reviewed_at = CURRENT_TIMESTAMP,
+        reviewed_by = ?,
+        updated_at = CURRENT_TIMESTAMP
 
       WHERE
+        id = ?
 
-        id=?
-
-        AND status='pending'
+        AND status = 'pending'
     `)
       .bind(
-
         note,
-
         reviewerId,
-
         id
-
       )
       .run();
-
-
-  /*
-     Safety rollback:
-
-     If the request was changed by another process,
-     restore the deducted balance.
-  */
 
   if (
     Number(
       update.meta?.changes || 0
     ) !== 1
   ) {
-
     await env.DB.prepare(`
       UPDATE users
 
       SET
         balance = balance + ?
 
-      WHERE id=?
+      WHERE id = ?
     `)
       .bind(
-
         amount,
-
         Number(
           withdrawal.user_id
         )
-
       )
       .run();
-
 
     throw new Error(
       "Withdrawal was already processed."
     );
-
   }
-
 
   return await env.DB.prepare(`
     SELECT *
 
     FROM withdrawals
 
-    WHERE id=?
+    WHERE id = ?
   `)
     .bind(id)
     .first();
-
 }
-
 
 /* =========================================================
    REJECT WITHDRAWAL
-=========================================================
-
-   Rejection does NOT change balance.
-
-   Pending withdrawals never deducted balance.
 ========================================================= */
 
 export async function rejectWithdrawal(
@@ -826,113 +590,81 @@ export async function rejectWithdrawal(
   adminId,
   adminNote = ""
 ) {
-
   const id =
     Number(withdrawalId);
 
   const reviewerId =
     Number(adminId);
 
-
   if (
     !Number.isInteger(id) ||
     id < 1
   ) {
-
     throw new Error(
       "Invalid withdrawal ID."
     );
-
   }
 
-
   if (
-    !Number.isInteger(
-      reviewerId
-    ) ||
+    !Number.isInteger(reviewerId) ||
     reviewerId < 1
   ) {
-
     throw new Error(
       "Invalid admin ID."
     );
-
   }
-
 
   const note =
     String(
       adminNote || ""
     ).trim();
 
-
   const result =
     await env.DB.prepare(`
       UPDATE withdrawals
 
       SET
-
-        status='rejected',
-
-        admin_note=?,
-
-        reviewed_at=CURRENT_TIMESTAMP,
-
-        reviewed_by=?,
-
-        updated_at=CURRENT_TIMESTAMP
+        status = 'rejected',
+        admin_note = ?,
+        reviewed_at = CURRENT_TIMESTAMP,
+        reviewed_by = ?,
+        updated_at = CURRENT_TIMESTAMP
 
       WHERE
+        id = ?
 
-        id=?
-
-        AND status='pending'
+        AND status = 'pending'
     `)
       .bind(
-
         note,
-
         reviewerId,
-
         id
-
       )
       .run();
-
 
   if (
     Number(
       result.meta?.changes || 0
     ) !== 1
   ) {
-
     throw new Error(
       "Only pending withdrawals can be rejected."
     );
-
   }
-
 
   return await env.DB.prepare(`
     SELECT *
 
     FROM withdrawals
 
-    WHERE id=?
+    WHERE id = ?
   `)
     .bind(id)
     .first();
-
 }
-
 
 /* =========================================================
    CANCEL WITHDRAWAL
-=========================================================
-
-   For future customer-side use.
-
-   Only pending requests can be cancelled.
 ========================================================= */
 
 export async function cancelWithdrawal(
@@ -940,95 +672,72 @@ export async function cancelWithdrawal(
   withdrawalId,
   userId
 ) {
-
   const id =
     Number(withdrawalId);
 
   const numericUserId =
     Number(userId);
 
-
   if (
     !Number.isInteger(id) ||
     id < 1
   ) {
-
     throw new Error(
       "Invalid withdrawal ID."
     );
-
   }
 
-
   if (
-    !Number.isInteger(
-      numericUserId
-    ) ||
+    !Number.isInteger(numericUserId) ||
     numericUserId < 1
   ) {
-
     throw new Error(
       "Invalid user ID."
     );
-
   }
-
 
   const result =
     await env.DB.prepare(`
       UPDATE withdrawals
 
       SET
-
-        status='cancelled',
-
-        reviewed_at=CURRENT_TIMESTAMP,
-
-        updated_at=CURRENT_TIMESTAMP
+        status = 'cancelled',
+        reviewed_at = CURRENT_TIMESTAMP,
+        updated_at = CURRENT_TIMESTAMP
 
       WHERE
+        id = ?
 
-        id=?
+        AND user_id = ?
 
-        AND user_id=?
-
-        AND status='pending'
+        AND status = 'pending'
     `)
       .bind(
-
         id,
-
         numericUserId
-
       )
       .run();
-
 
   if (
     Number(
       result.meta?.changes || 0
     ) !== 1
   ) {
-
     throw new Error(
       "Only your pending withdrawal can be cancelled."
     );
-
   }
-
 
   return await env.DB.prepare(`
     SELECT *
 
     FROM withdrawals
 
-    WHERE id=?
+    WHERE id = ?
   `)
     .bind(id)
     .first();
-
 }
-
 
 /* =========================================================
    ADMIN WITHDRAWAL LIST
@@ -1041,19 +750,14 @@ export async function listWithdrawals(
     limit = 300
   } = {}
 ) {
-
   const safeLimit =
     Math.min(
-
       Math.max(
         Number(limit) || 300,
         1
       ),
-
       500
-
     );
-
 
   const cleanStatus =
     String(
@@ -1062,49 +766,38 @@ export async function listWithdrawals(
       .trim()
       .toLowerCase();
 
-
   if (
     cleanStatus &&
     !validWithdrawalStatus(
       cleanStatus
     )
   ) {
-
     throw new Error(
       "Invalid withdrawal status."
     );
-
   }
 
-
   if (cleanStatus) {
-
     const rows =
       await env.DB.prepare(`
         SELECT *
 
         FROM withdrawals
 
-        WHERE status=?
+        WHERE status = ?
 
         ORDER BY id DESC
 
         LIMIT ?
       `)
         .bind(
-
           cleanStatus,
-
           safeLimit
-
         )
         .all();
 
-
     return rows.results || [];
-
   }
-
 
   const rows =
     await env.DB.prepare(`
@@ -1119,7 +812,5 @@ export async function listWithdrawals(
       .bind(safeLimit)
       .all();
 
-
   return rows.results || [];
-
 }
