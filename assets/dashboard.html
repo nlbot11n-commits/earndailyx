@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <title>EARNDAILYX Dashboard</title>
+
+  <link
+    rel="stylesheet"
+    href="/style.css"
+  >
+
+  <style>
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #f4f7f6;
+      color: #073b35;
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    .dashboard-topbar {
+      background: #073b35;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .dashboard-brand {
+      font-weight: 800;
+      letter-spacing: .5px;
+      font-size: 20px;
+    }
+
+    .logout-btn {
+      border: 1px solid #d8b45a;
+      background: transparent;
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .dashboard-wrap {
+      width: min(1100px, 94%);
+      margin: 24px auto 50px;
+    }
+
+    .welcome-card {
+      background: #073b35;
+      color: #fff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    .welcome-card h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    .welcome-card p {
+      margin: 0;
+      opacity: .88;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow:
+        0 5px 20px rgba(7,59,53,.07);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      opacity: .7;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .section-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow:
+        0 5px 20px rgba(7,59,53,.07);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .chat-box {
+      min-height: 260px;
+      max-height: 430px;
+      overflow-y: auto;
+      border: 1px solid #e2e9e7;
+      border-radius: 12px;
+      padding: 14px;
+      background: #f8faf9;
+    }
+
+    .chat-empty {
+      text-align: center;
+      padding: 80px 15px;
+      color: #71807d;
+    }
+
+    .chat-message {
+      margin-bottom: 12px;
+      display: flex;
+    }
+
+    .chat-message.customer {
+      justify-content: flex-end;
+    }
+
+    .chat-message.admin {
+      justify-content: flex-start;
+    }
+
+    .chat-bubble {
+      max-width: 80%;
+      padding: 11px 14px;
+      border-radius: 13px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-message.customer .chat-bubble {
+      background: #073b35;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-message.admin .chat-bubble {
+      background: #eef3f1;
+      color: #073b35;
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-time {
+      display: block;
+      font-size: 10px;
+      opacity: .6;
+      margin-top: 5px;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .chat-form textarea {
+      flex: 1;
+      min-height: 48px;
+      max-height: 130px;
+      resize: vertical;
+      border: 1px solid #d7e1de;
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    .chat-form textarea:focus {
+      border-color: #073b35;
+    }
+
+    .chat-send {
+      border: 0;
+      background: #073b35;
+      color: #fff;
+      padding: 0 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chat-send:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+    }
+
+    .dashboard-note {
+      color: #687875;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+
+      .dashboard-topbar {
+        padding: 14px 15px;
+      }
+
+      .dashboard-wrap {
+        width: 94%;
+        margin-top: 18px;
+      }
+
+      .welcome-card {
+        padding: 20px;
+      }
+
+      .welcome-card h1 {
+        font-size: 22px;
+      }
+
+      .chat-form {
+        flex-direction: column;
+      }
+
+      .chat-send {
+        min-height: 45px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+
+<body>
+
+  <!-- TOPBAR -->
+
+  <header class="dashboard-topbar">
+
+    <div class="dashboard-brand">
+      EARNDAILYX
+    </div>
+
+    <button
+      class="logout-btn"
+      id="logoutBtn"
+      type="button"
+    >
+      Logout
+    </button>
+
+  </header>
+
+
+  <main class="dashboard-wrap">
+
+
+    <!-- WELCOME -->
+
+    <section class="welcome-card">
+
+      <h1>
+        Welcome,
+        <span id="customerName">
+          Customer
+        </span>
+      </h1>
+
+      <p>
+        Welcome to your EARNDAILYX customer dashboard.
+      </p>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <section class="stats-grid">
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          Balance
+        </div>
+
+        <div
+          class="stat-value"
+          id="customerBalance"
+        >
+          ৳0
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          VIP Plan
+        </div>
+
+        <div
+          class="stat-value"
+          id="customerVip"
+        >
+          None
+        </div>
+
+      </div>
+
+
+      <div class="stat-card">
+
+        <div class="stat-label">
+          Referral Code
+        </div>
+
+        <div
+          class="stat-value"
+          id="customerReferral"
+        >
+          —
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- BUSINESS CHAT -->
+
+    <section
+      class="section-card"
+      id="businessChatSection"
+    >
+
+      <div class="section-head">
+
+        <h2>
+          💬 Business Chat
+        </h2>
+
+        <button
+          class="logout-btn"
+          id="refreshChatBtn"
+          type="button"
+          style="color:#073b35;"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div
+        class="chat-box"
+        id="chatBox"
+      >
+
+        <div class="chat-empty">
+          Loading conversation...
+        </div>
+
+      </div>
+
+
+      <form
+        class="chat-form"
+        id="chatForm"
+      >
+
+        <textarea
+          id="chatMessage"
+          placeholder="Write your message to EARNDAILYX..."
+          maxlength="5000"
+          required
+        ></textarea>
+
+        <button
+          class="chat-send"
+          id="chatSendBtn"
+          type="submit"
+        >
+          Send
+        </button>
+
+      </form>
+
+    </section>
+
+
+    <!-- FUTURE MODULES -->
+
+    <section class="section-card">
+
+      <h2>
+        More Features
+      </h2>
+
+      <p class="dashboard-note">
+        Tasks, VIP management, referrals and withdrawals
+        will be connected to your customer dashboard step
+        by step.
+      </p>
+
+    </section>
+
+
+  </main>
+
+
+  <script>
+
+    const $ =
+      id =>
+        document.getElementById(id);
+
+
+    async function api(
+      url,
+      options = {}
+    ) {
+
+      const response =
+        await fetch(
+          url,
+          {
+            credentials: "include",
+            ...options,
+            headers: {
+              "Content-Type":
+                "application/json",
+              ...(options.headers || {})
+            }
+          }
+        );
+
+
+      let data = null;
+
+      try {
+        data =
+          await response.json();
+      } catch {}
+
+
+      if (!response.ok) {
+
+        throw new Error(
+          data?.error ||
+          `Request failed (${response.status})`
+        );
+
+      }
+
+
+      return data;
+
+    }
+
+
+    async function loadCustomer() {
+
+      try {
+
+        const data =
+          await api("/api/me");
+
+
+        if (
+          !data.success ||
+          !data.user
+        ) {
+
+          location.href =
+            "/login.html";
+
+          return;
+
+        }
+
+
+        const user =
+          data.user;
+
+
+        if ($("customerName")) {
+
+          $("customerName")
+            .textContent =
+              user.username ||
+              "Customer";
+
+        }
+
+
+        if ($("customerBalance")) {
+
+          $("customerBalance")
+            .textContent =
+              "৳" +
+              Number(
+                user.balance || 0
+              ).toFixed(2);
+
+        }
+
+
+        if ($("customerVip")) {
+
+          $("customerVip")
+            .textContent =
+              user.vip_plan ||
+              "None";
+
+        }
+
+
+        if ($("customerReferral")) {
+
+          $("customerReferral")
+            .textContent =
+              user.referral_code ||
+              "—";
+
+        }
+
+
+        await loadBusinessChat();
+
+      } catch (error) {
+
+        console.error(
+          "Customer load error:",
+          error
+        );
+
+        location.href =
+          "/login.html";
+
+      }
+
+    }
+
+
+    async function loadBusinessChat() {
+
+      const box =
+        $("chatBox");
+
+
+      if (!box) {
+        return;
+      }
+
+
+      box.innerHTML = `
+        <div class="chat-empty">
+          Loading conversation...
+        </div>
+      `;
+
+
+      try {
+
+        const data =
+          await api(
+            `/api/business-chat?t=${Date.now()}`
+          );
+
+
+        const messages =
+          data.messages || [];
+
+
+        if (!messages.length) {
+
+          box.innerHTML = `
+            <div class="chat-empty">
+              No messages yet.<br>
+              Send a message to contact EARNDAILYX.
+            </div>
+          `;
+
+          return;
+
+        }
+
+
+        box.innerHTML =
+          messages
+            .map(
+              message => {
+
+                const type =
+                  message.sender_type === "admin"
+                    ? "admin"
+                    : "customer";
+
+
+                const safeMessage =
+                  String(
+                    message.message || ""
+                  )
+                    .replace(
+                      /&/g,
+                      "&amp;"
+                    )
+                    .replace(
+                      /</g,
+                      "&lt;"
+                    )
+                    .replace(
+                      />/g,
+                      "&gt;"
+                    )
+                    .replace(
+                      /"/g,
+                      "&quot;"
+                    )
+                    .replace(
+                      /'/g,
+                      "&#039;"
+                    );
+
+
+                return `
+                  <div
+                    class="chat-message ${type}"
+                  >
+
+                    <div
+                      class="chat-bubble"
+                    >
+
+                      ${safeMessage}
+
+                      <span
+                        class="chat-time"
+                      >
+                        ${
+                          message.created_at ||
+                          ""
+                        }
+                      </span>
+
+                    </div>
+
+                  </div>
+                `;
+
+              }
+            )
+            .join("");
+
+
+        box.scrollTop =
+          box.scrollHeight;
+
+
+      } catch (error) {
+
+        box.innerHTML = `
+          <div class="chat-empty">
+            ${
+              error.message ||
+              "Failed to load conversation."
+            }
+          </div>
+        `;
+
+      }
+
+    }
+
+
+    async function sendBusinessChat(
+      event
+    ) {
+
+      event.preventDefault();
+
+
+      const input =
+        $("chatMessage");
+
+      const button =
+        $("chatSendBtn");
+
+
+      if (!input || !button) {
+        return;
+      }
+
+
+      const message =
+        input.value.trim();
+
+
+      if (!message) {
+        return;
+      }
+
+
+      button.disabled = true;
+
+      button.textContent =
+        "Sending...";
+
+
+      try {
+
+        await api(
+          "/api/business-chat",
+          {
+            method: "POST",
+            body:
+              JSON.stringify({
+                message
+              })
+          }
+        );
+
+
+        input.value = "";
+
+
+        await loadBusinessChat();
+
+
+      } catch (error) {
+
+        alert(
+          error.message ||
+          "Could not send message."
+        );
+
+      } finally {
+
+        button.disabled = false;
+
+        button.textContent =
+          "Send";
+
+      }
+
+    }
+
+
+    async function logout() {
+
+      try {
+
+        await api(
+          "/api/logout",
+          {
+            method: "POST"
+          }
+        );
+
+      } catch {}
+
+      location.href =
+        "/login.html";
+
+    }
+
+
+    if ($("chatForm")) {
+
+      $("chatForm")
+        .addEventListener(
+          "submit",
+          sendBusinessChat
+        );
+
+    }
+
+
+    if ($("refreshChatBtn")) {
+
+      $("refreshChatBtn")
+        .addEventListener(
+          "click",
+          loadBusinessChat
+        );
+
+    }
+
+
+    if ($("logoutBtn")) {
+
+      $("logoutBtn")
+        .addEventListener(
+          "click",
+          logout
+        );
+
+    }
+
+
+    loadCustomer();
+
+  </script>
+
+</body>
+
+</html>
