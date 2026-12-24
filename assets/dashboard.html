@@ -669,7 +669,103 @@
 
     </section>
 
+<!-- =====================================================
+     DAILY TASKS
+===================================================== -->
 
+<section
+  id="dailyTasksSection"
+  class="card"
+  style="
+    margin-top:20px;
+    padding:20px;
+  "
+>
+
+  <div
+    style="
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    "
+  >
+
+    <div>
+
+      <h2
+        style="
+          margin:0 0 6px;
+        "
+      >
+        📋 Daily Tasks
+      </h2>
+
+      <p
+        id="dailyTasksInfo"
+        style="
+          margin:0;
+          opacity:.75;
+        "
+      >
+        Loading your daily tasks...
+      </p>
+
+    </div>
+
+    <button
+      type="button"
+      id="refreshTasksBtn"
+      onclick="loadDailyTasks()"
+    >
+      Refresh
+    </button>
+
+  </div>
+
+
+  <!-- DAILY PROGRESS -->
+
+  <div
+    id="dailyTaskProgress"
+    style="
+      margin-top:18px;
+      padding:14px;
+      border-radius:12px;
+      background:rgba(0,0,0,.04);
+    "
+  >
+    Loading progress...
+  </div>
+
+
+  <!-- TASK LIST -->
+
+  <div
+    id="dailyTasksList"
+    style="
+      margin-top:16px;
+      display:grid;
+      gap:12px;
+    "
+  >
+    Loading tasks...
+  </div>
+
+
+  <!-- TASK STATUS -->
+
+  <div
+    id="dailyTasksStatus"
+    style="
+      margin-top:14px;
+      font-size:14px;
+    "
+  ></div>
+
+</section>
+    
     <!-- MORE FEATURES -->
 
     <section class="section-card">
