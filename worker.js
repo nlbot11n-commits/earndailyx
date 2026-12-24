@@ -6926,6 +6926,58 @@ if (
     }, 500);
 
   }
+}
+/* =====================================================
+   CUSTOMER VIP PLANS
+===================================================== */
+
+if (
+  url.pathname === "/api/vip/plans" &&
+  request.method === "GET"
+) {
+
+  if (!env.DB) {
+    return json({
+      success: false,
+      error: "D1 binding DB is missing."
+    }, 500);
+  }
+
+  try {
+
+    await ensureSchema(env);
+
+    const plans =
+      await env.DB.prepare(`
+        SELECT
+          id,
+          name,
+          price,
+          duration_days,
+          tasks_per_day,
+          reward_per_task
+        FROM vip_plans
+        WHERE active=1
+        ORDER BY id ASC
+      `)
+      .all();
+
+    return json({
+      success: true,
+      plans:
+        plans.results || []
+    });
+
+  } catch (error) {
+
+    return json({
+      success: false,
+      error:
+        error?.message ||
+        "Could not load VIP plans."
+    }, 500);
+
+  }
 }    
 /* =====================================================
    CUSTOMER VIP PAYMENT SUBMISSION
