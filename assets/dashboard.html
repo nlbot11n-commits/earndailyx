@@ -464,6 +464,95 @@
       font-size: 29px;
     }
 
+    /* =====================================================
+       DASHBOARD LIVE STATS
+    ====================================================== */
+
+    .dashboard-live-section {
+      margin-top: 14px;
+    }
+
+    .dashboard-live-title {
+      margin-bottom: 10px;
+
+      color: var(--edx-green);
+
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .dashboard-live-grid {
+      display: grid;
+
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+      gap: 12px;
+    }
+
+    .dashboard-live-card {
+      min-width: 0;
+
+      padding: 16px;
+
+      border: 1px solid var(--edx-border);
+
+      border-radius: 17px;
+
+      background: #ffffff;
+
+      box-shadow:
+        0 5px 18px rgba(7, 59, 53, 0.045);
+    }
+
+    .dashboard-live-icon {
+      width: 38px;
+      height: 38px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      margin-bottom: 10px;
+
+      border-radius: 11px;
+
+      background: #edf4f2;
+
+      color: var(--edx-green);
+
+      font-size: 18px;
+    }
+
+    .dashboard-live-label {
+      color: var(--edx-muted);
+
+      font-size: 11px;
+      font-weight: 650;
+    }
+
+    .dashboard-live-value {
+      margin-top: 5px;
+
+      color: var(--edx-green);
+
+      font-size: 19px;
+      font-weight: 800;
+
+      line-height: 1.25;
+
+      overflow-wrap: anywhere;
+    }
+
+    .dashboard-live-card.eligibility-card {
+      background:
+        linear-gradient(
+          135deg,
+          #ffffff,
+          #f8faf9
+        );
+    }
+
     .customer-announcement {
       margin-top: 14px;
 
@@ -519,7 +608,8 @@
     .customer-quick-grid {
       display: grid;
 
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
       gap: 11px;
     }
@@ -610,6 +700,14 @@
 
       .balance-value {
         font-size: 26px;
+      }
+
+      .dashboard-live-card {
+        padding: 14px;
+      }
+
+      .dashboard-live-value {
+        font-size: 17px;
       }
 
       .customer-quick-grid {
@@ -883,7 +981,7 @@
 
 
     <!-- ===================================================
-         STATS
+         ACCOUNT STATS
     ==================================================== -->
 
     <section class="grid">
@@ -936,6 +1034,113 @@
 
       </div>
 
+
+    </section>
+
+
+    <!-- ===================================================
+         LIVE DASHBOARD STATS
+    ==================================================== -->
+
+    <section class="dashboard-live-section">
+
+      <div class="dashboard-live-title">
+        Today's Overview
+      </div>
+
+
+      <div class="dashboard-live-grid">
+
+
+        <!-- TODAY'S EARNINGS -->
+
+        <div class="dashboard-live-card">
+
+          <div class="dashboard-live-icon">
+            💰
+          </div>
+
+          <div class="dashboard-live-label">
+            Today's Earnings
+          </div>
+
+          <div
+            id="todayEarnings"
+            class="dashboard-live-value"
+          >
+            ৳0.00
+          </div>
+
+        </div>
+
+
+        <!-- TODAY'S TASKS -->
+
+        <div class="dashboard-live-card">
+
+          <div class="dashboard-live-icon">
+            ✓
+          </div>
+
+          <div class="dashboard-live-label">
+            Today's Tasks
+          </div>
+
+          <div
+            id="todayTasks"
+            class="dashboard-live-value"
+          >
+            0
+          </div>
+
+        </div>
+
+
+        <!-- VALID LEVEL 1 REFERRALS -->
+
+        <div class="dashboard-live-card">
+
+          <div class="dashboard-live-icon">
+            👥
+          </div>
+
+          <div class="dashboard-live-label">
+            Valid Level-1 Referrals
+          </div>
+
+          <div
+            id="validLevel1Referrals"
+            class="dashboard-live-value"
+          >
+            0
+          </div>
+
+        </div>
+
+
+        <!-- WITHDRAWAL ELIGIBILITY -->
+
+        <div class="dashboard-live-card eligibility-card">
+
+          <div class="dashboard-live-icon">
+            💳
+          </div>
+
+          <div class="dashboard-live-label">
+            Withdrawal Eligibility
+          </div>
+
+          <div
+            id="withdrawalEligibility"
+            class="dashboard-live-value"
+          >
+            Checking...
+          </div>
+
+        </div>
+
+
+      </div>
 
     </section>
 
@@ -1071,23 +1276,13 @@
 
   <!-- =====================================================
        HOME SCRIPT
-       ONLY HOME-NEEDED JAVASCRIPT
   ====================================================== -->
 
   <script>
 
-
-    /* =====================================================
-       SHORT DOM HELPER
-    ====================================================== */
-
     const $ = id =>
       document.getElementById(id);
 
-
-    /* =====================================================
-       API HELPER
-    ====================================================== */
 
     async function api(
       url,
@@ -1134,22 +1329,12 @@
     }
 
 
-    /* =====================================================
-       CUSTOMER LOAD
-       ONLY ONE API REQUEST ON HOME
-    ====================================================== */
-
     async function loadCustomer() {
 
       let data = null;
 
       let lastError = null;
 
-
-      /*
-       * Retry is intentionally kept.
-       * This helps immediately after a fresh login.
-       */
 
       for (
         let attempt = 1;
@@ -1209,10 +1394,6 @@
       }
 
 
-      /*
-       * Invalid session
-       */
-
       if (
         !data ||
         !data.success ||
@@ -1236,10 +1417,6 @@
         data.user;
 
 
-      /*
-       * Username
-       */
-
       if (
         $("customerName")
       ) {
@@ -1251,10 +1428,6 @@
 
       }
 
-
-      /*
-       * Balance
-       */
 
       if (
         $("customerBalance")
@@ -1270,10 +1443,6 @@
       }
 
 
-      /*
-       * VIP
-       */
-
       if (
         $("customerVip")
       ) {
@@ -1285,10 +1454,6 @@
 
       }
 
-
-      /*
-       * Referral code
-       */
 
       if (
         $("customerReferral")
@@ -1303,10 +1468,6 @@
 
     }
 
-
-    /* =====================================================
-       CUSTOMER MENU
-    ====================================================== */
 
     function openCustomerMenu() {
 
@@ -1374,10 +1535,6 @@
     }
 
 
-    /* =====================================================
-       SEPARATE CUSTOMER PAGES
-    ====================================================== */
-
     function showCustomerModule(
       sectionId
     ) {
@@ -1425,20 +1582,12 @@
     }
 
 
-    /* =====================================================
-       HOME STATE
-    ====================================================== */
-
     function showCustomerHome() {
 
       closeCustomerMenu();
 
     }
 
-
-    /* =====================================================
-       LOGOUT
-    ====================================================== */
 
     async function logout() {
 
@@ -1467,10 +1616,6 @@
     }
 
 
-    /* =====================================================
-       ESC KEY CLOSE MENU
-    ====================================================== */
-
     document.addEventListener(
       "keydown",
       function (event) {
@@ -1487,19 +1632,10 @@
     );
 
 
-    /* =====================================================
-       INITIALIZATION
-    ====================================================== */
-
     showCustomerHome();
 
     loadCustomer();
 
-
-    /*
-     * Keep the existing pageshow
-     * behavior for browser navigation.
-     */
 
     window.addEventListener(
       "pageshow",
@@ -1510,11 +1646,11 @@
       }
     );
 
-
   </script>
 
-<script src="/js/dashboard.js"></script>
-  
+
+  <script src="/js/dashboard.js"></script>
+
 </body>
 
 </html>
