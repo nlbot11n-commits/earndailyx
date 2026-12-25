@@ -1018,14 +1018,100 @@
 
         </div>
 
-        <div id="vipPaymentsAdminBox" class="module-card" style="margin-top:20px;">
-          <div class="module-head"><div><h2>VIP Payment Management</h2><p>Review and approve customer VIP payments.</p></div><button id="refreshVipPaymentsBtn" class="secondary-btn" type="button">Refresh</button></div>
-          <div class="module-body"><div id="vipPaymentsAdminBody" class="table-wrap"><div class="panel-message">Loading VIP payments...</div></div></div>
+
+        <div
+          id="vipPaymentsAdminBox"
+          class="module-card"
+          style="margin-top:20px;"
+        >
+
+          <div class="module-head">
+
+            <div>
+
+              <h2>
+                VIP Payment Management
+              </h2>
+
+              <p>
+                Review and approve customer VIP payments.
+              </p>
+
+            </div>
+
+            <button
+              id="refreshVipPaymentsBtn"
+              class="secondary-btn"
+              type="button"
+            >
+              Refresh
+            </button>
+
+          </div>
+
+          <div class="module-body">
+
+            <div
+              id="vipPaymentsAdminBody"
+              class="table-wrap"
+            >
+
+              <div class="panel-message">
+                Loading VIP payments...
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
-        <div id="paymentMethodsAdminBox" class="module-card" style="margin-top:20px;">
-          <div class="module-head"><div><h2>Payment Management</h2><p>Manage available VIP payment methods.</p></div><button id="refreshPaymentMethodsBtn" class="secondary-btn" type="button">Refresh</button></div>
-          <div class="module-body"><div id="paymentMethodsAdminBody" class="table-wrap"><div class="panel-message">Loading payment methods...</div></div></div>
+
+        <div
+          id="paymentMethodsAdminBox"
+          class="module-card"
+          style="margin-top:20px;"
+        >
+
+          <div class="module-head">
+
+            <div>
+
+              <h2>
+                Payment Management
+              </h2>
+
+              <p>
+                Manage available VIP payment methods.
+              </p>
+
+            </div>
+
+            <button
+              id="refreshPaymentMethodsBtn"
+              class="secondary-btn"
+              type="button"
+            >
+              Refresh
+            </button>
+
+          </div>
+
+          <div class="module-body">
+
+            <div
+              id="paymentMethodsAdminBody"
+              class="table-wrap"
+            >
+
+              <div class="panel-message">
+                Loading payment methods...
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
 
       </section>
@@ -1134,39 +1220,45 @@
 
             <div id="businessChatContainer">
 
-  <div class="table-wrap">
+              <div class="table-wrap">
 
-    <table>
+                <table>
 
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>User</th>
-          <th>Message</th>
-          <th>Sender</th>
-          <th>Status</th>
-          <th>Date</th>
-          <th>Action</th>
-        </tr>
-      </thead>
+                  <thead>
 
-      <tbody id="businessChatBody">
+                    <tr>
+                      <th>ID</th>
+                      <th>User</th>
+                      <th>Message</th>
+                      <th>Sender</th>
+                      <th>Status</th>
+                      <th>Date</th>
+                      <th>Action</th>
+                    </tr>
 
-        <tr>
-          <td colspan="7">
-            <div class="panel-message">
-              Loading messages...
+                  </thead>
+
+                  <tbody id="businessChatBody">
+
+                    <tr>
+
+                      <td colspan="7">
+
+                        <div class="panel-message">
+                          Loading messages...
+                        </div>
+
+                      </td>
+
+                    </tr>
+
+                  </tbody>
+
+                </table>
+
+              </div>
+
             </div>
-          </td>
-        </tr>
-
-      </tbody>
-
-    </table>
-
-  </div>
-
-</div>
 
           </div>
 
@@ -1310,7 +1402,7 @@
 
 
 <!-- =======================================================
-     NAVIGATION SAFETY
+     NAVIGATION
 ======================================================= -->
 
 <script>
@@ -1344,6 +1436,16 @@
 
 
   function showSection(sectionName) {
+
+    /*
+      Business Chat is now a separate Messenger-style page.
+      Always open that page instead of the old embedded section.
+    */
+    if (sectionName === "business-chat") {
+      window.location.href = "/admin/business-chat.html";
+      return;
+    }
+
 
     sections.forEach(function (section) {
 
@@ -1430,14 +1532,6 @@
 
 
       if (
-        sectionName === "business-chat" &&
-        typeof openBusinessChat === "function"
-      ) {
-        openBusinessChat();
-      }
-
-
-      if (
         sectionName === "announcements" &&
         typeof loadAnnouncements === "function"
       ) {
@@ -1485,15 +1579,18 @@
           const target =
             button.dataset.management;
 
+
           if (target === "chat") {
 
-            showSection("business-chat");
+            window.location.href =
+              "/admin/business-chat.html";
 
-          } else {
-
-            showSection(target);
+            return;
 
           }
+
+
+          showSection(target);
 
         }
       );
@@ -1510,32 +1607,85 @@
 </script>
 
 
-<!-- ADMIN JAVASCRIPT -->
+<!-- =======================================================
+     ADMIN JAVASCRIPT
+======================================================= -->
 
 <script src="/admin/js/admin.js"></script>
-  
-(async function () {
-  try {
-    const response = await fetch("/api/admin/dashboard-stats?t=" + Date.now(), {
-      credentials: "include"
-    });
 
-    const data = await response.json();
+
+<!-- =======================================================
+     DASHBOARD STATS
+======================================================= -->
+
+<script>
+(async function () {
+
+  try {
+
+    const response =
+      await fetch(
+        "/api/admin/dashboard-stats?t=" + Date.now(),
+        {
+          credentials: "include"
+        }
+      );
+
+
+    const data =
+      await response.json();
+
 
     if (data.success) {
-      document.getElementById("vipUsers").textContent =
-        String(data.active_vip_members);
 
-      document.getElementById("pendingWithdrawals").textContent =
-        String(data.pending_withdrawals);
+      const vipUsers =
+        document.getElementById("vipUsers");
+
+      const pendingWithdrawals =
+        document.getElementById(
+          "pendingWithdrawals"
+        );
+
+
+      if (vipUsers) {
+
+        vipUsers.textContent =
+          String(
+            data.active_vip_members
+          );
+
+      }
+
+
+      if (pendingWithdrawals) {
+
+        pendingWithdrawals.textContent =
+          String(
+            data.pending_withdrawals
+          );
+
+      }
+
     }
+
   } catch (error) {
-    console.error("Dashboard stats load error:", error);
+
+    console.error(
+      "Dashboard stats load error:",
+      error
+    );
+
   }
+
 })();
 </script>
-  
-  <script src="/admin/js/vip-management.js"></script>
+
+
+<!-- =======================================================
+     VIP MANAGEMENT
+======================================================= -->
+
+<script src="/admin/js/vip-management.js"></script>
 
 
 </body>
