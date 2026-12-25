@@ -6001,18 +6001,6 @@ loadReferralSettings();
     }
   }
 
-  // VIP management visibility safety: always restore the payment panels
-  // whenever the VIP section is opened.
-  window.ensureVipPaymentPanels = function(){
-    try{
-      ensureVipExtra();
-      loadVipPaymentsCurrent();
-      loadPaymentMethodsCurrent();
-    }catch(error){
-      console.error("VIP payment panel error:", error);
-    }
-  };
-
   document.addEventListener("click", event => {
     const close = event.target.closest("[data-close-modal]");
     if(close){
@@ -6137,7 +6125,6 @@ loadReferralSettings();
     setupForms();
     setupAddTaskButton();
     initVipManagement();
-    window.ensureVipPaymentPanels();
   }
 
   if(document.readyState === "loading"){
@@ -6233,4 +6220,34 @@ loadReferralSettings();
     await originalViewUser(Number(id));
     await addBalanceButton(Number(id));
   };
+})();
+
+
+/* =========================================================
+   VIP PAYMENT PANELS - FINAL VISIBILITY SAFETY
+========================================================= */
+(function(){
+  function forceVipPanels(){
+    const vip=document.getElementById('vipSection');
+    if(!vip) return;
+    const panels=[document.getElementById('vipPaymentsAdminBox'),document.getElementById('paymentMethodsAdminBox')];
+    panels.forEach(p=>{ if(p){ p.style.display='block'; p.style.visibility='visible'; p.style.opacity='1'; } });
+    const vp=document.getElementById('vipPaymentsAdminBody');
+    const pm=document.getElementById('paymentMethodsAdminBody');
+    if(vp && !vp.dataset.visibilityBound){
+      vp.dataset.visibilityBound='1';
+      if(typeof window.loadVipPaymentsCurrent==='function') window.loadVipPaymentsCurrent();
+    }
+    if(pm && !pm.dataset.visibilityBound){
+      pm.dataset.visibilityBound='1';
+      if(typeof window.loadPaymentMethodsCurrent==='function') window.loadPaymentMethodsCurrent();
+    }
+  }
+  window.ensureVipPaymentPanels=forceVipPanels;
+  document.addEventListener('click',function(e){
+    const b=e.target.closest('[data-section="vip"],[data-management="vip"]');
+    if(b) setTimeout(forceVipPanels,50);
+  });
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(forceVipPanels,100),{once:true});
+  else setTimeout(forceVipPanels,100);
 })();
