@@ -1,6 +1,7 @@
 /* =========================================================
    EARNDAILYX ADMIN CONTROL CENTER
    COMPLETE RESPONSIVE ADMIN CSS
+   PREMIUM GREEN / WHITE / GOLD DASHBOARD
 ========================================================= */
 
 :root {
@@ -26,13 +27,13 @@
   --warning: #c78a2b;
   --info: #3978a7;
 
-  --shadow-sm: 0 2px 8px rgba(6,45,40,.06);
-  --shadow-md: 0 8px 24px rgba(6,45,40,.09);
-  --shadow-lg: 0 18px 45px rgba(6,45,40,.13);
+  --shadow-sm: 0 3px 12px rgba(6,45,40,.07);
+  --shadow-md: 0 10px 28px rgba(6,45,40,.10);
+  --shadow-lg: 0 18px 45px rgba(6,45,40,.14);
 
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 9px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
 }
 
 /* =========================================================
@@ -836,15 +837,15 @@ button.action-btn {
 
   margin-bottom: 22px;
 
-  padding: 25px;
+  padding: 27px;
 
   border-radius:
-    var(--radius-lg);
+    24px;
 
   background:
     radial-gradient(
       circle at 90% 20%,
-      rgba(216,180,90,.18),
+      rgba(216,180,90,.25),
       transparent 32%
     ),
     linear-gradient(
@@ -859,24 +860,53 @@ button.action-btn {
     var(--shadow-md);
 }
 
+.welcome-card::after {
+  content: "";
+
+  position: absolute;
+
+  right: -25px;
+  top: -50px;
+
+  width: 150px;
+  height: 180px;
+
+  transform: rotate(20deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      rgba(216,180,90,.35) 43%,
+      rgba(216,180,90,.35) 50%,
+      transparent 51%
+    );
+}
+
 .welcome-card h2 {
+  position: relative;
+  z-index: 2;
+
   margin: 0;
 
   color: #fff !important;
 
-  font-size: 23px;
-  font-weight: 850;
+  font-size: 25px;
+  font-weight: 900;
 }
 
 .welcome-card p {
+  position: relative;
+  z-index: 2;
+
   margin: 8px 0 0;
 
   max-width: 650px;
 
   color:
-    rgba(255,255,255,.72) !important;
+    rgba(255,255,255,.78) !important;
 
-  font-size: 12px;
+  font-size: 13px;
 
   line-height: 1.7;
 }
@@ -902,68 +932,137 @@ button.action-btn {
   grid-template-columns:
     repeat(6,minmax(0,1fr));
 
-  gap: 14px;
+  gap: 16px;
 }
 
 .stat-card {
-  min-width: 0;
+  position: relative;
 
-  padding: 18px;
+  min-width: 0;
+  min-height: 145px;
+
+  padding: 20px;
 
   border:
-    1px solid var(--border);
+    1px solid rgba(7,59,53,.10);
 
   border-radius:
-    var(--radius-md);
+    22px;
 
   background:
-    #fff;
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f5faf8 100%
+    );
 
   box-shadow:
     var(--shadow-sm);
 
   transition:
-    transform .2s ease,
-    box-shadow .2s ease;
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease;
+}
+
+.stat-card:nth-child(2) {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #fff9ee 100%
+    );
+}
+
+.stat-card:nth-child(3) {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f0faf6 100%
+    );
+}
+
+.stat-card:nth-child(4) {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f8fbe9 100%
+    );
+}
+
+.stat-card:nth-child(5) {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f9fbef 100%
+    );
+}
+
+.stat-card:nth-child(6) {
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #eefaf7 100%
+    );
 }
 
 .stat-card:hover {
   transform:
-    translateY(-2px);
+    translateY(-3px);
 
   box-shadow:
     var(--shadow-md);
+
+  border-color:
+    rgba(216,180,90,.45);
 }
 
 .stat-icon {
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
 
   display: grid;
   place-items: center;
 
-  margin-bottom: 13px;
+  margin-bottom: 14px;
 
-  border-radius: 9px;
+  border-radius: 15px;
 
   background:
-    #eef5f2;
+    #edf6f3;
 
   color:
     var(--green-700) !important;
 
-  font-size: 15px;
+  font-size: 21px;
+  font-weight: 900;
+}
+
+.stat-card:nth-child(2) .stat-icon {
+  background: #fff2cf;
+  color: #b78918 !important;
+}
+
+.stat-card:nth-child(4) .stat-icon {
+  background: #eef8c9;
+  color: var(--green-700) !important;
+}
+
+.stat-card:nth-child(5) .stat-icon {
+  background: #fff0d8;
+  color: #d57813 !important;
 }
 
 .stat-label {
   color:
-    var(--muted) !important;
+    var(--green-900) !important;
 
-  font-size: 10px;
-  font-weight: 750;
-
-  text-transform: uppercase;
-  letter-spacing: .6px;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .stat-value {
@@ -972,8 +1071,10 @@ button.action-btn {
   color:
     var(--green-950) !important;
 
-  font-size: 22px;
-  font-weight: 850;
+  font-size: 28px;
+  font-weight: 950;
+
+  line-height: 1.1;
 }
 
 .stat-value small {
@@ -1049,7 +1150,120 @@ button.action-btn {
 }
 
 /* =========================================================
-   MANAGEMENT
+   PREMIUM MANAGEMENT SECTION
+========================================================= */
+
+.management-section {
+  overflow: hidden;
+
+  margin-top: 4px;
+
+  border:
+    1px solid rgba(7,59,53,.10);
+
+  border-radius:
+    26px;
+
+  background:
+    #f7fbf9;
+
+  box-shadow:
+    var(--shadow-md);
+}
+
+.management-header {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 25px 27px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #063b34 0%,
+      #075548 75%,
+      #0b6254 100%
+    );
+
+  color: #fff;
+}
+
+.management-header::before {
+  content: "";
+
+  position: absolute;
+
+  right: -25px;
+  top: -65px;
+
+  width: 170px;
+  height: 230px;
+
+  transform: rotate(24deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 38%,
+      rgba(216,180,90,.9) 39%,
+      rgba(216,180,90,.9) 47%,
+      transparent 48%
+    );
+}
+
+.management-header::after {
+  content: "";
+
+  position: absolute;
+
+  right: 25px;
+  top: -65px;
+
+  width: 170px;
+  height: 230px;
+
+  transform: rotate(24deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 48%,
+      rgba(240,218,150,.85) 49%,
+      rgba(240,218,150,.85) 56%,
+      transparent 57%
+    );
+}
+
+.management-header h2 {
+  position: relative;
+  z-index: 3;
+
+  margin: 0;
+
+  color: #fff !important;
+
+  font-size: 25px;
+  font-weight: 950;
+
+  letter-spacing: .3px;
+}
+
+.management-header p {
+  position: relative;
+  z-index: 3;
+
+  margin: 5px 0 0;
+
+  color:
+    #cfe5df !important;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+/* =========================================================
+   MANAGEMENT GRID
 ========================================================= */
 
 .management-grid {
@@ -1059,6 +1273,8 @@ button.action-btn {
     repeat(3,minmax(0,1fr));
 
   gap: 14px;
+
+  padding: 15px;
 }
 
 .management-stack {
@@ -1068,97 +1284,215 @@ button.action-btn {
   gap: 10px;
 }
 
+/* =========================================================
+   MANAGEMENT ACTION BOXES
+   Works with:
+   data-management
+   management-tile
+   management-card
+========================================================= */
+
 .management-tile,
-.management-card {
+.management-card,
+.management-box,
+[data-management] {
+  position: relative;
+
   width: 100%;
+  min-height: 104px;
 
-  display: flex;
-  align-items: center;
+  display: flex !important;
+  align-items: center !important;
 
-  gap: 13px;
+  gap: 17px;
 
-  min-height: 82px;
+  margin: 0;
 
-  padding: 15px;
+  padding: 20px 22px;
 
   border:
-    1px solid var(--border);
+    1px solid rgba(7,59,53,.10) !important;
 
-  border-radius: 12px;
-
-  background:
-    #fff;
-
-  color:
-    var(--text) !important;
-
-  transition:
-    .2s ease;
-}
-
-.management-tile:hover,
-.management-card:hover {
-  border-color:
-    #c9d9d4;
-
-  box-shadow:
-    var(--shadow-sm);
-
-  transform:
-    translateY(-1px);
-}
-
-.management-icon {
-  width: 42px;
-  height: 42px;
-
-  flex: 0 0 42px;
-
-  display: grid;
-  place-items: center;
-
-  border-radius: 10px;
+  border-radius:
+    21px !important;
 
   background:
-    #eef5f2;
-
-  color:
-    var(--green-700) !important;
-
-  font-size: 17px;
-}
-
-.management-content {
-  min-width: 0;
-  flex: 1;
-}
-
-.management-content strong {
-  display: block;
+    #fff !important;
 
   color:
     var(--green-950) !important;
 
-  font-size: 13px;
-  font-weight: 800;
+  box-shadow:
+    0 5px 18px rgba(7,59,53,.07);
+
+  cursor: pointer;
+
+  transition:
+    transform .22s ease,
+    box-shadow .22s ease,
+    border-color .22s ease,
+    background .22s ease;
 }
 
-.management-content span {
-  display: block;
+.management-tile:hover,
+.management-card:hover,
+.management-box:hover,
+[data-management]:hover {
+  transform:
+    translateY(-4px);
 
-  margin-top: 4px;
+  border-color:
+    rgba(216,180,90,.65) !important;
+
+  background:
+    #fff !important;
+
+  box-shadow:
+    0 14px 30px rgba(7,59,53,.13);
+}
+
+.management-tile:active,
+.management-card:active,
+.management-box:active,
+[data-management]:active {
+  transform:
+    translateY(-1px) scale(.995);
+}
+
+/* =========================================================
+   MANAGEMENT ICON
+========================================================= */
+
+.management-icon,
+.management-tile .icon,
+.management-card .icon,
+.management-box .icon,
+[data-management] .icon {
+  width: 62px;
+  height: 62px;
+
+  min-width: 62px;
+  flex: 0 0 62px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius:
+    18px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #073b35,
+      #0b5a4d
+    ) !important;
 
   color:
-    var(--muted) !important;
+    #fff !important;
 
-  font-size: 10px;
+  font-size: 25px;
+  font-weight: 900;
+
+  box-shadow:
+    0 7px 16px rgba(7,59,53,.18);
+}
+
+/* =========================================================
+   MANAGEMENT TEXT
+========================================================= */
+
+.management-content,
+.management-tile-content,
+.management-card-content,
+.management-box-content {
+  min-width: 0;
+
+  flex: 1;
+}
+
+.management-content strong,
+.management-tile strong,
+.management-card strong,
+.management-box strong,
+[data-management] strong {
+  display: block;
+
+  margin: 0;
+
+  color:
+    var(--green-950) !important;
+
+  font-size: 18px;
+  font-weight: 950;
+
+  line-height: 1.25;
+}
+
+.management-content span,
+.management-tile span,
+.management-card span,
+.management-box span,
+[data-management] span {
+  display: block;
+
+  margin-top: 5px;
+
+  color:
+    #60706c !important;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  line-height: 1.35;
 }
 
 .management-arrow {
-  color:
-    var(--muted) !important;
+  width: 47px;
+  height: 47px;
 
-  font-size: 16px;
+  min-width: 47px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background:
+    #dff7ee;
+
+  color:
+    #08705d !important;
+
+  font-size: 25px;
+  font-weight: 950;
+}
+
+.management-tile::after,
+.management-card::after,
+.management-box::after,
+[data-management]::after {
+  content: "→";
+
+  width: 47px;
+  height: 47px;
+
+  min-width: 47px;
+
+  display: grid;
+  place-items: center;
+
+  margin-left: auto;
+
+  border-radius: 50%;
+
+  background:
+    #dff7ee;
+
+  color:
+    #08705d !important;
+
+  font-size: 25px;
+  font-weight: 950;
 }
 
 /* =========================================================
@@ -2196,6 +2530,107 @@ tbody tr:last-child td {
 }
 
 /* =========================================================
+   SECURITY
+========================================================= */
+
+.security-card {
+  overflow: hidden;
+
+  margin-top: 22px;
+
+  border-radius:
+    25px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #063b34,
+      #075548
+    );
+
+  color: #fff;
+
+  box-shadow:
+    var(--shadow-md);
+}
+
+.security-header {
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 23px 26px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 15px;
+}
+
+.security-header::after {
+  content: "";
+
+  position: absolute;
+
+  right: -20px;
+  top: -70px;
+
+  width: 150px;
+  height: 210px;
+
+  transform: rotate(25deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      rgba(216,180,90,.75) 43%,
+      rgba(216,180,90,.75) 49%,
+      transparent 50%
+    );
+}
+
+.security-header h2 {
+  position: relative;
+  z-index: 2;
+
+  margin: 0;
+
+  color: #fff !important;
+
+  font-size: 22px;
+  font-weight: 950;
+}
+
+.security-header p {
+  position: relative;
+  z-index: 2;
+
+  margin: 4px 0 0;
+
+  color:
+    #cfe5df !important;
+}
+
+.security-badge {
+  position: relative;
+  z-index: 3;
+
+  padding: 9px 15px;
+
+  border-radius: 999px;
+
+  background:
+    #1eaa6c;
+
+  color: #fff !important;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+/* =========================================================
    SCROLLBAR
 ========================================================= */
 
@@ -2329,24 +2764,134 @@ tbody tr:last-child td {
     margin-top: 12px;
   }
 
+  /* MOBILE STAT CARDS */
+
   .stats-grid {
     grid-template-columns:
       repeat(2,minmax(0,1fr));
 
-    gap: 10px;
+    gap: 12px;
   }
 
   .stat-card {
-    padding: 14px;
+    min-height: 150px;
+
+    padding: 18px;
+
+    border-radius:
+      21px;
+  }
+
+  .stat-icon {
+    width: 46px;
+    height: 46px;
+
+    margin-bottom: 12px;
+
+    border-radius: 15px;
+  }
+
+  .stat-label {
+    font-size: 13px;
   }
 
   .stat-value {
-    font-size: 19px;
+    font-size: 25px;
+  }
+
+  /* MOBILE MANAGEMENT */
+
+  .management-section {
+    margin-top: 22px;
+
+    border-radius:
+      24px;
+  }
+
+  .management-header {
+    padding:
+      23px 22px;
+  }
+
+  .management-header h2 {
+    font-size: 23px;
+  }
+
+  .management-header p {
+    font-size: 12px;
   }
 
   .management-grid {
     grid-template-columns:
       1fr;
+
+    gap: 0;
+
+    padding:
+      10px 0 13px;
+  }
+
+  .management-tile,
+  .management-card,
+  .management-box,
+  [data-management] {
+    min-height: 105px;
+
+    margin:
+      11px 12px;
+
+    padding:
+      19px 15px;
+
+    gap: 14px;
+
+    border-radius:
+      20px !important;
+  }
+
+  .management-icon,
+  .management-tile .icon,
+  .management-card .icon,
+  .management-box .icon,
+  [data-management] .icon {
+    width: 56px;
+    height: 56px;
+
+    min-width: 56px;
+    flex-basis: 56px;
+
+    border-radius:
+      16px;
+
+    font-size: 23px;
+  }
+
+  .management-content strong,
+  .management-tile strong,
+  .management-card strong,
+  .management-box strong,
+  [data-management] strong {
+    font-size: 18px;
+  }
+
+  .management-content span,
+  .management-tile span,
+  .management-card span,
+  .management-box span,
+  [data-management] span {
+    font-size: 12px;
+  }
+
+  .management-tile::after,
+  .management-card::after,
+  .management-box::after,
+  [data-management]::after {
+    width: 44px;
+    height: 44px;
+
+    min-width: 44px;
+
+    font-size: 23px;
   }
 
   .module-grid,
@@ -2382,20 +2927,17 @@ tbody tr:last-child td {
   }
 
   .welcome-card {
-    padding: 20px;
+    padding:
+      21px;
   }
 
   .welcome-card h2 {
-    font-size: 19px;
+    font-size: 21px;
   }
 
   .sidebar-footer {
-    padding: 13px;
-  }
-
-  .sidebar-footer a,
-  .sidebar-footer button {
-    min-height: 42px;
+    padding:
+      13px;
   }
 }
 
@@ -2422,37 +2964,108 @@ tbody tr:last-child td {
       0 8px;
   }
 
+  .admin-content {
+    padding:
+      15px 11px 30px;
+  }
+
   .stats-grid {
-    gap: 8px;
+    gap: 10px;
   }
 
   .stat-card {
-    padding: 12px;
+    min-height: 145px;
+
+    padding:
+      15px;
   }
 
   .stat-icon {
-    width: 32px;
-    height: 32px;
+    width: 40px;
+    height: 40px;
 
-    margin-bottom: 9px;
+    margin-bottom: 10px;
   }
 
   .stat-label {
-    font-size: 8px;
+    font-size: 11px;
   }
 
   .stat-value {
-    font-size: 17px;
+    font-size: 22px;
   }
 
-  .panel-heading,
-  .module-head {
-    padding: 14px;
+  .management-header {
+    padding:
+      21px 19px;
   }
 
-  .panel-body,
-  .module-body {
-    padding: 14px;
+  .management-header h2 {
+    font-size: 21px;
+  }
+
+  .management-header p {
+    font-size: 11px;
+  }
+
+  .management-tile,
+  .management-card,
+  .management-box,
+  [data-management] {
+    min-height: 101px;
+
+    margin:
+      9px 9px;
+
+    padding:
+      17px 13px;
+
+    gap: 12px;
+  }
+
+  .management-icon,
+  .management-tile .icon,
+  .management-card .icon,
+  .management-box .icon,
+  [data-management] .icon {
+    width: 52px;
+    height: 52px;
+
+    min-width: 52px;
+    flex-basis: 52px;
+
+    border-radius:
+      15px;
+
+    font-size: 21px;
+  }
+
+  .management-content strong,
+  .management-tile strong,
+  .management-card strong,
+  .management-box strong,
+  [data-management] strong {
+    font-size: 16px;
+  }
+
+  .management-content span,
+  .management-tile span,
+  .management-card span,
+  .management-box span,
+  [data-management] span {
+    font-size: 11px;
+  }
+
+  .management-tile::after,
+  .management-card::after,
+  .management-box::after,
+  [data-management]::after {
+    width: 40px;
+    height: 40px;
+
+    min-width: 40px;
+
+    font-size: 21px;
   }
 
   .referral-grid {
@@ -2472,11 +3085,6 @@ tbody tr:last-child td {
     gap: 5px;
   }
 
-  .management-tile,
-  .management-card {
-    min-height: 72px;
-  }
-
   .action-btn {
     min-height: 36px;
 
@@ -2489,12 +3097,106 @@ tbody tr:last-child td {
   }
 
   .sidebar-footer {
-    padding: 12px;
+    padding:
+      12px;
   }
 
   .sidebar-footer a,
   .sidebar-footer button {
     min-height: 40px;
+
     font-size: 11px;
+  }
+
+  .security-header {
+    padding:
+      20px;
+  }
+
+  .security-header h2 {
+    font-size: 19px;
+  }
+
+  .security-badge {
+    padding:
+      8px 11px;
+
+    font-size: 10px;
+  }
+}
+
+/* =========================================================
+   VERY SMALL PHONES
+========================================================= */
+
+@media (max-width: 390px) {
+
+  .admin-content {
+    padding:
+      13px 9px 28px;
+  }
+
+  .stats-grid {
+    gap: 8px;
+  }
+
+  .stat-card {
+    min-height: 138px;
+
+    padding:
+      13px;
+  }
+
+  .stat-icon {
+    width: 36px;
+    height: 36px;
+
+    margin-bottom: 8px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  .stat-value {
+    font-size: 20px;
+  }
+
+  .management-tile,
+  .management-card,
+  .management-box,
+  [data-management] {
+    margin-left:
+      7px;
+
+    margin-right:
+      7px;
+
+    padding:
+      15px 11px;
+  }
+
+  .management-icon,
+  .management-tile .icon,
+  .management-card .icon,
+  .management-box .icon,
+  [data-management] .icon {
+    width: 48px;
+    height: 48px;
+
+    min-width: 48px;
+    flex-basis: 48px;
+  }
+
+  .management-tile::after,
+  .management-card::after,
+  .management-box::after,
+  [data-management]::after {
+    width: 37px;
+    height: 37px;
+
+    min-width: 37px;
+
+    font-size: 19px;
   }
 }
