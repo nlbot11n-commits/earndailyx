@@ -3632,6 +3632,104 @@ if (
 
       }
 /* ===================================================
+   USER REDUCE BALANCE
+=================================================== */
+
+if (
+  /^\/api\/admin\/users\/\d+\/reduce-balance$/.test(url.pathname) &&
+  request.method === "POST"
+) {
+
+  try {
+
+    const a = await requireAdmin(request, env);
+
+    if (!a) {
+      return json({
+        success: false,
+        error: "Admin authentication required."
+      }, 401);
+    }
+
+    const id = Number(url.pathname.split("/")[4]);
+    const body = await readJson(request);
+    const amount = Number(body?.amount);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      return json({
+        success: false,
+        error: "Reduction amount must be greater than 0."
+      }, 400);
+    }
+
+    if (amount > 100000000) {
+      return json({
+        success: false,
+        error: "Reduction amount is too large."
+      }, 400);
+    }
+
+    const user = await env.DB.prepare(`
+      SELECT id, username, balance
+      FROM users
+      WHERE id=?
+    `).bind(id).first();
+
+    if (!user) {
+      return json({
+        success: false,
+        error: "User not found."
+      }, 404);
+    }
+
+    const currentBalance = Number(user.balance || 0);
+
+    if (amount > currentBalance) {
+      return json({
+        success: false,
+        error: "Reduction amount cannot be greater than the current balance."
+      }, 400);
+    }
+
+    const result = await env.DB.prepare(`
+      UPDATE users
+      SET balance = balance - ?
+      WHERE id=?
+      AND balance >= ?
+    `).bind(amount, id, amount).run();
+
+    if (!result.meta?.changes) {
+      return json({
+        success: false,
+        error: "Balance was not changed."
+      }, 400);
+    }
+
+    const updated = await env.DB.prepare(`
+      SELECT id, username, balance
+      FROM users
+      WHERE id=?
+    `).bind(id).first();
+
+    return json({
+      success: true,
+      message: "User balance reduced successfully.",
+      user: updated
+    });
+
+  } catch (e) {
+
+    return json({
+      success: false,
+      error: "Could not reduce user balance.",
+      detail: safeError(e)
+    }, 500);
+
+  }
+
+}
+
+/* ===================================================
    PAYMENT METHODS
 =================================================== */
 
