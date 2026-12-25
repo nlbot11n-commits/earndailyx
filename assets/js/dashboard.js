@@ -2,18 +2,14 @@
 
 const $ = (id) => document.getElementById(id);
 
-/* =====================================================
-API
-===================================================== */
-
 async function api(path, options = {}) {
   try {
     const response = await fetch(path, {
       credentials: "include",
       ...options,
       headers: {
-        "Content-Type": "application/json",
-        ...(options.headers || {})
+        ...(options.headers || {}),
+        "Content-Type": "application/json"
       }
     });
 
@@ -23,16 +19,11 @@ async function api(path, options = {}) {
     }
 
     return await response.json();
-
   } catch (error) {
     console.error("API error:", path, error);
     return null;
   }
 }
-
-/* =====================================================
-CUSTOMER
-===================================================== */
 
 async function loadCustomer() {
   const data = await api("/api/me?t=" + Date.now());
@@ -47,7 +38,7 @@ async function loadCustomer() {
 
   if ($("customerBalance")) {
     $("customerBalance").textContent =
-      "৳" + Number(user.balance || 0).toFixed(2);
+      "BDT " + Number(user.balance || 0).toFixed(2);
   }
 
   if ($("customerVip")) {
@@ -56,13 +47,9 @@ async function loadCustomer() {
 
   if ($("customerReferral")) {
     $("customerReferral").textContent =
-      user.referral_code || "—";
+      user.referral_code || "-";
   }
 }
-
-/* =====================================================
-ANNOUNCEMENT
-===================================================== */
 
 async function loadLatestAnnouncement() {
   const section = $("announcementSection");
@@ -80,14 +67,13 @@ async function loadLatestAnnouncement() {
 
   const announcement = announcements[0];
 
-  const title = announcement.title || "ঘোষণা";
+  const title = announcement.title || "Announcement";
   const message = announcement.message || "";
   const imageUrl = announcement.image_url || "";
 
   section.innerHTML = `
     <div class="announcement-title">
-      <span>📢</span>
-      <span>${escapeHtml(title)}</span>
+      <span>Announcement</span>
     </div>
 
     ${
@@ -122,37 +108,36 @@ async function loadLatestAnnouncement() {
         text-decoration:none;
       "
     >
-      সব ঘোষণা দেখুন →
+      View all announcements
     </a>
   `;
 }
 
-/* =====================================================
-DASHBOARD STATS
-===================================================== */
-
 async function loadDashboardStats() {
 
-  const [
-    earningsData,
-    tasksData,
-    referralsData,
-    withdrawalData
-  ] = await Promise.all([
-    api("/api/earnings?t=" + Date.now()),
-    api("/api/tasks?t=" + Date.now()),
-    api("/api/referrals?t=" + Date.now()),
-    api("/api/withdrawal/eligibility?t=" + Date.now())
-  ]);
+  const earningsData =
+    await api("/api/earnings?t=" + Date.now());
 
-  console.log("EARNINGS:", earningsData);
-  console.log("TASKS:", tasksData);
-  console.log("REFERRALS:", referralsData);
-  console.log("WITHDRAWAL:", withdrawalData);
+  const tasksData =
+    await api("/api/tasks?t=" + Date.now());
 
-  /* =================================================
-     TODAY'S EARNINGS
-     ================================================= */
+  const referralsData =
+    await api("/api/referrals?t=" + Date.now());
+
+  const withdrawalData =
+    await api("/api/withdrawal/eligibility?t=" + Date.now());
+
+  console.log("Dashboard earnings:", earningsData);
+  console.log("Dashboard tasks:", tasksData);
+  console.log("Dashboard referrals:", referralsData);
+  console.log("Dashboard withdrawal:", withdrawalData);
+
+  /*
+   * TODAY'S EARNINGS
+   *
+   * The earnings API returns the user's earnings.
+   * Use the current Bangladesh date.
+   */
 
   let todayEarnings = 0;
 
@@ -160,40 +145,27 @@ async function loadDashboardStats() {
 
     const earnings = earningsData.earnings || [];
 
-    const now = new Date();
-
-    const dhakaToday =
+    const today =
       new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Dhaka",
         year: "numeric",
         month: "2-digit",
         day: "2-digit"
-      }).format(now);
+      }).format(new Date());
 
     for (const earning of earnings) {
 
       if (!earning.created_at) continue;
 
-      let raw = String(earning.created_at).trim();
+      const value =
+        String(earning.created_at)
+          .replace(" ", "T") + "Z";
 
-      /*
-       * Database CURRENT_TIMESTAMP is UTC.
-       * Convert database timestamp to an actual UTC Date.
-       */
-
-      if (!raw.includes("T")) {
-        raw = raw.replace(" ", "T");
-      }
-
-      if (!raw.endsWith("Z")) {
-        raw += "Z";
-      }
-
-      const date = new Date(raw);
+      const date = new Date(value);
 
       if (Number.isNaN(date.getTime())) continue;
 
-      const earningDay =
+      const earningDate =
         new Intl.DateTimeFormat("en-CA", {
           timeZone: "Asia/Dhaka",
           year: "numeric",
@@ -201,20 +173,21 @@ async function loadDashboardStats() {
           day: "2-digit"
         }).format(date);
 
-      if (earningDay === dhakaToday) {
-        todayEarnings += Number(earning.amount || 0);
+      if (earningDate === today) {
+        todayEarnings +=
+          Number(earning.amount || 0);
       }
     }
   }
 
   if ($("todayEarnings")) {
     $("todayEarnings").textContent =
-      "৳" + todayEarnings.toFixed(2);
+      "BDT " + todayEarnings.toFixed(2);
   }
 
-  /* =================================================
-     TODAY'S TASKS
-     ================================================= */
+  /*
+   * TODAY'S TASKS
+   */
 
   let completedTasks = 0;
 
@@ -232,9 +205,9 @@ async function loadDashboardStats() {
       String(completedTasks);
   }
 
-  /* =================================================
-     VALID LEVEL 1 REFERRALS
-     ================================================= */
+  /*
+   * VALID LEVEL 1 REFERRALS
+   */
 
   let validReferrals = 0;
 
@@ -254,9 +227,9 @@ async function loadDashboardStats() {
       String(validReferrals);
   }
 
-  /* =================================================
-     WITHDRAWAL
-     ================================================= */
+  /*
+   * WITHDRAWAL ELIGIBILITY
+   */
 
   let eligibilityText = "Checking...";
 
@@ -277,10 +250,6 @@ async function loadDashboardStats() {
   }
 }
 
-/* =====================================================
-ESCAPE HTML
-===================================================== */
-
 function escapeHtml(value) {
   return String(value ?? "")
     .replace(/&/g, "&amp;")
@@ -290,12 +259,7 @@ function escapeHtml(value) {
     .replace(/'/g, "&#039;");
 }
 
-/* =====================================================
-MENU
-===================================================== */
-
 function openCustomerMenu() {
-
   const menu = $("customerMenu");
   const overlay = $("customerMenuOverlay");
 
@@ -306,7 +270,6 @@ function openCustomerMenu() {
 }
 
 function closeCustomerMenu() {
-
   const menu = $("customerMenu");
   const overlay = $("customerMenuOverlay");
 
@@ -340,10 +303,6 @@ function showCustomerHome() {
   closeCustomerMenu();
 }
 
-/* =====================================================
-LOGOUT
-===================================================== */
-
 async function logout() {
 
   try {
@@ -358,10 +317,6 @@ async function logout() {
   window.location.href = "/login.html";
 }
 
-/* =====================================================
-LOAD
-===================================================== */
-
 async function loadDashboard() {
 
   await Promise.all([
@@ -370,10 +325,6 @@ async function loadDashboard() {
     loadDashboardStats()
   ]);
 }
-
-/* =====================================================
-GLOBALS
-===================================================== */
 
 window.loadCustomer = loadCustomer;
 window.loadLatestAnnouncement = loadLatestAnnouncement;
@@ -385,19 +336,8 @@ window.showCustomerModule = showCustomerModule;
 window.showCustomerHome = showCustomerHome;
 window.logout = logout;
 
-/* =====================================================
-START
-===================================================== */
-
 if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    loadDashboard
-  );
-
+  document.addEventListener("DOMContentLoaded", loadDashboard);
 } else {
-
   loadDashboard();
-
 }
