@@ -1,6 +1,14 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX - Withdraw Earnings</title><link rel="stylesheet" href="/style.css"><style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>EARNDAILYX - Withdraw Earnings</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
 *{box-sizing:border-box}
 
 body{
@@ -325,187 +333,285 @@ input:focus{
 @media(max-width:430px){
   .hero h1{font-size:24px}
 }
-</style></head><body><header class="topbar">  <div class="brand">
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+
+  <div class="brand">
     <div class="mark">E</div>
     <div>EARNDAILYX</div>
-  </div><button
-class="menu-btn"
-type="button"
-onclick="openMenu()"
+  </div>
 
-«⋮</button>»
+  <button
+    class="menu-btn"
+    type="button"
+    onclick="openMenu()"
+  >
+    ⋮
+  </button>
 
-</header><div
+</header>
+
+<div
   id="menuOverlay"
   class="menu-overlay"
   onclick="closeMenu()"
-></div><aside id="menu" class="menu">  <div class="menu-head"><button
-  class="close"
-  type="button"
-  onclick="closeMenu()"
->×</button>
-
-<div class="menu-title">EARNDAILYX</div>
-<div class="menu-sub">Customer Menu</div>
-
-  </div>  <button class="menu-item" onclick="go('/dashboard.html')">
-    🏠 <span>Home</span>
-  </button>  <button class="menu-item" onclick="go('/announcements.html')">
-    📢 <span>Announcements</span>
-  </button>  <div class="divider"></div>  <button class="menu-item" onclick="go('/business-chat.html')">
-    💬 <span>Business Chat</span>
-  </button>  <button class="menu-item" onclick="go('/vip.html')">
-    ⭐ <span>VIP Membership</span>
-  </button>  <button class="menu-item" onclick="go('/earnings.html')">
-    💰 <span>Earnings History</span>
-  </button>  <button class="menu-item" onclick="go('/daily-tasks.html')">
-    🎯 <span>Daily Tasks</span>
-  </button>  <button class="menu-item" onclick="go('/referrals.html')">
-    🔗 <span>Referral System</span>
-  </button>  <button class="menu-item" onclick="go('/withdraw.html')">
-    💸 <span>Withdraw Earnings</span>
-  </button>  <button class="menu-item" onclick="go('/withdraw-list.html')">
-    📜 <span>Withdraw List</span>
-  </button>  <div class="divider"></div>  <button class="menu-item" onclick="logoutCustomer()">
-    🚪 <span>Logout</span>
-  </button></aside><main class="page">  <a class="back" href="/dashboard.html">
-    ← Home
-  </a>  <section class="hero"><div class="hero-kicker">
-  WITHDRAWAL
-</div>
-
-<h1>
-  💸 Withdraw Earnings
-</h1>
-
-<p>
-  Your withdrawal becomes available only after you have 7 valid Level 1 VIP referrals.
-</p>
-
-<div class="stats">
-
-  <div class="stat">
-    <small>Available Balance</small>
-    <strong id="balance">৳0.00</strong>
-  </div>
-
-  <div class="stat">
-    <small>Valid Level 1 Referrals</small>
-    <strong id="referrals">0 / 7</strong>
-  </div>
-
-</div>
-
-  </section>  <section class="card"><h2>
-  🔒 Withdrawal Requirement
-</h2>
-
-<div class="rule">
-
-  <strong>
-    7 Valid Level 1 Referrals Required
-  </strong>
-
-  <p>
-    Only users you directly referred who have an approved VIP purchase count toward the 7-referral requirement. Level 2, Level 3 and Level 4 referrals do not count.
-  </p>
-
-  <div class="progress">
-    <div
-      id="progressBar"
-      class="bar"
-    ></div>
-  </div>
-
-  <div
-    id="eligibilityText"
-    class="eligibility not-eligible"
-  >
-    Checking eligibility...
-  </div>
-
-</div>
-
-  </section>  <section class="card"><h2>
-  📝 Request Withdrawal
-</h2>
-
-<label for="paymentMethod">
-  Payment Method
-</label>
-
-<select id="paymentMethod">
-  <option value="">
-    Loading payment methods...
-  </option>
-</select>
-
-<label for="accountNumber">
-  Account Number
-</label>
-
-<input
-  id="accountNumber"
-  type="text"
-  maxlength="100"
-  placeholder="Enter your payment account number"
->
-
-<label for="accountName">
-  Account Name
-</label>
-
-<input
-  id="accountName"
-  type="text"
-  maxlength="100"
-  placeholder="Enter account holder name"
->
-
-<label for="amount">
-  Withdrawal Amount
-</label>
-
-<input
-  id="amount"
-  type="number"
-  min="0.01"
-  step="0.01"
-  placeholder="Enter amount"
->
-
-<button
-  id="submitBtn"
-  class="submit"
-  type="button"
-  onclick="submitWithdrawal()"
->
-  💸 Submit Withdrawal Request
-</button>
-
-<div
-  id="message"
-  class="message"
 ></div>
 
-  </section>  <section class="card"><h2>
-  📜 Withdrawal History
-</h2>
+<aside id="menu" class="menu">
 
-<a
-  href="/withdraw-list.html"
-  class="list-btn"
->
-  View Withdraw List →
-</a>
+  <div class="menu-head">
 
-  </section></main><script>
+    <button
+      class="close"
+      type="button"
+      onclick="closeMenu()"
+    >
+      ×
+    </button>
+
+    <div class="menu-title">
+      EARNDAILYX
+    </div>
+
+    <div class="menu-sub">
+      Customer Menu
+    </div>
+
+  </div>
+
+  <button class="menu-item" onclick="go('/dashboard.html')">
+    🏠 <span>Home</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/announcements.html')">
+    📢 <span>Announcements</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <button class="menu-item" onclick="go('/business-chat.html')">
+    💬 <span>Business Chat</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/vip.html')">
+    ⭐ <span>VIP Membership</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/earnings.html')">
+    💰 <span>Earnings History</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/daily-tasks.html')">
+    🎯 <span>Daily Tasks</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/referrals.html')">
+    🔗 <span>Referral System</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/withdraw.html')">
+    💸 <span>Withdraw Earnings</span>
+  </button>
+
+  <button class="menu-item" onclick="go('/withdraw-list.html')">
+    📜 <span>Withdraw List</span>
+  </button>
+
+  <div class="divider"></div>
+
+  <button class="menu-item" onclick="logoutCustomer()">
+    🚪 <span>Logout</span>
+  </button>
+
+</aside>
+
+<main class="page">
+
+  <a class="back" href="/dashboard.html">
+    ← Home
+  </a>
+
+  <section class="hero">
+
+    <div class="hero-kicker">
+      WITHDRAWAL
+    </div>
+
+    <h1>
+      💸 Withdraw Earnings
+    </h1>
+
+    <p>
+      Your withdrawal becomes available only after you have 7 valid Level 1 VIP referrals.
+    </p>
+
+    <div class="stats">
+
+      <div class="stat">
+        <small>Available Balance</small>
+        <strong id="balance">৳0.00</strong>
+      </div>
+
+      <div class="stat">
+        <small>Valid Level 1 Referrals</small>
+        <strong id="referrals">0 / 7</strong>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>
+      🔒 Withdrawal Requirement
+    </h2>
+
+    <div class="rule">
+
+      <strong>
+        7 Valid Level 1 Referrals Required
+      </strong>
+
+      <p>
+        Only users you directly referred who have an approved VIP purchase count toward the 7-referral requirement. Level 2, Level 3 and Level 4 referrals do not count.
+      </p>
+
+      <div class="progress">
+        <div
+          id="progressBar"
+          class="bar"
+        ></div>
+      </div>
+
+      <div
+        id="eligibilityText"
+        class="eligibility not-eligible"
+      >
+        Checking eligibility...
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>
+      📝 Request Withdrawal
+    </h2>
+
+    <label for="paymentMethod">
+      Payment Method
+    </label>
+
+    <select id="paymentMethod">
+
+      <option value="">
+        Select Payment Method
+      </option>
+
+      <option value="Bkash">
+        Bkash
+      </option>
+
+      <option value="Nagad">
+        Nagad
+      </option>
+
+      <option value="Rocket">
+        Rocket
+      </option>
+
+      <option value="Upay">
+        Upay
+      </option>
+
+      <option value="Bank">
+        Bank
+      </option>
+
+    </select>
+
+    <label for="accountNumber">
+      Account Number
+    </label>
+
+    <input
+      id="accountNumber"
+      type="text"
+      maxlength="100"
+      placeholder="Enter your payment account number"
+    >
+
+    <label for="accountName">
+      Account Name
+    </label>
+
+    <input
+      id="accountName"
+      type="text"
+      maxlength="100"
+      placeholder="Enter account holder name"
+    >
+
+    <label for="amount">
+      Withdrawal Amount
+    </label>
+
+    <input
+      id="amount"
+      type="number"
+      min="0.01"
+      step="0.01"
+      placeholder="Enter amount"
+    >
+
+    <button
+      id="submitBtn"
+      class="submit"
+      type="button"
+      onclick="submitWithdrawal()"
+    >
+      💸 Submit Withdrawal Request
+    </button>
+
+    <div
+      id="message"
+      class="message"
+    ></div>
+
+  </section>
+
+  <section class="card">
+
+    <h2>
+      📜 Withdrawal History
+    </h2>
+
+    <a
+      href="/withdraw-list.html"
+      class="list-btn"
+    >
+      View Withdraw List →
+    </a>
+
+  </section>
+
+</main>
+
+<script>
 
 function go(path){
   location.href=path;
 }
 
 function openMenu(){
+
   document
     .getElementById("menu")
     .classList.add("active");
@@ -516,6 +622,7 @@ function openMenu(){
 }
 
 function closeMenu(){
+
   document
     .getElementById("menu")
     .classList.remove("active");
@@ -542,69 +649,82 @@ async function api(path,options={}){
   let data;
 
   try{
+
     data=await response.json();
+
   }catch{
+
     throw new Error(
       "Server returned an invalid response."
     );
+
   }
 
   if(response.status===401){
+
     location.href="/login.html";
-    throw new Error("Please login again.");
+
+    throw new Error(
+      "Please login again."
+    );
+
   }
 
   if(!response.ok || data.success===false){
+
     throw new Error(
-      data.error || "Request failed."
+      data.error ||
+      "Request failed."
     );
+
   }
 
   return data;
 }
 
-function escapeHtml(v){
-  return String(v??"").replace(
-    /[&<>"']/g,
-    c=>({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[c])
-  );
-}
-
 function money(v){
-  return "৳"+Number(v||0).toFixed(2);
+
+  return "৳"+
+    Number(v||0).toFixed(2);
+
 }
 
 async function loadEligibility(){
 
-  const data=await api(
-    "/api/withdrawal/eligibility"
-  );
+  const data=
+    await api(
+      "/api/withdrawal/eligibility"
+    );
 
-  const e=data.eligibility||{};
+  const e=
+    data.eligibility||{};
 
   const count=
-    Number(e.referral_count||0);
+    Number(
+      e.referral_count||0
+    );
 
   const required=
-    Number(e.required_referrals||7);
+    Number(
+      e.required_referrals||7
+    );
 
   const balance=
-    Number(e.balance||0);
+    Number(
+      e.balance||0
+    );
 
   document.getElementById(
     "balance"
-  ).textContent=money(balance);
+  ).textContent=
+    money(balance);
 
   document.getElementById(
     "referrals"
   ).textContent=
-    count+" / "+required;
+    count+
+    " / "+
+    required;
 
   document.getElementById(
     "progressBar"
@@ -624,9 +744,11 @@ async function loadEligibility(){
 
   text.className=
     "eligibility "+
-    (ok
-      ? "eligible"
-      : "not-eligible");
+    (
+      ok
+        ? "eligible"
+        : "not-eligible"
+    );
 
   text.textContent=
     ok
@@ -640,84 +762,44 @@ async function loadEligibility(){
   document.getElementById(
     "submitBtn"
   ).disabled=!ok;
+
 }
 
-async function loadMethods(){
+function loadMethods(){
 
-  const paths=[
-    "/api/payment-methods",
-    "/api/admin/payment-methods"
-  ];
+  const select=
+    document.getElementById(
+      "paymentMethod"
+    );
 
-  for(
-    const path of paths
-  ){
+  select.innerHTML=`
 
-    try{
-
-      const data=
-        await api(path);
-
-      const methods=
-        data.methods||[];
-
-      const select=
-        document.getElementById(
-          "paymentMethod"
-        );
-
-      if(!methods.length){
-
-        select.innerHTML=
-          '<option value="">No payment methods available</option>';
-
-        return;
-      }
-
-      select.innerHTML=
-        '<option value="">Select Payment Method</option>'+
-        methods.map(
-          m=>{
-
-            const name=
-              m.name ||
-              m.method ||
-              "Payment Method";
-
-            const number=
-              m.account_number ||
-              m.mobile ||
-              m.number ||
-              "";
-
-            return `
-              <option value="${escapeHtml(name)}">
-                ${escapeHtml(name)}
-                ${number
-                  ? " · "+escapeHtml(number)
-                  : ""}
-              </option>
-            `;
-          }
-        ).join("");
-
-      return;
-
-    }catch(e){}
-  }
-
-  document.getElementById(
-    "paymentMethod"
-  ).innerHTML=`
     <option value="">
       Select Payment Method
     </option>
-    <option value="Bkash">Bkash</option>
-    <option value="Nagad">Nagad</option>
-    <option value="Rocket">Rocket</option>
-    <option value="Upay">Upay</option>
-    <option value="Bank">Bank</option>
+
+    <option value="Bkash">
+      Bkash
+    </option>
+
+    <option value="Nagad">
+      Nagad
+    </option>
+
+    <option value="Rocket">
+      Rocket
+    </option>
+
+    <option value="Upay">
+      Upay
+    </option>
+
+    <option value="Bank">
+      Bank
+    </option>
+
   `;
+
 }
 
 function showMessage(
@@ -739,6 +821,7 @@ function showMessage(
         ? "success"
         : "error"
     );
+
 }
 
 async function submitWithdrawal(){
@@ -750,59 +833,80 @@ async function submitWithdrawal(){
 
   const method=
     document
-      .getElementById("paymentMethod")
+      .getElementById(
+        "paymentMethod"
+      )
       .value
       .trim();
 
   const account=
     document
-      .getElementById("accountNumber")
+      .getElementById(
+        "accountNumber"
+      )
       .value
       .trim();
 
   const name=
     document
-      .getElementById("accountName")
+      .getElementById(
+        "accountName"
+      )
       .value
       .trim();
 
   const amountValue=
     Number(
       document
-        .getElementById("amount")
+        .getElementById(
+          "amount"
+        )
         .value
     );
 
   if(!method){
+
     return showMessage(
       "Please select a payment method.",
       "error"
     );
+
   }
 
   if(!account){
+
     return showMessage(
       "Please enter your account number.",
       "error"
     );
+
   }
 
   if(!name){
+
     return showMessage(
       "Please enter the account name.",
       "error"
     );
+
   }
 
-  if(!amountValue || amountValue<=0){
+  if(
+    !amountValue ||
+    amountValue<=0
+  ){
+
     return showMessage(
       "Please enter a valid withdrawal amount.",
       "error"
     );
+
   }
 
   btn.disabled=true;
-  btn.textContent="Submitting...";
+
+  btn.textContent=
+    "Submitting...";
 
   try{
 
@@ -810,11 +914,17 @@ async function submitWithdrawal(){
       "/api/withdrawals",
       {
         method:"POST",
+
         body:JSON.stringify({
+
           amount:amountValue,
+
           payment_method:method,
+
           account_number:account,
+
           account_name:name
+
         })
       }
     );
@@ -846,7 +956,9 @@ async function submitWithdrawal(){
 
     btn.textContent=
       "💸 Submit Withdrawal Request";
+
   }
+
 }
 
 async function logoutCustomer(){
@@ -865,17 +977,18 @@ async function logoutCustomer(){
 
   }catch(e){}
 
-  location.href="/login.html";
+  location.href=
+    "/login.html";
+
 }
 
 async function loadPage(){
 
   try{
 
-    await Promise.all([
-      loadEligibility(),
-      loadMethods()
-    ]);
+    loadMethods();
+
+    await loadEligibility();
 
   }catch(e){
 
@@ -891,5 +1004,7 @@ async function loadPage(){
 
 loadPage();
 
-</script></body>
+</script>
+
+</body>
 </html>
