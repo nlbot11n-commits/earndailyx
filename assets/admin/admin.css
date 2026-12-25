@@ -3721,3 +3721,78 @@ tbody tr:last-child td {
     flex-basis: 32px;
   }
 }
+/* =========================================================
+   SECURITY BOX — FIXED INNER LINES
+========================================================= */
+
+.security-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.security-card .security-header {
+  border-bottom: 1px solid rgba(255,255,255,.16);
+}
+
+.security-content,
+.security-body,
+.security-info,
+.security-details {
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+
+.security-row,
+.security-item,
+.security-status-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+
+  padding: 14px 20px;
+
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+
+.security-row:last-child,
+.security-item:last-child,
+.security-status-row:last-child {
+  border-bottom: 0;
+}
+
+.security-row strong,
+.security-item strong,
+.security-status-row strong {
+  color: #ffffff !important;
+}
+
+.security-row span,
+.security-item span,
+.security-status-row span {
+  color: rgba(255,255,255,.72) !important;
+}
+
+/* Small vertical divider between label and value */
+.security-row > * + *,
+.security-item > * + *,
+.security-status-row > * + * {
+  border-left: 1px solid rgba(255,255,255,.12);
+  padding-left: 18px;
+}
+
+/* Mobile */
+@media (max-width: 520px) {
+  .security-row,
+  .security-item,
+  .security-status-row {
+    padding: 13px 16px;
+    gap: 10px;
+  }
+
+  .security-row > * + *,
+  .security-item > * + *,
+  .security-status-row > * + * {
+    padding-left: 12px;
+  }
+}
