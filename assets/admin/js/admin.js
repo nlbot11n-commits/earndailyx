@@ -5651,7 +5651,8 @@ if ($("saveReferralSettingsBtn")) {
     }
   };
 async function loadDashboardStats() {
-  try {
+  console.log("DASHBOARD STATS FUNCTION RUNNING");
+   try {
     const data = await api(`/api/admin/dashboard-stats?t=${Date.now()}`);
 
     if ($("vipUsers")) {
