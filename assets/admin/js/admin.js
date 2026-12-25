@@ -5836,3 +5836,71 @@ loadReferralSettings();
   function boot(){ ensureUserModal(); ensureTaskModal(); ensureVipModal(); window.viewUser=repairedViewUser; window.editTask=repairedEditTask; window.editVipPlan=repairedEditVip; const vip=$('vipSection'); if(vip){ensureVipExtra();} }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
 })();
+
+
+
+/* =========================================================
+   BUTTON CLICK REPAIR
+   Uses event delegation so View/Edit/Action buttons work
+   even when inline onclick handlers are not executed.
+========================================================= */
+(function repairCurrentDashboardButtons(){
+
+  function callAction(button){
+    const raw = button.getAttribute("onclick") || "";
+
+    let m;
+
+    m = raw.match(/viewUser\((\d+)\)/);
+    if (m && typeof window.viewUser === "function") {
+      window.viewUser(Number(m[1]));
+      return true;
+    }
+
+    m = raw.match(/editTask\((\d+)\)/);
+    if (m && typeof window.editTask === "function") {
+      window.editTask(Number(m[1]));
+      return true;
+    }
+
+    m = raw.match(/editVipPlan\((\d+)\)/);
+    if (m && typeof window.editVipPlan === "function") {
+      window.editVipPlan(Number(m[1]));
+      return true;
+    }
+
+    m = raw.match(/toggleTask\((\d+)\s*,\s*['"]([^'"]+)['"]\)/);
+    if (m && typeof window.toggleTask === "function") {
+      window.toggleTask(Number(m[1]), m[2]);
+      return true;
+    }
+
+    m = raw.match(/deleteTask\((\d+)\)/);
+    if (m && typeof window.deleteTask === "function") {
+      window.deleteTask(Number(m[1]));
+      return true;
+    }
+
+    return false;
+  }
+
+  document.addEventListener("click", function(event){
+    const button = event.target.closest("button[onclick]");
+    if (!button) return;
+
+    const raw = button.getAttribute("onclick") || "";
+
+    if (
+      raw.includes("viewUser(") ||
+      raw.includes("editTask(") ||
+      raw.includes("editVipPlan(") ||
+      raw.includes("toggleTask(") ||
+      raw.includes("deleteTask(")
+    ) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      callAction(button);
+    }
+  }, true);
+
+})();
