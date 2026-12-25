@@ -5750,35 +5750,227 @@ loadTasks();
 
 loadReferralSettings();
 
-});
+});     
 
 /* =========================================================
-   CLEAN CURRENT DASHBOARD BUTTON SYSTEM
+   CURRENT DASHBOARD BUTTON / MODAL REPAIR
+   Deterministic UI handlers for the current dashboard.
 ========================================================= */
-(function(){
-  const E=v=>typeof escapeHtml==='function'?escapeHtml(v??''):String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
-  const $id=id=>document.getElementById(id);
-  function modal(id,title,body){let m=$id(id);if(m)return m;document.body.insertAdjacentHTML('beforeend',`<div id="${id}" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px"><div style="width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #ddd"><h3 style="margin:0">${E(title)}</h3><button type="button" data-edx-close="${id}" style="border:0;background:none;font-size:26px">×</button></div>${body}</div></div>`);return $id(id)}
-  function open(id){const m=$id(id);if(m)m.style.display='flex'}
-  function close(id){const m=$id(id);if(m)m.style.display='none'}
-  function userModal(){return modal('edxCleanUser','User Details',`<div id="edxCleanUserBody" style="padding:18px">Loading...</div><div id="edxCleanUserActions" style="padding:14px 18px;border-top:1px solid #ddd;display:flex;gap:8px;flex-wrap:wrap"><button id="edxUserStatusBtn" type="button">Loading...</button><button id="edxReduceBalanceBtn" type="button">Reduce Balance</button><button type="button" data-edx-close="edxCleanUser">Close</button></div>`)}
-  function taskModal(){return modal('edxCleanTask','Edit Task',`<form id="edxCleanTaskForm"><div style="padding:18px;display:grid;gap:10px"><input id="edxCleanTaskTitle" required placeholder="Task title"><input id="edxCleanTaskCategory" placeholder="Category"><input id="edxCleanTaskReward" type="number" step="0.01" placeholder="Reward"><input id="edxCleanTaskLimit" type="number" min="1" placeholder="Daily limit"><input id="edxCleanTaskLink" placeholder="Task link"><textarea id="edxCleanTaskDescription" placeholder="Description"></textarea><select id="edxCleanTaskStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div style="padding:14px 18px;border-top:1px solid #ddd"><button type="button" data-edx-close="edxCleanTask">Cancel</button> <button type="submit">Save</button></div></form>`)}
-  function vipModal(){return modal('edxCleanVip','Edit VIP Plan',`<form id="edxCleanVipForm"><div style="padding:18px;display:grid;gap:10px"><input id="edxCleanVipName" readonly><input id="edxCleanVipPrice" type="number" step="0.01" placeholder="Price"><input id="edxCleanVipDuration" type="number" min="1" placeholder="Duration"><input id="edxCleanVipTasks" type="number" min="1" placeholder="Tasks/day"><input id="edxCleanVipReward" type="number" step="0.01" placeholder="Reward/task"><select id="edxCleanVipActive"><option value="1">Active</option><option value="0">Inactive</option></select></div><div style="padding:14px 18px;border-top:1px solid #ddd"><button type="button" data-edx-close="edxCleanVip">Cancel</button> <button type="submit">Save</button></div></form>`)}
-  let currentUserId=null; let currentUserData=null;
-  async function refreshUserDetails(){if(!currentUserId)return;const b=$id('edxCleanUserBody');const sb=$id('edxUserStatusBtn');try{const d=await api('/api/admin/users/'+Number(currentUserId));const u=d?.user;if(!u)throw Error('User not found.');currentUserData=u;b.innerHTML=`<p><b>ID:</b> #${E(u.id)}</p><p><b>Username:</b> ${E(u.username)}</p><p><b>Email:</b> ${E(u.email||'—')}</p><p><b>Phone:</b> ${E(u.phone||'—')}</p><p><b>Balance:</b> ৳${Number(u.balance||0).toFixed(2)}</p><p><b>VIP:</b> ${E(u.vip_plan||'None')}</p><p><b>Referral:</b> ${E(u.referral_code||'—')}</p><p><b>Status:</b> ${E(u.status||'active')}</p>`;if(sb){sb.textContent=String(u.status||'active').toLowerCase()==='suspended'?'Activate User':'Suspend User';sb.dataset.nextStatus=String(u.status||'active').toLowerCase()==='suspended'?'active':'suspended';}}catch(e){b.innerHTML='<p>'+E(e.message||'Failed to load user.')+'</p>';if(sb)sb.textContent='Unavailable';}}
-  async function viewUser(id){userModal();currentUserId=Number(id);currentUserData=null;open('edxCleanUser');await refreshUserDetails()}
-  async function changeCurrentUserStatus(){if(!currentUserId)return;const next=$id('edxUserStatusBtn')?.dataset.nextStatus;if(!next)return;if(!confirm(`${next==='suspended'?'Suspend':'Activate'} this user?`))return;try{await api(`/api/admin/users/${currentUserId}/status`,{method:'POST',body:JSON.stringify({status:next})});await refreshUserDetails();if(typeof loadUsers==='function')await loadUsers();alert(next==='suspended'?'User suspended successfully.':'User activated successfully.');}catch(e){alert(e.message||'Could not change user status.')}}
-  async function reduceCurrentUserBalance(){if(!currentUserId)return;const balance=Number(currentUserData?.balance||0);if(balance<=0){alert('This user has no balance to reduce.');return;}const raw=prompt(`Current balance: ৳${balance.toFixed(2)}\nEnter amount to reduce:`);if(raw===null)return;const amount=Number(String(raw).trim());if(!Number.isFinite(amount)||amount<=0){alert('Enter a valid amount.');return;}if(amount>balance){alert('Amount cannot be greater than the current balance.');return;}if(!confirm(`Reduce ৳${amount.toFixed(2)} from ${currentUserData?.username||'this user'}?\nNew balance will be ৳${(balance-amount).toFixed(2)}.`))return;try{await api(`/api/admin/users/${currentUserId}/reduce-balance`,{method:'POST',body:JSON.stringify({amount})});await refreshUserDetails();if(typeof loadUsers==='function')await loadUsers();alert('Balance reduced successfully.');}catch(e){alert(e.message||'Could not reduce balance.')}}
-  async function editTask(id){taskModal();try{const d=await api('/api/admin/tasks/'+Number(id));const t=d?.task;if(!t)throw Error('Task not found.');$id('edxCleanTaskForm').dataset.id=id;$id('edxCleanTaskTitle').value=t.title||'';$id('edxCleanTaskCategory').value=t.category||'';$id('edxCleanTaskReward').value=t.reward??0;$id('edxCleanTaskLimit').value=t.daily_limit??1;$id('edxCleanTaskLink').value=t.task_link||'';$id('edxCleanTaskDescription').value=t.description||'';$id('edxCleanTaskStatus').value=t.status||'active';open('edxCleanTask')}catch(e){alert(e.message||'Failed to load task.')}}
-  async function editVip(id){vipModal();try{const d=await api('/api/admin/vip-plans');const v=(d?.plans||[]).find(x=>Number(x.id)===Number(id));if(!v)throw Error('VIP plan not found.');$id('edxCleanVipForm').dataset.id=id;$id('edxCleanVipName').value=v.name||'';$id('edxCleanVipPrice').value=v.price??0;$id('edxCleanVipDuration').value=v.duration_days??30;$id('edxCleanVipTasks').value=v.tasks_per_day??2;$id('edxCleanVipReward').value=v.reward_per_task??5;$id('edxCleanVipActive').value=Number(v.active)===1?'1':'0';open('edxCleanVip')}catch(e){alert(e.message||'Failed to load VIP plan.')}}
-  function boot(){userModal();taskModal();vipModal();window.viewUser=viewUser;window.editTask=editTask;window.editVipPlan=editVip;const sb=$id('edxUserStatusBtn');if(sb)sb.addEventListener('click',changeCurrentUserStatus);const rb=$id('edxReduceBalanceBtn');if(rb)rb.addEventListener('click',reduceCurrentUserBalance)}
-  document.addEventListener('click',e=>{const c=e.target.closest('[data-edx-close]');if(c){e.preventDefault();close(c.getAttribute('data-edx-close'));return}const b=e.target.closest('button');if(!b)return;const raw=b.getAttribute('onclick')||'';let m;if(m=raw.match(/(?:window\.)?viewUser\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();viewUser(+m[1]);return}if(m=raw.match(/(?:window\.)?editTask\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();editTask(+m[1]);return}if(m=raw.match(/(?:window\.)?editVipPlan\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();editVip(+m[1])}},true);
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();
+(function currentDashboardButtonRepair(){
 
+  const esc = value =>
+    typeof escapeHtml === "function"
+      ? escapeHtml(value ?? "")
+      : String(value ?? "").replace(/[&<>"']/g, m => ({
+          "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+        }[m]));
 
-/* VIP PAYMENT + PAYMENT METHOD MANAGEMENT */
-(function(){
+  function makeModal(id, title, inner){
+    let modal = document.getElementById(id);
+    if (modal) return modal;
+
+    document.body.insertAdjacentHTML("beforeend", `
+      <div id="${id}" class="modal" style="display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);align-items:center;justify-content:center;padding:16px;">
+        <div class="modal-card" style="width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px;box-sizing:border-box;">
+          <div class="modal-header" style="display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid #dfe7e4;">
+            <h3 id="${id}Title" style="margin:0;">${esc(title)}</h3>
+            <button type="button" data-close-modal="${id}" style="font-size:24px;border:0;background:transparent;cursor:pointer;">×</button>
+          </div>
+          ${inner}
+        </div>
+      </div>
+    `);
+
+    modal = document.getElementById(id);
+
+    modal.addEventListener("click", event => {
+      if (event.target === modal) closeModalById(id);
+    });
+
+    return modal;
+  }
+
+  function openModalById(id){
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.style.display = "flex";
+    modal.classList.add("show");
+  }
+
+  function closeModalById(id){
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    modal.style.display = "none";
+    modal.classList.remove("show");
+  }
+
+  function ensureUserModal(){
+    return makeModal(
+      "edxUserModal",
+      "User Details",
+      `<div id="edxUserDetails" style="padding:18px;">Loading...</div>
+       <div style="display:flex;gap:10px;padding:16px 18px;border-top:1px solid #dfe7e4;">
+         <button id="edxUserStatus" type="button" class="btn">Change Status</button>
+         <button type="button" class="btn" data-close-modal="edxUserModal">Close</button>
+       </div>`
+    );
+  }
+
+  function ensureTaskModal(){
+    return makeModal(
+      "edxTaskModal",
+      "Edit Task",
+      `<form id="edxTaskForm">
+        <div style="padding:18px;display:grid;gap:12px;">
+          <input id="edxTaskTitle" required placeholder="Task title">
+          <input id="edxTaskCategory" placeholder="Category">
+          <input id="edxTaskReward" type="number" step="0.01" placeholder="Reward">
+          <input id="edxTaskLimit" type="number" min="1" placeholder="Daily limit">
+          <input id="edxTaskLink" placeholder="Task link">
+          <textarea id="edxTaskDescription" placeholder="Description"></textarea>
+          <select id="edxTaskStatus">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;padding:16px 18px;border-top:1px solid #dfe7e4;">
+          <button type="button" class="btn" data-close-modal="edxTaskModal">Cancel</button>
+          <button type="submit" class="btn primary">Save Changes</button>
+        </div>
+      </form>`
+    );
+  }
+
+  function ensureVipModal(){
+    return makeModal(
+      "edxVipModal",
+      "Edit VIP Plan",
+      `<form id="edxVipForm">
+        <div style="padding:18px;display:grid;gap:12px;">
+          <input id="edxVipName" readonly placeholder="Plan name">
+          <input id="edxVipPrice" type="number" step="0.01" placeholder="Price">
+          <input id="edxVipDuration" type="number" min="1" placeholder="Duration days">
+          <input id="edxVipTasks" type="number" min="1" placeholder="Tasks per day">
+          <input id="edxVipReward" type="number" step="0.01" min="0" placeholder="Reward per task">
+          <select id="edxVipActive">
+            <option value="1">Active</option>
+            <option value="0">Inactive</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;padding:16px 18px;border-top:1px solid #dfe7e4;">
+          <button type="button" class="btn" data-close-modal="edxVipModal">Cancel</button>
+          <button type="submit" class="btn primary">Save Changes</button>
+        </div>
+      </form>`
+    );
+  }
+
+  async function fixedViewUser(id){
+    const modal = ensureUserModal();
+    const details = document.getElementById("edxUserDetails");
+    const statusBtn = document.getElementById("edxUserStatus");
+
+    openModalById("edxUserModal");
+    details.textContent = "Loading user details...";
+    statusBtn.disabled = true;
+
+    try{
+      const data = await api(`/api/admin/users/${Number(id)}`);
+      const user = data?.user;
+      if(!user) throw new Error("User not found.");
+
+      details.innerHTML = `
+        <div class="detail"><span>User ID</span><strong>#${esc(user.id)}</strong></div>
+        <div class="detail"><span>Username</span><strong>${esc(user.username)}</strong></div>
+        <div class="detail"><span>Email</span><strong>${esc(user.email || "—")}</strong></div>
+        <div class="detail"><span>Phone</span><strong>${esc(user.phone || "—")}</strong></div>
+        <div class="detail"><span>Balance</span><strong>৳${Number(user.balance || 0).toFixed(2)}</strong></div>
+        <div class="detail"><span>VIP Plan</span><strong>${esc(user.vip_plan || "None")}</strong></div>
+        <div class="detail"><span>Referral Code</span><strong>${esc(user.referral_code || "—")}</strong></div>
+        <div class="detail"><span>Status</span><strong>${esc(user.status || "active")}</strong></div>
+      `;
+
+      statusBtn.disabled = false;
+      statusBtn.textContent =
+        String(user.status).toLowerCase() === "suspended"
+          ? "Activate User"
+          : "Suspend User";
+
+      statusBtn.onclick = async () => {
+        const next =
+          String(user.status).toLowerCase() === "suspended"
+            ? "active"
+            : "suspended";
+
+        try{
+          await api(`/api/admin/users/${Number(id)}/status`, {
+            method:"POST",
+            body:JSON.stringify({status:next})
+          });
+          closeModalById("edxUserModal");
+          await loadUsers();
+        }catch(error){
+          alert(error.message || "Failed to change user status.");
+        }
+      };
+
+    }catch(error){
+      details.innerHTML =
+        `<div class="empty">${esc(error.message || "Failed to load user.")}</div>`;
+      statusBtn.disabled = true;
+    }
+  }
+
+  async function fixedEditTask(id){
+    ensureTaskModal();
+    const form = document.getElementById("edxTaskForm");
+
+    try{
+      const data = await api(`/api/admin/tasks/${Number(id)}`);
+      const task = data?.task;
+      if(!task) throw new Error("Task not found.");
+
+      form.dataset.id = String(id);
+      document.getElementById("edxTaskTitle").value = task.title || "";
+      document.getElementById("edxTaskCategory").value = task.category || "General";
+      document.getElementById("edxTaskReward").value = task.reward ?? 0;
+      document.getElementById("edxTaskLimit").value = task.daily_limit ?? 1;
+      document.getElementById("edxTaskLink").value = task.task_link || "";
+      document.getElementById("edxTaskDescription").value = task.description || "";
+      document.getElementById("edxTaskStatus").value = task.status || "active";
+
+      openModalById("edxTaskModal");
+    }catch(error){
+      alert(error.message || "Failed to load task.");
+    }
+  }
+
+  async function fixedEditVip(id){
+    ensureVipModal();
+
+    try{
+      const data = await api("/api/admin/vip-plans");
+      const plan = (data?.plans || []).find(
+        item => Number(item.id) === Number(id)
+      );
+
+      if(!plan) throw new Error("VIP plan not found.");
+
+      document.getElementById("edxVipForm").dataset.id = String(id);
+      document.getElementById("edxVipName").value = plan.name || "";
+      document.getElementById("edxVipPrice").value = plan.price ?? 0;
+      document.getElementById("edxVipDuration").value = plan.duration_days ?? 30;
+      document.getElementById("edxVipTasks").value = plan.tasks_per_day ?? 2;
+      document.getElementById("edxVipReward").value = plan.reward_per_task ?? 5;
+      document.getElementById("edxVipActive").value =
+        Number(plan.active) === 1 ? "1" : "0";
+
+      openModalById("edxVipModal");
+    }catch(error){
+      alert(error.message || "Failed to load VIP plan.");
+    }
+  }
+
   function ensureVipExtra(){
     const c=$('vipSection'); if(!c || $('vipPaymentsAdminBox')) return;
     c.insertAdjacentHTML('beforeend',`<div id="vipPaymentsAdminBox" class="admin-subsection"><div class="section-title"><h3>VIP Payment Management</h3><button id="refreshVipPaymentsBtn" class="btn" type="button">Refresh</button></div><div id="vipPaymentsAdminBody" class="table-wrap">Loading...</div></div><div id="paymentMethodsAdminBox" class="admin-subsection"><div class="section-title"><h3>Payment Management</h3><button id="refreshPaymentMethodsBtn" class="btn" type="button">Refresh</button></div><div id="paymentMethodsAdminBody" class="table-wrap">Loading...</div></div>`);
@@ -5809,7 +6001,201 @@ loadReferralSettings();
     }
   }
 
+  document.addEventListener("click", event => {
+    const close = event.target.closest("[data-close-modal]");
+    if(close){
+      event.preventDefault();
+      closeModalById(close.getAttribute("data-close-modal"));
+      return;
+    }
 
-  function bootVip(){ const vip=$("vipSection"); if(vip){ ensureVipExtra(); loadVipPaymentsCurrent(); loadPaymentMethodsCurrent(); } }
-  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootVip,{once:true});else bootVip();
+    const button = event.target.closest("button");
+    if(!button) return;
+
+    const onclick = button.getAttribute("onclick") || "";
+
+    let match = onclick.match(/(?:window\.)?viewUser\(\s*(\d+)\s*\)/);
+    if(match){
+      event.preventDefault();
+      event.stopPropagation();
+      fixedViewUser(Number(match[1]));
+      return;
+    }
+
+    match = onclick.match(/(?:window\.)?editTask\(\s*(\d+)\s*\)/);
+    if(match){
+      event.preventDefault();
+      event.stopPropagation();
+      fixedEditTask(Number(match[1]));
+      return;
+    }
+
+    match = onclick.match(/(?:window\.)?editVipPlan\(\s*(\d+)\s*\)/);
+    if(match){
+      event.preventDefault();
+      event.stopPropagation();
+      fixedEditVip(Number(match[1]));
+    }
+  }, true);
+
+  function setupForms(){
+    const taskForm = document.getElementById("edxTaskForm");
+    if(taskForm){
+      taskForm.onsubmit = async event => {
+        event.preventDefault();
+        const id = taskForm.dataset.id;
+        try{
+          await api(`/api/admin/tasks/${Number(id)}`, {
+            method:"PUT",
+            body:JSON.stringify({
+              title:document.getElementById("edxTaskTitle").value.trim(),
+              category:document.getElementById("edxTaskCategory").value.trim(),
+              reward:Number(document.getElementById("edxTaskReward").value),
+              daily_limit:Number(document.getElementById("edxTaskLimit").value),
+              task_link:document.getElementById("edxTaskLink").value.trim(),
+              description:document.getElementById("edxTaskDescription").value.trim(),
+              status:document.getElementById("edxTaskStatus").value
+            })
+          });
+          closeModalById("edxTaskModal");
+          await loadTasks();
+          alert("Task updated successfully.");
+        }catch(error){
+          alert(error.message || "Failed to update task.");
+        }
+      };
+    }
+
+    const vipForm = document.getElementById("edxVipForm");
+    if(vipForm){
+      vipForm.onsubmit = async event => {
+        event.preventDefault();
+        const id = vipForm.dataset.id;
+        try{
+          await api(`/api/admin/vip-plans/${Number(id)}`, {
+            method:"POST",
+            body:JSON.stringify({
+              price:Number(document.getElementById("edxVipPrice").value),
+              duration_days:Number(document.getElementById("edxVipDuration").value),
+              tasks_per_day:Number(document.getElementById("edxVipTasks").value),
+              reward_per_task:Number(document.getElementById("edxVipReward").value),
+              active:Number(document.getElementById("edxVipActive").value)
+            })
+          });
+          closeModalById("edxVipModal");
+          await loadVipPlans();
+          alert("VIP plan updated successfully.");
+        }catch(error){
+          alert(error.message || "Failed to update VIP plan.");
+        }
+      };
+    }
+  }
+
+  function boot(){
+    ensureUserModal();
+    ensureTaskModal();
+    ensureVipModal();
+
+    window.viewUser = fixedViewUser;
+    window.editTask = fixedEditTask;
+    window.editVipPlan = fixedEditVip;
+
+    setupForms();
+    initVipManagement();
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", boot, {once:true});
+  }else{
+    boot();
+  }
+
+})();
+
+/* =========================================================
+   USER MANAGEMENT - REDUCE BALANCE
+   Keeps the existing View/User Details system intact.
+========================================================= */
+(function userBalanceControls(){
+  const originalViewUser = window.viewUser;
+  if (typeof originalViewUser !== "function") return;
+
+  async function addBalanceButton(id){
+    const modal = document.getElementById("edxUserModal");
+    if (!modal) return;
+
+    const statusBtn = document.getElementById("edxUserStatus");
+    if (!statusBtn) return;
+
+    let reduceBtn = document.getElementById("edxReduceBalance");
+    if (!reduceBtn) {
+      reduceBtn = document.createElement("button");
+      reduceBtn.id = "edxReduceBalance";
+      reduceBtn.type = "button";
+      reduceBtn.className = "btn";
+      reduceBtn.textContent = "Reduce Balance";
+      statusBtn.parentNode.insertBefore(reduceBtn, statusBtn.nextSibling);
+    }
+
+    reduceBtn.disabled = false;
+    reduceBtn.onclick = async function(){
+      try {
+        const data = await api(`/api/admin/users/${Number(id)}`);
+        const user = data?.user;
+        if (!user) throw new Error("User not found.");
+
+        const currentBalance = Number(user.balance || 0);
+        if (currentBalance <= 0) {
+          alert("This user's balance is already ৳0.00.");
+          return;
+        }
+
+        const raw = prompt(
+          `Current balance: ৳${currentBalance.toFixed(2)}\n\nEnter the amount to reduce:`
+        );
+        if (raw === null) return;
+
+        const amount = Number(String(raw).trim());
+        if (!Number.isFinite(amount) || amount <= 0) {
+          alert("Please enter a valid amount greater than 0.");
+          return;
+        }
+        if (amount > currentBalance) {
+          alert(`Amount cannot be greater than the current balance of ৳${currentBalance.toFixed(2)}.`);
+          return;
+        }
+
+        const confirmed = confirm(
+          `Confirm balance reduction?\n\nUser: ${user.username}\nCurrent balance: ৳${currentBalance.toFixed(2)}\nReduce: ৳${amount.toFixed(2)}\nNew balance: ৳${(currentBalance - amount).toFixed(2)}`
+        );
+        if (!confirmed) return;
+
+        reduceBtn.disabled = true;
+        reduceBtn.textContent = "Reducing...";
+
+        await api(`/api/admin/users/${Number(id)}/reduce-balance`, {
+          method: "POST",
+          body: JSON.stringify({ amount })
+        });
+
+        alert("Balance reduced successfully.");
+        await originalViewUser(Number(id));
+        if (typeof window.loadUsers === "function") await window.loadUsers();
+      } catch (error) {
+        alert(error?.message || "Failed to reduce user balance.");
+      } finally {
+        const btn = document.getElementById("edxReduceBalance");
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = "Reduce Balance";
+        }
+      }
+    };
+  }
+
+  window.viewUser = async function(id){
+    await originalViewUser(Number(id));
+    await addBalanceButton(Number(id));
+  };
 })();
