@@ -254,13 +254,12 @@
                   payment.status || ""
                 ).toLowerCase();
 
-                const canReview = [
-                  "pending",
-                  "awaiting",
-                  "submitted",
-                  "processing"
-                ].includes(status);
-
+                const canReview =
+  status === "pending" ||
+  status === "awaiting" ||
+  status === "submitted" ||
+  status === "processing" ||
+  !["approved", "rejected", "cancelled"].includes(status);
                 return `
                   <tr>
 
