@@ -6038,6 +6038,26 @@ loadReferralSettings();
     }
   }, true);
 
+  function setupAddTaskButton(){
+    const button = document.getElementById("addTaskBtn");
+    if(!button || button.dataset.edxBound === "1") return;
+    button.dataset.edxBound = "1";
+    button.addEventListener("click", () => {
+      ensureTaskModal();
+      const form = document.getElementById("edxTaskForm");
+      if(!form) return;
+      form.reset();
+      form.dataset.id = "";
+      document.getElementById("edxTaskCategory").value = "General";
+      document.getElementById("edxTaskReward").value = "0";
+      document.getElementById("edxTaskLimit").value = "1";
+      document.getElementById("edxTaskStatus").value = "active";
+      const title = document.getElementById("edxTaskModalTitle");
+      if(title) title.textContent = "Add Task";
+      openModalById("edxTaskModal");
+    });
+  }
+
   function setupForms(){
     const taskForm = document.getElementById("edxTaskForm");
     if(taskForm){
@@ -6045,17 +6065,18 @@ loadReferralSettings();
         event.preventDefault();
         const id = taskForm.dataset.id;
         try{
-          await api(`/api/admin/tasks/${Number(id)}`, {
-            method:"POST",
-            body:JSON.stringify({
-              title:document.getElementById("edxTaskTitle").value.trim(),
-              category:document.getElementById("edxTaskCategory").value.trim(),
-              reward:Number(document.getElementById("edxTaskReward").value),
-              daily_limit:Number(document.getElementById("edxTaskLimit").value),
-              task_link:document.getElementById("edxTaskLink").value.trim(),
-              description:document.getElementById("edxTaskDescription").value.trim(),
-              status:document.getElementById("edxTaskStatus").value
-            })
+          const payload = {
+            title:document.getElementById("edxTaskTitle").value.trim(),
+            category:document.getElementById("edxTaskCategory").value.trim() || "General",
+            reward:Number(document.getElementById("edxTaskReward").value),
+            daily_limit:Number(document.getElementById("edxTaskLimit").value),
+            task_link:document.getElementById("edxTaskLink").value.trim(),
+            description:document.getElementById("edxTaskDescription").value.trim(),
+            status:document.getElementById("edxTaskStatus").value
+          };
+          await api(id ? `/api/admin/tasks/${Number(id)}` : "/api/admin/tasks", {
+            method:id ? "PUT" : "POST",
+            body:JSON.stringify(payload)
           });
           closeModalById("edxTaskModal");
           await loadTasks();
@@ -6090,26 +6111,6 @@ loadReferralSettings();
         }
       };
     }
-  }
-
-  function setupAddTaskButton(){
-    const button = document.getElementById("addTaskBtn");
-    if(!button || button.dataset.edxBound === "1") return;
-    button.dataset.edxBound = "1";
-    button.addEventListener("click", function(){
-      const modal = ensureTaskModal();
-      const form = document.getElementById("edxTaskForm");
-      if(!form) return;
-      form.reset();
-      form.dataset.id = "";
-      const title = document.querySelector("#edxTaskModal h2, #edxTaskModal h3");
-      if(title) title.textContent = "Add Task";
-      document.getElementById("edxTaskReward").value = "0";
-      document.getElementById("edxTaskLimit").value = "1";
-      document.getElementById("edxTaskStatus").value = "active";
-      if(modal && modal.classList) modal.classList.add("show");
-      else if(modal && modal.style) modal.style.display = "flex";
-    });
   }
 
   function boot(){
