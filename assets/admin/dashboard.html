@@ -1512,8 +1512,8 @@
 
 <!-- ADMIN JAVASCRIPT -->
 
-<script src="/admin/js/admin.js"></script>
-<script>
+<script src="/admin/js/admin.js" defer></script>
+  
 (async function () {
   try {
     const response = await fetch("/api/admin/dashboard-stats?t=" + Date.now(), {
