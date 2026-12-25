@@ -36,7 +36,7 @@ async function api(url, options = {}) {
 
 
 /* =========================================================
-   HELPERS
+   ESCAPE HTML
 ========================================================= */
 
 function escapeHtml(value) {
@@ -50,6 +50,10 @@ function escapeHtml(value) {
 }
 
 
+/* =========================================================
+   GET CUSTOMERS
+========================================================= */
+
 function getUsers() {
 
   const map = new Map();
@@ -61,47 +65,110 @@ function getUsers() {
     if (!userId) return;
 
     if (!map.has(userId)) {
+
       map.set(userId, {
         id: userId,
         username:
           message.username ||
           `User #${userId}`,
+        email: message.email || "",
+        phone: message.phone || "",
         messages: []
       });
+
     }
 
     map.get(userId).messages.push(message);
+
   });
 
-  return Array.from(map.values());
+
+  const users = Array.from(map.values());
+
+
+  users.forEach(user => {
+
+    user.messages.sort(
+      (a, b) =>
+        Number(a.id) - Number(b.id)
+    );
+
+  });
+
+
+  users.sort((a, b) => {
+
+    const aLast =
+      a.messages[a.messages.length - 1];
+
+    const bLast =
+      b.messages[b.messages.length - 1];
+
+    return (
+      Number(bLast?.id || 0) -
+      Number(aLast?.id || 0)
+    );
+
+  });
+
+
+  return users;
 }
 
 
 /* =========================================================
-   LOAD MESSAGES
+   LOAD CHAT
 ========================================================= */
 
 async function loadBusinessChat() {
 
+  const list = $("chatUserList");
+
+  if (list) {
+
+    list.innerHTML = `
+      <div class="chat-empty">
+        Loading customers...
+      </div>
+    `;
+
+  }
+
+
   try {
 
     const data = await api(
-      "/api/admin/business-chat?t=" + Date.now()
+      "/api/admin/business-chat?t=" +
+      Date.now()
     );
 
-    allMessages = data.messages || [];
+
+    if (!data.success) {
+      throw new Error(
+        data.error ||
+        "Could not load business chat."
+      );
+    }
+
+
+    allMessages =
+      Array.isArray(data.messages)
+        ? data.messages
+        : [];
+
 
     renderUserList();
+
 
     if (selectedUserId) {
       renderConversation(selectedUserId);
     }
 
+
   } catch (error) {
 
-    const list = $("chatUserList");
-
     if (list) {
+
       list.innerHTML = `
         <div class="chat-empty">
           ${escapeHtml(
@@ -110,45 +177,79 @@ async function loadBusinessChat() {
           )}
         </div>
       `;
+
     }
+
+    console.error(
+      "Business Chat error:",
+      error
+    );
+
   }
+
 }
 
 
 /* =========================================================
-   CUSTOMER LIST
+   RENDER CUSTOMER LIST
 ========================================================= */
 
 function renderUserList() {
 
-  const list = $("chatUserList");
+  const list =
+    $("chatUserList");
 
   if (!list) return;
+
+
+  let users =
+    getUsers();
+
 
   const search =
     ($("chatUserSearch")?.value || "")
       .trim()
       .toLowerCase();
 
-  let users = getUsers();
 
-  users = users.filter(user => {
+  if (search) {
 
-    if (!search) return true;
+    users =
+      users.filter(user => {
 
-    return (
-      user.username
-        .toLowerCase()
-        .includes(search) ||
-      String(user.id).includes(search)
-    );
-  });
+        const username =
+          String(user.username || "")
+            .toLowerCase();
+
+        const email =
+          String(user.email || "")
+            .toLowerCase();
+
+        const phone =
+          String(user.phone || "")
+            .toLowerCase();
+
+        return (
+          username.includes(search) ||
+          email.includes(search) ||
+          phone.includes(search) ||
+          String(user.id).includes(search)
+        );
+
+      });
+
+  }
+
 
   if (!users.length) {
 
     list.innerHTML = `
       <div class="chat-empty">
-        No customers found.
+        ${
+          allMessages.length
+            ? "No customers found."
+            : "No customer messages yet."
+        }
       </div>
     `;
 
@@ -156,68 +257,84 @@ function renderUserList() {
   }
 
 
-  list.innerHTML = users.map(user => {
+  list.innerHTML =
+    users.map(user => {
 
-    const messages = user.messages;
+      const messages =
+        user.messages;
 
-    const latest =
-      messages[messages.length - 1];
 
-    const unread =
-      messages.filter(
-        m =>
-          m.sender_type === "user" &&
-          m.status === "unread"
-      ).length;
+      const latest =
+        messages[messages.length - 1];
 
-    const active =
-      Number(user.id) === Number(selectedUserId)
-        ? "active"
-        : "";
 
-    return `
-      <button
-        type="button"
-        class="chat-user ${active}"
-        onclick="selectCustomer(${Number(user.id)})"
-      >
+      const unread =
+        messages.filter(
+          message =>
+            message.sender_type === "user" &&
+            message.status === "unread"
+        ).length;
 
-        <div class="chat-avatar">
-          ${escapeHtml(
-            (user.username || "U")
-              .charAt(0)
-              .toUpperCase()
-          )}
-        </div>
 
-        <div class="chat-user-info">
+      const active =
+        Number(selectedUserId) ===
+        Number(user.id)
+          ? "active"
+          : "";
 
-          <div class="chat-user-name">
-            ${escapeHtml(user.username)}
-          </div>
 
-          <div class="chat-user-preview">
+      const username =
+        user.username ||
+        `User #${user.id}`;
+
+
+      return `
+        <button
+          type="button"
+          class="chat-user ${active}"
+          onclick="selectCustomer(${Number(user.id)})"
+        >
+
+          <div class="chat-avatar">
             ${escapeHtml(
-              latest?.message || "No messages"
+              username
+                .charAt(0)
+                .toUpperCase()
             )}
           </div>
 
-        </div>
 
-        ${
-          unread
-            ? `
-              <span class="nav-count">
-                ${unread}
-              </span>
-            `
-            : ""
-        }
+          <div class="chat-user-info">
 
-      </button>
-    `;
+            <div class="chat-user-name">
+              ${escapeHtml(username)}
+            </div>
 
-  }).join("");
+            <div class="chat-user-preview">
+              ${escapeHtml(
+                latest?.message ||
+                "No messages"
+              )}
+            </div>
+
+          </div>
+
+
+          ${
+            unread > 0
+              ? `
+                <span class="nav-count">
+                  ${unread}
+                </span>
+              `
+              : ""
+          }
+
+        </button>
+      `;
+
+    }).join("");
+
 }
 
 
@@ -227,47 +344,65 @@ function renderUserList() {
 
 async function selectCustomer(userId) {
 
-  selectedUserId = Number(userId);
+  selectedUserId =
+    Number(userId);
+
 
   renderUserList();
 
-  renderConversation(selectedUserId);
 
-  const userMessages =
+  renderConversation(
+    selectedUserId
+  );
+
+
+  const unreadMessages =
     allMessages.filter(
-      m => Number(m.user_id) === selectedUserId
+      message =>
+        Number(message.user_id) ===
+          selectedUserId &&
+        message.sender_type === "user" &&
+        message.status === "unread"
     );
 
-  for (const message of userMessages) {
 
-    if (
-      message.sender_type === "user" &&
-      message.status === "unread"
-    ) {
+  for (const message of unreadMessages) {
 
-      try {
+    try {
 
-        await api(
-          `/api/admin/business-chat/${Number(message.id)}/read`,
-          {
-            method: "POST"
-          }
-        );
+      await api(
+        `/api/admin/business-chat/${Number(message.id)}/read`,
+        {
+          method: "POST"
+        }
+      );
 
-        message.status = "read";
 
-      } catch {}
+      message.status = "read";
+
+    } catch (error) {
+
+      console.warn(
+        "Could not mark message read:",
+        error
+      );
 
     }
+
   }
 
+
   renderUserList();
-  renderConversation(selectedUserId);
+
+  renderConversation(
+    selectedUserId
+  );
+
 }
 
 
 /* =========================================================
-   CONVERSATION
+   RENDER CONVERSATION
 ========================================================= */
 
 function renderConversation(userId) {
@@ -277,19 +412,27 @@ function renderConversation(userId) {
 
   if (!container) return;
 
+
   const messages =
     allMessages
       .filter(
         message =>
-          Number(message.user_id) === Number(userId)
+          Number(message.user_id) ===
+          Number(userId)
       )
       .sort(
         (a, b) =>
-          Number(a.id) - Number(b.id)
+          Number(a.id) -
+          Number(b.id)
       );
 
+
   const user =
-    messages.find(m => m.username);
+    messages.find(
+      message =>
+        message.username
+    );
+
 
   const username =
     user?.username ||
@@ -297,28 +440,44 @@ function renderConversation(userId) {
 
 
   if ($("selectedUserName")) {
+
     $("selectedUserName").textContent =
       username;
+
   }
+
 
   if ($("selectedUserStatus")) {
+
     $("selectedUserStatus").textContent =
       `Customer ID: ${userId}`;
+
   }
 
+
   if ($("selectedUserAvatar")) {
+
     $("selectedUserAvatar").textContent =
       username
         .charAt(0)
         .toUpperCase();
+
   }
+
 
   if ($("chatMessageInput")) {
-    $("chatMessageInput").disabled = false;
+
+    $("chatMessageInput").disabled =
+      messages.length === 0;
+
   }
 
+
   if ($("chatSendBtn")) {
-    $("chatSendBtn").disabled = false;
+
+    $("chatSendBtn").disabled =
+      messages.length === 0;
+
   }
 
 
@@ -337,18 +496,23 @@ function renderConversation(userId) {
   container.innerHTML =
     messages.map(message => {
 
-      const admin =
+      const isAdmin =
         message.sender_type === "admin";
+
 
       return `
         <div class="message-row ${
-          admin ? "admin" : "customer"
+          isAdmin
+            ? "admin"
+            : "customer"
         }">
 
           <div class="message-bubble">
 
             <div>
-              ${escapeHtml(message.message)}
+              ${escapeHtml(
+                message.message
+              )}
             </div>
 
             <div class="message-time">
@@ -367,6 +531,7 @@ function renderConversation(userId) {
 
   container.scrollTop =
     container.scrollHeight;
+
 }
 
 
@@ -378,59 +543,71 @@ async function sendBusinessMessage() {
 
   if (!selectedUserId) {
 
-    alert("Please select a customer first.");
+    alert(
+      "Please select a customer first."
+    );
 
     return;
   }
+
 
   const input =
     $("chatMessageInput");
 
   if (!input) return;
 
+
   const message =
     input.value.trim();
+
 
   if (!message) return;
 
 
-  const sendButton =
+  const customerMessages =
+    allMessages.filter(
+      item =>
+        Number(item.user_id) ===
+        Number(selectedUserId)
+    );
+
+
+  if (!customerMessages.length) {
+
+    alert(
+      "No existing message found for this customer."
+    );
+
+    return;
+  }
+
+
+  const target =
+    customerMessages[
+      customerMessages.length - 1
+    ];
+
+
+  const button =
     $("chatSendBtn");
 
-  if (sendButton) {
-    sendButton.disabled = true;
-    sendButton.textContent = "Sending...";
+
+  if (button) {
+
+    button.disabled = true;
+    button.textContent = "Sending...";
+
   }
 
 
   try {
 
-    /*
-      We use any existing message from
-      this customer as the message ID
-      required by the existing API.
-    */
-
-    const existing =
-      allMessages.find(
-        m =>
-          Number(m.user_id) ===
-          Number(selectedUserId)
-      );
-
-    if (!existing) {
-      throw new Error(
-        "This customer has no existing chat message."
-      );
-    }
-
-
     await api(
-      `/api/admin/business-chat/${Number(existing.id)}/reply`,
+      `/api/admin/business-chat/${Number(target.id)}/reply`,
       {
         method: "POST",
         body: JSON.stringify({
-          message
+          message: message
         })
       }
     );
@@ -438,9 +615,14 @@ async function sendBusinessMessage() {
 
     input.value = "";
 
+
     await loadBusinessChat();
 
-    renderConversation(selectedUserId);
+
+    renderConversation(
+      selectedUserId
+    );
+
 
   } catch (error) {
 
@@ -451,20 +633,15 @@ async function sendBusinessMessage() {
 
   } finally {
 
-    if (sendButton) {
-      sendButton.disabled = false;
-      sendButton.textContent = "Send";
+    if (button) {
+
+      button.disabled = false;
+      button.textContent = "Send";
+
     }
+
   }
-}
 
-
-/* =========================================================
-   REFRESH
-========================================================= */
-
-function refreshBusinessChat() {
-  loadBusinessChat();
 }
 
 
@@ -479,15 +656,21 @@ function setupSearch() {
 
   if (!input) return;
 
+
   input.addEventListener(
     "input",
-    renderUserList
+    () => {
+
+      renderUserList();
+
+    }
   );
+
 }
 
 
 /* =========================================================
-   SEND BUTTON
+   COMPOSER
 ========================================================= */
 
 function setupComposer() {
@@ -498,12 +681,16 @@ function setupComposer() {
   const input =
     $("chatMessageInput");
 
+
   if (button) {
+
     button.addEventListener(
       "click",
       sendBusinessMessage
     );
+
   }
+
 
   if (input) {
 
@@ -519,11 +706,41 @@ function setupComposer() {
           event.preventDefault();
 
           sendBusinessMessage();
+
         }
 
       }
     );
+
   }
+
+}
+
+
+/* =========================================================
+   AUTO REFRESH
+========================================================= */
+
+let chatRefreshTimer = null;
+
+
+function startAutoRefresh() {
+
+  if (chatRefreshTimer) {
+    clearInterval(chatRefreshTimer);
+  }
+
+
+  chatRefreshTimer =
+    setInterval(
+      async () => {
+
+        await loadBusinessChat();
+
+      },
+      5000
+    );
+
 }
 
 
@@ -538,9 +755,15 @@ document.addEventListener(
     try {
 
       const me =
-        await api("/api/admin/me");
+        await api(
+          "/api/admin/me"
+        );
 
-      if (!me.success || !me.user) {
+
+      if (
+        !me.success ||
+        !me.user
+      ) {
 
         window.location.href =
           "/admin/login.html";
@@ -548,16 +771,27 @@ document.addEventListener(
         return;
       }
 
-      await loadBusinessChat();
 
       setupSearch();
 
       setupComposer();
 
+      await loadBusinessChat();
+
+      startAutoRefresh();
+
+
     } catch (error) {
+
+      console.error(
+        "Business Chat startup error:",
+        error
+      );
+
 
       const list =
         $("chatUserList");
+
 
       if (list) {
 
@@ -569,14 +803,17 @@ document.addEventListener(
             )}
           </div>
         `;
+
       }
+
     }
+
   }
 );
 
 
 /* =========================================================
-   GLOBAL
+   GLOBAL FUNCTIONS
 ========================================================= */
 
 window.loadBusinessChat =
