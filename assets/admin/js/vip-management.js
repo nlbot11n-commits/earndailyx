@@ -2,11 +2,11 @@
    EARNDAILYX
    SEPARATED VIP MANAGEMENT MODULE
 
-   Handles only:
+   Handles:
    1. VIP Payment Management
    2. Payment Management
 
-   Does NOT modify admin.js.
+   Does NOT modify admin.js
 ========================================================= */
 
 (function () {
@@ -14,9 +14,9 @@
 
   const $ = (id) => document.getElementById(id);
 
-  /* -------------------------------------------------------
-     API
-  ------------------------------------------------------- */
+  /* =======================================================
+     API REQUEST
+  ======================================================= */
 
   async function request(url, options = {}) {
     const response = await fetch(url, {
@@ -28,24 +28,36 @@
       }
     });
 
-    let data = {};
+    let data = null;
 
     try {
       data = await response.json();
     } catch {
-      data = {};
+      data = null;
     }
 
-    if (!response.ok || data.success === false) {
+    if (!response.ok) {
       throw new Error(
-        data.error ||
-        data.message ||
+        data?.error ||
+        data?.message ||
         `Request failed (${response.status})`
       );
     }
 
-    return data;
+    if (data && data.success === false) {
+      throw new Error(
+        data.error ||
+        data.message ||
+        "Request failed."
+      );
+    }
+
+    return data || {};
   }
+
+  /* =======================================================
+     HELPERS
+  ======================================================= */
 
   function esc(value) {
     return String(value ?? "")
@@ -56,9 +68,9 @@
       .replace(/'/g, "&#039;");
   }
 
-  /* -------------------------------------------------------
-     REMOVE OLD VIP MANAGEMENT UI
-  ------------------------------------------------------- */
+  /* =======================================================
+     REMOVE OLD UI
+  ======================================================= */
 
   function removeOldVipUI() {
     const oldVip = $("vipPaymentsAdminBox");
@@ -68,17 +80,19 @@
     if (oldMethods) oldMethods.remove();
   }
 
-  /* -------------------------------------------------------
-     CREATE NEW VIP MANAGEMENT UI
-  ------------------------------------------------------- */
+  /* =======================================================
+     CREATE UI
+  ======================================================= */
 
   function createVipUI() {
     const vipSection = $("vipSection");
 
-    if (!vipSection) return;
+    if (!vipSection) {
+      return false;
+    }
 
     if ($("edxVipManagementRoot")) {
-      return;
+      return true;
     }
 
     removeOldVipUI();
@@ -94,6 +108,7 @@
         style="margin-top:20px;"
       >
         <div class="module-head">
+
           <div>
             <h2>VIP Payment Management</h2>
             <p>Review and approve customer VIP payments.</p>
@@ -106,9 +121,11 @@
           >
             Refresh
           </button>
+
         </div>
 
         <div class="module-body">
+
           <div
             id="edxVipPaymentsBody"
             class="table-wrap"
@@ -117,15 +134,19 @@
               Loading VIP payments...
             </div>
           </div>
+
         </div>
       </div>
+
 
       <div
         id="edxPaymentMethodsBox"
         class="module-card"
         style="margin-top:20px;"
       >
+
         <div class="module-head">
+
           <div>
             <h2>Payment Management</h2>
             <p>Manage available VIP payment methods.</p>
@@ -138,9 +159,11 @@
           >
             Refresh
           </button>
+
         </div>
 
         <div class="module-body">
+
           <div
             id="edxPaymentMethodsBody"
             class="table-wrap"
@@ -149,31 +172,37 @@
               Loading payment methods...
             </div>
           </div>
+
         </div>
+
       </div>
     `;
 
     vipSection.appendChild(wrapper);
 
-    $("edxRefreshVipPayments").addEventListener(
+    $("edxRefreshVipPayments")?.addEventListener(
       "click",
       loadVipPayments
     );
 
-    $("edxRefreshPaymentMethods").addEventListener(
+    $("edxRefreshPaymentMethods")?.addEventListener(
       "click",
       loadPaymentMethods
     );
+
+    return true;
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      VIP PAYMENTS
-  ------------------------------------------------------- */
+  ======================================================= */
 
   async function loadVipPayments() {
     const body = $("edxVipPaymentsBody");
 
-    if (!body) return;
+    if (!body) {
+      return;
+    }
 
     body.innerHTML = `
       <div class="panel-message">
@@ -183,7 +212,7 @@
 
     try {
       const data = await request(
-        `/api/admin/vip-payments?t=${Date.now()}`
+        "/api/admin/vip-payments?t=" + Date.now()
       );
 
       const payments = Array.isArray(data.payments)
@@ -201,7 +230,9 @@
 
       body.innerHTML = `
         <div class="table-scroll">
+
           <table class="admin-data-table">
+
             <thead>
               <tr>
                 <th>ID</th>
@@ -216,6 +247,7 @@
             </thead>
 
             <tbody>
+
               ${payments.map((payment) => {
 
                 const status = String(
@@ -231,7 +263,10 @@
 
                 return `
                   <tr>
-                    <td>#${esc(payment.id)}</td>
+
+                    <td>
+                      #${esc(payment.id)}
+                    </td>
 
                     <td>
                       ${esc(
@@ -271,11 +306,14 @@
 
                     <td>
                       <strong>
-                        ${esc(payment.status || "—")}
+                        ${esc(
+                          payment.status || "—"
+                        )}
                       </strong>
                     </td>
 
                     <td>
+
                       ${
                         canReview
                           ? `
@@ -286,6 +324,7 @@
                                 flex-wrap:wrap;
                               "
                             >
+
                               <button
                                 type="button"
                                 class="small-btn vip-approve-btn"
@@ -303,43 +342,54 @@
                               >
                                 Reject
                               </button>
+
                             </div>
                           `
                           : "—"
                       }
+
                     </td>
+
                   </tr>
                 `;
+
               }).join("")}
+
             </tbody>
+
           </table>
+
         </div>
       `;
 
     } catch (error) {
+
       body.innerHTML = `
         <div class="empty">
-          ${esc(error.message)}
+          ${esc(
+            error.message ||
+            "Failed to load VIP payments."
+          )}
         </div>
       `;
+
     }
   }
 
-  /* -------------------------------------------------------
-     VIP APPROVE / REJECT
-  ------------------------------------------------------- */
+  /* =======================================================
+     APPROVE / REJECT VIP PAYMENT
+  ======================================================= */
 
   async function reviewVipPayment(id, action) {
+
     const actionName =
       action === "approve"
         ? "Approve"
         : "Reject";
 
-    if (
-      !confirm(
-        `${actionName} VIP payment #${id}?`
-      )
-    ) {
+    if (!confirm(
+      `${actionName} VIP payment #${id}?`
+    )) {
       return;
     }
 
@@ -353,6 +403,7 @@
     }
 
     try {
+
       await request(
         `/api/admin/vip-payments/${id}/${action}`,
         {
@@ -370,21 +421,26 @@
       await loadVipPayments();
 
     } catch (error) {
+
       alert(
         error.message ||
         "VIP payment action failed."
       );
+
     }
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      PAYMENT METHODS
-  ------------------------------------------------------- */
+  ======================================================= */
 
   async function loadPaymentMethods() {
+
     const body = $("edxPaymentMethodsBody");
 
-    if (!body) return;
+    if (!body) {
+      return;
+    }
 
     body.innerHTML = `
       <div class="panel-message">
@@ -393,8 +449,9 @@
     `;
 
     try {
+
       const data = await request(
-        `/api/admin/payment-methods?t=${Date.now()}`
+        "/api/admin/payment-methods?t=" + Date.now()
       );
 
       const methods = Array.isArray(data.methods)
@@ -402,7 +459,9 @@
         : [];
 
       body.innerHTML = `
+
         <div style="margin-bottom:12px;">
+
           <button
             type="button"
             id="edxAddPaymentMethod"
@@ -410,13 +469,16 @@
           >
             + Add Payment Method
           </button>
+
         </div>
 
         ${
           methods.length
             ? `
               <div class="table-scroll">
+
                 <table class="admin-data-table">
+
                   <thead>
                     <tr>
                       <th>Name</th>
@@ -428,8 +490,11 @@
                   </thead>
 
                   <tbody>
+
                     ${methods.map((method) => `
+
                       <tr>
+
                         <td>
                           ${esc(method.name)}
                         </td>
@@ -456,6 +521,7 @@
                         </td>
 
                         <td>
+
                           <div
                             style="
                               display:flex;
@@ -463,6 +529,7 @@
                               flex-wrap:wrap;
                             "
                           >
+
                             <button
                               type="button"
                               class="small-btn"
@@ -480,12 +547,19 @@
                             >
                               Delete
                             </button>
+
                           </div>
+
                         </td>
+
                       </tr>
+
                     `).join("")}
+
                   </tbody>
+
                 </table>
+
               </div>
             `
             : `
@@ -496,30 +570,31 @@
         }
       `;
 
-      const addButton =
-        $("edxAddPaymentMethod");
-
-      if (addButton) {
-        addButton.addEventListener(
-          "click",
-          () => openPaymentMethodForm()
-        );
-      }
+      $("edxAddPaymentMethod")?.addEventListener(
+        "click",
+        () => openPaymentMethodForm()
+      );
 
     } catch (error) {
+
       body.innerHTML = `
         <div class="empty">
-          ${esc(error.message)}
+          ${esc(
+            error.message ||
+            "Failed to load payment methods."
+          )}
         </div>
       `;
+
     }
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      PAYMENT METHOD FORM
-  ------------------------------------------------------- */
+  ======================================================= */
 
   function openPaymentMethodForm(existing = null) {
+
     const old = $("edxPaymentMethodModal");
 
     if (old) {
@@ -537,9 +612,11 @@
     modal.className = "modal";
 
     modal.innerHTML = `
+
       <div class="modal-card">
 
         <div class="modal-header">
+
           <h3>
             ${x.id ? "Edit" : "Add"}
             Payment Method
@@ -551,6 +628,7 @@
           >
             ×
           </button>
+
         </div>
 
         <form id="edxPmForm">
@@ -561,6 +639,7 @@
               id="edxPmName"
               placeholder="Name"
               value="${esc(x.name || "")}"
+              required
             >
 
             <input
@@ -643,6 +722,7 @@
               value="${Number(
                 x.display_order || 0
               )}"
+              placeholder="Display order"
             >
 
           </div>
@@ -686,24 +766,38 @@
         event.preventDefault();
 
         const payload = {
-          name: $("edxPmName").value.trim(),
-          type: $("edxPmType").value.trim(),
+          name:
+            $("edxPmName").value.trim(),
+
+          type:
+            $("edxPmType").value.trim(),
+
           account_name:
             $("edxPmAccountName").value.trim(),
+
           account_number:
             $("edxPmAccountNumber").value.trim(),
+
           bank_name:
             $("edxPmBankName").value.trim(),
+
           branch_name:
             $("edxPmBranchName").value.trim(),
+
           routing_number:
             $("edxPmRouting").value.trim(),
+
           qr_image:
             $("edxPmQr").value.trim(),
+
           instructions:
             $("edxPmInstructions").value.trim(),
+
           active:
-            Number($("edxPmActive").value),
+            Number(
+              $("edxPmActive").value
+            ),
+
           display_order:
             Number(
               $("edxPmOrder").value || 0
@@ -738,21 +832,23 @@
             error.message ||
             "Failed to save payment method."
           );
+
         }
+
       }
     );
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      EDIT PAYMENT METHOD
-  ------------------------------------------------------- */
+  ======================================================= */
 
   async function editPaymentMethod(id) {
 
     try {
 
       const data = await request(
-        `/api/admin/payment-methods?t=${Date.now()}`
+        "/api/admin/payment-methods?t=" + Date.now()
       );
 
       const method =
@@ -775,20 +871,19 @@
         error.message ||
         "Failed to load payment method."
       );
+
     }
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      DELETE PAYMENT METHOD
-  ------------------------------------------------------- */
+  ======================================================= */
 
   async function deletePaymentMethod(id) {
 
-    if (
-      !confirm(
-        "Delete this payment method?"
-      )
-    ) {
+    if (!confirm(
+      "Delete this payment method?"
+    )) {
       return;
     }
 
@@ -813,12 +908,13 @@
         error.message ||
         "Delete failed."
       );
+
     }
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      EVENT DELEGATION
-  ------------------------------------------------------- */
+  ======================================================= */
 
   function setupEvents() {
 
@@ -833,15 +929,9 @@
 
         if (vipButton) {
 
-          const id =
-            vipButton.dataset.vipId;
-
-          const action =
-            vipButton.dataset.vipAction;
-
           reviewVipPayment(
-            id,
-            action
+            vipButton.dataset.vipId,
+            vipButton.dataset.vipAction
           );
 
           return;
@@ -868,34 +958,34 @@
             deletePaymentMethod(id);
           }
         }
+
       }
     );
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      INITIALIZE
-  ------------------------------------------------------- */
+  ======================================================= */
 
   async function init() {
 
-    const vipSection =
-      $("vipSection");
-
-    if (!vipSection) {
+    if (!createVipUI()) {
       return;
     }
 
-    createVipUI();
+    /*
+      Do not block one section because
+      the other section failed.
+    */
 
-    await Promise.all([
-      loadVipPayments(),
-      loadPaymentMethods()
-    ]);
+    await loadVipPayments();
+
+    await loadPaymentMethods();
   }
 
-  /* -------------------------------------------------------
+  /* =======================================================
      PUBLIC API
-  ------------------------------------------------------- */
+  ======================================================= */
 
   window.edxVipManagement = {
     init,
@@ -909,8 +999,7 @@
   setupEvents();
 
   if (
-    document.readyState ===
-    "loading"
+    document.readyState === "loading"
   ) {
 
     document.addEventListener(
