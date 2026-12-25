@@ -2,328 +2,654 @@
 
 const $ = (id) => document.getElementById(id);
 
+/* =====================================================
+API HELPER
+===================================================== */
+
 async function api(path, options = {}) {
-  const response = await fetch(path, {
-    credentials: "include",
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...(options.headers || {})
-    }
-  });
 
-  const data = await response.json();
+const response = await fetch(path, {
+credentials: "include",
+...options,
+headers: {
+"Content-Type": "application/json",
+...(options.headers || {})
+}
+});
 
-  if (response.status === 401) {
-    window.location.href = "/login.html";
-    return null;
-  }
+const data = await response.json();
 
-  return data;
+if (response.status === 401) {
+window.location.href = "/login.html";
+return null;
 }
 
-/* =========================
-   CUSTOMER DATA
-========================= */
+return data;
+}
+
+/* =====================================================
+CUSTOMER INFORMATION
+===================================================== */
 
 async function loadCustomer() {
-  try {
-    const data = await api(
-      "/api/me?t=" + Date.now()
-    );
 
-    if (!data || !data.success) {
-      return;
-    }
+try {
 
-    const user = data.user || {};
+const data =
+  await api("/api/me?t=" + Date.now());
 
-    if ($("customerName")) {
-      $("customerName").textContent =
-        user.username || "Customer";
-    }
-
-    if ($("customerBalance")) {
-      $("customerBalance").textContent =
-        "৳" + Number(user.balance || 0).toFixed(2);
-    }
-
-    if ($("customerVip")) {
-      $("customerVip").textContent =
-        user.vip_plan || "None";
-    }
-
-    if ($("customerReferral")) {
-      $("customerReferral").textContent =
-        user.referral_code || "—";
-    }
-
-  } catch (error) {
-    console.error(
-      "Customer dashboard error:",
-      error
-    );
-  }
+if (!data || !data.success) {
+  return;
 }
 
-/* =========================
-   LATEST ANNOUNCEMENT
-========================= */
+const user =
+  data.user || {};
+
+if ($("customerName")) {
+  $("customerName").textContent =
+    user.username || "Customer";
+}
+
+if ($("customerBalance")) {
+  $("customerBalance").textContent =
+    "৳" +
+    Number(user.balance || 0).toFixed(2);
+}
+
+if ($("customerVip")) {
+  $("customerVip").textContent =
+    user.vip_plan || "None";
+}
+
+if ($("customerReferral")) {
+  $("customerReferral").textContent =
+    user.referral_code || "—";
+}
+
+} catch (error) {
+
+console.error(
+  "Customer dashboard error:",
+  error
+);
+
+}
+}
+
+/* =====================================================
+LATEST ANNOUNCEMENT
+===================================================== */
 
 async function loadLatestAnnouncement() {
-  const section = $("announcementSection");
 
-  if (!section) {
-    return;
+const section =
+$("announcementSection");
+
+if (!section) {
+return;
+}
+
+try {
+
+const data =
+  await api(
+    "/api/announcements?t=" +
+    Date.now()
+  );
+
+if (!data || !data.success) {
+  return;
+}
+
+const announcements =
+  data.announcements || [];
+
+if (!announcements.length) {
+  return;
+}
+
+const announcement =
+  announcements[0];
+
+const title =
+  announcement.title ||
+  "ঘোষণা";
+
+const message =
+  announcement.message ||
+  "";
+
+const imageUrl =
+  announcement.image_url ||
+  "";
+
+section.innerHTML = `
+  <div class="announcement-title">
+    <span>📢</span>
+    <span>${escapeHtml(title)}</span>
+  </div>
+
+  ${
+    imageUrl
+      ? `
+        <img
+          src="${escapeHtml(imageUrl)}"
+          alt="Announcement"
+          style="
+            width:100%;
+            display:block;
+            border-radius:14px;
+            margin:12px 0;
+            object-fit:cover;
+          "
+        >
+      `
+      : ""
   }
 
-  try {
-    const data = await api(
-      "/api/announcements?t=" + Date.now()
+  <div class="announcement-text">
+    ${escapeHtml(message)}
+  </div>
+
+  <a
+    href="/announcements.html"
+    style="
+      display:inline-block;
+      margin-top:12px;
+      font-weight:700;
+      color:#d8b45a;
+      text-decoration:none;
+    "
+  >
+    সব ঘোষণা দেখুন →
+  </a>
+`;
+
+} catch (error) {
+
+console.error(
+  "Latest announcement error:",
+  error
+);
+
+}
+}
+
+/* =====================================================
+QUICK DASHBOARD STATS
+===================================================== */
+
+async function loadDashboardStats() {
+
+try {
+
+const [
+  earningsData,
+  tasksData,
+  referralsData,
+  withdrawalData
+] = await Promise.all([
+
+  api(
+    "/api/earnings?t=" +
+    Date.now()
+  ),
+
+  api(
+    "/api/tasks?t=" +
+    Date.now()
+  ),
+
+  api(
+    "/api/referrals?t=" +
+    Date.now()
+  ),
+
+  api(
+    "/api/withdrawal/eligibility?t=" +
+    Date.now()
+  )
+
+]);
+
+
+/* ===============================================
+   TODAY'S EARNINGS
+=============================================== */
+
+let todayEarnings = 0;
+
+if (
+  earningsData &&
+  earningsData.success
+) {
+
+  const earnings =
+    earningsData.earnings || [];
+
+  const now =
+    new Date();
+
+  const today =
+    now.toLocaleDateString(
+      "en-CA",
+      {
+        timeZone:
+          "Asia/Dhaka"
+      }
     );
 
-    if (!data || !data.success) {
-      return;
+  for (
+    const earning of earnings
+  ) {
+
+    if (!earning.created_at) {
+      continue;
     }
 
-    const announcements =
-      data.announcements || [];
+    const earningDate =
+      new Date(
+        String(
+          earning.created_at
+        ).replace(" ", "T") +
+        "Z"
+      );
 
-    if (!announcements.length) {
-      return;
-    }
+    if (
+      !Number.isNaN(
+        earningDate.getTime()
+      )
+    ) {
 
-    const announcement =
-      announcements[0];
+      const date =
+        earningDate.toLocaleDateString(
+          "en-CA",
+          {
+            timeZone:
+              "Asia/Dhaka"
+          }
+        );
 
-    const title =
-      announcement.title ||
-      "ঘোষণা";
+      if (date === today) {
 
-    const message =
-      announcement.message ||
-      "";
+        todayEarnings +=
+          Number(
+            earning.amount || 0
+          );
 
-    const imageUrl =
-      announcement.image_url ||
-      "";
-
-    section.innerHTML = `
-      <div class="announcement-title">
-        <span>📢</span>
-        <span>${escapeHtml(title)}</span>
-      </div>
-
-      ${
-        imageUrl
-          ? `
-            <img
-              src="${escapeHtml(imageUrl)}"
-              alt="Announcement"
-              style="
-                width:100%;
-                display:block;
-                border-radius:14px;
-                margin:12px 0;
-                object-fit:cover;
-              "
-            >
-          `
-          : ""
       }
 
-      <div class="announcement-text">
-        ${escapeHtml(message)}
-      </div>
+    }
 
-      <a
-        href="/announcements.html"
-        style="
-          display:inline-block;
-          margin-top:12px;
-          font-weight:700;
-          color:#d8b45a;
-          text-decoration:none;
-        "
-      >
-        সব ঘোষণা দেখুন →
-      </a>
-    `;
-
-  } catch (error) {
-    console.error(
-      "Latest announcement error:",
-      error
-    );
   }
+
 }
 
-/* =========================
-   HTML ESCAPE
-========================= */
+
+if ($("todayEarnings")) {
+
+  $("todayEarnings").textContent =
+    "৳" +
+    todayEarnings.toFixed(2);
+
+}
+
+
+/* ===============================================
+   TODAY'S TASKS
+=============================================== */
+
+if ($("todayTasks")) {
+
+  let completed =
+    0;
+
+  if (
+    tasksData &&
+    tasksData.success &&
+    tasksData.daily
+  ) {
+
+    completed =
+      Number(
+        tasksData.daily.completed || 0
+      );
+
+  }
+
+  $("todayTasks").textContent =
+    String(completed);
+
+}
+
+
+/* ===============================================
+   VALID LEVEL-1 REFERRALS
+=============================================== */
+
+if ($("validLevel1Referrals")) {
+
+  let validReferrals =
+    0;
+
+  if (
+    referralsData &&
+    referralsData.success &&
+    referralsData.referral
+  ) {
+
+    validReferrals =
+      Number(
+        referralsData.referral
+          .valid_vip_referrals || 0
+      );
+
+  }
+
+  $("validLevel1Referrals")
+    .textContent =
+      String(validReferrals);
+
+}
+
+
+/* ===============================================
+   WITHDRAWAL ELIGIBILITY
+=============================================== */
+
+if ($("withdrawalEligibility")) {
+
+  let text =
+    "Checking...";
+
+  if (
+    withdrawalData &&
+    withdrawalData.success &&
+    withdrawalData.eligibility
+  ) {
+
+    const eligibility =
+      withdrawalData.eligibility;
+
+    text =
+      eligibility.eligible
+        ? "Eligible"
+        : "Not Eligible";
+
+  }
+
+  $("withdrawalEligibility")
+    .textContent =
+      text;
+
+}
+
+} catch (error) {
+
+console.error(
+  "Dashboard stats error:",
+  error
+);
+
+}
+
+}
+
+/* =====================================================
+HTML ESCAPE
+===================================================== */
 
 function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
+
+return String(
+value ?? ""
+)
+.replace(
+/&/g,
+"&"
+)
+.replace(
+/</g,
+"<"
+)
+.replace(
+/>/g,
+">"
+)
+.replace(
+/"/g,
+"""
+)
+.replace(
+/'/g,
+"'"
+);
+
 }
 
-/* =========================
-   DASHBOARD LOAD
-========================= */
+/* =====================================================
+MENU
+===================================================== */
 
-async function loadDashboard() {
-  await loadCustomer();
-  await loadLatestAnnouncement();
+function openCustomerMenu() {
+
+const menu =
+$("customerMenu");
+
+if (menu) {
+menu.classList.add("open");
 }
 
-/* =========================
-   MENU
-========================= */
-
-function openMenu() {
-  const menu = $("customerMenu");
-
-  if (menu) {
-    menu.classList.add("open");
-  }
 }
 
-function closeMenu() {
-  const menu = $("customerMenu");
+function closeCustomerMenu() {
 
-  if (menu) {
-    menu.classList.remove("open");
-  }
+const menu =
+$("customerMenu");
+
+if (menu) {
+menu.classList.remove("open");
 }
 
-/* =========================
-   MODULE NAVIGATION
-========================= */
+}
 
-function showCustomerModule(sectionId) {
+function showCustomerModule(
+sectionId
+) {
 
-  const routes = {
-    announcements: "/announcements.html",
-    businessChat: "/business-chat.html",
-    vip: "/vip.html",
-    earnings: "/earnings.html",
-    dailyTasks: "/daily-tasks.html",
-    referrals: "/referrals.html",
-    withdraw: "/withdraw.html"
-  };
+const routes = {
 
-  if (routes[sectionId]) {
-    window.location.href =
-      routes[sectionId];
-  }
+announcementSection:
+  "/announcements.html",
 
-  closeMenu();
+businessChatSection:
+  "/business-chat.html",
+
+vipSection:
+  "/vip.html",
+
+earningsSection:
+  "/earnings.html",
+
+dailyTasksSection:
+  "/daily-tasks.html",
+
+referralSection:
+  "/referrals.html",
+
+withdrawalSection:
+  "/withdraw.html"
+
+};
+
+if (routes[sectionId]) {
+
+window.location.href =
+  routes[sectionId];
+
+return;
+
+}
+
+closeCustomerMenu();
+
 }
 
 function showCustomerHome() {
-  closeMenu();
+
+closeCustomerMenu();
+
 }
 
-/* =========================
-   LOGOUT
-========================= */
+/* =====================================================
+LOGOUT
+===================================================== */
 
 async function logout() {
 
-  try {
+try {
 
-    await api(
-      "/api/logout",
-      {
-        method: "POST",
-        body: JSON.stringify({})
-      }
-    );
-
-  } catch (error) {
-
-    console.error(
-      "Logout error:",
-      error
-    );
-
+await api(
+  "/api/logout",
+  {
+    method: "POST",
+    body:
+      JSON.stringify({})
   }
+);
 
-  window.location.href =
-    "/login.html";
+} catch (error) {
+
+console.error(
+  "Logout error:",
+  error
+);
+
 }
 
-/* =========================
-   START
-========================= */
+window.location.href =
+"/login.html";
+
+}
+
+/* =====================================================
+FULL DASHBOARD LOAD
+===================================================== */
+
+async function loadDashboard() {
+
+await Promise.all([
+
+loadCustomer(),
+
+loadLatestAnnouncement(),
+
+loadDashboardStats()
+
+]);
+
+}
+
+/* =====================================================
+START
+===================================================== */
 
 document.addEventListener(
-  "DOMContentLoaded",
-  function () {
+"DOMContentLoaded",
+function () {
 
-    loadDashboard();
+loadDashboard();
 
-    const menuBtn =
-      $("menuBtn");
 
-    if (menuBtn) {
-      menuBtn.addEventListener(
-        "click",
-        function () {
+const menuBtn =
+  $("menuBtn");
 
-          const menu =
-            $("customerMenu");
+if (menuBtn) {
 
-          if (
-            menu &&
-            menu.classList.contains("open")
-          ) {
-            closeMenu();
-          } else {
-            openMenu();
-          }
+  menuBtn.addEventListener(
+    "click",
+    function () {
 
-        }
-      );
+      const menu =
+        $("customerMenu");
+
+      if (
+        menu &&
+        menu.classList.contains("open")
+      ) {
+
+        closeCustomerMenu();
+
+      } else {
+
+        openCustomerMenu();
+
+      }
+
     }
+  );
 
-    const logoutBtn =
-      $("logoutBtn");
+}
 
-    if (logoutBtn) {
-      logoutBtn.addEventListener(
-        "click",
-        logout
-      );
+
+const logoutBtn =
+  $("logoutBtn");
+
+if (logoutBtn) {
+
+  logoutBtn.addEventListener(
+    "click",
+    logout
+  );
+
+}
+
+
+document.addEventListener(
+  "keydown",
+  function (event) {
+
+    if (
+      event.key === "Escape"
+    ) {
+
+      closeCustomerMenu();
+
     }
 
   }
 );
 
+}
+);
+
+/* =====================================================
+GLOBALS
+===================================================== */
+
 window.loadCustomer =
-  loadCustomer;
+loadCustomer;
 
 window.loadLatestAnnouncement =
-  loadLatestAnnouncement;
+loadLatestAnnouncement;
+
+window.loadDashboardStats =
+loadDashboardStats;
 
 window.loadDashboard =
-  loadDashboard;
+loadDashboard;
+
+window.openCustomerMenu =
+openCustomerMenu;
+
+window.closeCustomerMenu =
+closeCustomerMenu;
 
 window.showCustomerModule =
-  showCustomerModule;
+showCustomerModule;
 
 window.showCustomerHome =
-  showCustomerHome;
+showCustomerHome;
 
 window.logout =
-  logout;
-
-window.openMenu =
-  openMenu;
-
-window.closeMenu =
-  closeMenu;
+logout;
