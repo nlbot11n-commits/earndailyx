@@ -77,7 +77,6 @@ body{
 
   display:flex;
   align-items:center;
-  justify-content:space-between;
 
   padding:
     0
@@ -97,6 +96,47 @@ body{
 }
 
 
+.customer-menu-btn{
+
+  width:42px;
+  height:42px;
+
+  flex:0 0 42px;
+
+  border:
+    1px solid
+    #dfe8e5;
+
+  border-radius:13px;
+
+  background:#f4f7f6;
+
+  color:var(--green);
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  cursor:pointer;
+
+  font-size:24px;
+  font-weight:900;
+
+  transition:
+    .15s ease;
+}
+
+
+.customer-menu-btn:hover{
+  background:#eaf1ef;
+}
+
+
+.customer-menu-btn:active{
+  transform:scale(.94);
+}
+
+
 .customer-brand{
 
   display:flex;
@@ -105,6 +145,8 @@ body{
   gap:10px;
 
   min-width:0;
+
+  margin-left:14px;
 }
 
 
@@ -152,45 +194,6 @@ body{
 }
 
 
-.customer-menu-btn{
-
-  width:42px;
-  height:42px;
-
-  border:
-    1px solid
-    #dfe8e5;
-
-  border-radius:13px;
-
-  background:#f4f7f6;
-
-  color:var(--green);
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  cursor:pointer;
-
-  font-size:24px;
-  font-weight:900;
-
-  transition:
-    .15s ease;
-}
-
-
-.customer-menu-btn:hover{
-  background:#eaf1ef;
-}
-
-
-.customer-menu-btn:active{
-  transform:scale(.94);
-}
-
-
 /* =========================================================
    MENU OVERLAY
 ========================================================= */
@@ -221,7 +224,7 @@ body{
 
 
 /* =========================================================
-   PREMIUM 3-DOT MENU
+   PREMIUM MENU
 ========================================================= */
 
 .customer-menu{
@@ -229,7 +232,7 @@ body{
   position:fixed;
 
   top:0;
-  right:0;
+  left:0;
 
   width:min(90vw,370px);
   height:100vh;
@@ -244,10 +247,10 @@ body{
     );
 
   box-shadow:
-    -15px 0 40px
+    15px 0 40px
     rgba(0,0,0,.16);
 
-  transform:translateX(100%);
+  transform:translateX(-100%);
 
   transition:
     transform .22s ease;
@@ -266,7 +269,9 @@ body{
 }
 
 
-/* MENU HEADER */
+/* =========================================================
+   MENU HEADER
+========================================================= */
 
 .customer-menu-header{
 
@@ -338,8 +343,7 @@ body{
 
   cursor:pointer;
 
-  transition:
-    .15s ease;
+  transition:.15s ease;
 }
 
 
@@ -354,7 +358,9 @@ body{
 }
 
 
-/* MENU LIST */
+/* =========================================================
+   MENU LIST
+========================================================= */
 
 .customer-menu-list{
 
@@ -368,7 +374,9 @@ body{
 }
 
 
-/* EACH MENU ITEM = SEPARATE BOX */
+/* =========================================================
+   MENU BOXES
+========================================================= */
 
 .customer-menu-item{
 
@@ -427,18 +435,14 @@ body{
     rgba(7,59,53,.10);
 
   transform:
-    translateX(-2px);
+    translateX(2px);
 }
 
 
 .customer-menu-item:active{
-
-  transform:
-    scale(.985);
+  transform:scale(.985);
 }
 
-
-/* ICON BOX */
 
 .customer-menu-icon{
 
@@ -474,8 +478,6 @@ body{
 }
 
 
-/* MENU TEXT */
-
 .customer-menu-item > span:last-child{
 
   flex:1;
@@ -485,8 +487,6 @@ body{
   color:#173b36;
 }
 
-
-/* SMALL GOLD ACCENT ON HOVER */
 
 .customer-menu-item:hover .customer-menu-icon{
 
@@ -504,7 +504,9 @@ body{
 }
 
 
-/* LOGOUT BOX */
+/* =========================================================
+   LOGOUT
+========================================================= */
 
 .customer-menu-item.logout{
 
@@ -529,8 +531,7 @@ body{
   border-color:
     #e7aaa4;
 
-  background:
-    #fff4f2;
+  background:#fff4f2;
 
   box-shadow:
     0 9px 22px
@@ -551,18 +552,6 @@ body{
     #f2d1cd;
 
   color:#b42318;
-}
-
-
-.customer-menu-item.logout:hover .customer-menu-icon{
-
-  background:
-    #ffe4e1;
-
-  border-color:
-    #e7aaa4;
-
-  color:#a51d14;
 }
 
 
@@ -992,7 +981,6 @@ body{
 ========================================================= */
 
 .customer-quick-section{
-
   margin-top:21px;
 }
 
@@ -1125,6 +1113,10 @@ body{
     font-size:15px;
   }
 
+  .customer-brand{
+    margin-left:12px;
+  }
+
   .container{
     padding:
       13px
@@ -1176,11 +1168,8 @@ body{
 
   .customer-quick-btn{
     min-height:91px;
-
     padding:13px;
   }
-
-  /* MOBILE MENU */
 
   .customer-menu{
     width:min(92vw,370px);
@@ -1188,18 +1177,12 @@ body{
 
   .customer-menu-list{
     gap:9px;
-
-    padding:
-      13px
-      11px
-      22px;
+    padding:13px 11px 22px;
   }
 
   .customer-menu-item{
     min-height:62px;
-
     padding:10px;
-
     border-radius:16px;
   }
 
@@ -1224,7 +1207,6 @@ body{
 
   .customer-menu-item{
     gap:10px;
-
     font-size:13px;
   }
 
@@ -1232,7 +1214,6 @@ body{
     width:38px;
     height:38px;
     flex-basis:38px;
-
     font-size:16px;
   }
 
@@ -1252,6 +1233,21 @@ body{
 
 <header class="customer-topbar">
 
+
+  <!-- LEFT MENU BUTTON -->
+
+  <button
+    type="button"
+    class="customer-menu-btn"
+    onclick="openCustomerMenu()"
+    aria-label="Open menu"
+  >
+    ⋮
+  </button>
+
+
+  <!-- BRAND -->
+
   <div class="customer-brand">
 
     <div class="customer-brand-mark">
@@ -1263,16 +1259,6 @@ body{
     </div>
 
   </div>
-
-
-  <button
-    type="button"
-    class="customer-menu-btn"
-    onclick="openCustomerMenu()"
-    aria-label="Open menu"
-  >
-    ⋮
-  </button>
 
 </header>
 
@@ -1465,9 +1451,7 @@ body{
   </section>
 
 
-  <!-- ===================================================
-       ACCOUNT
-  ==================================================== -->
+  <!-- ACCOUNT -->
 
   <section class="grid">
 
@@ -1523,9 +1507,7 @@ body{
   </section>
 
 
-  <!-- ===================================================
-       TODAY'S OVERVIEW
-  ==================================================== -->
+  <!-- TODAY'S OVERVIEW -->
 
   <section class="dashboard-live-section">
 
@@ -1622,9 +1604,7 @@ body{
   </section>
 
 
-  <!-- ===================================================
-       ANNOUNCEMENT
-  ==================================================== -->
+  <!-- ANNOUNCEMENT -->
 
   <section
     id="announcementSection"
@@ -1653,9 +1633,7 @@ body{
   </section>
 
 
-  <!-- ===================================================
-       QUICK ACCESS
-  ==================================================== -->
+  <!-- QUICK ACCESS -->
 
   <section class="customer-quick-section">
 
