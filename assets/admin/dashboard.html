@@ -1485,7 +1485,29 @@
 <!-- ADMIN JAVASCRIPT -->
 
 <script src="/admin/js/admin.js"></script>
-<script src="/admin/js/vip-management.js"></script>
+<script>
+(async function () {
+  try {
+    const response = await fetch("/api/admin/dashboard-stats?t=" + Date.now(), {
+      credentials: "include"
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+      document.getElementById("vipUsers").textContent =
+        String(data.active_vip_members);
+
+      document.getElementById("pendingWithdrawals").textContent =
+        String(data.pending_withdrawals);
+    }
+  } catch (error) {
+    console.error("Dashboard stats load error:", error);
+  }
+})();
+</script>
+  
+  <script src="/admin/js/vip-management.js"></script>
 
 
 </body>
