@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>Announcements - EARNDAILYX Admin</title>
+
+  <link rel="stylesheet" href="/admin/admin.css">
+
+  <style>
+    .announcement-page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .announcement-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .announcement-header h1 {
+      margin: 0;
+      color: #073b35;
+    }
+
+    .announcement-header p {
+      margin: 5px 0 0;
+      color: #71807b;
+      font-size: 13px;
+    }
+
+    .announcement-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .announcement-grid {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .announcement-card {
+      background: #fff;
+      border: 1px solid #dfe7e4;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(6, 45, 40, .06);
+    }
+
+    .announcement-card h2 {
+      margin: 0 0 18px;
+      color: #073b35;
+      font-size: 18px;
+    }
+
+    .announcement-form-group {
+      margin-bottom: 14px;
+    }
+
+    .announcement-form-group label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #27332f;
+    }
+
+    .announcement-input,
+    .announcement-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #dfe7e4;
+      border-radius: 10px;
+      background: #f8faf9;
+      padding: 11px 12px;
+      font: inherit;
+      outline: none;
+    }
+
+    .announcement-input:focus,
+    .announcement-textarea:focus {
+      border-color: #0b5a4d;
+      background: #fff;
+    }
+
+    .announcement-textarea {
+      min-height: 130px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .announcement-preview {
+      margin-top: 8px;
+      border: 1px dashed #cfdad6;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f4f7f6;
+      display: none;
+    }
+
+    .announcement-preview img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .announcement-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 12px 0 18px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .announcement-form-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .announcement-btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 11px 16px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .announcement-btn-primary {
+      background: #073b35;
+      color: #fff;
+    }
+
+    .announcement-btn-primary:hover {
+      background: #0b5a4d;
+    }
+
+    .announcement-btn-secondary {
+      background: #e9efed;
+      color: #073b35;
+    }
+
+    .announcement-btn-danger {
+      background: #b42318;
+      color: #fff;
+    }
+
+    .announcement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .announcement-item {
+      border: 1px solid #dfe7e4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .announcement-item-image {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      display: block;
+      background: #f4f7f6;
+    }
+
+    .announcement-item-body {
+      padding: 15px;
+    }
+
+    .announcement-item-title {
+      margin: 0 0 7px;
+      color: #073b35;
+      font-size: 17px;
+      font-weight: 850;
+    }
+
+    .announcement-item-text {
+      margin: 0;
+      color: #4f5f5a;
+      white-space: pre-wrap;
+      line-height: 1.6;
+      font-size: 13px;
+    }
+
+    .announcement-item-meta {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #edf1ef;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: #71807b;
+    }
+
+    .announcement-status {
+      padding: 4px 9px;
+      border-radius: 20px;
+      font-weight: 800;
+    }
+
+    .announcement-status.active {
+      background: #e4f5ed;
+      color: #087443;
+    }
+
+    .announcement-status.inactive {
+      background: #f3e8e7;
+      color: #9c2b20;
+    }
+
+    .announcement-item-actions {
+      display: flex;
+      gap: 7px;
+      margin-top: 13px;
+    }
+
+    .announcement-small-btn {
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 11px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .announcement-edit {
+      background: #e8f0ee;
+      color: #073b35;
+    }
+
+    .announcement-delete {
+      background: #fbe9e7;
+      color: #b42318;
+    }
+
+    .announcement-empty {
+      padding: 35px 20px;
+      text-align: center;
+      color: #71807b;
+      border: 1px dashed #cfdad6;
+      border-radius: 12px;
+    }
+
+    .announcement-loading {
+      padding: 30px;
+      text-align: center;
+      color: #71807b;
+    }
+
+    .announcement-back {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (max-width: 850px) {
+      .announcement-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .announcement-header {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .announcement-page {
+        padding: 10px;
+      }
+
+      .announcement-card {
+        padding: 15px;
+      }
+
+      .announcement-form-actions,
+      .announcement-item-actions {
+        width: 100%;
+      }
+
+      .announcement-btn,
+      .announcement-small-btn {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="announcement-page">
+
+    <div class="announcement-header">
+
+      <div>
+        <h1>Announcements</h1>
+        <p>Create and manage customer announcements</p>
+      </div>
+
+      <div class="announcement-actions">
+
+        <button
+          type="button"
+          class="secondary-btn"
+          onclick="refreshAnnouncements()"
+        >
+          Refresh
+        </button>
+
+        <a
+          href="/admin/dashboard.html"
+          class="secondary-btn announcement-back"
+        >
+          Back
+        </a>
+
+      </div>
+
+    </div>
+
+
+    <div class="announcement-grid">
+
+      <!-- FORM -->
+
+      <section class="announcement-card">
+
+        <h2 id="announcementFormTitle">
+          Add Announcement
+        </h2>
+
+        <form id="announcementForm">
+
+          <input
+            type="hidden"
+            id="announcementId"
+          >
+
+          <div class="announcement-form-group">
+
+            <label for="announcementTitle">
+              Title
+            </label>
+
+            <input
+              id="announcementTitle"
+              class="announcement-input"
+              type="text"
+              maxlength="200"
+              placeholder="Announcement title"
+              required
+            >
+
+          </div>
+
+
+          <div class="announcement-form-group">
+
+            <label for="announcementText">
+              Message / Bangla Text
+            </label>
+
+            <textarea
+              id="announcementText"
+              class="announcement-textarea"
+              maxlength="5000"
+              placeholder="এখানে আপনার বাংলা ঘোষণা লিখুন..."
+              required
+            ></textarea>
+
+          </div>
+
+
+          <div class="announcement-form-group">
+
+            <label for="announcementImage">
+              Image URL
+            </label>
+
+            <input
+              id="announcementImage"
+              class="announcement-input"
+              type="url"
+              placeholder="https://example.com/image.jpg"
+            >
+
+            <div
+              id="announcementImagePreview"
+              class="announcement-preview"
+            >
+              <img
+                id="announcementPreviewImg"
+                src=""
+                alt="Announcement preview"
+              >
+            </div>
+
+          </div>
+
+
+          <label class="announcement-checkbox">
+
+            <input
+              id="announcementActive"
+              type="checkbox"
+              checked
+            >
+
+            Active — show to customers
+
+          </label>
+
+
+          <div class="announcement-form-actions">
+
+            <button
+              type="submit"
+              class="announcement-btn announcement-btn-primary"
+              id="announcementSaveBtn"
+            >
+              Add Announcement
+            </button>
+
+            <button
+              type="button"
+              class="announcement-btn announcement-btn-secondary"
+              id="announcementCancelBtn"
+            >
+              Clear
+            </button>
+
+          </div>
+
+        </form>
+
+      </section>
+
+
+      <!-- LIST -->
+
+      <section class="announcement-card">
+
+        <h2>
+          All Announcements
+        </h2>
+
+        <div
+          id="announcementsList"
+          class="announcement-list"
+        >
+
+          <div class="announcement-loading">
+            Loading announcements...
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+  <script src="/admin/js/announcements.js"></script>
+
+</body>
+
+</html>
