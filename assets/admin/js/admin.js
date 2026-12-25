@@ -2576,6 +2576,10 @@ function openVipPlans() {
 
   }
 
+  if (typeof window.ensureVipPaymentPanels === "function") {
+    window.ensureVipPaymentPanels();
+  }
+
   loadVipPlans();
 
 }
@@ -5992,13 +5996,43 @@ loadReferralSettings();
   window.editPaymentMethodCurrent=async id=>{try{const d=await api('/api/admin/payment-methods'); const x=(d.methods||[]).find(v=>Number(v.id)===Number(id)); if(x)paymentForm(x);}catch(e){alert(e.message);}};
   window.deletePaymentMethodCurrent=async id=>{if(!confirm('Delete this payment method?'))return;try{await api(`/api/admin/payment-methods/${id}`,{method:'DELETE'});loadPaymentMethodsCurrent();}catch(e){alert(e.message||'Delete failed.');}};
 
-  function initVipManagement(){
+  function ensureVipPaymentPanels(){
     const vip = $("vipSection");
-    if(vip){
-      ensureVipExtra();
-      loadVipPaymentsCurrent();
-      loadPaymentMethodsCurrent();
+    if(!vip) return;
+
+    ensureVipExtra();
+
+    const payments = $("vipPaymentsAdminBox");
+    const methods = $("paymentMethodsAdminBox");
+
+    [payments, methods].forEach(box => {
+      if(!box) return;
+      box.hidden = false;
+      box.style.display = "block";
+      box.style.visibility = "visible";
+      box.style.opacity = "1";
+    });
+
+    const refreshPayments = $("refreshVipPaymentsBtn");
+    if(refreshPayments && refreshPayments.dataset.edxBound !== "1"){
+      refreshPayments.dataset.edxBound = "1";
+      refreshPayments.addEventListener("click", loadVipPaymentsCurrent);
     }
+
+    const refreshMethods = $("refreshPaymentMethodsBtn");
+    if(refreshMethods && refreshMethods.dataset.edxBound !== "1"){
+      refreshMethods.dataset.edxBound = "1";
+      refreshMethods.addEventListener("click", loadPaymentMethodsCurrent);
+    }
+
+    loadVipPaymentsCurrent();
+    loadPaymentMethodsCurrent();
+  }
+
+  window.ensureVipPaymentPanels = ensureVipPaymentPanels;
+
+  function initVipManagement(){
+    ensureVipPaymentPanels();
   }
 
   document.addEventListener("click", event => {
@@ -6125,6 +6159,11 @@ loadReferralSettings();
     setupForms();
     setupAddTaskButton();
     initVipManagement();
+    setTimeout(() => {
+      if (typeof window.ensureVipPaymentPanels === "function") {
+        window.ensureVipPaymentPanels();
+      }
+    }, 250);
   }
 
   if(document.readyState === "loading"){
@@ -6220,34 +6259,4 @@ loadReferralSettings();
     await originalViewUser(Number(id));
     await addBalanceButton(Number(id));
   };
-})();
-
-
-/* =========================================================
-   VIP PAYMENT PANELS - FINAL VISIBILITY SAFETY
-========================================================= */
-(function(){
-  function forceVipPanels(){
-    const vip=document.getElementById('vipSection');
-    if(!vip) return;
-    const panels=[document.getElementById('vipPaymentsAdminBox'),document.getElementById('paymentMethodsAdminBox')];
-    panels.forEach(p=>{ if(p){ p.style.display='block'; p.style.visibility='visible'; p.style.opacity='1'; } });
-    const vp=document.getElementById('vipPaymentsAdminBody');
-    const pm=document.getElementById('paymentMethodsAdminBody');
-    if(vp && !vp.dataset.visibilityBound){
-      vp.dataset.visibilityBound='1';
-      if(typeof window.loadVipPaymentsCurrent==='function') window.loadVipPaymentsCurrent();
-    }
-    if(pm && !pm.dataset.visibilityBound){
-      pm.dataset.visibilityBound='1';
-      if(typeof window.loadPaymentMethodsCurrent==='function') window.loadPaymentMethodsCurrent();
-    }
-  }
-  window.ensureVipPaymentPanels=forceVipPanels;
-  document.addEventListener('click',function(e){
-    const b=e.target.closest('[data-section="vip"],[data-management="vip"]');
-    if(b) setTimeout(forceVipPanels,50);
-  });
-  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>setTimeout(forceVipPanels,100),{once:true});
-  else setTimeout(forceVipPanels,100);
 })();
