@@ -4045,3 +4045,380 @@ tbody tr:last-child td {
   }
 
 }
+
+/* =========================================================
+   PREMIUM VIP PAYMENT + PAYMENT MANAGEMENT
+========================================================= */
+
+#vipPaymentsAdminBox,
+#paymentMethodsAdminBox {
+  margin-top: 20px !important;
+  overflow: hidden !important;
+
+  border: 1px solid rgba(216,180,90,.22) !important;
+  border-radius: 20px !important;
+
+  background:
+    radial-gradient(
+      circle at 100% 0%,
+      rgba(216,180,90,.10),
+      transparent 32%
+    ),
+    #ffffff !important;
+
+  box-shadow:
+    0 12px 32px rgba(6,45,40,.09),
+    inset 0 1px 0 rgba(255,255,255,.9) !important;
+}
+
+/* Section header */
+
+#vipPaymentsAdminBox .module-head,
+#paymentMethodsAdminBox .module-head {
+  position: relative;
+  min-height: 76px;
+
+  padding: 17px 20px !important;
+
+  background:
+    linear-gradient(
+      135deg,
+      #063b34,
+      #07483e 65%,
+      #06332e
+    ) !important;
+
+  border-bottom:
+    1px solid rgba(216,180,90,.25) !important;
+}
+
+#vipPaymentsAdminBox .module-head::after,
+#paymentMethodsAdminBox .module-head::after {
+  content: "";
+
+  position: absolute;
+
+  right: -25px;
+  top: -55px;
+
+  width: 120px;
+  height: 160px;
+
+  transform: rotate(25deg);
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 42%,
+      rgba(216,180,90,.22) 43%,
+      rgba(216,180,90,.22) 50%,
+      transparent 51%
+    );
+
+  pointer-events: none;
+}
+
+#vipPaymentsAdminBox .module-head > div,
+#paymentMethodsAdminBox .module-head > div {
+  position: relative;
+  z-index: 2;
+
+  min-width: 0;
+}
+
+#vipPaymentsAdminBox .module-head h2,
+#paymentMethodsAdminBox .module-head h2,
+#vipPaymentsAdminBox .module-head h3,
+#paymentMethodsAdminBox .module-head h3 {
+  margin: 0 !important;
+
+  color: #ffffff !important;
+
+  font-size: 16px;
+  font-weight: 900;
+}
+
+#vipPaymentsAdminBox .module-head p,
+#paymentMethodsAdminBox .module-head p {
+  margin: 5px 0 0 !important;
+
+  color: rgba(255,255,255,.68) !important;
+
+  font-size: 11px;
+}
+
+/* Gold refresh button */
+
+#refreshVipPaymentsBtn,
+#refreshPaymentMethodsBtn {
+  position: relative;
+  z-index: 3;
+
+  min-height: 36px;
+
+  padding: 0 13px !important;
+
+  border: 1px solid rgba(216,180,90,.40) !important;
+  border-radius: 9px !important;
+
+  background:
+    rgba(216,180,90,.12) !important;
+
+  color:
+    #f0da96 !important;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  transition: .2s ease;
+}
+
+#refreshVipPaymentsBtn:hover,
+#refreshPaymentMethodsBtn:hover {
+  background:
+    rgba(216,180,90,.22) !important;
+
+  border-color:
+    rgba(216,180,90,.65) !important;
+
+  transform: translateY(-1px);
+}
+
+/* Body */
+
+#vipPaymentsAdminBox .module-body,
+#paymentMethodsAdminBox .module-body {
+  padding: 18px !important;
+
+  background:
+    rgba(247,251,249,.65) !important;
+}
+
+/* Tables */
+
+#vipPaymentsAdminBox .admin-data-table,
+#paymentMethodsAdminBox .admin-data-table {
+  width: 100%;
+  min-width: 760px;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  overflow: hidden;
+
+  border:
+    1px solid #e2ebe7;
+
+  border-radius: 13px;
+
+  background: #ffffff;
+}
+
+#vipPaymentsAdminBox .admin-data-table th,
+#paymentMethodsAdminBox .admin-data-table th {
+  padding: 12px 13px;
+
+  background:
+    #f0f6f3 !important;
+
+  color:
+    #54706a !important;
+
+  border-bottom:
+    1px solid #dfe9e5 !important;
+
+  font-size: 9px;
+  font-weight: 900;
+}
+
+#vipPaymentsAdminBox .admin-data-table td,
+#paymentMethodsAdminBox .admin-data-table td {
+  padding: 13px;
+
+  background: #ffffff !important;
+
+  color:
+    #263c37 !important;
+
+  border-bottom:
+    1px solid #edf2f0 !important;
+
+  font-size: 11px;
+}
+
+#vipPaymentsAdminBox .admin-data-table tbody tr:hover td,
+#paymentMethodsAdminBox .admin-data-table tbody tr:hover td {
+  background:
+    #fbfdfc !important;
+}
+
+/* Action buttons */
+
+#vipPaymentsAdminBox .small-btn,
+#paymentMethodsAdminBox .small-btn {
+  min-height: 31px;
+
+  padding: 0 10px;
+
+  border-radius: 7px;
+
+  border:
+    1px solid #dce7e3;
+
+  background:
+    #ffffff;
+
+  color:
+    #073b35 !important;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  transition: .2s ease;
+}
+
+#vipPaymentsAdminBox .small-btn:hover,
+#paymentMethodsAdminBox .small-btn:hover {
+  border-color:
+    #d8b45a;
+
+  background:
+    #fffaf0;
+
+  transform:
+    translateY(-1px);
+}
+
+/* VIP approve */
+
+#vipPaymentsAdminBox .small-btn:first-child {
+  border-color:
+    #b9dfce;
+
+  background:
+    #edf9f3;
+
+  color:
+    #19734f !important;
+}
+
+/* VIP reject */
+
+#vipPaymentsAdminBox .small-btn:nth-child(2) {
+  border-color:
+    #edcccc;
+
+  background:
+    #fff5f5;
+
+  color:
+    #b33d3d !important;
+}
+
+/* Add payment method */
+
+#paymentMethodsAdminBox .btn.primary {
+  min-height: 38px;
+
+  padding: 0 14px;
+
+  border: 0;
+
+  border-radius: 9px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #d8b45a,
+      #e5c878
+    ) !important;
+
+  color:
+    #062d28 !important;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  box-shadow:
+    0 5px 14px rgba(216,180,90,.18);
+
+  transition: .2s ease;
+}
+
+#paymentMethodsAdminBox .btn.primary:hover {
+  transform:
+    translateY(-1px);
+
+  box-shadow:
+    0 8px 18px rgba(216,180,90,.25);
+}
+
+/* Empty state */
+
+#vipPaymentsAdminBox .empty,
+#paymentMethodsAdminBox .empty,
+#vipPaymentsAdminBox .panel-message,
+#paymentMethodsAdminBox .panel-message {
+  min-height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  border:
+    1px dashed #d9e5e0;
+
+  border-radius: 12px;
+
+  background:
+    #fbfdfc;
+
+  color:
+    #71807b !important;
+
+  font-size: 11px;
+  font-weight: 650;
+
+  text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+  #vipPaymentsAdminBox,
+  #paymentMethodsAdminBox {
+    border-radius: 17px !important;
+  }
+
+  #vipPaymentsAdminBox .module-head,
+  #paymentMethodsAdminBox .module-head {
+    min-height: 72px;
+
+    padding: 15px !important;
+  }
+
+  #vipPaymentsAdminBox .module-head h2,
+  #paymentMethodsAdminBox .module-head h2,
+  #vipPaymentsAdminBox .module-head h3,
+  #paymentMethodsAdminBox .module-head h3 {
+    font-size: 14px;
+  }
+
+  #vipPaymentsAdminBox .module-head p,
+  #paymentMethodsAdminBox .module-head p {
+    font-size: 10px;
+  }
+
+  #vipPaymentsAdminBox .module-body,
+  #paymentMethodsAdminBox .module-body {
+    padding: 12px !important;
+  }
+
+  #vipPaymentsAdminBox .table-wrap,
+  #paymentMethodsAdminBox .table-wrap {
+    overflow-x: auto;
+  }
+}
