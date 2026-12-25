@@ -2576,10 +2576,6 @@ function openVipPlans() {
 
   }
 
-  if (typeof window.ensureVipPaymentPanels === "function") {
-    window.ensureVipPaymentPanels();
-  }
-
   loadVipPlans();
 
 }
@@ -5976,13 +5972,14 @@ loadReferralSettings();
   }
 
   function ensureVipExtra(){
-    const c=$('vipSection'); if(!c || $('vipPaymentsAdminBox')) return;
+    const c=$('vipSection'); if(!c) return;
+    if($('vipPaymentsAdminBox')) return;
     c.insertAdjacentHTML('beforeend',`<div id="vipPaymentsAdminBox" class="admin-subsection"><div class="section-title"><h3>VIP Payment Management</h3><button id="refreshVipPaymentsBtn" class="btn" type="button">Refresh</button></div><div id="vipPaymentsAdminBody" class="table-wrap">Loading...</div></div><div id="paymentMethodsAdminBox" class="admin-subsection"><div class="section-title"><h3>Payment Management</h3><button id="refreshPaymentMethodsBtn" class="btn" type="button">Refresh</button></div><div id="paymentMethodsAdminBody" class="table-wrap">Loading...</div></div>`);
     $('refreshVipPaymentsBtn').onclick=loadVipPaymentsCurrent; $('refreshPaymentMethodsBtn').onclick=loadPaymentMethodsCurrent;
   }
   async function loadVipPaymentsCurrent(){
     ensureVipExtra(); const b=$('vipPaymentsAdminBody'); if(!b)return; b.textContent='Loading...';
-    try{const d=await api(`/api/admin/vip-payments?t=${Date.now()}`); const rows=d.payments||[]; b.innerHTML=rows.length?`<table class="admin-data-table"><thead><tr><th>ID</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${esc(x.id)}</td><td>${esc(x.username||x.user_id)}</td><td>${esc(x.vip_plan||'—')}</td><td>৳${Number(x.amount||0).toFixed(2)}</td><td>${esc(x.payment_method||'—')}</td><td>${esc(x.transaction_id||'—')}</td><td>${esc(x.status||'—')}</td><td>${String(x.status||'').toLowerCase()==='pending'?`<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="small-btn" type="button" onclick="window.reviewVipPayment(${x.id},'approve')">Approve</button><button class="small-btn" type="button" onclick="window.reviewVipPayment(${x.id},'reject')">Reject</button></div>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No VIP payments found.</div>';}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
+    try{const d=await api(`/api/admin/vip-payments?t=${Date.now()}`); const rows=d.payments||[]; b.innerHTML=rows.length?`<table class="admin-data-table"><thead><tr><th>ID</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${esc(x.id)}</td><td>${esc(x.username||x.user_id)}</td><td>${esc(x.vip_plan||'—')}</td><td>৳${Number(x.amount||0).toFixed(2)}</td><td>${esc(x.payment_method||'—')}</td><td>${esc(x.transaction_id||'—')}</td><td>${esc(x.status||'—')}</td><td>${String(x.status||'').toLowerCase()==='pending'?`<button class="small-btn" onclick="window.reviewVipPayment(${x.id},'approve')">Approve</button> <button class="small-btn" onclick="window.reviewVipPayment(${x.id},'reject')">Reject</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No VIP payments found.</div>';}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
   }
   window.reviewVipPayment=async(id,action)=>{const note=action==='reject'?prompt('Admin note (optional):')||'': ''; if(!confirm(`${action==='approve'?'Approve':'Reject'} VIP payment #${id}?`))return; try{await api(`/api/admin/vip-payments/${id}/${action}`,{method:'POST',body:JSON.stringify({admin_note:note})}); await loadVipPaymentsCurrent(); alert('VIP payment '+action+'d successfully.');}catch(e){alert(e.message||'Action failed.');}};
 
@@ -5997,42 +5994,26 @@ loadReferralSettings();
   window.deletePaymentMethodCurrent=async id=>{if(!confirm('Delete this payment method?'))return;try{await api(`/api/admin/payment-methods/${id}`,{method:'DELETE'});loadPaymentMethodsCurrent();}catch(e){alert(e.message||'Delete failed.');}};
 
   function ensureVipPaymentPanels(){
-    const vip = $("vipSection");
+    const vip=$('vipSection');
     if(!vip) return;
-
     ensureVipExtra();
-
-    const payments = $("vipPaymentsAdminBox");
-    const methods = $("paymentMethodsAdminBox");
-
-    [payments, methods].forEach(box => {
-      if(!box) return;
-      box.hidden = false;
-      box.style.display = "block";
-      box.style.visibility = "visible";
-      box.style.opacity = "1";
+    ['vipPaymentsAdminBox','paymentMethodsAdminBox'].forEach(id=>{
+      const el=$(id);
+      if(el){ el.style.display='block'; el.hidden=false; }
     });
-
-    const refreshPayments = $("refreshVipPaymentsBtn");
-    if(refreshPayments && refreshPayments.dataset.edxBound !== "1"){
-      refreshPayments.dataset.edxBound = "1";
-      refreshPayments.addEventListener("click", loadVipPaymentsCurrent);
-    }
-
-    const refreshMethods = $("refreshPaymentMethodsBtn");
-    if(refreshMethods && refreshMethods.dataset.edxBound !== "1"){
-      refreshMethods.dataset.edxBound = "1";
-      refreshMethods.addEventListener("click", loadPaymentMethodsCurrent);
-    }
-
     loadVipPaymentsCurrent();
     loadPaymentMethodsCurrent();
   }
-
-  window.ensureVipPaymentPanels = ensureVipPaymentPanels;
+  window.ensureVipPaymentPanels=ensureVipPaymentPanels;
 
   function initVipManagement(){
-    ensureVipPaymentPanels();
+    const vip = $("vipSection");
+    if(vip){
+      ensureVipExtra();
+      loadVipPaymentsCurrent();
+      loadPaymentMethodsCurrent();
+      ensureVipPaymentPanels();
+    }
   }
 
   document.addEventListener("click", event => {
@@ -6159,11 +6140,6 @@ loadReferralSettings();
     setupForms();
     setupAddTaskButton();
     initVipManagement();
-    setTimeout(() => {
-      if (typeof window.ensureVipPaymentPanels === "function") {
-        window.ensureVipPaymentPanels();
-      }
-    }, 250);
   }
 
   if(document.readyState === "loading"){
