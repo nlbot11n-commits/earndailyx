@@ -283,79 +283,178 @@ async function loadUsers() {
               : "active-badge";
 
 
-          return `
+async function loadUsers() {
 
-            <tr>
+  const body = $("usersTableBody");
 
-              <td>
-                #${escapeHtml(user.id)}
-              </td>
+  if (!body) {
+    return;
+  }
 
-              <td>
-                <span class="user-name">
-                  ${escapeHtml(
-                    user.username ||
-                    "—"
-                  )}
-                </span>
-              </td>
+  body.innerHTML = `
+    <tr>
+      <td colspan="8" class="empty">
+        Loading users...
+      </td>
+    </tr>
+  `;
 
-              <td>
+  try {
+
+    const search =
+      $("userSearch")
+        ? $("userSearch").value.trim()
+        : "";
+
+    const status =
+      $("statusFilter")
+        ? $("statusFilter").value
+        : "all";
+
+    const params = new URLSearchParams();
+
+    if (search) {
+      params.set("search", search);
+    }
+
+    if (status !== "all") {
+      params.set("status", status);
+    }
+
+    const query =
+      params.toString()
+        ? "?" + params.toString()
+        : "";
+
+    const data =
+      await api("/api/admin/users" + query);
+
+    const users = data.users || [];
+
+    if ($("totalUsers")) {
+      $("totalUsers").textContent =
+        data.total ?? users.length;
+    }
+
+    if ($("activeUsers")) {
+      $("activeUsers").textContent =
+        users.filter(
+          user =>
+            String(user.status).toLowerCase() === "active"
+        ).length;
+    }
+
+    if ($("suspendedUsers")) {
+      $("suspendedUsers").textContent =
+        users.filter(
+          user =>
+            String(user.status).toLowerCase() === "suspended"
+        ).length;
+    }
+
+    if (!users.length) {
+
+      body.innerHTML = `
+        <tr>
+          <td colspan="8" class="empty">
+            No users found.
+          </td>
+        </tr>
+      `;
+
+      return;
+    }
+
+    body.innerHTML =
+      users.map(user => {
+
+        const userStatus =
+          String(
+            user.status || "active"
+          ).toLowerCase();
+
+        const badge =
+          userStatus === "suspended"
+            ? "suspended-badge"
+            : "active-badge";
+
+        const balance =
+          Number(user.balance || 0).toFixed(2);
+
+        return `
+
+          <tr>
+
+            <td>
+              #${escapeHtml(user.id)}
+            </td>
+
+            <td>
+              <span class="user-name">
                 ${escapeHtml(
-                  user.email ||
-                  "—"
+                  user.username || "—"
                 )}
-              </td>
+              </span>
+            </td>
 
-              <td>
-                ${escapeHtml(
-                  user.phone ||
-                  "—"
-                )}
-              </td>
+            <td>
+              ${escapeHtml(
+                user.email || "—"
+              )}
+            </td>
 
-              <td>
-                ${Number(
-                  user.balance ||
-                  0
-                ).toFixed(2)}
-              </td>
+            <td>
+              ${escapeHtml(
+                user.phone || "—"
+              )}
+            </td>
 
-              <td>
-                ${escapeHtml(
-                  user.vip_plan ||
-                  "None"
-                )}
-              </td>
+            <td>
+              ${balance}
+            </td>
 
-              <td>
+            <td>
+              ${escapeHtml(
+                user.vip_plan || "None"
+              )}
+            </td>
 
-                <span class="badge ${badge}">
-                  ${escapeHtml(
-                    userStatus
-                  )}
-                </span>
+            <td>
+              <span class="badge ${badge}">
+                ${escapeHtml(userStatus)}
+              </span>
+            </td>
 
-              </td>
+            <td>
 
-              <td>
+              <button
+                class="small-btn"
+                onclick="viewUser(${Number(user.id)})"
+              >
+                View
+              </button>
 
-                <button
-                  class="small-btn"
-                  onclick="viewUser(${Number(user.id)})"
-                >
-                  View
-                </button>
+              <button
+                class="small-btn"
+                onclick="adminAddBalance(${Number(user.id)}, '${escapeHtml(user.username || "")}')"
+              >
+                + Balance
+              </button>
 
-              </td>
+              <button
+                class="small-btn"
+                onclick="adminReduceBalance(${Number(user.id)}, '${escapeHtml(user.username || "")}')"
+              >
+                − Balance
+              </button>
 
-            </tr>
+            </td>
 
-          `;
+          </tr>
 
-        })
-        .join("");
+        `;
 
+      }).join("");
 
   }
 
@@ -364,9 +463,7 @@ async function loadUsers() {
     body.innerHTML = `
       <tr>
         <td colspan="8" class="empty">
-          ${escapeHtml(
-            error.message
-          )}
+          ${escapeHtml(error.message)}
         </td>
       </tr>
     `;
@@ -374,7 +471,6 @@ async function loadUsers() {
   }
 
 }
-
 
 async function viewUser(id) {
 
