@@ -5777,6 +5777,7 @@ loadTasks();
 
 loadReferralSettings();
 
+loadDashboardStats();
 });     
 
 /* =========================================================
