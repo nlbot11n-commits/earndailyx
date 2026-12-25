@@ -8,24 +8,34 @@ API HELPER
 
 async function api(path, options = {}) {
 
-const response = await fetch(path, {
-credentials: "include",
-...options,
-headers: {
-"Content-Type": "application/json",
-...(options.headers || {})
-}
-});
+  try {
 
-const data = await response.json();
+    const response = await fetch(path, {
+      credentials: "include",
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
+    });
 
-if (response.status === 401) {
-window.location.href = "/login.html";
-return null;
+    if (response.status === 401) {
+      window.location.href = "/login.html";
+      return null;
+    }
+
+    const data = await response.json();
+
+    return data;
+
+  } catch (error) {
+
+    console.error("API error:", path, error);
+
+    return null;
+  }
 }
 
-return data;
-}
 
 /* =====================================================
 CUSTOMER INFORMATION
@@ -33,48 +43,62 @@ CUSTOMER INFORMATION
 
 async function loadCustomer() {
 
-try {
+  try {
 
-const data =
-  await api("/api/me?t=" + Date.now());
+    const data =
+      await api("/api/me?t=" + Date.now());
 
-if (!data || !data.success) {
-  return;
+    if (!data || !data.success) {
+      return;
+    }
+
+    const user =
+      data.user || {};
+
+
+    if ($("customerName")) {
+
+      $("customerName").textContent =
+        user.username || "Customer";
+
+    }
+
+
+    if ($("customerBalance")) {
+
+      $("customerBalance").textContent =
+        "৳" +
+        Number(user.balance || 0).toFixed(2);
+
+    }
+
+
+    if ($("customerVip")) {
+
+      $("customerVip").textContent =
+        user.vip_plan || "None";
+
+    }
+
+
+    if ($("customerReferral")) {
+
+      $("customerReferral").textContent =
+        user.referral_code || "—";
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Customer dashboard error:",
+      error
+    );
+
+  }
+
 }
 
-const user =
-  data.user || {};
-
-if ($("customerName")) {
-  $("customerName").textContent =
-    user.username || "Customer";
-}
-
-if ($("customerBalance")) {
-  $("customerBalance").textContent =
-    "৳" +
-    Number(user.balance || 0).toFixed(2);
-}
-
-if ($("customerVip")) {
-  $("customerVip").textContent =
-    user.vip_plan || "None";
-}
-
-if ($("customerReferral")) {
-  $("customerReferral").textContent =
-    user.referral_code || "—";
-}
-
-} catch (error) {
-
-console.error(
-  "Customer dashboard error:",
-  error
-);
-
-}
-}
 
 /* =====================================================
 LATEST ANNOUNCEMENT
@@ -82,318 +106,351 @@ LATEST ANNOUNCEMENT
 
 async function loadLatestAnnouncement() {
 
-const section =
-$("announcementSection");
+  const section =
+    $("announcementSection");
 
-if (!section) {
-return;
-}
-
-try {
-
-const data =
-  await api(
-    "/api/announcements?t=" +
-    Date.now()
-  );
-
-if (!data || !data.success) {
-  return;
-}
-
-const announcements =
-  data.announcements || [];
-
-if (!announcements.length) {
-  return;
-}
-
-const announcement =
-  announcements[0];
-
-const title =
-  announcement.title ||
-  "ঘোষণা";
-
-const message =
-  announcement.message ||
-  "";
-
-const imageUrl =
-  announcement.image_url ||
-  "";
-
-section.innerHTML = `
-  <div class="announcement-title">
-    <span>📢</span>
-    <span>${escapeHtml(title)}</span>
-  </div>
-
-  ${
-    imageUrl
-      ? `
-        <img
-          src="${escapeHtml(imageUrl)}"
-          alt="Announcement"
-          style="
-            width:100%;
-            display:block;
-            border-radius:14px;
-            margin:12px 0;
-            object-fit:cover;
-          "
-        >
-      `
-      : ""
+  if (!section) {
+    return;
   }
 
-  <div class="announcement-text">
-    ${escapeHtml(message)}
-  </div>
+  try {
 
-  <a
-    href="/announcements.html"
-    style="
-      display:inline-block;
-      margin-top:12px;
-      font-weight:700;
-      color:#d8b45a;
-      text-decoration:none;
-    "
-  >
-    সব ঘোষণা দেখুন →
-  </a>
-`;
+    const data =
+      await api(
+        "/api/announcements?t=" +
+        Date.now()
+      );
 
-} catch (error) {
+    if (!data || !data.success) {
+      return;
+    }
 
-console.error(
-  "Latest announcement error:",
-  error
-);
+    const announcements =
+      data.announcements || [];
+
+    if (!announcements.length) {
+      return;
+    }
+
+    const announcement =
+      announcements[0];
+
+    const title =
+      announcement.title ||
+      "ঘোষণা";
+
+    const message =
+      announcement.message ||
+      "";
+
+    const imageUrl =
+      announcement.image_url ||
+      "";
+
+
+    section.innerHTML = `
+      <div class="announcement-title">
+        <span>📢</span>
+        <span>${escapeHtml(title)}</span>
+      </div>
+
+      ${
+        imageUrl
+          ? `
+            <img
+              src="${escapeHtml(imageUrl)}"
+              alt="Announcement"
+              style="
+                width:100%;
+                display:block;
+                border-radius:14px;
+                margin:12px 0;
+                object-fit:cover;
+              "
+            >
+          `
+          : ""
+      }
+
+      <div class="announcement-text">
+        ${escapeHtml(message)}
+      </div>
+
+      <a
+        href="/announcements.html"
+        style="
+          display:inline-block;
+          margin-top:12px;
+          font-weight:700;
+          color:#d8b45a;
+          text-decoration:none;
+        "
+      >
+        সব ঘোষণা দেখুন →
+      </a>
+    `;
+
+  } catch (error) {
+
+    console.error(
+      "Latest announcement error:",
+      error
+    );
+
+  }
 
 }
-}
+
 
 /* =====================================================
-QUICK DASHBOARD STATS
+DASHBOARD LIVE STATS
 ===================================================== */
 
 async function loadDashboardStats() {
 
-try {
+  try {
 
-const [
-  earningsData,
-  tasksData,
-  referralsData,
-  withdrawalData
-] = await Promise.all([
+    const [
+      earningsData,
+      tasksData,
+      referralsData,
+      withdrawalData
+    ] = await Promise.all([
 
-  api(
-    "/api/earnings?t=" +
-    Date.now()
-  ),
+      api(
+        "/api/earnings?t=" +
+        Date.now()
+      ),
 
-  api(
-    "/api/tasks?t=" +
-    Date.now()
-  ),
+      api(
+        "/api/tasks?t=" +
+        Date.now()
+      ),
 
-  api(
-    "/api/referrals?t=" +
-    Date.now()
-  ),
+      api(
+        "/api/referrals?t=" +
+        Date.now()
+      ),
 
-  api(
-    "/api/withdrawal/eligibility?t=" +
-    Date.now()
-  )
+      api(
+        "/api/withdrawal/eligibility?t=" +
+        Date.now()
+      )
 
-]);
+    ]);
 
 
-/* ===============================================
-   TODAY'S EARNINGS
-=============================================== */
+    /* ===============================================
+       TODAY'S EARNINGS
+    =============================================== */
 
-let todayEarnings = 0;
-
-if (
-  earningsData &&
-  earningsData.success
-) {
-
-  const earnings =
-    earningsData.earnings || [];
-
-  const now =
-    new Date();
-
-  const today =
-    now.toLocaleDateString(
-      "en-CA",
-      {
-        timeZone:
-          "Asia/Dhaka"
-      }
-    );
-
-  for (
-    const earning of earnings
-  ) {
-
-    if (!earning.created_at) {
-      continue;
-    }
-
-    const earningDate =
-      new Date(
-        String(
-          earning.created_at
-        ).replace(" ", "T") +
-        "Z"
-      );
+    let todayEarnings = 0;
 
     if (
-      !Number.isNaN(
-        earningDate.getTime()
-      )
+      earningsData &&
+      earningsData.success
     ) {
 
-      const date =
-        earningDate.toLocaleDateString(
+      const earnings =
+        earningsData.earnings || [];
+
+      const today =
+        new Intl.DateTimeFormat(
           "en-CA",
           {
-            timeZone:
-              "Asia/Dhaka"
+            timeZone: "Asia/Dhaka",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
           }
-        );
+        ).format(new Date());
 
-      if (date === today) {
 
-        todayEarnings +=
-          Number(
-            earning.amount || 0
+      for (
+        const earning of earnings
+      ) {
+
+        if (!earning.created_at) {
+          continue;
+        }
+
+        const rawDate =
+          String(
+            earning.created_at
           );
+
+        let earningDate;
+
+
+        /*
+         * D1 CURRENT_TIMESTAMP is UTC.
+         */
+
+        if (
+          rawDate.endsWith("Z")
+        ) {
+
+          earningDate =
+            new Date(rawDate);
+
+        } else {
+
+          earningDate =
+            new Date(
+              rawDate.replace(" ", "T") +
+              "Z"
+            );
+
+        }
+
+
+        if (
+          Number.isNaN(
+            earningDate.getTime()
+          )
+        ) {
+
+          continue;
+
+        }
+
+
+        const earningDay =
+          new Intl.DateTimeFormat(
+            "en-CA",
+            {
+              timeZone: "Asia/Dhaka",
+              year: "numeric",
+              month: "2-digit",
+              day: "2-digit"
+            }
+          ).format(earningDate);
+
+
+        if (
+          earningDay === today
+        ) {
+
+          todayEarnings +=
+            Number(
+              earning.amount || 0
+            );
+
+        }
 
       }
 
     }
 
+
+    if ($("todayEarnings")) {
+
+      $("todayEarnings").textContent =
+        "৳" +
+        todayEarnings.toFixed(2);
+
+    }
+
+
+    /* ===============================================
+       TODAY'S TASKS
+    =============================================== */
+
+    let completedTasks = 0;
+
+    if (
+      tasksData &&
+      tasksData.success &&
+      tasksData.daily
+    ) {
+
+      completedTasks =
+        Number(
+          tasksData.daily.completed || 0
+        );
+
+    }
+
+
+    if ($("todayTasks")) {
+
+      $("todayTasks").textContent =
+        String(completedTasks);
+
+    }
+
+
+    /* ===============================================
+       VALID LEVEL-1 REFERRALS
+    =============================================== */
+
+    let validReferrals = 0;
+
+    if (
+      referralsData &&
+      referralsData.success &&
+      referralsData.referral
+    ) {
+
+      validReferrals =
+        Number(
+          referralsData.referral
+            .valid_vip_referrals || 0
+        );
+
+    }
+
+
+    if ($("validLevel1Referrals")) {
+
+      $("validLevel1Referrals").textContent =
+        String(validReferrals);
+
+    }
+
+
+    /* ===============================================
+       WITHDRAWAL ELIGIBILITY
+    =============================================== */
+
+    let eligibilityText =
+      "Checking...";
+
+    if (
+      withdrawalData &&
+      withdrawalData.success &&
+      withdrawalData.eligibility
+    ) {
+
+      const eligibility =
+        withdrawalData.eligibility;
+
+      eligibilityText =
+        eligibility.eligible
+          ? "Eligible"
+          : "Not Eligible";
+
+    }
+
+
+    if ($("withdrawalEligibility")) {
+
+      $("withdrawalEligibility").textContent =
+        eligibilityText;
+
+    }
+
+  } catch (error) {
+
+    console.error(
+      "Dashboard stats error:",
+      error
+    );
+
   }
 
 }
 
-
-if ($("todayEarnings")) {
-
-  $("todayEarnings").textContent =
-    "৳" +
-    todayEarnings.toFixed(2);
-
-}
-
-
-/* ===============================================
-   TODAY'S TASKS
-=============================================== */
-
-if ($("todayTasks")) {
-
-  let completed =
-    0;
-
-  if (
-    tasksData &&
-    tasksData.success &&
-    tasksData.daily
-  ) {
-
-    completed =
-      Number(
-        tasksData.daily.completed || 0
-      );
-
-  }
-
-  $("todayTasks").textContent =
-    String(completed);
-
-}
-
-
-/* ===============================================
-   VALID LEVEL-1 REFERRALS
-=============================================== */
-
-if ($("validLevel1Referrals")) {
-
-  let validReferrals =
-    0;
-
-  if (
-    referralsData &&
-    referralsData.success &&
-    referralsData.referral
-  ) {
-
-    validReferrals =
-      Number(
-        referralsData.referral
-          .valid_vip_referrals || 0
-      );
-
-  }
-
-  $("validLevel1Referrals")
-    .textContent =
-      String(validReferrals);
-
-}
-
-
-/* ===============================================
-   WITHDRAWAL ELIGIBILITY
-=============================================== */
-
-if ($("withdrawalEligibility")) {
-
-  let text =
-    "Checking...";
-
-  if (
-    withdrawalData &&
-    withdrawalData.success &&
-    withdrawalData.eligibility
-  ) {
-
-    const eligibility =
-      withdrawalData.eligibility;
-
-    text =
-      eligibility.eligible
-        ? "Eligible"
-        : "Not Eligible";
-
-  }
-
-  $("withdrawalEligibility")
-    .textContent =
-      text;
-
-}
-
-} catch (error) {
-
-console.error(
-  "Dashboard stats error:",
-  error
-);
-
-}
-
-}
 
 /* =====================================================
 HTML ESCAPE
@@ -401,31 +458,15 @@ HTML ESCAPE
 
 function escapeHtml(value) {
 
-return String(
-value ?? ""
-)
-.replace(
-/&/g,
-"&"
-)
-.replace(
-/</g,
-"<"
-)
-.replace(
-/>/g,
-">"
-)
-.replace(
-/"/g,
-"""
-)
-.replace(
-/'/g,
-"'"
-);
+  return String(value ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 
 }
+
 
 /* =====================================================
 MENU
@@ -433,73 +474,96 @@ MENU
 
 function openCustomerMenu() {
 
-const menu =
-$("customerMenu");
+  const menu =
+    $("customerMenu");
 
-if (menu) {
-menu.classList.add("open");
+  const overlay =
+    $("customerMenuOverlay");
+
+  if (menu) {
+    menu.classList.add("open");
+  }
+
+  if (overlay) {
+    overlay.classList.add("open");
+  }
+
+  document.body.style.overflow =
+    "hidden";
+
 }
 
-}
 
 function closeCustomerMenu() {
 
-const menu =
-$("customerMenu");
+  const menu =
+    $("customerMenu");
 
-if (menu) {
-menu.classList.remove("open");
-}
+  const overlay =
+    $("customerMenuOverlay");
 
-}
+  if (menu) {
+    menu.classList.remove("open");
+  }
 
-function showCustomerModule(
-sectionId
-) {
+  if (overlay) {
+    overlay.classList.remove("open");
+  }
 
-const routes = {
-
-announcementSection:
-  "/announcements.html",
-
-businessChatSection:
-  "/business-chat.html",
-
-vipSection:
-  "/vip.html",
-
-earningsSection:
-  "/earnings.html",
-
-dailyTasksSection:
-  "/daily-tasks.html",
-
-referralSection:
-  "/referrals.html",
-
-withdrawalSection:
-  "/withdraw.html"
-
-};
-
-if (routes[sectionId]) {
-
-window.location.href =
-  routes[sectionId];
-
-return;
+  document.body.style.overflow =
+    "";
 
 }
 
-closeCustomerMenu();
+
+function showCustomerModule(sectionId) {
+
+  const routes = {
+
+    announcementSection:
+      "/announcements.html",
+
+    businessChatSection:
+      "/business-chat.html",
+
+    vipSection:
+      "/vip.html",
+
+    earningsSection:
+      "/earnings.html",
+
+    dailyTasksSection:
+      "/daily-tasks.html",
+
+    referralSection:
+      "/referrals.html",
+
+    withdrawalSection:
+      "/withdraw.html"
+
+  };
+
+
+  if (routes[sectionId]) {
+
+    window.location.href =
+      routes[sectionId];
+
+    return;
+
+  }
+
+  closeCustomerMenu();
 
 }
+
 
 function showCustomerHome() {
 
-closeCustomerMenu();
+  closeCustomerMenu();
 
 }
+
 
 /* =====================================================
 LOGOUT
@@ -507,30 +571,30 @@ LOGOUT
 
 async function logout() {
 
-try {
+  try {
 
-await api(
-  "/api/logout",
-  {
-    method: "POST",
-    body:
-      JSON.stringify({})
+    await api(
+      "/api/logout",
+      {
+        method: "POST",
+        body: JSON.stringify({})
+      }
+    );
+
+  } catch (error) {
+
+    console.error(
+      "Logout error:",
+      error
+    );
+
   }
-);
 
-} catch (error) {
-
-console.error(
-  "Logout error:",
-  error
-);
+  window.location.href =
+    "/login.html";
 
 }
 
-window.location.href =
-"/login.html";
-
-}
 
 /* =====================================================
 FULL DASHBOARD LOAD
@@ -538,118 +602,66 @@ FULL DASHBOARD LOAD
 
 async function loadDashboard() {
 
-await Promise.all([
+  await Promise.all([
 
-loadCustomer(),
+    loadCustomer(),
 
-loadLatestAnnouncement(),
+    loadLatestAnnouncement(),
 
-loadDashboardStats()
+    loadDashboardStats()
 
-]);
-
-}
-
-/* =====================================================
-START
-===================================================== */
-
-document.addEventListener(
-"DOMContentLoaded",
-function () {
-
-loadDashboard();
-
-
-const menuBtn =
-  $("menuBtn");
-
-if (menuBtn) {
-
-  menuBtn.addEventListener(
-    "click",
-    function () {
-
-      const menu =
-        $("customerMenu");
-
-      if (
-        menu &&
-        menu.classList.contains("open")
-      ) {
-
-        closeCustomerMenu();
-
-      } else {
-
-        openCustomerMenu();
-
-      }
-
-    }
-  );
+  ]);
 
 }
 
-
-const logoutBtn =
-  $("logoutBtn");
-
-if (logoutBtn) {
-
-  logoutBtn.addEventListener(
-    "click",
-    logout
-  );
-
-}
-
-
-document.addEventListener(
-  "keydown",
-  function (event) {
-
-    if (
-      event.key === "Escape"
-    ) {
-
-      closeCustomerMenu();
-
-    }
-
-  }
-);
-
-}
-);
 
 /* =====================================================
 GLOBALS
 ===================================================== */
 
 window.loadCustomer =
-loadCustomer;
+  loadCustomer;
 
 window.loadLatestAnnouncement =
-loadLatestAnnouncement;
+  loadLatestAnnouncement;
 
 window.loadDashboardStats =
-loadDashboardStats;
+  loadDashboardStats;
 
 window.loadDashboard =
-loadDashboard;
+  loadDashboard;
 
 window.openCustomerMenu =
-openCustomerMenu;
+  openCustomerMenu;
 
 window.closeCustomerMenu =
-closeCustomerMenu;
+  closeCustomerMenu;
 
 window.showCustomerModule =
-showCustomerModule;
+  showCustomerModule;
 
 window.showCustomerHome =
-showCustomerHome;
+  showCustomerHome;
 
 window.logout =
-logout;
+  logout;
+
+
+/* =====================================================
+START
+===================================================== */
+
+if (
+  document.readyState === "loading"
+) {
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    loadDashboard
+  );
+
+} else {
+
+  loadDashboard();
+
+}
