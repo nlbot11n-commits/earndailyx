@@ -409,7 +409,8 @@
     .grid {
       display: grid;
 
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns:
+        repeat(2, minmax(0, 1fr));
 
       gap: 12px;
 
@@ -1052,8 +1053,6 @@
       <div class="dashboard-live-grid">
 
 
-        <!-- TODAY'S EARNINGS -->
-
         <div class="dashboard-live-card">
 
           <div class="dashboard-live-icon">
@@ -1073,8 +1072,6 @@
 
         </div>
 
-
-        <!-- TODAY'S TASKS -->
 
         <div class="dashboard-live-card">
 
@@ -1096,8 +1093,6 @@
         </div>
 
 
-        <!-- VALID LEVEL 1 REFERRALS -->
-
         <div class="dashboard-live-card">
 
           <div class="dashboard-live-icon">
@@ -1117,8 +1112,6 @@
 
         </div>
 
-
-        <!-- WITHDRAWAL ELIGIBILITY -->
 
         <div class="dashboard-live-card eligibility-card">
 
@@ -1155,14 +1148,24 @@
     >
 
       <div class="announcement-title">
-        <span>📢</span>
-        <span>Announcement</span>
+
+        <span>
+          📢
+        </span>
+
+        <span>
+          Announcement
+        </span>
+
       </div>
 
+
       <div class="announcement-text">
+
         Welcome to EARNDAILYX. Use the menu or Quick Access
         to manage your account, tasks, VIP membership,
         referrals and withdrawals.
+
       </div>
 
     </section>
@@ -1275,381 +1278,13 @@
 
 
   <!-- =====================================================
-       HOME SCRIPT
+       IMPORTANT:
+       dashboard.js is the ONLY dashboard JavaScript.
+       Do not add another inline script here.
   ====================================================== -->
 
-  <script>
-
-    const $ = id =>
-      document.getElementById(id);
-
-
-    async function api(
-      url,
-      options = {}
-    ) {
-
-      const config = {
-        credentials: "include",
-        ...options,
-        headers: {
-          "Content-Type": "application/json",
-          ...(options.headers || {})
-        }
-      };
-
-
-      const response =
-        await fetch(
-          url,
-          config
-        );
-
-
-      let data = null;
-
-
-      try {
-
-        data =
-          await response.json();
-
-      } catch (error) {
-
-        data = {
-          success: false,
-          error: "Invalid server response."
-        };
-
-      }
-
-
-      return data;
-
-    }
-
-
-    async function loadCustomer() {
-
-      let data = null;
-
-      let lastError = null;
-
-
-      for (
-        let attempt = 1;
-        attempt <= 3;
-        attempt++
-      ) {
-
-        try {
-
-          data =
-            await api(
-              "/api/me"
-            );
-
-
-          if (
-            data &&
-            data.success &&
-            data.user
-          ) {
-
-            break;
-
-          }
-
-
-          lastError =
-            new Error(
-              (
-                data &&
-                data.error
-              ) ||
-              "Customer session unavailable."
-            );
-
-        } catch (error) {
-
-          lastError = error;
-
-        }
-
-
-        if (
-          attempt < 3
-        ) {
-
-          await new Promise(
-            resolve =>
-              setTimeout(
-                resolve,
-                300
-              )
-          );
-
-        }
-
-      }
-
-
-      if (
-        !data ||
-        !data.success ||
-        !data.user
-      ) {
-
-        console.error(
-          "Customer load error:",
-          lastError
-        );
-
-        location.href =
-          "/login.html";
-
-        return;
-
-      }
-
-
-      const user =
-        data.user;
-
-
-      if (
-        $("customerName")
-      ) {
-
-        $("customerName")
-          .textContent =
-          user.username ||
-          "Customer";
-
-      }
-
-
-      if (
-        $("customerBalance")
-      ) {
-
-        $("customerBalance")
-          .textContent =
-          "৳" +
-          Number(
-            user.balance || 0
-          ).toFixed(2);
-
-      }
-
-
-      if (
-        $("customerVip")
-      ) {
-
-        $("customerVip")
-          .textContent =
-          user.vip_plan ||
-          "None";
-
-      }
-
-
-      if (
-        $("customerReferral")
-      ) {
-
-        $("customerReferral")
-          .textContent =
-          user.referral_code ||
-          "—";
-
-      }
-
-    }
-
-
-    function openCustomerMenu() {
-
-      const menu =
-        $("customerMenu");
-
-      const overlay =
-        $("customerMenuOverlay");
-
-
-      if (menu) {
-
-        menu.classList.add(
-          "open"
-        );
-
-      }
-
-
-      if (overlay) {
-
-        overlay.classList.add(
-          "open"
-        );
-
-      }
-
-
-      document.body.style.overflow =
-        "hidden";
-
-    }
-
-
-    function closeCustomerMenu() {
-
-      const menu =
-        $("customerMenu");
-
-      const overlay =
-        $("customerMenuOverlay");
-
-
-      if (menu) {
-
-        menu.classList.remove(
-          "open"
-        );
-
-      }
-
-
-      if (overlay) {
-
-        overlay.classList.remove(
-          "open"
-        );
-
-      }
-
-
-      document.body.style.overflow =
-        "";
-
-    }
-
-
-    function showCustomerModule(
-      sectionId
-    ) {
-
-      const routes = {
-
-        announcementSection:
-          "/announcements.html",
-
-        businessChatSection:
-          "/business-chat.html",
-
-        vipSection:
-          "/vip.html",
-
-        earningsSection:
-          "/earnings.html",
-
-        dailyTasksSection:
-          "/daily-tasks.html",
-
-        referralSection:
-          "/referrals.html",
-
-        withdrawalSection:
-          "/withdraw.html"
-
-      };
-
-
-      const route =
-        routes[sectionId];
-
-
-      closeCustomerMenu();
-
-
-      if (route) {
-
-        window.location.href =
-          route;
-
-      }
-
-    }
-
-
-    function showCustomerHome() {
-
-      closeCustomerMenu();
-
-    }
-
-
-    async function logout() {
-
-      try {
-
-        await api(
-          "/api/logout",
-          {
-            method: "POST"
-          }
-        );
-
-      } catch (error) {
-
-        console.error(
-          "Logout error:",
-          error
-        );
-
-      }
-
-
-      location.href =
-        "/login.html";
-
-    }
-
-
-    document.addEventListener(
-      "keydown",
-      function (event) {
-
-        if (
-          event.key === "Escape"
-        ) {
-
-          closeCustomerMenu();
-
-        }
-
-      }
-    );
-
-
-    showCustomerHome();
-
-    loadCustomer();
-
-
-    window.addEventListener(
-      "pageshow",
-      function () {
-
-        showCustomerHome();
-
-      }
-    );
-
-  </script>
-
-
   <script src="/js/dashboard.js"></script>
+
 
 </body>
 
