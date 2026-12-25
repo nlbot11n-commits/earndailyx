@@ -137,12 +137,14 @@ body{
 }
 
 
+/* =========================================================
+   PREMIUM HEADER LOGO
+========================================================= */
+
 .customer-brand{
 
   display:flex;
   align-items:center;
-
-  gap:10px;
 
   min-width:0;
 
@@ -150,47 +152,15 @@ body{
 }
 
 
-.customer-brand-mark{
+.customer-logo{
 
-  width:39px;
-  height:39px;
+  width:145px;
+  height:44px;
 
-  flex:0 0 39px;
+  display:block;
 
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  border-radius:12px;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--green),
-      var(--green2)
-    );
-
-  color:var(--gold2);
-
-  font-size:20px;
-  font-weight:950;
-
-  box-shadow:
-    0 5px 13px
-    rgba(7,59,53,.16);
-}
-
-
-.customer-brand-text{
-
-  color:var(--green);
-
-  font-size:17px;
-  font-weight:900;
-
-  letter-spacing:.5px;
-
-  white-space:nowrap;
+  object-fit:contain;
+  object-position:left center;
 }
 
 
@@ -1109,8 +1079,9 @@ body{
     padding:0 13px;
   }
 
-  .customer-brand-text{
-    font-size:15px;
+  .customer-logo{
+    width:135px;
+    height:42px;
   }
 
   .customer-brand{
@@ -1201,6 +1172,11 @@ body{
 
 @media(max-width:350px){
 
+  .customer-logo{
+    width:125px;
+    height:40px;
+  }
+
   .customer-menu{
     width:94vw;
   }
@@ -1250,13 +1226,11 @@ body{
 
   <div class="customer-brand">
 
-    <div class="customer-brand-mark">
-      E
-    </div>
-
-    <div class="customer-brand-text">
-      EARNDAILYX
-    </div>
+    <img
+      src="/logo.png"
+      alt="EARNDAILYX"
+      class="customer-logo"
+    >
 
   </div>
 
