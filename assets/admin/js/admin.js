@@ -6038,21 +6038,6 @@ loadReferralSettings();
     }
   }, true);
 
-  function fixedAddTask(){
-    ensureTaskModal();
-    const form = document.getElementById("edxTaskForm");
-    form.dataset.id = "";
-    document.getElementById("edxTaskTitle").value = "";
-    document.getElementById("edxTaskCategory").value = "General";
-    document.getElementById("edxTaskReward").value = "1";
-    document.getElementById("edxTaskLimit").value = "1";
-    document.getElementById("edxTaskLink").value = "";
-    document.getElementById("edxTaskDescription").value = "";
-    document.getElementById("edxTaskStatus").value = "active";
-    document.getElementById("edxTaskModalTitle").textContent = "Add Task";
-    openModalById("edxTaskModal");
-  }
-
   function setupForms(){
     const taskForm = document.getElementById("edxTaskForm");
     if(taskForm){
@@ -6060,10 +6045,8 @@ loadReferralSettings();
         event.preventDefault();
         const id = taskForm.dataset.id;
         try{
-          await api(
-            id ? `/api/admin/tasks/${Number(id)}` : "/api/admin/tasks",
-            {
-            method: id ? "PUT" : "POST",
+          await api(`/api/admin/tasks/${Number(id)}`, {
+            method:"POST",
             body:JSON.stringify({
               title:document.getElementById("edxTaskTitle").value.trim(),
               category:document.getElementById("edxTaskCategory").value.trim(),
@@ -6073,8 +6056,7 @@ loadReferralSettings();
               description:document.getElementById("edxTaskDescription").value.trim(),
               status:document.getElementById("edxTaskStatus").value
             })
-            }
-          );
+          });
           closeModalById("edxTaskModal");
           await loadTasks();
           alert("Task updated successfully.");
@@ -6117,8 +6099,6 @@ loadReferralSettings();
 
     window.viewUser = fixedViewUser;
     window.editTask = fixedEditTask;
-    window.openTaskModal = fixedAddTask;
-    window.addTask = fixedAddTask;
     window.editVipPlan = fixedEditVip;
 
     setupForms();
@@ -6218,31 +6198,4 @@ loadReferralSettings();
     await originalViewUser(Number(id));
     await addBalanceButton(Number(id));
   };
-})();
-
-/* =========================================================
-   TASK MANAGEMENT - ADD TASK BUTTON
-========================================================= */
-(function ensureTaskAddButton(){
-  function addButton(){
-    const section = document.getElementById("tasksSection");
-    if(!section || document.getElementById("edxAddTaskBtn")) return;
-
-    const bar = document.createElement("div");
-    bar.style.cssText = "display:flex;justify-content:flex-end;align-items:center;margin:0 0 14px;";
-    bar.innerHTML = '<button id="edxAddTaskBtn" type="button" class="btn primary">+ Add Task</button>';
-
-    const container = document.getElementById("tasksContainer");
-    section.insertBefore(bar, container || section.firstElementChild);
-
-    document.getElementById("edxAddTaskBtn").onclick = function(){
-      if(typeof window.addTask === "function") window.addTask();
-    };
-  }
-
-  if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", addButton, {once:true});
-  }else{
-    addButton();
-  }
 })();
