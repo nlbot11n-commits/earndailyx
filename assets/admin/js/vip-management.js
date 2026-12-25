@@ -1,21 +1,12 @@
 /* =========================================================
    EARNDAILYX ADMIN
    VIP MANAGEMENT MODULE
-   ---------------------------------------------------------
+
    Handles:
    1. VIP Payment Management
    2. Payment Method Management
 
-   Uses existing dashboard containers:
-   #vipPaymentsAdminBox
-   #vipPaymentsAdminBody
-   #refreshVipPaymentsBtn
-
-   #paymentMethodsAdminBox
-   #paymentMethodsAdminBody
-   #refreshPaymentMethodsBtn
-
-   Does NOT modify admin.js
+   Uses existing dashboard containers.
 ========================================================= */
 
 (function () {
@@ -42,16 +33,14 @@
   }
 
   async function api(url, options = {}) {
-    const opts = {
+    const response = await fetch(url, {
       credentials: "include",
       ...options,
       headers: {
         "Content-Type": "application/json",
         ...(options.headers || {})
       }
-    };
-
-    const response = await fetch(url, opts);
+    });
 
     let data = {};
 
@@ -72,11 +61,11 @@
     return data;
   }
 
-  function showMessage(container, message, type = "") {
+  function showMessage(container, message) {
     if (!container) return;
 
     container.innerHTML = `
-      <div class="panel-message ${type ? " " + escapeHtml(type) : ""}">
+      <div class="panel-message">
         ${escapeHtml(message)}
       </div>
     `;
@@ -140,8 +129,6 @@
                   payment.plan ||
                   ("VIP #" + (payment.vip_plan_id || "-"));
 
-                const amount = money(payment.amount);
-
                 const method =
                   payment.payment_method ||
                   payment.method ||
@@ -153,7 +140,8 @@
                   "-";
 
                 const status =
-                  String(payment.status || "pending").toLowerCase();
+                  String(payment.status || "pending")
+                    .toLowerCase();
 
                 const created =
                   payment.created_at ||
@@ -175,6 +163,7 @@
                   status === "pending"
                     ? `
                       <div class="action-buttons">
+
                         <button
                           type="button"
                           class="small-btn"
@@ -190,6 +179,7 @@
                         >
                           Reject
                         </button>
+
                       </div>
                     `
                     : `
@@ -204,7 +194,10 @@
 
                 return `
                   <tr>
-                    <td>#${id}</td>
+
+                    <td>
+                      #${id}
+                    </td>
 
                     <td>
                       <strong>
@@ -218,7 +211,7 @@
 
                     <td>
                       <strong>
-                        ${escapeHtml(amount)}
+                        ${escapeHtml(money(payment.amount))}
                       </strong>
                     </td>
 
@@ -243,6 +236,7 @@
                     <td>
                       ${action}
                     </td>
+
                   </tr>
                 `;
               }).join("")}
@@ -259,10 +253,15 @@
 
       showMessage(
         body,
-        error.message || "Failed to load VIP payments."
+        error.message ||
+        "Failed to load VIP payments."
       );
     }
   }
+
+  /* =======================================================
+     APPROVE / REJECT VIP PAYMENT
+  ======================================================= */
 
   async function reviewVipPayment(id, action) {
     if (!id) return;
@@ -333,6 +332,7 @@
       if (!methods.length) {
         body.innerHTML = `
           <div class="panel-message">
+
             No payment methods added yet.
 
             <div style="margin-top:14px;">
@@ -344,13 +344,16 @@
                 + Add Payment Method
               </button>
             </div>
+
           </div>
         `;
+
         return;
       }
 
       body.innerHTML = `
         <div style="margin-bottom:16px;">
+
           <button
             type="button"
             class="primary-btn"
@@ -358,10 +361,12 @@
           >
             + Add Payment Method
           </button>
+
         </div>
 
         <div class="table-wrap">
           <table class="admin-table">
+
             <thead>
               <tr>
                 <th>ID</th>
@@ -374,8 +379,11 @@
             </thead>
 
             <tbody>
+
               ${methods.map((method) => {
-                const id = Number(method.id || 0);
+
+                const id =
+                  Number(method.id || 0);
 
                 const name =
                   method.name ||
@@ -396,11 +404,15 @@
                 const active =
                   Number(method.active) === 1 ||
                   method.active === true ||
-                  String(method.status || "").toLowerCase() === "active";
+                  String(method.status || "")
+                    .toLowerCase() === "active";
 
                 return `
                   <tr>
-                    <td>#${id}</td>
+
+                    <td>
+                      #${id}
+                    </td>
 
                     <td>
                       <strong>
@@ -417,14 +429,25 @@
                     </td>
 
                     <td>
+
                       <span class="status-badge ${
-                        active ? "status-active" : "status-suspended"
+                        active
+                          ? "status-active"
+                          : "status-suspended"
                       }">
-                        ${active ? "Active" : "Inactive"}
+
+                        ${
+                          active
+                            ? "Active"
+                            : "Inactive"
+                        }
+
                       </span>
+
                     </td>
 
                     <td>
+
                       <div class="action-buttons">
 
                         <button
@@ -444,11 +467,15 @@
                         </button>
 
                       </div>
+
                     </td>
+
                   </tr>
                 `;
               }).join("")}
+
             </tbody>
+
           </table>
         </div>
       `;
@@ -472,15 +499,15 @@
   ======================================================= */
 
   async function addPaymentMethod() {
-    const name = prompt(
+    const nameInput = prompt(
       "Payment method name:\nExample: Bkash"
     );
 
-    if (name === null) return;
+    if (nameInput === null) return;
 
-    const cleanName = name.trim();
+    const name = nameInput.trim();
 
-    if (!cleanName) {
+    if (!name) {
       alert("Payment method name is required.");
       return;
     }
@@ -516,10 +543,11 @@
         "/api/admin/payment-methods",
         {
           method: "POST",
+
           body: JSON.stringify({
-            name: cleanName,
-            type: type,
-            account: account,
+            name,
+            type,
+            account,
             active: 1
           })
         }
@@ -546,25 +574,40 @@
 
   /* =======================================================
      EDIT PAYMENT METHOD
+     
+     IMPORTANT:
+     The backend does NOT have:
+     GET /api/admin/payment-methods/:id
+
+     So we load the existing list and find the
+     selected ID from that list.
   ======================================================= */
 
   async function editPaymentMethod(id) {
     if (!id) return;
 
     try {
+
       const data = await api(
-        `/api/admin/payment-methods/${id}?t=${Date.now()}`
+        "/api/admin/payment-methods?t=" + Date.now()
       );
 
+      const methods =
+        Array.isArray(data.methods)
+          ? data.methods
+          : [];
+
       const method =
-        data.method ||
-        data.payment_method ||
-        (Array.isArray(data.methods)
-          ? data.methods[0]
-          : null);
+        methods.find(
+          item =>
+            Number(item.id) === Number(id)
+        );
 
       if (!method) {
-        alert("Payment method not found.");
+        alert(
+          "Payment method not found."
+        );
+
         return;
       }
 
@@ -584,39 +627,79 @@
         method.account_number ||
         "";
 
-      const name = prompt(
+      const nameInput = prompt(
         "Payment method name:",
         currentName
       );
 
-      if (name === null) return;
+      if (nameInput === null) return;
 
-      const type = prompt(
+      const name = nameInput.trim();
+
+      if (!name) {
+        alert(
+          "Payment method name is required."
+        );
+
+        return;
+      }
+
+      const typeInput = prompt(
         "Payment type:",
         currentType
       );
 
-      if (type === null) return;
+      if (typeInput === null) return;
 
-      const account = prompt(
+      const type = typeInput.trim();
+
+      if (!type) {
+        alert(
+          "Payment type is required."
+        );
+
+        return;
+      }
+
+      const accountInput = prompt(
         "Account / Mobile Number:",
         currentAccount
       );
 
-      if (account === null) return;
+      if (accountInput === null) return;
+
+      const account =
+        accountInput.trim();
+
+      if (!account) {
+        alert(
+          "Account / Mobile Number is required."
+        );
+
+        return;
+      }
+
+      const currentlyActive =
+        Number(method.active) === 1 ||
+        method.active === true ||
+        String(method.status || "")
+          .toLowerCase() === "active";
 
       const active = confirm(
-        "Press OK for Active.\nPress Cancel for Inactive."
+        currentlyActive
+          ? "Payment method is currently ACTIVE.\n\nPress OK to keep it Active.\nPress Cancel to make it Inactive."
+          : "Payment method is currently INACTIVE.\n\nPress OK to make it Active.\nPress Cancel to keep it Inactive."
       );
 
       await api(
         `/api/admin/payment-methods/${id}`,
         {
           method: "PUT",
+
           body: JSON.stringify({
-            name: name.trim(),
-            type: type.trim(),
-            account: account.trim(),
+            name,
+            type,
+            account,
             active: active ? 1 : 0
           })
         }
@@ -629,6 +712,7 @@
       await loadPaymentMethods();
 
     } catch (error) {
+
       console.error(
         "Edit payment method error:",
         error
@@ -655,6 +739,7 @@
     if (!confirmed) return;
 
     try {
+
       await api(
         `/api/admin/payment-methods/${id}`,
         {
@@ -669,6 +754,7 @@
       await loadPaymentMethods();
 
     } catch (error) {
+
       console.error(
         "Delete payment method error:",
         error
@@ -686,10 +772,15 @@
   ======================================================= */
 
   function setupRefreshButtons() {
+
     const vipRefresh =
       $("refreshVipPaymentsBtn");
 
-    if (vipRefresh && !vipRefresh.dataset.edxBound) {
+    if (
+      vipRefresh &&
+      !vipRefresh.dataset.edxBound
+    ) {
+
       vipRefresh.dataset.edxBound = "1";
 
       vipRefresh.addEventListener(
@@ -707,6 +798,7 @@
       methodsRefresh &&
       !methodsRefresh.dataset.edxBound
     ) {
+
       methodsRefresh.dataset.edxBound = "1";
 
       methodsRefresh.addEventListener(
@@ -719,29 +811,23 @@
   }
 
   /* =======================================================
-     INITIALIZE
-  ======================================================= */
-
-  async function init() {
-    setupRefreshButtons();
-
-    await Promise.all([
-      loadVipPayments(),
-      loadPaymentMethods()
-    ]);
-  }
-
-  /* =======================================================
      PUBLIC API
   ======================================================= */
 
   window.vipPayments = {
+
     approve: function (id) {
-      return reviewVipPayment(id, "approve");
+      return reviewVipPayment(
+        id,
+        "approve"
+      );
     },
 
     reject: function (id) {
-      return reviewVipPayment(id, "reject");
+      return reviewVipPayment(
+        id,
+        "reject"
+      );
     },
 
     view: function (id) {
@@ -751,37 +837,61 @@
     load: function () {
       return loadVipPayments();
     }
+
   };
 
   window.edxVipManagement = {
+
     init: init,
 
-    loadVipPayments: loadVipPayments,
+    loadVipPayments:
+      loadVipPayments,
 
-    loadPaymentMethods: loadPaymentMethods,
+    loadPaymentMethods:
+      loadPaymentMethods,
 
-    reviewVipPayment: reviewVipPayment,
+    reviewVipPayment:
+      reviewVipPayment,
 
-    addPaymentMethod: addPaymentMethod,
+    addPaymentMethod:
+      addPaymentMethod,
 
-    editPaymentMethod: editPaymentMethod,
+    editPaymentMethod:
+      editPaymentMethod,
 
-    deletePaymentMethod: deletePaymentMethod
+    deletePaymentMethod:
+      deletePaymentMethod
+
   };
 
   /* =======================================================
-     START
+     INITIALIZE
   ======================================================= */
+
+  async function init() {
+
+    setupRefreshButtons();
+
+    await Promise.all([
+      loadVipPayments(),
+      loadPaymentMethods()
+    ]);
+
+  }
 
   if (
     document.readyState === "loading"
   ) {
+
     document.addEventListener(
       "DOMContentLoaded",
       init
     );
+
   } else {
+
     init();
+
   }
 
 })();
