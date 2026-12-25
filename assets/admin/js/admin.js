@@ -6219,3 +6219,30 @@ loadReferralSettings();
     await addBalanceButton(Number(id));
   };
 })();
+
+/* =========================================================
+   TASK MANAGEMENT - ADD TASK BUTTON
+========================================================= */
+(function ensureTaskAddButton(){
+  function addButton(){
+    const section = document.getElementById("tasksSection");
+    if(!section || document.getElementById("edxAddTaskBtn")) return;
+
+    const bar = document.createElement("div");
+    bar.style.cssText = "display:flex;justify-content:flex-end;align-items:center;margin:0 0 14px;";
+    bar.innerHTML = '<button id="edxAddTaskBtn" type="button" class="btn primary">+ Add Task</button>';
+
+    const container = document.getElementById("tasksContainer");
+    section.insertBefore(bar, container || section.firstElementChild);
+
+    document.getElementById("edxAddTaskBtn").onclick = function(){
+      if(typeof window.addTask === "function") window.addTask();
+    };
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", addButton, {once:true});
+  }else{
+    addButton();
+  }
+})();
