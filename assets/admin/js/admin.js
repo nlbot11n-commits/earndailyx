@@ -6092,6 +6092,26 @@ loadReferralSettings();
     }
   }
 
+  function setupAddTaskButton(){
+    const button = document.getElementById("addTaskBtn");
+    if(!button || button.dataset.edxBound === "1") return;
+    button.dataset.edxBound = "1";
+    button.addEventListener("click", function(){
+      const modal = ensureTaskModal();
+      const form = document.getElementById("edxTaskForm");
+      if(!form) return;
+      form.reset();
+      form.dataset.id = "";
+      const title = document.querySelector("#edxTaskModal h2, #edxTaskModal h3");
+      if(title) title.textContent = "Add Task";
+      document.getElementById("edxTaskReward").value = "0";
+      document.getElementById("edxTaskLimit").value = "1";
+      document.getElementById("edxTaskStatus").value = "active";
+      if(modal && modal.classList) modal.classList.add("show");
+      else if(modal && modal.style) modal.style.display = "flex";
+    });
+  }
+
   function boot(){
     ensureUserModal();
     ensureTaskModal();
@@ -6102,6 +6122,7 @@ loadReferralSettings();
     window.editVipPlan = fixedEditVip;
 
     setupForms();
+    setupAddTaskButton();
     initVipManagement();
   }
 
