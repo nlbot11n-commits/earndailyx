@@ -6001,6 +6001,18 @@ loadReferralSettings();
     }
   }
 
+  // VIP management visibility safety: always restore the payment panels
+  // whenever the VIP section is opened.
+  window.ensureVipPaymentPanels = function(){
+    try{
+      ensureVipExtra();
+      loadVipPaymentsCurrent();
+      loadPaymentMethodsCurrent();
+    }catch(error){
+      console.error("VIP payment panel error:", error);
+    }
+  };
+
   document.addEventListener("click", event => {
     const close = event.target.closest("[data-close-modal]");
     if(close){
@@ -6125,6 +6137,7 @@ loadReferralSettings();
     setupForms();
     setupAddTaskButton();
     initVipManagement();
+    window.ensureVipPaymentPanels();
   }
 
   if(document.readyState === "loading"){
