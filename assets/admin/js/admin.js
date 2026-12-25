@@ -6038,6 +6038,21 @@ loadReferralSettings();
     }
   }, true);
 
+  function fixedAddTask(){
+    ensureTaskModal();
+    const form = document.getElementById("edxTaskForm");
+    form.dataset.id = "";
+    document.getElementById("edxTaskTitle").value = "";
+    document.getElementById("edxTaskCategory").value = "General";
+    document.getElementById("edxTaskReward").value = "1";
+    document.getElementById("edxTaskLimit").value = "1";
+    document.getElementById("edxTaskLink").value = "";
+    document.getElementById("edxTaskDescription").value = "";
+    document.getElementById("edxTaskStatus").value = "active";
+    document.getElementById("edxTaskModalTitle").textContent = "Add Task";
+    openModalById("edxTaskModal");
+  }
+
   function setupForms(){
     const taskForm = document.getElementById("edxTaskForm");
     if(taskForm){
@@ -6045,8 +6060,10 @@ loadReferralSettings();
         event.preventDefault();
         const id = taskForm.dataset.id;
         try{
-          await api(`/api/admin/tasks/${Number(id)}`, {
-            method:"PUT",
+          await api(
+            id ? `/api/admin/tasks/${Number(id)}` : "/api/admin/tasks",
+            {
+            method: id ? "PUT" : "POST",
             body:JSON.stringify({
               title:document.getElementById("edxTaskTitle").value.trim(),
               category:document.getElementById("edxTaskCategory").value.trim(),
@@ -6056,7 +6073,8 @@ loadReferralSettings();
               description:document.getElementById("edxTaskDescription").value.trim(),
               status:document.getElementById("edxTaskStatus").value
             })
-          });
+            }
+          );
           closeModalById("edxTaskModal");
           await loadTasks();
           alert("Task updated successfully.");
@@ -6099,6 +6117,8 @@ loadReferralSettings();
 
     window.viewUser = fixedViewUser;
     window.editTask = fixedEditTask;
+    window.openTaskModal = fixedAddTask;
+    window.addTask = fixedAddTask;
     window.editVipPlan = fixedEditVip;
 
     setupForms();
