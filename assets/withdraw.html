@@ -1,279 +1,895 @@
 <!doctype html><html lang="en"><head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">  <title>EARNDAILYX - Withdraw List</title>  <link rel="stylesheet" href="/style.css">  <style>
-    * {
-      box-sizing: border-box;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX - Withdraw Earnings</title><link rel="stylesheet" href="/style.css"><style>
+*{box-sizing:border-box}
 
-    body {
-      margin: 0;
-      background: #f4f7f6;
-      color: #173b36;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
+body{
+  margin:0;
+  background:#f4f7f6;
+  color:#173b36;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
 
-    .topbar {
-      background: #073b35;
-      color: #fff;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
+button,input,select{font:inherit}
 
-    .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: .4px;
-    }
+.topbar{
+  height:64px;
+  background:#073b35;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 16px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  box-shadow:0 2px 10px rgba(0,0,0,.08)
+}
 
-    .back-btn {
-      color: #d8b45a;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 14px;
-    }
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  letter-spacing:.4px
+}
 
-    .page {
-      max-width: 700px;
-      margin: 0 auto;
-      padding: 20px 14px 40px;
-    }
+.mark{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:#d8b45a;
+  color:#073b35;
+  display:grid;
+  place-items:center;
+  font-size:20px
+}
 
-    .hero {
-      background: linear-gradient(135deg, #073b35, #0b5148);
-      color: #fff;
-      border-radius: 18px;
-      padding: 22px 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 24px rgba(7, 59, 53, .12);
-    }
+.menu-btn{
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:27px;
+  line-height:1;
+  padding:4px 7px;
+  cursor:pointer
+}
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
+.page{
+  max-width:680px;
+  margin:0 auto;
+  padding:18px 14px 40px
+}
 
-    .hero-sub {
-      color: #d9e8e5;
-      font-size: 13px;
-    }
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#073b35;
+  text-decoration:none;
+  font-weight:700;
+  margin-bottom:14px
+}
 
-    .card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: 0 5px 18px rgba(7, 59, 53, .07);
-      margin-bottom: 16px;
-    }
+.hero{
+  background:linear-gradient(135deg,#073b35,#0b5148);
+  color:#fff;
+  border-radius:20px;
+  padding:22px;
+  box-shadow:0 8px 24px rgba(7,59,53,.14);
+  margin-bottom:16px
+}
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
-    }
+.hero-kicker{
+  font-size:13px;
+  opacity:.8;
+  margin-bottom:5px
+}
 
-    .card-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
+.hero h1{
+  margin:0 0 7px;
+  font-size:27px
+}
 
-    .refresh-btn {
-      border: 0;
-      background: #073b35;
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
+.hero p{
+  margin:0;
+  opacity:.88;
+  line-height:1.5;
+  font-size:14px
+}
 
-    .withdraw-item {
-      border: 1px solid #e3ebe8;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      background: #fff;
-    }
+.stats{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:16px
+}
 
-    .withdraw-item:last-child {
-      margin-bottom: 0;
-    }
+.stat{
+  background:rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:13px;
+  padding:12px
+}
 
-    .withdraw-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 12px;
-    }
+.stat small{
+  display:block;
+  font-size:11px;
+  opacity:.72;
+  margin-bottom:4px
+}
 
-    .withdraw-id {
-      font-size: 13px;
-      font-weight: 800;
-      color: #073b35;
-      margin-bottom: 7px;
-    }
+.stat strong{font-size:18px}
 
-    .withdraw-method {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:14px;
+  box-shadow:0 4px 18px rgba(12,48,42,.06);
+  border:1px solid rgba(7,59,53,.06)
+}
 
-    .withdraw-account {
-      font-size: 12px;
-      color: #71807c;
-      word-break: break-word;
-    }
+.card h2{
+  font-size:18px;
+  margin:0 0 14px
+}
 
-    .withdraw-amount {
-      font-size: 17px;
-      font-weight: 900;
-      color: #073b35;
-      white-space: nowrap;
-    }
+.rule{
+  border:1px solid #ead9a5;
+  background:#fffaf0;
+  border-radius:14px;
+  padding:14px
+}
 
-    .withdraw-meta {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #71807c;
-    }
+.rule strong{
+  display:block;
+  color:#073b35;
+  margin-bottom:5px
+}
 
-    .withdraw-bottom {
-      margin-top: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+.rule p{
+  margin:0;
+  color:#697873;
+  font-size:13px;
+  line-height:1.5
+}
 
-    .withdraw-status {
-      display: inline-block;
-      padding: 5px 9px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: capitalize;
-    }
+.progress{
+  height:9px;
+  background:#e7eeeb;
+  border-radius:99px;
+  overflow:hidden;
+  margin:13px 0 8px
+}
 
-    .withdraw-status.pending {
-      background: #fff4d6;
-      color: #8a6500;
-    }
+.bar{
+  height:100%;
+  width:0;
+  background:#d8b45a;
+  border-radius:99px;
+  transition:width .25s
+}
 
-    .withdraw-status.approved {
-      background: #def6e9;
-      color: #187344;
-    }
+.eligibility{
+  font-size:13px;
+  font-weight:700
+}
 
-    .withdraw-status.rejected,
-    .withdraw-status.cancelled {
-      background: #fde3e3;
-      color: #a52c2c;
-    }
+.eligible{color:#17623b}
+.not-eligible{color:#9b5b1c}
 
-    .withdraw-reference {
-      font-size: 11px;
-      color: #71807c;
-      word-break: break-word;
-    }
+label{
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin:14px 0 7px
+}
 
-    .empty {
-      text-align: center;
-      padding: 28px 12px;
-      color: #71807c;
-      font-size: 14px;
-    }
+select,
+input{
+  width:100%;
+  border:1px solid #d7e1de;
+  border-radius:12px;
+  padding:13px;
+  background:#fff;
+  outline:none
+}
 
-    @media (max-width: 480px) {
-      .withdraw-top {
-        flex-direction: column;
+select:focus,
+input:focus{
+  border-color:#073b35;
+  box-shadow:0 0 0 3px rgba(7,59,53,.08)
+}
+
+.submit{
+  width:100%;
+  border:0;
+  border-radius:13px;
+  padding:14px;
+  margin-top:15px;
+  background:#073b35;
+  color:#fff;
+  font-weight:800;
+  cursor:pointer
+}
+
+.submit:disabled{
+  opacity:.55;
+  cursor:not-allowed
+}
+
+.message{
+  display:none;
+  margin-top:12px;
+  padding:11px 12px;
+  border-radius:11px;
+  font-size:13px;
+  line-height:1.45
+}
+
+.message.show{display:block}
+.success{background:#eaf8f0;color:#17623b}
+.error{background:#fff0f0;color:#9b2d2d}
+
+.list-btn{
+  display:block;
+  width:100%;
+  text-align:center;
+  text-decoration:none;
+  background:#fff;
+  border:1px solid #073b35;
+  color:#073b35;
+  border-radius:13px;
+  padding:13px;
+  font-weight:800
+}
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.28);
+  display:none;
+  z-index:98
+}
+
+.menu-overlay.active{display:block}
+
+.menu{
+  position:fixed;
+  top:0;
+  right:-310px;
+  width:min(88vw,310px);
+  height:100vh;
+  background:#fff;
+  z-index:99;
+  transition:right .2s ease;
+  box-shadow:-8px 0 25px rgba(0,0,0,.14);
+  padding:18px
+}
+
+.menu.active{right:0}
+
+.menu-head{
+  padding:5px 3px 18px;
+  border-bottom:1px solid #edf1ef;
+  margin-bottom:8px
+}
+
+.menu-title{
+  font-weight:900;
+  font-size:20px;
+  color:#073b35
+}
+
+.menu-sub{
+  font-size:12px;
+  color:#7a8884;
+  margin-top:3px
+}
+
+.close{
+  float:right;
+  border:0;
+  background:#f1f4f3;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer
+}
+
+.menu-item{
+  width:100%;
+  border:0;
+  background:transparent;
+  padding:12px 9px;
+  border-radius:11px;
+  text-align:left;
+  display:flex;
+  gap:11px;
+  align-items:center;
+  font-weight:700;
+  color:#24443f;
+  cursor:pointer
+}
+
+.menu-item:hover{background:#f3f7f6}
+
+.divider{
+  height:1px;
+  background:#edf1ef;
+  margin:7px 0
+}
+
+@media(max-width:430px){
+  .hero h1{font-size:24px}
+}
+</style></head><body><header class="topbar">  <div class="brand">
+    <div class="mark">E</div>
+    <div>EARNDAILYX</div>
+  </div><button
+class="menu-btn"
+type="button"
+onclick="openMenu()"
+
+«⋮</button>»
+
+</header><div
+  id="menuOverlay"
+  class="menu-overlay"
+  onclick="closeMenu()"
+></div><aside id="menu" class="menu">  <div class="menu-head"><button
+  class="close"
+  type="button"
+  onclick="closeMenu()"
+>×</button>
+
+<div class="menu-title">EARNDAILYX</div>
+<div class="menu-sub">Customer Menu</div>
+
+  </div>  <button class="menu-item" onclick="go('/dashboard.html')">
+    🏠 <span>Home</span>
+  </button>  <button class="menu-item" onclick="go('/announcements.html')">
+    📢 <span>Announcements</span>
+  </button>  <div class="divider"></div>  <button class="menu-item" onclick="go('/business-chat.html')">
+    💬 <span>Business Chat</span>
+  </button>  <button class="menu-item" onclick="go('/vip.html')">
+    ⭐ <span>VIP Membership</span>
+  </button>  <button class="menu-item" onclick="go('/earnings.html')">
+    💰 <span>Earnings History</span>
+  </button>  <button class="menu-item" onclick="go('/daily-tasks.html')">
+    🎯 <span>Daily Tasks</span>
+  </button>  <button class="menu-item" onclick="go('/referrals.html')">
+    🔗 <span>Referral System</span>
+  </button>  <button class="menu-item" onclick="go('/withdraw.html')">
+    💸 <span>Withdraw Earnings</span>
+  </button>  <button class="menu-item" onclick="go('/withdraw-list.html')">
+    📜 <span>Withdraw List</span>
+  </button>  <div class="divider"></div>  <button class="menu-item" onclick="logoutCustomer()">
+    🚪 <span>Logout</span>
+  </button></aside><main class="page">  <a class="back" href="/dashboard.html">
+    ← Home
+  </a>  <section class="hero"><div class="hero-kicker">
+  WITHDRAWAL
+</div>
+
+<h1>
+  💸 Withdraw Earnings
+</h1>
+
+<p>
+  Your withdrawal becomes available only after you have 7 valid Level 1 VIP referrals.
+</p>
+
+<div class="stats">
+
+  <div class="stat">
+    <small>Available Balance</small>
+    <strong id="balance">৳0.00</strong>
+  </div>
+
+  <div class="stat">
+    <small>Valid Level 1 Referrals</small>
+    <strong id="referrals">0 / 7</strong>
+  </div>
+
+</div>
+
+  </section>  <section class="card"><h2>
+  🔒 Withdrawal Requirement
+</h2>
+
+<div class="rule">
+
+  <strong>
+    7 Valid Level 1 Referrals Required
+  </strong>
+
+  <p>
+    Only users you directly referred who have an approved VIP purchase count toward the 7-referral requirement. Level 2, Level 3 and Level 4 referrals do not count.
+  </p>
+
+  <div class="progress">
+    <div
+      id="progressBar"
+      class="bar"
+    ></div>
+  </div>
+
+  <div
+    id="eligibilityText"
+    class="eligibility not-eligible"
+  >
+    Checking eligibility...
+  </div>
+
+</div>
+
+  </section>  <section class="card"><h2>
+  📝 Request Withdrawal
+</h2>
+
+<label for="paymentMethod">
+  Payment Method
+</label>
+
+<select id="paymentMethod">
+  <option value="">
+    Loading payment methods...
+  </option>
+</select>
+
+<label for="accountNumber">
+  Account Number
+</label>
+
+<input
+  id="accountNumber"
+  type="text"
+  maxlength="100"
+  placeholder="Enter your payment account number"
+>
+
+<label for="accountName">
+  Account Name
+</label>
+
+<input
+  id="accountName"
+  type="text"
+  maxlength="100"
+  placeholder="Enter account holder name"
+>
+
+<label for="amount">
+  Withdrawal Amount
+</label>
+
+<input
+  id="amount"
+  type="number"
+  min="0.01"
+  step="0.01"
+  placeholder="Enter amount"
+>
+
+<button
+  id="submitBtn"
+  class="submit"
+  type="button"
+  onclick="submitWithdrawal()"
+>
+  💸 Submit Withdrawal Request
+</button>
+
+<div
+  id="message"
+  class="message"
+></div>
+
+  </section>  <section class="card"><h2>
+  📜 Withdrawal History
+</h2>
+
+<a
+  href="/withdraw-list.html"
+  class="list-btn"
+>
+  View Withdraw List →
+</a>
+
+  </section></main><script>
+
+function go(path){
+  location.href=path;
+}
+
+function openMenu(){
+  document
+    .getElementById("menu")
+    .classList.add("active");
+
+  document
+    .getElementById("menuOverlay")
+    .classList.add("active");
+}
+
+function closeMenu(){
+  document
+    .getElementById("menu")
+    .classList.remove("active");
+
+  document
+    .getElementById("menuOverlay")
+    .classList.remove("active");
+}
+
+async function api(path,options={}){
+
+  const response=await fetch(
+    path,
+    {
+      credentials:"include",
+      ...options,
+      headers:{
+        "Content-Type":"application/json",
+        ...(options.headers||{})
+      }
+    }
+  );
+
+  let data;
+
+  try{
+    data=await response.json();
+  }catch{
+    throw new Error(
+      "Server returned an invalid response."
+    );
+  }
+
+  if(response.status===401){
+    location.href="/login.html";
+    throw new Error("Please login again.");
+  }
+
+  if(!response.ok || data.success===false){
+    throw new Error(
+      data.error || "Request failed."
+    );
+  }
+
+  return data;
+}
+
+function escapeHtml(v){
+  return String(v??"").replace(
+    /[&<>"']/g,
+    c=>({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[c])
+  );
+}
+
+function money(v){
+  return "৳"+Number(v||0).toFixed(2);
+}
+
+async function loadEligibility(){
+
+  const data=await api(
+    "/api/withdrawal/eligibility"
+  );
+
+  const e=data.eligibility||{};
+
+  const count=
+    Number(e.referral_count||0);
+
+  const required=
+    Number(e.required_referrals||7);
+
+  const balance=
+    Number(e.balance||0);
+
+  document.getElementById(
+    "balance"
+  ).textContent=money(balance);
+
+  document.getElementById(
+    "referrals"
+  ).textContent=
+    count+" / "+required;
+
+  document.getElementById(
+    "progressBar"
+  ).style.width=
+    Math.min(
+      100,
+      (count/required)*100
+    )+"%";
+
+  const ok=
+    Boolean(e.eligible);
+
+  const text=
+    document.getElementById(
+      "eligibilityText"
+    );
+
+  text.className=
+    "eligibility "+
+    (ok
+      ? "eligible"
+      : "not-eligible");
+
+  text.textContent=
+    ok
+      ? "✅ You are eligible to withdraw."
+      : "🔒 "+
+        (
+          e.reason ||
+          "You need 7 valid Level 1 VIP referrals to withdraw."
+        );
+
+  document.getElementById(
+    "submitBtn"
+  ).disabled=!ok;
+}
+
+async function loadMethods(){
+
+  const paths=[
+    "/api/payment-methods",
+    "/api/admin/payment-methods"
+  ];
+
+  for(
+    const path of paths
+  ){
+
+    try{
+
+      const data=
+        await api(path);
+
+      const methods=
+        data.methods||[];
+
+      const select=
+        document.getElementById(
+          "paymentMethod"
+        );
+
+      if(!methods.length){
+
+        select.innerHTML=
+          '<option value="">No payment methods available</option>';
+
+        return;
       }
 
-      .withdraw-amount {
-        align-self: flex-start;
-      }
-    }
-  </style></head><body>  <header class="topbar">
-    <div class="brand">EARNDAILYX</div>
-    <a class="back-btn" href="/withdraw.html">← Withdraw</a>
-  </header>  <main class="page"><section class="hero">
-  <div class="hero-title">💸 Withdraw List</div>
-  <div class="hero-sub">
-    Your withdrawal transactions from the last 3 months
-  </div>
-</section>
+      select.innerHTML=
+        '<option value="">Select Payment Method</option>'+
+        methods.map(
+          m=>{
 
-<section class="card">
+            const name=
+              m.name ||
+              m.method ||
+              "Payment Method";
 
-  <div class="card-head">
-    <div class="card-title">Withdrawal Transactions</div>
+            const number=
+              m.account_number ||
+              m.mobile ||
+              m.number ||
+              "";
 
-    <button
-      type="button"
-      class="refresh-btn"
-      onclick="loadWithdrawList()"
-    >
-      Refresh
-    </button>
-  </div>
-
-  <div id="withdrawList">
-    <div class="empty">
-      Loading withdrawal transactions...
-    </div>
-  </div>
-
-</section>
-
-  </main>  <script src="/js/withdraw-list.js"></script>  <script>
-    /*
-      Add Withdrawal ID to each transaction if available.
-    */
-    document.addEventListener("DOMContentLoaded", function () {
-
-      const originalLoad = window.loadWithdrawList;
-
-      if (typeof originalLoad !== "function") return;
-
-      window.loadWithdrawList = async function () {
-        await originalLoad();
-
-        document.querySelectorAll(".withdraw-item").forEach(function (item) {
-
-          if (item.querySelector(".withdraw-id")) return;
-
-          const reference =
-            item.querySelector(".withdraw-reference");
-
-          if (!reference) return;
-
-          const text = reference.textContent || "";
-          const id = text.replace(/^Ref:\s*/i, "").trim();
-
-          if (!id) return;
-
-          const method =
-            item.querySelector(".withdraw-method");
-
-          if (method) {
-            const idBox = document.createElement("div");
-            idBox.className = "withdraw-id";
-            idBox.textContent = "Withdrawal ID: " + id;
-
-            method.parentNode.insertBefore(idBox, method);
+            return `
+              <option value="${escapeHtml(name)}">
+                ${escapeHtml(name)}
+                ${number
+                  ? " · "+escapeHtml(number)
+                  : ""}
+              </option>
+            `;
           }
+        ).join("");
 
-        });
-      };
+      return;
 
-    });
-  </script></body>
+    }catch(e){}
+  }
+
+  document.getElementById(
+    "paymentMethod"
+  ).innerHTML=`
+    <option value="">
+      Select Payment Method
+    </option>
+    <option value="Bkash">Bkash</option>
+    <option value="Nagad">Nagad</option>
+    <option value="Rocket">Rocket</option>
+    <option value="Upay">Upay</option>
+    <option value="Bank">Bank</option>
+  `;
+}
+
+function showMessage(
+  text,
+  type
+){
+
+  const box=
+    document.getElementById(
+      "message"
+    );
+
+  box.textContent=text;
+
+  box.className=
+    "message show "+
+    (
+      type==="success"
+        ? "success"
+        : "error"
+    );
+}
+
+async function submitWithdrawal(){
+
+  const btn=
+    document.getElementById(
+      "submitBtn"
+    );
+
+  const method=
+    document
+      .getElementById("paymentMethod")
+      .value
+      .trim();
+
+  const account=
+    document
+      .getElementById("accountNumber")
+      .value
+      .trim();
+
+  const name=
+    document
+      .getElementById("accountName")
+      .value
+      .trim();
+
+  const amountValue=
+    Number(
+      document
+        .getElementById("amount")
+        .value
+    );
+
+  if(!method){
+    return showMessage(
+      "Please select a payment method.",
+      "error"
+    );
+  }
+
+  if(!account){
+    return showMessage(
+      "Please enter your account number.",
+      "error"
+    );
+  }
+
+  if(!name){
+    return showMessage(
+      "Please enter the account name.",
+      "error"
+    );
+  }
+
+  if(!amountValue || amountValue<=0){
+    return showMessage(
+      "Please enter a valid withdrawal amount.",
+      "error"
+    );
+  }
+
+  btn.disabled=true;
+  btn.textContent="Submitting...";
+
+  try{
+
+    await api(
+      "/api/withdrawals",
+      {
+        method:"POST",
+        body:JSON.stringify({
+          amount:amountValue,
+          payment_method:method,
+          account_number:account,
+          account_name:name
+        })
+      }
+    );
+
+    showMessage(
+      "Withdrawal request submitted successfully.",
+      "success"
+    );
+
+    document.getElementById(
+      "amount"
+    ).value="";
+
+    await loadEligibility();
+
+  }catch(e){
+
+    showMessage(
+      e.message ||
+      "Withdrawal request failed.",
+      "error"
+    );
+
+    await loadEligibility();
+
+  }finally{
+
+    btn.disabled=false;
+
+    btn.textContent=
+      "💸 Submit Withdrawal Request";
+  }
+}
+
+async function logoutCustomer(){
+
+  closeMenu();
+
+  try{
+
+    await fetch(
+      "/api/logout",
+      {
+        method:"POST",
+        credentials:"include"
+      }
+    );
+
+  }catch(e){}
+
+  location.href="/login.html";
+}
+
+async function loadPage(){
+
+  try{
+
+    await Promise.all([
+      loadEligibility(),
+      loadMethods()
+    ]);
+
+  }catch(e){
+
+    showMessage(
+      e.message ||
+      "Unable to load withdrawal information.",
+      "error"
+    );
+
+  }
+
+}
+
+loadPage();
+
+</script></body>
 </html>
