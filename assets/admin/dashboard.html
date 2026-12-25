@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en">
+<head>
   <meta charset="UTF-8"><meta
 name="viewport"
 content="width=device-width, initial-scale=1.0"
@@ -257,8 +258,6 @@ content="noindex,nofollow"
     </div>
 
 
-    <!-- WELCOME -->
-
     <div class="welcome-card">
 
       <div>
@@ -283,8 +282,6 @@ content="noindex,nofollow"
 
     </div>
 
-
-    <!-- STATS -->
 
     <div class="stats-grid">
 
@@ -357,10 +354,6 @@ content="noindex,nofollow"
 
     </div>
 
-
-    <!-- =================================================
-         MANAGEMENT
-    ================================================== -->
 
     <div class="management-section">
 
@@ -542,10 +535,6 @@ content="noindex,nofollow"
     </div>
 
 
-    <!-- =================================================
-         SECURITY
-    ================================================== -->
-
     <div class="security-card">
 
       <div class="security-header">
@@ -573,7 +562,6 @@ content="noindex,nofollow"
       <div class="security-body">
 
         <div class="security-grid">
-
 
           <div class="security-item">
 
@@ -625,7 +613,6 @@ content="noindex,nofollow"
             </div>
 
           </div>
-
 
         </div>
 
@@ -958,7 +945,7 @@ content="noindex,nofollow"
 
 
   <!-- ===================================================
-       VIP
+       VIP MANAGEMENT
   ==================================================== -->
 
   <section
@@ -987,13 +974,23 @@ content="noindex,nofollow"
     </div>
 
 
+    <!-- VIP PLANS -->
+
     <div class="module-card">
 
       <div class="module-head">
 
-        <h2>
-          VIP Plans
-        </h2>
+        <div>
+
+          <h2>
+            VIP Plans
+          </h2>
+
+          <p>
+            Create and manage VIP membership plans.
+          </p>
+
+        </div>
 
       </div>
 
@@ -1004,6 +1001,114 @@ content="noindex,nofollow"
 
           <div class="panel-message">
             Loading VIP plans...
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         VIP PAYMENT MANAGEMENT
+    ================================================== -->
+
+    <div
+      id="vipPaymentsAdminBox"
+      class="module-card"
+      style="margin-top:20px;"
+    >
+
+      <div class="module-head">
+
+        <div>
+
+          <h2>
+            VIP Payment Management
+          </h2>
+
+          <p>
+            Review and approve customer VIP payments.
+          </p>
+
+        </div>
+
+
+        <button
+          id="refreshVipPaymentsBtn"
+          class="secondary-btn"
+          type="button"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div class="module-body">
+
+        <div
+          id="vipPaymentsAdminBody"
+          class="table-wrap"
+        >
+
+          <div class="panel-message">
+            Loading VIP payments...
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- =================================================
+         PAYMENT MANAGEMENT
+    ================================================== -->
+
+    <div
+      id="paymentMethodsAdminBox"
+      class="module-card"
+      style="margin-top:20px;"
+    >
+
+      <div class="module-head">
+
+        <div>
+
+          <h2>
+            Payment Management
+          </h2>
+
+          <p>
+            Manage available VIP payment methods.
+          </p>
+
+        </div>
+
+
+        <button
+          id="refreshPaymentMethodsBtn"
+          class="secondary-btn"
+          type="button"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+
+      <div class="module-body">
+
+        <div
+          id="paymentMethodsAdminBody"
+          class="table-wrap"
+        >
+
+          <div class="panel-message">
+            Loading payment methods...
           </div>
 
         </div>
@@ -1280,15 +1385,25 @@ content="noindex,nofollow"
 
 
   const titles = {
+
     overview: "Dashboard",
+
     users: "Users",
+
     tasks: "Daily Tasks",
+
     withdrawals: "Withdrawals",
+
     vip: "VIP Management",
+
     referrals: "Referrals",
+
     "business-chat": "Business Chat",
+
     announcements: "Announcements",
+
     settings: "Settings"
+
   };
 
 
@@ -1328,7 +1443,10 @@ content="noindex,nofollow"
     });
 
 
-    if (pageTitle && titles[sectionName]) {
+    if (
+      pageTitle &&
+      titles[sectionName]
+    ) {
 
       pageTitle.textContent =
         titles[sectionName];
@@ -1342,7 +1460,9 @@ content="noindex,nofollow"
         sectionName === "users" &&
         typeof loadUsers === "function"
       ) {
+
         loadUsers();
+
       }
 
 
@@ -1350,7 +1470,9 @@ content="noindex,nofollow"
         sectionName === "tasks" &&
         typeof loadTasks === "function"
       ) {
+
         loadTasks();
+
       }
 
 
@@ -1358,7 +1480,9 @@ content="noindex,nofollow"
         sectionName === "withdrawals" &&
         typeof openWithdrawals === "function"
       ) {
+
         openWithdrawals();
+
       }
 
 
@@ -1366,7 +1490,9 @@ content="noindex,nofollow"
         sectionName === "vip" &&
         typeof openVipPlans === "function"
       ) {
+
         openVipPlans();
+
       }
 
 
@@ -1374,7 +1500,9 @@ content="noindex,nofollow"
         sectionName === "referrals" &&
         typeof loadReferralSettings === "function"
       ) {
+
         loadReferralSettings();
+
       }
 
 
@@ -1382,7 +1510,9 @@ content="noindex,nofollow"
         sectionName === "business-chat" &&
         typeof openBusinessChat === "function"
       ) {
+
         openBusinessChat();
+
       }
 
 
@@ -1390,7 +1520,9 @@ content="noindex,nofollow"
         sectionName === "announcements" &&
         typeof loadAnnouncements === "function"
       ) {
+
         loadAnnouncements();
+
       }
 
     } catch (error) {
@@ -1421,7 +1553,9 @@ content="noindex,nofollow"
   });
 
 
-  /* Management cards */
+  /* =====================================================
+     MANAGEMENT CARDS
+  ====================================================== */
 
   document
     .querySelectorAll("[data-management]")
@@ -1433,6 +1567,7 @@ content="noindex,nofollow"
 
           const target =
             button.dataset.management;
+
 
           if (target === "chat") {
 
@@ -1447,16 +1582,20 @@ content="noindex,nofollow"
         }
       );
 
-  });
+    });
 
 
-  /* Initial section */
+  /* =====================================================
+     INITIAL SECTION
+  ====================================================== */
 
   showSection("overview");
 
 
 })();
-</script><!-- ADMIN JAVASCRIPT --><script
+</script><!-- =======================================================
+     ADMIN JAVASCRIPT
+======================================================= --><script
   src="/admin/js/admin.js"
 ></script></body>
 </html>
