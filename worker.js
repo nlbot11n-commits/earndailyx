@@ -4510,7 +4510,38 @@ if (
    WITHDRAWALS
 =================================================== */
 
+if (url.pathname === "/api/admin/dashboard-stats" && request.method === "GET") {
+  const admin = await requireAdmin(request, env);
+  if (!admin) {
+    return json({ success: false, error: "Admin authentication required." }, 401);
+  }
 
+  try {
+    const vip = await env.DB.prepare(`
+      SELECT COUNT(DISTINCT user_id) AS count
+      FROM vip_memberships
+      WHERE status = 'active'
+        AND datetime(expires_at) > datetime('now')
+    `).first();
+
+    const withdrawals = await env.DB.prepare(`
+      SELECT COUNT(*) AS count
+      FROM withdrawals
+      WHERE status = 'pending'
+    `).first();
+
+    return json({
+      success: true,
+      active_vip_members: Number(vip?.count || 0),
+      pending_withdrawals: Number(withdrawals?.count || 0)
+    });
+  } catch (error) {
+    return json({
+      success: false,
+      error: error?.message || "Failed to load dashboard stats."
+    }, 500);
+  }
+}
 /* ===================================================
    ADMIN WITHDRAWAL LIST
 =================================================== */
