@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex,nofollow">
+
+  <title>EARNDAILYX Settings</title>
+
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+
+<body>
+
+<div class="admin-app">
+
+  <main class="admin-main">
+
+    <header class="admin-topbar">
+
+      <div class="topbar-left">
+
+        <div>
+          <div class="topbar-title">
+            Settings
+          </div>
+
+          <div class="topbar-subtitle">
+            EARNDAILYX system settings
+          </div>
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <span class="status-dot"></span>
+
+        <span>
+          System Online
+        </span>
+
+        <button
+          class="secondary-btn"
+          type="button"
+          onclick="window.location.href='/admin/dashboard.html'"
+        >
+          Back
+        </button>
+
+      </div>
+
+    </header>
+
+
+    <div class="admin-content">
+
+      <div class="page-header">
+
+        <div>
+
+          <div class="section-kicker">
+            SYSTEM
+          </div>
+
+          <h1>
+            Settings
+          </h1>
+
+          <p>
+            Manage your EARNDAILYX platform settings.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- PLATFORM SETTINGS -->
+
+      <div class="module-card">
+
+        <div class="module-head">
+
+          <div>
+
+            <h2>
+              Platform Settings
+            </h2>
+
+            <p>
+              General platform configuration.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="module-body">
+
+          <div class="status-box">
+
+            <span class="status-dot"></span>
+
+            <strong>
+              Backend Online
+            </strong>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- ADMIN ACCOUNT -->
+
+      <div
+        class="module-card"
+        style="margin-top:20px;"
+      >
+
+        <div class="module-head">
+
+          <div>
+
+            <h2>
+              Administrator
+            </h2>
+
+            <p>
+              Current administrator account.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="module-body">
+
+          <div class="security-grid">
+
+            <div class="security-item">
+
+              <div class="security-item-label">
+                Username
+              </div>
+
+              <div
+                class="security-item-value"
+                id="adminUsername"
+              >
+                Loading...
+              </div>
+
+            </div>
+
+
+            <div class="security-item">
+
+              <div class="security-item-label">
+                Status
+              </div>
+
+              <div class="security-item-value">
+                Active
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- SECURITY -->
+
+      <div
+        class="module-card"
+        style="margin-top:20px;"
+      >
+
+        <div class="module-head">
+
+          <div>
+
+            <h2>
+              Security
+            </h2>
+
+            <p>
+              Administrator session controls.
+            </p>
+
+          </div>
+
+        </div>
+
+
+        <div class="module-body">
+
+          <button
+            id="logoutBtn"
+            class="danger-btn"
+            type="button"
+          >
+            Logout
+          </button>
+
+        </div>
+
+      </div>
+
+
+    </div>
+
+  </main>
+
+</div>
+
+
+<script src="/admin/js/settings.js"></script>
+
+</body>
+
+</html>
