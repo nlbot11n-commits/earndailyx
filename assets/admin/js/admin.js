@@ -341,6 +341,99 @@ async function loadUsers() {
 
 }
 
+async function adminAddBalance(id, username) {
+  try {
+    const data = await api(`/api/admin/users/${Number(id)}`);
+    const user = data?.user;
+
+    if (!user) throw new Error("User not found.");
+
+    const current = Number(user.balance || 0);
+
+    const raw = prompt(
+      `User: ${username || user.username}\nCurrent balance: ৳${current.toFixed(2)}\n\nEnter amount to add:`
+    );
+
+    if (raw === null) return;
+
+    const amount = Number(String(raw).trim());
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert("Please enter a valid amount greater than 0.");
+      return;
+    }
+
+    if (!confirm(
+      `Confirm adding ৳${amount.toFixed(2)}?\n\n` +
+      `New balance: ৳${(current + amount).toFixed(2)}`
+    )) return;
+
+    await api(`/api/admin/users/${Number(id)}/add-balance`, {
+      method: "POST",
+      body: JSON.stringify({ amount })
+    });
+
+    alert("Balance added successfully.");
+
+    await loadUsers();
+
+  } catch (error) {
+    alert(error?.message || "Failed to add balance.");
+  }
+}
+
+
+async function adminReduceBalance(id, username) {
+  try {
+    const data = await api(`/api/admin/users/${Number(id)}`);
+    const user = data?.user;
+
+    if (!user) throw new Error("User not found.");
+
+    const current = Number(user.balance || 0);
+
+    if (current <= 0) {
+      alert("This user's balance is already ৳0.00.");
+      return;
+    }
+
+    const raw = prompt(
+      `User: ${username || user.username}\nCurrent balance: ৳${current.toFixed(2)}\n\nEnter amount to reduce:`
+    );
+
+    if (raw === null) return;
+
+    const amount = Number(String(raw).trim());
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+      alert("Please enter a valid amount greater than 0.");
+      return;
+    }
+
+    if (amount > current) {
+      alert(`Amount cannot be greater than ৳${current.toFixed(2)}.`);
+      return;
+    }
+
+    if (!confirm(
+      `Confirm reducing ৳${amount.toFixed(2)}?\n\n` +
+      `New balance: ৳${(current - amount).toFixed(2)}`
+    )) return;
+
+    await api(`/api/admin/users/${Number(id)}/reduce-balance`, {
+      method: "POST",
+      body: JSON.stringify({ amount })
+    });
+
+    alert("Balance reduced successfully.");
+
+    await loadUsers();
+
+  } catch (error) {
+    alert(error?.message || "Failed to reduce balance.");
+  }
+}
+
 async function viewUser(id) {
 
   if (!$("userModal")) {
