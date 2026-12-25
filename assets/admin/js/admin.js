@@ -5652,14 +5652,15 @@ if ($("saveReferralSettingsBtn")) {
   };
 
   function refreshDashboard() {
-    loadAdmin();
-    loadUsers();
-    loadTasks();
-    loadCurrentWithdrawals();
-    loadVipPlans();
-    loadReferralSettings();
-    if (typeof window.loadAnnouncements === "function") window.loadAnnouncements();
-  }
+  loadAdmin();
+  loadUsers();
+  loadTasks();
+  loadCurrentWithdrawals();
+  loadVipPlans();
+  loadReferralSettings();
+  loadDashboardStats();
+  if (typeof window.loadAnnouncements === "function") window.loadAnnouncements();
+}
 
   function setupNavigation() {
 
