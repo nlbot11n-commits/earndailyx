@@ -1,156 +1,1318 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>EARNDAILYX — Daily Tasks</title>
+
 <link rel="stylesheet" href="/style.css">
+
 <style>
-  * { box-sizing:border-box; }
-  body { margin:0; background:#f4f7f6; color:#17332f; font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-  .page-topbar { position:sticky; top:0; z-index:20; background:#073b35; color:#fff; padding:14px 16px; display:flex; align-items:center; gap:12px; box-shadow:0 4px 18px rgba(7,59,53,.14); }
-  .back-btn { width:42px; height:42px; border:1px solid rgba(255,255,255,.25); border-radius:12px; background:rgba(255,255,255,.08); color:#fff; font-size:22px; cursor:pointer; display:flex; align-items:center; justify-content:center; }
-  .brand-wrap { min-width:0; }
-  .brand { font-weight:900; letter-spacing:.5px; }
-  .page-title { font-size:12px; opacity:.75; margin-top:2px; }
-  .container { width:min(100%,760px); margin:0 auto; padding:18px 16px 32px; }
-  .hero { background:linear-gradient(135deg,#073b35,#0b5148); color:#fff; border-radius:20px; padding:22px; margin-bottom:16px; box-shadow:0 10px 28px rgba(7,59,53,.12); }
-  .hero h1 { margin:0 0 7px; font-size:24px; }
-  .hero p { margin:0; opacity:.86; line-height:1.5; }
-  .card { background:#fff; border:1px solid #e2e9e7; border-radius:18px; padding:18px; margin-bottom:16px; box-shadow:0 5px 18px rgba(20,45,40,.04); }
-  .section-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:15px; }
-  .section-head h2 { margin:0; font-size:19px; }
-  .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 16px; border-radius:11px; font-weight:800; cursor:pointer; font-family:inherit; }
-  .btn.primary { background:#073b35; color:#fff; border:1px solid #073b35; }
-  .btn.secondary { background:#fff; color:#073b35; border:1px solid #cfd9d6; }
-  .btn:disabled { opacity:.6; cursor:not-allowed; }
-  .tasks-progress { background:#f8faf9; border:1px solid #e2e9e7; border-radius:14px; padding:15px; margin-bottom:16px; }
-  .task-card { background:#fff; border:1px solid #e2e9e7; border-radius:16px; padding:17px; }
-  .task-card-top { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .task-title { margin:0 0 5px; font-size:18px; font-weight:900; }
-  .task-category { font-size:13px; color:#71807c; }
-  .task-reward { white-space:nowrap; font-size:16px; font-weight:900; color:#073b35; }
-  .task-description { margin:13px 0 0; color:#536560; line-height:1.6; }
-  .task-meta { margin-top:12px; font-size:13px; color:#71807c; }
-  .task-complete-btn { width:100%; margin-top:14px; }
-  .task-status { margin-top:14px; font-size:14px; font-weight:700; line-height:1.5; }
-  .task-status.success { color:#17663b; }
-  .task-status.error { color:#a32929; }
-  .task-empty { padding:20px; text-align:center; color:#71807c; background:#f8faf9; border:1px solid #e2e9e7; border-radius:12px; }
-  .task-loading { padding:15px; color:#71807c; }
-  @media(max-width:560px){ .container{padding:14px 12px 28px}.hero{padding:18px}.card{padding:15px}.task-card-top{flex-direction:column}.task-reward{align-self:flex-start}.section-head{align-items:flex-start}.section-head .btn{min-height:40px;padding:8px 12px} }
-</style>
-</head>
-<body>
-<header class="page-topbar">
-  <button class="back-btn" type="button" onclick="goHome()" aria-label="Back to Home">←</button>
-  <div class="brand-wrap">
-    <div class="brand">EARNDAILYX</div>
-    <div class="page-title">Daily Tasks</div>
-  </div>
-</header>
-<main class="container">
-  <section class="hero">
-    <h1>🎯 Daily Tasks</h1>
-    <p>Complete your available tasks and earn your daily rewards.</p>
-  </section>
-  <section class="card">
-    <div class="section-head">
-      <h2>📋 Today's Tasks</h2>
-      <button type="button" class="btn secondary" id="refreshTasksBtn">Refresh</button>
-    </div>
-    <div id="dailyTasksInfo" style="margin-bottom:15px;color:#657773;">Loading your daily tasks...</div>
-    <div id="dailyTaskProgress" class="tasks-progress"><div class="task-loading">Loading progress...</div></div>
-    <div id="dailyTasksList" style="display:grid;gap:12px;"><div class="task-loading">Loading tasks...</div></div>
-    <div id="dailyTasksStatus" class="task-status"></div>
-  </section>
-</main>
-<script>
-const $ = id => document.getElementById(id);
-async function api(url, options={}) {
-  const response = await fetch(url,{credentials:"include",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
-  let data=null; try { data=await response.json(); } catch {}
-  if(!response.ok){
-    const error = new Error(data?.error || `Request failed (${response.status})`);
-    error.status = response.status;
-    throw error;
-  }
-  return data;
-}
-function escapeHtml(value){return String(value ?? "").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));}
-async function ensureCustomer(){
-  return true;
+*{
+  box-sizing:border-box;
 }
 
-function goHome(){ window.location.href="/dashboard.html"; }
+body{
+  margin:0;
+  background:#f4f7f6;
+  color:#17332f;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+.page-topbar{
+  position:sticky;
+  top:0;
+  z-index:20;
+  background:#073b35;
+  color:#fff;
+  padding:14px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  box-shadow:0 4px 18px rgba(7,59,53,.14);
+}
+
+.back-btn{
+  width:42px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.25);
+  border-radius:12px;
+  background:rgba(255,255,255,.08);
+  color:#fff;
+  font-size:22px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.brand-wrap{
+  min-width:0;
+}
+
+.brand{
+  font-weight:900;
+  letter-spacing:.5px;
+}
+
+.page-title{
+  font-size:12px;
+  opacity:.75;
+  margin-top:2px;
+}
+
+.container{
+  width:min(100%,760px);
+  margin:0 auto;
+  padding:18px 16px 32px;
+}
+
+.hero{
+  background:linear-gradient(135deg,#073b35,#0b5148);
+  color:#fff;
+  border-radius:20px;
+  padding:22px;
+  margin-bottom:16px;
+  box-shadow:0 10px 28px rgba(7,59,53,.12);
+}
+
+.hero h1{
+  margin:0 0 7px;
+  font-size:24px;
+}
+
+.hero p{
+  margin:0;
+  opacity:.86;
+  line-height:1.5;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e2e9e7;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 5px 18px rgba(20,45,40,.04);
+}
+
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:15px;
+}
+
+.section-head h2{
+  margin:0;
+  font-size:19px;
+}
+
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:11px;
+  font-weight:800;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.btn.primary{
+  background:#073b35;
+  color:#fff;
+  border:1px solid #073b35;
+}
+
+.btn.secondary{
+  background:#fff;
+  color:#073b35;
+  border:1px solid #cfd9d6;
+}
+
+.btn.action{
+  width:100%;
+  background:#073b35;
+  color:#fff;
+  border:1px solid #073b35;
+  margin-top:15px;
+  min-height:48px;
+  font-size:15px;
+}
+
+.btn.submit{
+  width:100%;
+  background:#d8b45a;
+  color:#17332f;
+  border:1px solid #d8b45a;
+  margin-top:12px;
+  min-height:48px;
+  font-size:15px;
+}
+
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.tasks-progress{
+  background:#f8faf9;
+  border:1px solid #e2e9e7;
+  border-radius:14px;
+  padding:15px;
+  margin-bottom:16px;
+}
+
+.progress-number{
+  font-size:20px;
+  font-weight:900;
+  color:#073b35;
+}
+
+.task-card{
+  background:#fff;
+  border:1px solid #e2e9e7;
+  border-radius:16px;
+  padding:17px;
+}
+
+.task-card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:12px;
+}
+
+.task-title{
+  margin:0 0 5px;
+  font-size:18px;
+  font-weight:900;
+}
+
+.task-category{
+  font-size:13px;
+  color:#71807c;
+}
+
+.task-reward{
+  white-space:nowrap;
+  font-size:16px;
+  font-weight:900;
+  color:#073b35;
+}
+
+.task-description{
+  margin:13px 0 0;
+  color:#536560;
+  line-height:1.6;
+}
+
+.task-meta{
+  margin-top:12px;
+  font-size:13px;
+  color:#71807c;
+}
+
+.task-status{
+  margin-top:14px;
+  font-size:14px;
+  font-weight:700;
+  line-height:1.5;
+}
+
+.task-status.success{
+  color:#17663b;
+}
+
+.task-status.error{
+  color:#a32929;
+}
+
+.task-status.info{
+  color:#526762;
+}
+
+.task-empty{
+  padding:20px;
+  text-align:center;
+  color:#71807c;
+  background:#f8faf9;
+  border:1px solid #e2e9e7;
+  border-radius:12px;
+}
+
+.task-loading{
+  padding:15px;
+  color:#71807c;
+}
+
+.selected-task{
+  border:2px solid #073b35;
+  background:#fbfdfc;
+}
+
+.action-box{
+  margin-top:18px;
+  padding:16px;
+  background:#f8faf9;
+  border:1px solid #e2e9e7;
+  border-radius:14px;
+}
+
+.action-title{
+  font-size:16px;
+  font-weight:900;
+  margin-bottom:5px;
+}
+
+.action-text{
+  color:#657773;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.task-step{
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin-top:12px;
+}
+
+.step-number{
+  width:28px;
+  height:28px;
+  min-width:28px;
+  border-radius:50%;
+  background:#073b35;
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  font-weight:900;
+}
+
+.step-text{
+  font-size:14px;
+  line-height:1.5;
+}
+
+.completed-message{
+  margin-top:14px;
+  padding:13px;
+  background:#edf8f1;
+  border:1px solid #b9dfc6;
+  border-radius:11px;
+  color:#17663b;
+  font-size:14px;
+  line-height:1.5;
+}
+
+@media(max-width:560px){
+
+  .container{
+    padding:14px 12px 28px;
+  }
+
+  .hero{
+    padding:18px;
+  }
+
+  .card{
+    padding:15px;
+  }
+
+  .task-card-top{
+    flex-direction:column;
+  }
+
+  .task-reward{
+    align-self:flex-start;
+  }
+
+  .section-head{
+    align-items:flex-start;
+  }
+
+  .section-head .btn{
+    min-height:40px;
+    padding:8px 12px;
+  }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<header class="page-topbar">
+
+  <button
+    class="back-btn"
+    type="button"
+    onclick="goHome()"
+    aria-label="Back to Home"
+  >
+    ←
+  </button>
+
+  <div class="brand-wrap">
+
+    <div class="brand">
+      EARNDAILYX
+    </div>
+
+    <div class="page-title">
+      Daily Tasks
+    </div>
+
+  </div>
+
+</header>
+
+
+<main class="container">
+
+
+  <section class="hero">
+
+    <h1>
+      🎯 Daily Tasks
+    </h1>
+
+    <p>
+      Select a task, complete the action and submit it to earn your reward.
+    </p>
+
+  </section>
+
+
+  <section class="card">
+
+    <div class="section-head">
+
+      <h2>
+        📋 Today's Tasks
+      </h2>
+
+      <button
+        type="button"
+        class="btn secondary"
+        id="refreshTasksBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+
+    <div
+      id="dailyTasksInfo"
+      style="margin-bottom:15px;color:#657773;"
+    >
+      Loading your daily tasks...
+    </div>
+
+
+    <div
+      id="dailyTaskProgress"
+      class="tasks-progress"
+    >
+      <div class="task-loading">
+        Loading progress...
+      </div>
+    </div>
+
+
+    <div
+      id="dailyTasksList"
+      style="display:grid;gap:12px;"
+    >
+      <div class="task-loading">
+        Loading tasks...
+      </div>
+    </div>
+
+
+    <div
+      id="dailyTasksStatus"
+      class="task-status"
+    ></div>
+
+  </section>
+
+
+</main>
+
+
+<script>
+
+const $ = id =>
+  document.getElementById(id);
+
+
+async function api(url, options = {}) {
+
+  const response = await fetch(
+    url,
+    {
+      credentials:"include",
+      ...options,
+      headers:{
+        "Content-Type":"application/json",
+        ...(options.headers || {})
+      }
+    }
+  );
+
+  let data = null;
+
+  try{
+    data = await response.json();
+  }catch{}
+
+  if(!response.ok){
+
+    const error = new Error(
+      data?.error ||
+      `Request failed (${response.status})`
+    );
+
+    error.status = response.status;
+
+    throw error;
+  }
+
+  return data;
+}
+
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replace(
+      /[&<>"']/g,
+      char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      }[char])
+    );
+
+}
+
+
+function goHome(){
+
+  window.location.href =
+    "/dashboard.html";
+
+}
+
 
 let currentTask = null;
 
+
+/*
+ * This keeps the task selected
+ * after the user returns from
+ * the external task website.
+ */
+let taskStarted = false;
+
+
+/*
+ * Load available tasks
+ */
 async function loadDailyTasks(){
-  const info=$("dailyTasksInfo"), progress=$("dailyTaskProgress"), list=$("dailyTasksList");
+
+  const info =
+    $("dailyTasksInfo");
+
+  const progress =
+    $("dailyTaskProgress");
+
+  const list =
+    $("dailyTasksList");
+
+  const status =
+    $("dailyTasksStatus");
+
   if(!list) return;
-  info.textContent="Loading your daily tasks...";
-  progress.innerHTML='<div class="task-loading">Loading progress...</div>';
-  list.innerHTML='<div class="task-loading">Loading tasks...</div>';
+
+
+  currentTask = null;
+  taskStarted = false;
+
+
+  info.textContent =
+    "Loading your daily tasks...";
+
+  progress.innerHTML =
+    '<div class="task-loading">Loading progress...</div>';
+
+  list.innerHTML =
+    '<div class="task-loading">Loading tasks...</div>';
+
+  status.textContent = "";
+  status.className =
+    "task-status";
+
+
   try{
-    const data=await api("/api/tasks");
-    if(!data.success) throw new Error(data.error || "Could not load daily tasks.");
-    const vip=data.vip || {}, daily=data.daily || {}, tasks=Array.isArray(data.tasks)?data.tasks:[];
-    info.textContent=`${vip.plan_name || "VIP"} • ${Number(vip.reward_per_task || 0)} BDT per task`;
-    progress.innerHTML=`<strong>Today's Progress</strong><div style="margin-top:5px;">${Number(daily.completed||0)} / ${Number(daily.limit||0)} tasks completed &nbsp;•&nbsp; ${Number(daily.remaining||0)} remaining</div>`;
-    if(!tasks.length){ list.innerHTML='<div class="task-empty">No daily tasks are available right now.</div>'; return; }
-    list.innerHTML=tasks.map(task=>{
-      const completed=Number(task.completed_today||0), limit=Number(task.daily_limit||1), available=task.available===true;
-      return `<div class="task-card"><div class="task-card-top"><div><h3 class="task-title">${escapeHtml(task.title||"Task")}</h3><div class="task-category">${escapeHtml(task.category||"General")}</div></div><div class="task-reward">${Number(task.reward||0)} BDT</div></div>${task.description?`<p class="task-description">${escapeHtml(task.description)}</p>`:""}<div class="task-meta">Completed today: ${completed}/${limit}</div><button type="button" class="btn primary task-complete-btn" ${!available?"disabled":""} onclick="viewDailyTask(${Number(task.id)})">${available?"View Task":"Unavailable"}</button></div>`;
-    }).join("");
-  }catch(error){
-    console.error("Daily tasks error:",error);
-    if(error?.status===401){
-      window.location.href="/login.html";
+
+    const data =
+      await api("/api/tasks");
+
+
+    if(!data.success){
+
+      throw new Error(
+        data.error ||
+        "Could not load daily tasks."
+      );
+
+    }
+
+
+    const vip =
+      data.vip || {};
+
+    const daily =
+      data.daily || {};
+
+    const tasks =
+      Array.isArray(data.tasks)
+        ? data.tasks
+        : [];
+
+
+    info.textContent =
+      `${vip.plan_name || "VIP"} • ${Number(vip.reward_per_task || 0)} BDT per task`;
+
+
+    progress.innerHTML = `
+
+      <strong>
+        Today's Progress
+      </strong>
+
+      <div style="margin-top:7px;">
+
+        <span class="progress-number">
+          ${Number(daily.completed || 0)}
+        </span>
+
+        / ${Number(daily.limit || 0)}
+        tasks completed
+
+        &nbsp;•&nbsp;
+
+        ${Number(daily.remaining || 0)}
+        remaining
+
+      </div>
+
+    `;
+
+
+    if(!tasks.length){
+
+      list.innerHTML = `
+        <div class="task-empty">
+
+          No daily tasks are available right now.
+
+        </div>
+      `;
+
       return;
     }
-    list.innerHTML=`<div class="task-empty" style="color:#a32929;">${escapeHtml(error.message||"Could not load daily tasks.")}</div>`;
-    progress.innerHTML='<div class="task-loading">Daily task information unavailable.</div>';
+
+
+    list.innerHTML =
+      tasks.map(task => {
+
+        const completed =
+          Number(task.completed_today || 0);
+
+        const limit =
+          Number(task.daily_limit || 1);
+
+        const available =
+          task.available === true;
+
+
+        return `
+
+          <div
+            class="task-card"
+            data-task-id="${Number(task.id)}"
+          >
+
+            <div class="task-card-top">
+
+              <div>
+
+                <h3 class="task-title">
+                  ${escapeHtml(task.title || "Task")}
+                </h3>
+
+                <div class="task-category">
+                  ${escapeHtml(task.category || "General")}
+                </div>
+
+              </div>
+
+
+              <div class="task-reward">
+                ${Number(task.reward || 0)} BDT
+              </div>
+
+            </div>
+
+
+            ${
+              task.description
+                ? `
+                  <p class="task-description">
+                    ${escapeHtml(task.description)}
+                  </p>
+                `
+                : ""
+            }
+
+
+            <div class="task-meta">
+
+              Completed today:
+              ${completed}/${limit}
+
+            </div>
+
+
+            <button
+              type="button"
+              class="btn primary task-complete-btn"
+              ${
+                !available
+                  ? "disabled"
+                  : ""
+              }
+              onclick="selectDailyTask(${Number(task.id)})"
+            >
+
+              ${
+                available
+                  ? "Select Task"
+                  : completed >= limit
+                    ? "Completed"
+                    : "Unavailable"
+              }
+
+            </button>
+
+          </div>
+
+        `;
+
+      }).join("");
+
+
+  }catch(error){
+
+    console.error(
+      "Daily tasks error:",
+      error
+    );
+
+
+    if(error?.status === 401){
+
+      window.location.href =
+        "/login.html";
+
+      return;
+    }
+
+
+    list.innerHTML = `
+
+      <div
+        class="task-empty"
+        style="color:#a32929;"
+      >
+
+        ${escapeHtml(
+          error.message ||
+          "Could not load daily tasks."
+        )}
+
+      </div>
+
+    `;
+
+
+    progress.innerHTML = `
+      <div class="task-loading">
+        Daily task information unavailable.
+      </div>
+    `;
+
   }
-}
-async function viewDailyTask(taskId){
-  const status=$("dailyTasksStatus"); status.textContent="Starting task..."; status.className="task-status";
-  try{
-    const data=await api(`/api/tasks/${Number(taskId)}/start`,{method:"POST"});
-    if(!data.success) throw new Error(data.error||"Could not start task.");
-    currentTask=data.task||null;
-    if(!currentTask) throw new Error("Task information was not returned.");
-    showTaskDetails();
-  }catch(error){status.className="task-status error";status.textContent=error.message||"Could not start task.";}
-}
-function showTaskDetails(){
-  if(!currentTask) return;
-  const task=currentTask, link=String(task.task_link||"").trim();
-  $("dailyTasksList").innerHTML=`<div class="task-card"><button type="button" class="btn secondary" onclick="loadDailyTasks()" style="margin-bottom:18px;">← Back to Tasks</button><h2 style="margin:0 0 8px;">${escapeHtml(task.title||"Task")}</h2><div style="font-size:14px;color:#71807c;margin-bottom:16px;">${escapeHtml(task.category||"General")}</div><div style="padding:16px;border-radius:12px;background:#f8faf9;border:1px solid #e2e9e7;white-space:pre-wrap;line-height:1.6;">${escapeHtml(task.description||"Please complete the required action.")}</div><div style="margin-top:16px;font-size:16px;">Reward: <strong>${Number(task.reward||0)} BDT</strong></div><div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">${link?`<button type="button" class="btn primary" onclick="openCurrentTask()">Open Task ↗</button>`:`<div style="width:100%;padding:12px;border-radius:10px;background:#fff8e8;border:1px solid #ead9a5;">Task link is not configured yet.</div>`}<button type="button" class="btn primary" onclick="submitCurrentTask()">Submit Completed Task</button></div><div id="currentTaskStatus" class="task-status"></div></div>`;
-}
-function openCurrentTask(){
-  if(!currentTask) return;
-  const link=String(currentTask.task_link||"").trim(), status=$("currentTaskStatus");
-  if(!link){status.className="task-status error";status.textContent="Task link is not available.";return;}
-  window.open(link,"_blank","noopener,noreferrer");
-}
-async function submitCurrentTask(){
-  if(!currentTask) return;
-  const status=$("currentTaskStatus"); status.className="task-status"; status.textContent="Submitting task...";
-  try{
-    const data=await api(`/api/tasks/${Number(currentTask.id)}/complete`,{method:"POST"});
-    if(!data.success) throw new Error(data.error||"Could not submit task.");
-    const earned=Number(data.earning?.amount||currentTask.reward||0);
-    status.className="task-status success"; status.innerHTML=`<strong>Task completed successfully.</strong> You earned ${earned} BDT.`;
-    currentTask=null;
-    setTimeout(()=>loadDailyTasks(),700);
-  }catch(error){status.className="task-status error";status.textContent=error.message||"Could not submit task.";}
+
 }
 
-// Load the task API directly. This avoids an extra /api/me request and
-// makes the task page appear faster on mobile connections.
+
+/*
+ * User selects a task.
+ *
+ * We call the existing START API,
+ * but do NOT complete the task.
+ */
+async function selectDailyTask(taskId){
+
+  const status =
+    $("dailyTasksStatus");
+
+  status.className =
+    "task-status info";
+
+  status.textContent =
+    "Selecting task...";
+
+
+  try{
+
+    const data =
+      await api(
+        `/api/tasks/${Number(taskId)}/start`,
+        {
+          method:"POST"
+        }
+      );
+
+
+    if(!data.success){
+
+      throw new Error(
+        data.error ||
+        "Could not select task."
+      );
+
+    }
+
+
+    currentTask =
+      data.task || null;
+
+
+    if(!currentTask){
+
+      throw new Error(
+        "Task information was not returned."
+      );
+
+    }
+
+
+    taskStarted = false;
+
+
+    showSelectedTask();
+
+
+  }catch(error){
+
+    status.className =
+      "task-status error";
+
+    status.textContent =
+      error.message ||
+      "Could not select task.";
+
+  }
+
+}
+
+
+/*
+ * Show ONLY the Action button
+ * after selecting the task.
+ */
+function showSelectedTask(){
+
+  if(!currentTask) return;
+
+
+  const task =
+    currentTask;
+
+  const link =
+    String(
+      task.task_link || ""
+    ).trim();
+
+
+  $("dailyTasksList").innerHTML = `
+
+    <div class="task-card selected-task">
+
+      <div class="task-card-top">
+
+        <div>
+
+          <h2
+            class="task-title"
+            style="font-size:20px;"
+          >
+
+            ${escapeHtml(
+              task.title ||
+              "Selected Task"
+            )}
+
+          </h2>
+
+          <div class="task-category">
+
+            ${escapeHtml(
+              task.category ||
+              "General"
+            )}
+
+          </div>
+
+        </div>
+
+
+        <div class="task-reward">
+
+          ${Number(task.reward || 0)}
+          BDT
+
+        </div>
+
+      </div>
+
+
+      ${
+        task.description
+          ? `
+            <p class="task-description">
+
+              ${escapeHtml(
+                task.description
+              )}
+
+            </p>
+          `
+          : ""
+      }
+
+
+      <div class="task-meta">
+
+        Reward:
+        <strong>
+          ${Number(task.reward || 0)} BDT
+        </strong>
+
+      </div>
+
+
+      <div class="action-box">
+
+        <div class="action-title">
+          🚀 Ready to start?
+        </div>
+
+        <div class="action-text">
+
+          Tap the Action button below.
+          Complete the task on the external
+          website, then return here to submit it.
+
+        </div>
+
+
+        <div class="task-step">
+
+          <div class="step-number">
+            1
+          </div>
+
+          <div class="step-text">
+            Tap <strong>Action</strong> and complete the task.
+          </div>
+
+        </div>
+
+
+        <div class="task-step">
+
+          <div class="step-number">
+            2
+          </div>
+
+          <div class="step-text">
+            Return to EARNDAILYX after completing it.
+          </div>
+
+        </div>
+
+
+        <div class="task-step">
+
+          <div class="step-number">
+            3
+          </div>
+
+          <div class="step-text">
+            Press <strong>Submit Task</strong>.
+          </div>
+
+        </div>
+
+
+        ${
+          link
+            ? `
+              <button
+                type="button"
+                class="btn action"
+                onclick="openCurrentTask()"
+              >
+                🚀 Action
+              </button>
+            `
+            : `
+              <div
+                style="
+                  margin-top:15px;
+                  padding:12px;
+                  border-radius:10px;
+                  background:#fff8e8;
+                  border:1px solid #ead9a5;
+                  color:#765f18;
+                  line-height:1.5;
+                "
+              >
+                Task link is not configured yet.
+              </div>
+            `
+        }
+
+
+        <button
+          type="button"
+          class="btn secondary"
+          style="width:100%;margin-top:10px;"
+          onclick="loadDailyTasks()"
+        >
+          ← Back to Tasks
+        </button>
+
+
+        <div
+          id="currentTaskStatus"
+          class="task-status"
+        ></div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+/*
+ * Open external task.
+ */
+function openCurrentTask(){
+
+  if(!currentTask) return;
+
+
+  const link =
+    String(
+      currentTask.task_link || ""
+    ).trim();
+
+
+  const status =
+    $("currentTaskStatus");
+
+
+  if(!link){
+
+    status.className =
+      "task-status error";
+
+    status.textContent =
+      "Task link is not available.";
+
+    return;
+  }
+
+
+  /*
+   * Remember that the user has
+   * pressed Action.
+   */
+  taskStarted = true;
+
+
+  status.className =
+    "task-status info";
+
+  status.textContent =
+    "Task opened. Complete it, then return here.";
+
+
+  /*
+   * Open the actual task.
+   */
+  window.open(
+    link,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
+
+  /*
+   * After Action is pressed,
+   * show the Submit button.
+   */
+  showSubmitButton();
+
+}
+
+
+/*
+ * Show Submit only after
+ * Action has been pressed.
+ */
+function showSubmitButton(){
+
+  const box =
+    document.querySelector(
+      ".action-box"
+    );
+
+  if(!box) return;
+
+
+  if(
+    document.getElementById(
+      "submitTaskButton"
+    )
+  ){
+    return;
+  }
+
+
+  const button =
+    document.createElement(
+      "button"
+    );
+
+
+  button.type =
+    "button";
+
+  button.id =
+    "submitTaskButton";
+
+  button.className =
+    "btn submit";
+
+  button.textContent =
+    "✓ Submit Task";
+
+  button.onclick =
+    submitCurrentTask;
+
+
+  box.appendChild(button);
+
+
+  const message =
+    document.createElement(
+      "div"
+    );
+
+  message.className =
+    "completed-message";
+
+  message.innerHTML = `
+    You opened the task.
+    After completing the required action,
+    return here and press
+    <strong>Submit Task</strong>.
+  `;
+
+
+  box.appendChild(message);
+
+}
+
+
+/*
+ * Submit completed task.
+ */
+async function submitCurrentTask(){
+
+  if(!currentTask){
+
+    return;
+  }
+
+
+  if(!taskStarted){
+
+    return;
+  }
+
+
+  const status =
+    $("currentTaskStatus");
+
+
+  const button =
+    $("submitTaskButton");
+
+
+  if(button){
+
+    button.disabled =
+      true;
+
+    button.textContent =
+      "Submitting...";
+  }
+
+
+  status.className =
+    "task-status info";
+
+  status.textContent =
+    "Submitting task...";
+
+
+  try{
+
+    const data =
+      await api(
+        `/api/tasks/${Number(currentTask.id)}/complete`,
+        {
+          method:"POST"
+        }
+      );
+
+
+    if(!data.success){
+
+      throw new Error(
+        data.error ||
+        "Could not submit task."
+      );
+
+    }
+
+
+    const earned =
+      Number(
+        data.earning?.amount ||
+        currentTask.reward ||
+        0
+      );
+
+
+    status.className =
+      "task-status success";
+
+    status.innerHTML = `
+
+      <strong>
+        Task completed successfully! 🎉
+      </strong>
+
+      You earned
+      <strong>
+        ${earned} BDT
+      </strong>.
+
+    `;
+
+
+    currentTask =
+      null;
+
+    taskStarted =
+      false;
+
+
+    /*
+     * Refresh progress after
+     * successful completion.
+     */
+    setTimeout(
+      () => loadDailyTasks(),
+      1000
+    );
+
+
+  }catch(error){
+
+    if(button){
+
+      button.disabled =
+        false;
+
+      button.textContent =
+        "✓ Submit Task";
+    }
+
+
+    status.className =
+      "task-status error";
+
+    status.textContent =
+      error.message ||
+      "Could not submit task.";
+
+  }
+
+}
+
+
+/*
+ * Initial load.
+ */
 loadDailyTasks();
-$("refreshTasksBtn")?.addEventListener("click",loadDailyTasks);
+
+
+/*
+ * Refresh button.
+ */
+$("refreshTasksBtn")
+  ?.addEventListener(
+    "click",
+    loadDailyTasks
+  );
+
 </script>
+
 </body>
 </html>
