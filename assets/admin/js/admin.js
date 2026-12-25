@@ -5751,3 +5751,88 @@ loadTasks();
 loadReferralSettings();
 
 });     
+
+/* =========================================================
+   FINAL CURRENT-DASHBOARD REPAIR LAYER
+========================================================= */
+(function finalCurrentDashboardRepair(){
+  function esc(v){ return typeof escapeHtml === 'function' ? escapeHtml(v ?? '') : String(v ?? '').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
+  function ensureModal(id, html){
+    if ($(id)) return $(id);
+    document.body.insertAdjacentHTML('beforeend', html);
+    return $(id);
+  }
+
+  function ensureUserModal(){
+    return ensureModal('userModal', `<div id="userModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>User Details</h3><button id="modalCloseBtn" type="button">×</button></div><div id="userDetails" class="modal-body">Loading...</div><div class="modal-footer"><button id="modalStatusBtn" class="btn" type="button">Change Status</button><button id="closeModal" class="btn" type="button">Close</button></div></div></div>`);
+  }
+
+  function ensureTaskModal(){
+    return ensureModal('taskModal', `<div id="taskModal" class="modal"><div class="modal-card"><div class="modal-header"><h3 id="taskModalTitle">Edit Task</h3><button id="closeTaskModal" type="button">×</button></div><form id="taskForm"><div class="modal-body"><input id="taskTitle" required placeholder="Task title"><input id="taskCategory" placeholder="Category"><input id="taskReward" type="number" step="0.01" placeholder="Reward"><input id="taskDailyLimit" type="number" min="1" placeholder="Daily limit"><input id="taskLink" placeholder="Task link"><textarea id="taskDescription" placeholder="Description"></textarea><select id="taskStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div class="modal-footer"><button id="cancelTaskBtn" type="button">Cancel</button><button id="saveTaskBtn" class="btn primary" type="submit">Save Changes</button></div></form></div></div>`);
+  }
+
+  function ensureVipModal(){
+    return ensureModal('vipPlanModal', `<div id="vipPlanModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>VIP Plan</h3><button id="closeVipPlanModal" type="button">×</button></div><form id="vipPlanForm"><div class="modal-body"><input id="vipPlanName" readonly placeholder="Plan name"><input id="vipPlanPrice" type="number" step="0.01" placeholder="Price"><input id="vipPlanDuration" type="number" min="1" placeholder="Duration days"><input id="vipPlanTasks" type="number" min="1" placeholder="Tasks per day"><input id="vipPlanReward" type="number" step="0.01" min="0" placeholder="Reward per task"><select id="vipPlanActive"><option value="1">Active</option><option value="0">Inactive</option></select></div><div class="modal-footer"><button id="cancelVipPlanBtn" type="button">Cancel</button><button class="btn primary" type="submit">Save Changes</button></div></form></div></div>`);
+  }
+
+  async function repairedViewUser(id){
+    ensureUserModal();
+    const modal=$('userModal'), details=$('userDetails');
+    modal.classList.add('show'); details.textContent='Loading user details...';
+    try{
+      const data=await api(`/api/admin/users/${id}`); const u=data.user;
+      if(!u) throw new Error('User not found.');
+      details.innerHTML=`<div class="detail"><span>User ID</span><strong>#${esc(u.id)}</strong></div><div class="detail"><span>Username</span><strong>${esc(u.username)}</strong></div><div class="detail"><span>Email</span><strong>${esc(u.email||'—')}</strong></div><div class="detail"><span>Phone</span><strong>${esc(u.phone||'—')}</strong></div><div class="detail"><span>Balance</span><strong>৳${Number(u.balance||0).toFixed(2)}</strong></div><div class="detail"><span>VIP Plan</span><strong>${esc(u.vip_plan||'None')}</strong></div><div class="detail"><span>Status</span><strong>${esc(u.status||'active')}</strong></div>`;
+      const b=$('modalStatusBtn'); b.dataset.id=id; b.dataset.status=u.status||'active'; b.textContent=String(u.status).toLowerCase()==='suspended'?'Activate User':'Suspend User';
+      const close=()=>modal.classList.remove('show'); $('closeModal').onclick=close; $('modalCloseBtn').onclick=close;
+      b.onclick=async()=>{ try{ await api(`/api/admin/users/${id}/status`,{method:'POST',body:JSON.stringify({status:String(u.status).toLowerCase()==='suspended'?'active':'suspended'})}); close(); loadUsers(); }catch(e){alert(e.message||'Failed to change status.');} };
+    }catch(e){ details.innerHTML=`<div class="empty">${esc(e.message||'Failed to load user.')}</div>`; }
+  }
+
+  async function repairedEditTask(id){
+    ensureTaskModal();
+    try{
+      const data=await api(`/api/admin/tasks/${id}`); const t=data.task; if(!t) throw new Error('Task not found.');
+      const f=$('taskForm'); f.dataset.id=String(id); $('taskTitle').value=t.title||''; $('taskCategory').value=t.category||'General'; $('taskReward').value=t.reward??0; $('taskDailyLimit').value=t.daily_limit??1; $('taskLink').value=t.task_link||''; $('taskDescription').value=t.description||''; $('taskStatus').value=t.status||'active'; $('taskModalTitle').textContent='Edit Task'; $('taskModal').classList.add('show');
+      $('closeTaskModal').onclick=()=>$('taskModal').classList.remove('show'); $('cancelTaskBtn').onclick=()=>$('taskModal').classList.remove('show');
+      f.onsubmit=async e=>{e.preventDefault(); try{await api(`/api/admin/tasks/${id}`,{method:'POST',body:JSON.stringify({title:$('taskTitle').value.trim(),category:$('taskCategory').value.trim(),reward:Number($('taskReward').value),daily_limit:Number($('taskDailyLimit').value),task_link:$('taskLink').value.trim(),description:$('taskDescription').value.trim(),status:$('taskStatus').value})}); $('taskModal').classList.remove('show'); loadTasks(); alert('Task updated successfully.');}catch(err){alert(err.message||'Failed to update task.');}};
+    }catch(e){alert(e.message||'Failed to load task.');}
+  }
+
+  async function repairedEditVip(id){
+    ensureVipModal();
+    try{
+      const data=await api('/api/admin/vip-plans'); const p=(data.plans||[]).find(x=>Number(x.id)===Number(id)); if(!p) throw new Error('VIP plan not found.');
+      const f=$('vipPlanForm'); f.dataset.id=String(id); $('vipPlanName').value=p.name||''; $('vipPlanPrice').value=p.price??0; $('vipPlanDuration').value=p.duration_days??30; $('vipPlanTasks').value=p.tasks_per_day??2; $('vipPlanReward').value=p.reward_per_task??5; $('vipPlanActive').value=Number(p.active)===1?'1':'0'; $('vipPlanModal').classList.add('show');
+      $('closeVipPlanModal').onclick=()=>$('vipPlanModal').classList.remove('show'); $('cancelVipPlanBtn').onclick=()=>$('vipPlanModal').classList.remove('show');
+      f.onsubmit=async e=>{e.preventDefault(); try{await api(`/api/admin/vip-plans/${id}`,{method:'POST',body:JSON.stringify({price:Number($('vipPlanPrice').value),duration_days:Number($('vipPlanDuration').value),tasks_per_day:Number($('vipPlanTasks').value),reward_per_task:Number($('vipPlanReward').value),active:Number($('vipPlanActive').value)})}); $('vipPlanModal').classList.remove('show'); loadVipPlans(); alert('VIP plan updated successfully.');}catch(err){alert(err.message||'Failed to update VIP plan.');}};
+    }catch(e){alert(e.message||'Failed to load VIP plan.');}
+  }
+
+  function ensureVipExtra(){
+    const c=$('vipSection'); if(!c || $('vipPaymentsAdminBox')) return;
+    c.insertAdjacentHTML('beforeend',`<div id="vipPaymentsAdminBox" class="admin-subsection"><div class="section-title"><h3>VIP Payment Management</h3><button id="refreshVipPaymentsBtn" class="btn" type="button">Refresh</button></div><div id="vipPaymentsAdminBody" class="table-wrap">Loading...</div></div><div id="paymentMethodsAdminBox" class="admin-subsection"><div class="section-title"><h3>Payment Management</h3><button id="refreshPaymentMethodsBtn" class="btn" type="button">Refresh</button></div><div id="paymentMethodsAdminBody" class="table-wrap">Loading...</div></div>`);
+    $('refreshVipPaymentsBtn').onclick=loadVipPaymentsCurrent; $('refreshPaymentMethodsBtn').onclick=loadPaymentMethodsCurrent;
+  }
+  async function loadVipPaymentsCurrent(){
+    ensureVipExtra(); const b=$('vipPaymentsAdminBody'); if(!b)return; b.textContent='Loading...';
+    try{const d=await api(`/api/admin/vip-payments?t=${Date.now()}`); const rows=d.payments||[]; b.innerHTML=rows.length?`<table class="admin-data-table"><thead><tr><th>ID</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${esc(x.id)}</td><td>${esc(x.username||x.user_id)}</td><td>${esc(x.vip_plan||'—')}</td><td>৳${Number(x.amount||0).toFixed(2)}</td><td>${esc(x.payment_method||'—')}</td><td>${esc(x.transaction_id||'—')}</td><td>${esc(x.status||'—')}</td><td>${x.status==='pending'?`<button class="small-btn" onclick="window.reviewVipPayment(${x.id},'approve')">Approve</button> <button class="small-btn" onclick="window.reviewVipPayment(${x.id},'reject')">Reject</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No VIP payments found.</div>';}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
+  }
+  window.reviewVipPayment=async(id,action)=>{const note=action==='reject'?prompt('Admin note (optional):')||'': ''; if(!confirm(`${action==='approve'?'Approve':'Reject'} VIP payment #${id}?`))return; try{await api(`/api/admin/vip-payments/${id}/${action}`,{method:'POST',body:JSON.stringify({admin_note:note})}); await loadVipPaymentsCurrent(); alert('VIP payment '+action+'d successfully.');}catch(e){alert(e.message||'Action failed.');}};
+
+  async function loadPaymentMethodsCurrent(){
+    ensureVipExtra(); const b=$('paymentMethodsAdminBody'); if(!b)return; b.textContent='Loading...';
+    try{const d=await api(`/api/admin/payment-methods?t=${Date.now()}`); const rows=d.methods||[]; b.innerHTML=`<div style="margin-bottom:12px"><button class="btn primary" onclick="window.addPaymentMethodCurrent()">+ Add Payment Method</button></div>`+(rows.length?`<table class="admin-data-table"><thead><tr><th>Name</th><th>Type</th><th>Account</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.type||'—')}</td><td>${esc(x.account_number||'—')}</td><td>${Number(x.active)===1?'Active':'Inactive'}</td><td><button class="small-btn" onclick="window.editPaymentMethodCurrent(${x.id})">Edit</button> <button class="small-btn" onclick="window.deletePaymentMethodCurrent(${x.id})">Delete</button></td></tr>`).join('')}</tbody></table>`:'<div class="empty">No payment methods added yet.</div>');}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
+  }
+  function paymentForm(existing){
+    const x=existing||{}; const html=`<div id="paymentMethodModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>${x.id?'Edit':'Add'} Payment Method</h3><button id="pmClose">×</button></div><form id="pmForm"><div class="modal-body"><input id="pmName" placeholder="Name" value="${esc(x.name||'')}"><input id="pmType" placeholder="Type" value="${esc(x.type||'mobile')}"><input id="pmAccountName" placeholder="Account name" value="${esc(x.account_name||'')}"><input id="pmAccountNumber" placeholder="Account number" value="${esc(x.account_number||'')}"><input id="pmBankName" placeholder="Bank name" value="${esc(x.bank_name||'')}"><input id="pmBranchName" placeholder="Branch" value="${esc(x.branch_name||'')}"><input id="pmRouting" placeholder="Routing number" value="${esc(x.routing_number||'')}"><input id="pmQr" placeholder="QR image URL" value="${esc(x.qr_image||'')}"><textarea id="pmInstructions" placeholder="Instructions">${esc(x.instructions||'')}</textarea><select id="pmActive"><option value="1" ${Number(x.active)!==0?'selected':''}>Active</option><option value="0" ${Number(x.active)===0?'selected':''}>Inactive</option></select><input id="pmOrder" type="number" min="0" value="${Number(x.display_order||0)}"></div><div class="modal-footer"><button id="pmCancel" type="button">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></div></div>`; document.body.insertAdjacentHTML('beforeend',html); const m=$('paymentMethodModal'); const close=()=>m.remove(); $('pmClose').onclick=close; $('pmCancel').onclick=close; $('pmForm').onsubmit=async e=>{e.preventDefault(); const payload={name:$('pmName').value.trim(),type:$('pmType').value.trim(),account_name:$('pmAccountName').value.trim(),account_number:$('pmAccountNumber').value.trim(),bank_name:$('pmBankName').value.trim(),branch_name:$('pmBranchName').value.trim(),routing_number:$('pmRouting').value.trim(),qr_image:$('pmQr').value.trim(),instructions:$('pmInstructions').value.trim(),active:Number($('pmActive').value),display_order:Number($('pmOrder').value||0)}; try{await api(x.id?`/api/admin/payment-methods/${x.id}`:'/api/admin/payment-methods',{method:'POST',body:JSON.stringify(payload)});close();loadPaymentMethodsCurrent();}catch(err){alert(err.message||'Failed to save payment method.');}}; }
+  window.addPaymentMethodCurrent=()=>paymentForm();
+  window.editPaymentMethodCurrent=async id=>{try{const d=await api('/api/admin/payment-methods'); const x=(d.methods||[]).find(v=>Number(v.id)===Number(id)); if(x)paymentForm(x);}catch(e){alert(e.message);}};
+  window.deletePaymentMethodCurrent=async id=>{if(!confirm('Delete this payment method?'))return;try{await api(`/api/admin/payment-methods/${id}`,{method:'DELETE'});loadPaymentMethodsCurrent();}catch(e){alert(e.message||'Delete failed.');}};
+
+  const originalShow=window.showAdminSection;
+  window.showAdminSection=function(name){ if(typeof originalShow==='function')originalShow(name); if(name==='vip'){setTimeout(()=>{ensureVipExtra();loadVipPaymentsCurrent();loadPaymentMethodsCurrent();},50);} };
+
+  function boot(){ ensureUserModal(); ensureTaskModal(); ensureVipModal(); window.viewUser=repairedViewUser; window.editTask=repairedEditTask; window.editVipPlan=repairedEditVip; const vip=$('vipSection'); if(vip){ensureVipExtra();} }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
