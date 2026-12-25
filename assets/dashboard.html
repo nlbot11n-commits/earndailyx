@@ -3,726 +3,1027 @@
 
 <head>
 
-  <meta charset="utf-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width,initial-scale=1"
-  >
-
-  <title>EARNDAILYX Dashboard</title>
-
-  <link
-    rel="stylesheet"
-    href="/style.css"
-  >
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-    }
-
-    :root {
-      --edx-green: #073b35;
-      --edx-green-2: #0b5149;
-      --edx-gold: #d8b45a;
-      --edx-bg: #f4f7f6;
-      --edx-card: #ffffff;
-      --edx-text: #17332f;
-      --edx-muted: #6a7b77;
-      --edx-border: #e2e9e7;
-    }
-
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-    }
+<meta charset="utf-8">
 
-    body {
-      background: var(--edx-bg);
-      color: var(--edx-text);
-      font-family:
-        Inter,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        Arial,
-        sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+>
 
-    button,
-    input,
-    select,
-    textarea {
-      font: inherit;
-    }
+<title>EARNDAILYX Dashboard</title>
 
-    button {
-      -webkit-tap-highlight-color: transparent;
-    }
+<link rel="stylesheet" href="/style.css">
 
-    .customer-topbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
+<style>
 
-      height: 64px;
+*{
+  box-sizing:border-box;
+}
 
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+:root{
+  --green:#073b35;
+  --green2:#0b5149;
+  --green3:#0e6258;
+  --gold:#d8b45a;
+  --gold2:#f0d88a;
+  --bg:#f4f7f6;
+  --card:#ffffff;
+  --text:#17332f;
+  --muted:#71817d;
+  --border:#dfe8e5;
+}
 
-      padding:
-        0
-        max(16px, calc((100vw - 620px) / 2));
 
-      background: #ffffff;
+/* =========================================================
+   BODY
+========================================================= */
 
-      border-bottom: 1px solid var(--edx-border);
+body{
+  margin:0;
+  min-height:100vh;
 
-      box-shadow:
-        0 2px 12px rgba(7, 59, 53, 0.05);
-    }
+  background:
+    linear-gradient(
+      180deg,
+      #f8faf9 0%,
+      #f1f5f3 100%
+    );
 
-    .customer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
+  color:var(--text);
 
-      min-width: 0;
-    }
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Arial,
+    sans-serif;
 
-    .customer-brand-mark {
-      width: 38px;
-      height: 38px;
+  -webkit-font-smoothing:antialiased;
+}
 
-      flex: 0 0 38px;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+/* =========================================================
+   TOPBAR
+========================================================= */
 
-      border-radius: 11px;
+.customer-topbar{
 
-      background: var(--edx-green);
+  position:sticky;
+  top:0;
+  z-index:1000;
 
-      color: var(--edx-gold);
+  height:66px;
 
-      font-size: 20px;
-      font-weight: 800;
-    }
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 
-    .customer-brand-text {
-      color: var(--edx-green);
+  padding:
+    0
+    max(15px,calc((100vw - 620px)/2));
 
-      font-size: 17px;
-      font-weight: 800;
+  background:
+    rgba(255,255,255,.96);
 
-      letter-spacing: 0.4px;
+  backdrop-filter:blur(14px);
 
-      white-space: nowrap;
-    }
+  border-bottom:
+    1px solid var(--border);
 
-    .customer-menu-btn {
-      width: 42px;
-      height: 42px;
+  box-shadow:
+    0 5px 20px
+    rgba(7,59,53,.07);
+}
 
-      border: 0;
-      border-radius: 12px;
 
-      background: #f1f5f4;
+.customer-brand{
 
-      color: var(--edx-green);
+  display:flex;
+  align-items:center;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  gap:10px;
 
-      cursor: pointer;
+  min-width:0;
+}
 
-      font-size: 24px;
-      font-weight: 800;
 
-      transition:
-        transform 0.15s ease,
-        background 0.15s ease;
-    }
+.customer-brand-mark{
 
-    .customer-menu-btn:active {
-      transform: scale(0.94);
-    }
+  width:39px;
+  height:39px;
 
-    .customer-menu-btn:hover {
-      background: #e7efed;
-    }
+  flex:0 0 39px;
 
-    .customer-menu-overlay {
-      position: fixed;
-      inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 
-      z-index: 1998;
+  border-radius:12px;
 
-      background: rgba(0, 0, 0, 0.35);
+  background:
+    linear-gradient(
+      135deg,
+      var(--green),
+      var(--green2)
+    );
 
-      opacity: 0;
-      visibility: hidden;
+  color:var(--gold2);
 
-      transition:
-        opacity 0.18s ease,
-        visibility 0.18s ease;
-    }
+  font-size:20px;
+  font-weight:950;
 
-    .customer-menu-overlay.open {
-      opacity: 1;
-      visibility: visible;
-    }
+  box-shadow:
+    0 5px 13px
+    rgba(7,59,53,.16);
+}
 
-    .customer-menu {
-      position: fixed;
 
-      top: 0;
-      right: 0;
+.customer-brand-text{
 
-      width: min(88vw, 360px);
-      height: 100vh;
+  color:var(--green);
 
-      z-index: 1999;
+  font-size:17px;
+  font-weight:900;
 
-      background: #ffffff;
+  letter-spacing:.5px;
 
-      box-shadow:
-        -10px 0 30px rgba(0, 0, 0, 0.12);
+  white-space:nowrap;
+}
 
-      transform: translateX(100%);
 
-      transition:
-        transform 0.2s ease;
+.customer-menu-btn{
 
-      display: flex;
-      flex-direction: column;
+  width:42px;
+  height:42px;
 
-      overflow-y: auto;
-    }
+  border:
+    1px solid
+    #dfe8e5;
 
-    .customer-menu.open {
-      transform: translateX(0);
-    }
+  border-radius:13px;
 
-    .customer-menu-header {
-      min-height: 76px;
+  background:#f4f7f6;
 
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+  color:var(--green);
 
-      padding: 16px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 
-      background: var(--edx-green);
+  cursor:pointer;
 
-      color: #ffffff;
-    }
+  font-size:24px;
+  font-weight:900;
 
-    .customer-menu-title {
-      font-size: 17px;
-      font-weight: 800;
-    }
+  transition:
+    .15s ease;
+}
 
-    .customer-menu-subtitle {
-      margin-top: 3px;
 
-      color: rgba(255,255,255,0.72);
+.customer-menu-btn:hover{
+  background:#eaf1ef;
+}
 
-      font-size: 12px;
-    }
 
-    .customer-menu-close {
-      width: 38px;
-      height: 38px;
+.customer-menu-btn:active{
+  transform:scale(.94);
+}
 
-      border: 0;
-      border-radius: 10px;
 
-      background: rgba(255,255,255,0.12);
+/* =========================================================
+   MENU OVERLAY
+========================================================= */
 
-      color: #ffffff;
+.customer-menu-overlay{
 
-      font-size: 22px;
+  position:fixed;
+  inset:0;
 
-      cursor: pointer;
-    }
+  z-index:1998;
 
-    .customer-menu-list {
-      padding: 12px;
-    }
+  background:
+    rgba(3,30,27,.46);
 
-    .customer-menu-item {
-      width: 100%;
+  opacity:0;
+  visibility:hidden;
 
-      display: flex;
-      align-items: center;
+  transition:
+    opacity .2s ease,
+    visibility .2s ease;
+}
 
-      gap: 13px;
 
-      padding: 14px 13px;
+.customer-menu-overlay.open{
+  opacity:1;
+  visibility:visible;
+}
 
-      margin-bottom: 6px;
 
-      border: 0;
-      border-radius: 13px;
+/* =========================================================
+   MENU
+========================================================= */
 
-      background: transparent;
+.customer-menu{
 
-      color: var(--edx-text);
+  position:fixed;
 
-      text-align: left;
+  top:0;
+  right:0;
 
-      cursor: pointer;
+  width:min(90vw,370px);
+  height:100vh;
 
-      font-size: 14px;
-      font-weight: 650;
-    }
+  z-index:1999;
 
-    .customer-menu-item:hover {
-      background: #f2f6f5;
-    }
+  background:#ffffff;
 
-    .customer-menu-icon {
-      width: 38px;
-      height: 38px;
+  box-shadow:
+    -15px 0 40px
+    rgba(0,0,0,.16);
 
-      flex: 0 0 38px;
+  transform:translateX(100%);
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  transition:
+    transform .22s ease;
 
-      border-radius: 11px;
+  display:flex;
+  flex-direction:column;
 
-      background: #edf4f2;
+  overflow-y:auto;
+}
 
-      color: var(--edx-green);
 
-      font-size: 18px;
-    }
+.customer-menu.open{
+  transform:translateX(0);
+}
 
-    .customer-menu-item.logout {
-      color: #b42318;
-    }
 
-    .customer-menu-item.logout .customer-menu-icon {
-      background: #fff0ee;
-      color: #b42318;
-    }
+.customer-menu-header{
 
-    .container {
-      width: 100%;
-      max-width: 620px;
+  min-height:82px;
 
-      margin: 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
 
-      padding:
-        18px
-        16px
-        35px;
-    }
+  padding:17px 18px;
 
-    .hero-card {
-      position: relative;
+  background:
+    linear-gradient(
+      135deg,
+      var(--green),
+      var(--green2)
+    );
 
-      overflow: hidden;
+  color:#ffffff;
 
-      padding: 24px 20px;
+  border-bottom:
+    2px solid
+    rgba(216,180,90,.35);
+}
 
-      border-radius: 22px;
 
-      background:
-        linear-gradient(
-          135deg,
-          var(--edx-green),
-          var(--edx-green-2)
-        );
+.customer-menu-title{
 
-      color: #ffffff;
+  font-size:18px;
+  font-weight:900;
 
-      box-shadow:
-        0 12px 30px rgba(7, 59, 53, 0.16);
-    }
+  letter-spacing:.3px;
+}
 
-    .hero-card::after {
-      content: "";
 
-      position: absolute;
+.customer-menu-subtitle{
 
-      width: 150px;
-      height: 150px;
+  margin-top:4px;
 
-      right: -65px;
-      top: -65px;
+  color:
+    rgba(255,255,255,.68);
 
-      border-radius: 50%;
+  font-size:12px;
+}
 
-      background:
-        rgba(216,180,90,0.12);
-    }
 
-    .hero-small {
-      position: relative;
-      z-index: 1;
+.customer-menu-close{
 
-      margin-bottom: 5px;
+  width:39px;
+  height:39px;
 
-      color: rgba(255,255,255,0.72);
+  border:0;
 
-      font-size: 13px;
-      font-weight: 600;
-    }
+  border-radius:11px;
 
-    .hero-name {
-      position: relative;
-      z-index: 1;
+  background:
+    rgba(255,255,255,.12);
 
-      font-size: 25px;
-      font-weight: 800;
+  color:#ffffff;
 
-      line-height: 1.2;
+  font-size:23px;
 
-      word-break: break-word;
-    }
+  cursor:pointer;
+}
 
-    .hero-status {
-      position: relative;
-      z-index: 1;
 
-      margin-top: 9px;
+.customer-menu-list{
+  padding:13px;
+}
 
-      color: rgba(255,255,255,0.78);
 
-      font-size: 12px;
-    }
+.customer-menu-item{
 
-    .grid {
-      display: grid;
+  width:100%;
 
-      grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+  display:flex;
+  align-items:center;
 
-      gap: 12px;
+  gap:13px;
 
-      margin-top: 14px;
-    }
+  padding:12px;
 
-    .stat-card {
-      min-width: 0;
+  margin-bottom:6px;
 
-      padding: 17px;
+  border:
+    1px solid
+    transparent;
 
-      border: 1px solid var(--edx-border);
+  border-radius:14px;
 
-      border-radius: 17px;
+  background:transparent;
 
-      background: var(--edx-card);
+  color:var(--text);
 
-      box-shadow:
-        0 5px 18px rgba(7, 59, 53, 0.045);
-    }
+  text-align:left;
 
-    .stat-card.balance-card {
-      grid-column: 1 / -1;
+  cursor:pointer;
 
-      background:
-        linear-gradient(
-          135deg,
-          #ffffff,
-          #f7faf9
-        );
-    }
+  font-size:14px;
+  font-weight:700;
 
-    .stat-label {
-      color: var(--edx-muted);
+  transition:.15s ease;
+}
 
-      font-size: 12px;
-      font-weight: 650;
-    }
 
-    .stat-value {
-      margin-top: 6px;
+.customer-menu-item:hover{
 
-      color: var(--edx-green);
+  background:#f3f7f5;
 
-      font-size: 20px;
-      font-weight: 800;
+  border-color:#e1eae7;
+}
 
-      overflow-wrap: anywhere;
-    }
 
-    .balance-value {
-      font-size: 29px;
-    }
+.customer-menu-icon{
 
-    /* =====================================================
-       DASHBOARD LIVE STATS
-    ====================================================== */
+  width:40px;
+  height:40px;
 
-    .dashboard-live-section {
-      margin-top: 14px;
-    }
+  flex:0 0 40px;
 
-    .dashboard-live-title {
-      margin-bottom: 10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 
-      color: var(--edx-green);
+  border-radius:12px;
 
-      font-size: 16px;
-      font-weight: 800;
-    }
+  background:#edf4f2;
 
-    .dashboard-live-grid {
-      display: grid;
+  color:var(--green);
 
-      grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+  font-size:18px;
+}
 
-      gap: 12px;
-    }
 
-    .dashboard-live-card {
-      min-width: 0;
+.customer-menu-item.logout{
+  color:#b42318;
 
-      padding: 16px;
+  margin-top:8px;
+}
 
-      border: 1px solid var(--edx-border);
 
-      border-radius: 17px;
+.customer-menu-item.logout .customer-menu-icon{
 
-      background: #ffffff;
+  background:#fff0ee;
 
-      box-shadow:
-        0 5px 18px rgba(7, 59, 53, 0.045);
-    }
+  color:#b42318;
+}
 
-    .dashboard-live-icon {
-      width: 38px;
-      height: 38px;
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+/* =========================================================
+   MAIN
+========================================================= */
 
-      margin-bottom: 10px;
+.container{
 
-      border-radius: 11px;
+  width:100%;
+  max-width:620px;
 
-      background: #edf4f2;
+  margin:0 auto;
 
-      color: var(--edx-green);
+  padding:
+    16px
+    15px
+    40px;
+}
 
-      font-size: 18px;
-    }
 
-    .dashboard-live-label {
-      color: var(--edx-muted);
+/* =========================================================
+   HERO
+========================================================= */
 
-      font-size: 11px;
-      font-weight: 650;
-    }
+.hero-card{
 
-    .dashboard-live-value {
-      margin-top: 5px;
+  position:relative;
 
-      color: var(--edx-green);
+  overflow:hidden;
 
-      font-size: 19px;
-      font-weight: 800;
+  padding:25px 21px;
 
-      line-height: 1.25;
+  border-radius:23px;
 
-      overflow-wrap: anywhere;
-    }
+  background:
+    linear-gradient(
+      135deg,
+      var(--green),
+      var(--green2)
+    );
 
-    .dashboard-live-card.eligibility-card {
-      background:
-        linear-gradient(
-          135deg,
-          #ffffff,
-          #f8faf9
-        );
-    }
+  color:#ffffff;
 
-    .customer-announcement {
-      margin-top: 14px;
+  box-shadow:
+    0 14px 32px
+    rgba(7,59,53,.18);
+}
 
-      padding: 16px 17px;
 
-      border: 1px solid #eadcae;
+.hero-card::before{
 
-      border-radius: 17px;
+  content:"";
 
-      background:
-        linear-gradient(
-          135deg,
-          #fffdf5,
-          #fffaf0
-        );
-    }
+  position:absolute;
 
-    .announcement-title {
-      display: flex;
-      align-items: center;
+  width:180px;
+  height:180px;
 
-      gap: 8px;
+  right:-80px;
+  top:-85px;
 
-      color: #70591d;
+  border-radius:50%;
 
-      font-size: 14px;
-      font-weight: 800;
-    }
+  background:
+    rgba(216,180,90,.13);
+}
 
-    .announcement-text {
-      margin-top: 7px;
 
-      color: #695f48;
+.hero-card::after{
 
-      font-size: 13px;
+  content:"";
 
-      line-height: 1.55;
-    }
+  position:absolute;
 
-    .customer-quick-section {
-      margin-top: 19px;
-    }
+  width:90px;
+  height:90px;
 
-    .customer-section-title {
-      margin-bottom: 11px;
+  right:45px;
+  bottom:-65px;
 
-      color: var(--edx-green);
+  border-radius:50%;
 
-      font-size: 16px;
-      font-weight: 800;
-    }
+  border:
+    1px solid
+    rgba(216,180,90,.18);
+}
 
-    .customer-quick-grid {
-      display: grid;
 
-      grid-template-columns:
-        repeat(2, minmax(0, 1fr));
+.hero-small{
 
-      gap: 11px;
-    }
+  position:relative;
+  z-index:1;
 
-    .customer-quick-btn {
-      min-height: 92px;
+  color:
+    rgba(255,255,255,.68);
 
-      padding: 14px;
+  font-size:12px;
+  font-weight:650;
 
-      border: 1px solid var(--edx-border);
+  letter-spacing:.2px;
+}
 
-      border-radius: 17px;
 
-      background: #ffffff;
+.hero-name{
 
-      color: var(--edx-text);
+  position:relative;
+  z-index:1;
 
-      text-align: left;
+  margin-top:5px;
 
-      cursor: pointer;
+  font-size:27px;
+  font-weight:900;
 
-      box-shadow:
-        0 5px 16px rgba(7, 59, 53, 0.045);
+  line-height:1.2;
 
-      transition:
-        transform 0.15s ease,
-        box-shadow 0.15s ease;
-    }
+  word-break:break-word;
+}
 
-    .customer-quick-btn:active {
-      transform: scale(0.98);
-    }
 
-    .customer-quick-icon {
-      width: 38px;
-      height: 38px;
+.hero-status{
 
-      display: flex;
-      align-items: center;
-      justify-content: center;
+  position:relative;
+  z-index:1;
 
-      margin-bottom: 9px;
+  margin-top:9px;
 
-      border-radius: 11px;
+  color:
+    rgba(255,255,255,.76);
 
-      background: #edf4f2;
+  font-size:12px;
+}
 
-      color: var(--edx-green);
 
-      font-size: 18px;
-    }
+/* =========================================================
+   ACCOUNT CARDS
+========================================================= */
 
-    .customer-quick-title {
-      font-size: 13px;
-      font-weight: 750;
-    }
+.grid{
 
-    .customer-quick-subtitle {
-      margin-top: 3px;
+  display:grid;
 
-      color: var(--edx-muted);
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
 
-      font-size: 10px;
-    }
+  gap:11px;
 
-    @media (max-width: 390px) {
+  margin-top:13px;
+}
 
-      .container {
-        padding-left: 12px;
-        padding-right: 12px;
-      }
 
-      .customer-brand-text {
-        font-size: 15px;
-      }
+.stat-card{
 
-      .hero-card {
-        padding: 21px 17px;
-      }
+  position:relative;
 
-      .hero-name {
-        font-size: 23px;
-      }
+  min-width:0;
 
-      .stat-card {
-        padding: 14px;
-      }
+  padding:17px;
 
-      .balance-value {
-        font-size: 26px;
-      }
+  border:
+    1px solid
+    var(--border);
 
-      .dashboard-live-card {
-        padding: 14px;
-      }
+  border-radius:18px;
 
-      .dashboard-live-value {
-        font-size: 17px;
-      }
+  background:
+    rgba(255,255,255,.98);
 
-      .customer-quick-grid {
-        gap: 9px;
-      }
+  box-shadow:
+    0 7px 21px
+    rgba(7,59,53,.055);
+}
 
-      .customer-quick-btn {
-        min-height: 86px;
-        padding: 12px;
-      }
 
-    }
+.stat-card.balance-card{
 
-  </style>
+  grid-column:1 / -1;
+
+  padding:20px;
+
+  overflow:hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f6faf8
+    );
+
+  border-color:
+    #d8e5e1;
+}
+
+
+.stat-card.balance-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  top:0;
+
+  width:4px;
+  height:100%;
+
+  background:
+    linear-gradient(
+      180deg,
+      var(--gold),
+      var(--gold2)
+    );
+}
+
+
+.stat-label{
+
+  color:var(--muted);
+
+  font-size:11px;
+  font-weight:750;
+
+  text-transform:uppercase;
+
+  letter-spacing:.35px;
+}
+
+
+.stat-value{
+
+  margin-top:6px;
+
+  color:var(--green);
+
+  font-size:20px;
+  font-weight:900;
+
+  line-height:1.25;
+
+  overflow-wrap:anywhere;
+}
+
+
+.balance-value{
+
+  font-size:31px;
+
+  letter-spacing:-.4px;
+}
+
+
+/* =========================================================
+   LIVE STATS
+========================================================= */
+
+.dashboard-live-section{
+  margin-top:18px;
+}
+
+
+.dashboard-live-title{
+
+  margin-bottom:10px;
+
+  color:var(--green);
+
+  font-size:16px;
+  font-weight:900;
+
+  letter-spacing:.1px;
+}
+
+
+.dashboard-live-grid{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:11px;
+}
+
+
+.dashboard-live-card{
+
+  min-width:0;
+
+  padding:16px;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius:18px;
+
+  background:#ffffff;
+
+  box-shadow:
+    0 6px 20px
+    rgba(7,59,53,.05);
+}
+
+
+.dashboard-live-icon{
+
+  width:39px;
+  height:39px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin-bottom:10px;
+
+  border-radius:12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #edf5f2,
+      #e6f0ed
+    );
+
+  color:var(--green);
+
+  font-size:18px;
+}
+
+
+.dashboard-live-label{
+
+  color:var(--muted);
+
+  font-size:10px;
+  font-weight:750;
+
+  line-height:1.4;
+
+  text-transform:uppercase;
+}
+
+
+.dashboard-live-value{
+
+  margin-top:5px;
+
+  color:var(--green);
+
+  font-size:19px;
+  font-weight:900;
+
+  line-height:1.25;
+
+  overflow-wrap:anywhere;
+}
+
+
+.dashboard-live-card.eligibility-card{
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff,
+      #f7faf8
+    );
+}
+
+
+/* =========================================================
+   ANNOUNCEMENT
+========================================================= */
+
+.customer-announcement{
+
+  margin-top:15px;
+
+  padding:17px;
+
+  border:
+    1px solid
+    #eadcae;
+
+  border-radius:18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #fffdf5,
+      #fff9eb
+    );
+
+  box-shadow:
+    0 6px 18px
+    rgba(120,90,25,.045);
+}
+
+
+.announcement-title{
+
+  display:flex;
+  align-items:center;
+
+  gap:8px;
+
+  color:#735b1d;
+
+  font-size:14px;
+  font-weight:900;
+}
+
+
+.announcement-text{
+
+  margin-top:7px;
+
+  color:#6b6046;
+
+  font-size:12px;
+
+  line-height:1.6;
+}
+
+
+/* =========================================================
+   QUICK ACCESS
+========================================================= */
+
+.customer-quick-section{
+
+  margin-top:21px;
+}
+
+
+.customer-section-title{
+
+  margin-bottom:11px;
+
+  color:var(--green);
+
+  font-size:16px;
+  font-weight:900;
+}
+
+
+.customer-quick-grid{
+
+  display:grid;
+
+  grid-template-columns:
+    repeat(2,minmax(0,1fr));
+
+  gap:11px;
+}
+
+
+.customer-quick-btn{
+
+  min-height:100px;
+
+  padding:15px;
+
+  border:
+    1px solid
+    var(--border);
+
+  border-radius:18px;
+
+  background:#ffffff;
+
+  color:var(--text);
+
+  text-align:left;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 6px 18px
+    rgba(7,59,53,.05);
+
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    border-color .15s ease;
+}
+
+
+.customer-quick-btn:hover{
+
+  border-color:
+    rgba(216,180,90,.55);
+
+  box-shadow:
+    0 10px 24px
+    rgba(7,59,53,.09);
+
+  transform:translateY(-2px);
+}
+
+
+.customer-quick-btn:active{
+  transform:scale(.98);
+}
+
+
+.customer-quick-icon{
+
+  width:40px;
+  height:40px;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  margin-bottom:9px;
+
+  border-radius:12px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #edf5f2,
+      #e6f0ed
+    );
+
+  color:var(--green);
+
+  font-size:18px;
+}
+
+
+.customer-quick-title{
+
+  font-size:13px;
+  font-weight:800;
+}
+
+
+.customer-quick-subtitle{
+
+  margin-top:3px;
+
+  color:var(--muted);
+
+  font-size:10px;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:420px){
+
+  .customer-topbar{
+    padding:0 13px;
+  }
+
+  .customer-brand-text{
+    font-size:15px;
+  }
+
+  .container{
+    padding:
+      13px
+      12px
+      35px;
+  }
+
+  .hero-card{
+    padding:22px 17px;
+
+    border-radius:20px;
+  }
+
+  .hero-name{
+    font-size:24px;
+  }
+
+  .grid{
+    gap:9px;
+  }
+
+  .stat-card{
+    padding:14px;
+  }
+
+  .stat-card.balance-card{
+    padding:17px;
+  }
+
+  .balance-value{
+    font-size:27px;
+  }
+
+  .dashboard-live-grid{
+    gap:9px;
+  }
+
+  .dashboard-live-card{
+    padding:14px;
+  }
+
+  .dashboard-live-value{
+    font-size:17px;
+  }
+
+  .customer-quick-grid{
+    gap:9px;
+  }
+
+  .customer-quick-btn{
+    min-height:91px;
+
+    padding:13px;
+  }
+
+}
+
+</style>
 
 </head>
 
@@ -730,20 +1031,67 @@
 <body>
 
 
-  <!-- =====================================================
-       CUSTOMER TOPBAR
-  ====================================================== -->
+<!-- =====================================================
+     TOPBAR
+===================================================== -->
 
-  <header class="customer-topbar">
+<header class="customer-topbar">
 
-    <div class="customer-brand">
+  <div class="customer-brand">
 
-      <div class="customer-brand-mark">
-        E
+    <div class="customer-brand-mark">
+      E
+    </div>
+
+    <div class="customer-brand-text">
+      EARNDAILYX
+    </div>
+
+  </div>
+
+
+  <button
+    type="button"
+    class="customer-menu-btn"
+    onclick="openCustomerMenu()"
+    aria-label="Open menu"
+  >
+    ⋮
+  </button>
+
+</header>
+
+
+<!-- =====================================================
+     MENU OVERLAY
+===================================================== -->
+
+<div
+  id="customerMenuOverlay"
+  class="customer-menu-overlay"
+  onclick="closeCustomerMenu()"
+></div>
+
+
+<!-- =====================================================
+     MENU
+===================================================== -->
+
+<aside
+  id="customerMenu"
+  class="customer-menu"
+>
+
+  <div class="customer-menu-header">
+
+    <div>
+
+      <div class="customer-menu-title">
+        EARNDAILYX
       </div>
 
-      <div class="customer-brand-text">
-        EARNDAILYX
+      <div class="customer-menu-subtitle">
+        Customer Panel
       </div>
 
     </div>
@@ -751,252 +1099,242 @@
 
     <button
       type="button"
-      class="customer-menu-btn"
-      onclick="openCustomerMenu()"
-      aria-label="Open menu"
+      class="customer-menu-close"
+      onclick="closeCustomerMenu()"
+      aria-label="Close menu"
     >
-      ⋮
+      ×
     </button>
 
-  </header>
+  </div>
 
 
-  <!-- =====================================================
-       MENU OVERLAY
-  ====================================================== -->
-
-  <div
-    id="customerMenuOverlay"
-    class="customer-menu-overlay"
-    onclick="closeCustomerMenu()"
-  ></div>
+  <div class="customer-menu-list">
 
 
-  <!-- =====================================================
-       CUSTOMER MENU
-  ====================================================== -->
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('announcementSection')"
+    >
 
-  <aside
-    id="customerMenu"
-    class="customer-menu"
-  >
+      <span class="customer-menu-icon">🔔</span>
 
-    <div class="customer-menu-header">
+      <span>Announcements</span>
 
-      <div>
-
-        <div class="customer-menu-title">
-          EARNDAILYX
-        </div>
-
-        <div class="customer-menu-subtitle">
-          Customer Panel
-        </div>
-
-      </div>
+    </button>
 
 
-      <button
-        type="button"
-        class="customer-menu-close"
-        onclick="closeCustomerMenu()"
-        aria-label="Close menu"
-      >
-        ×
-      </button>
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('businessChatSection')"
+    >
 
+      <span class="customer-menu-icon">💬</span>
+
+      <span>Business Chat</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('vipSection')"
+    >
+
+      <span class="customer-menu-icon">👑</span>
+
+      <span>VIP Membership</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('earningsSection')"
+    >
+
+      <span class="customer-menu-icon">💰</span>
+
+      <span>Earnings History</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('dailyTasksSection')"
+    >
+
+      <span class="customer-menu-icon">✓</span>
+
+      <span>Daily Tasks</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('referralSection')"
+    >
+
+      <span class="customer-menu-icon">👥</span>
+
+      <span>Referral System</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item"
+      onclick="showCustomerModule('withdrawalSection')"
+    >
+
+      <span class="customer-menu-icon">💳</span>
+
+      <span>Withdraw Earnings</span>
+
+    </button>
+
+
+    <button
+      type="button"
+      class="customer-menu-item logout"
+      onclick="logout()"
+    >
+
+      <span class="customer-menu-icon">↪</span>
+
+      <span>Logout</span>
+
+    </button>
+
+
+  </div>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN DASHBOARD
+===================================================== -->
+
+<main class="container">
+
+
+  <!-- HERO -->
+
+  <section class="hero-card">
+
+    <div class="hero-small">
+      Welcome back
     </div>
 
-
-    <div class="customer-menu-list">
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('announcementSection')"
-      >
-
-        <span class="customer-menu-icon">
-          🔔
-        </span>
-
-        <span>
-          Announcements
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('businessChatSection')"
-      >
-
-        <span class="customer-menu-icon">
-          💬
-        </span>
-
-        <span>
-          Business Chat
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('vipSection')"
-      >
-
-        <span class="customer-menu-icon">
-          👑
-        </span>
-
-        <span>
-          VIP Membership
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('earningsSection')"
-      >
-
-        <span class="customer-menu-icon">
-          💰
-        </span>
-
-        <span>
-          Earnings History
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('dailyTasksSection')"
-      >
-
-        <span class="customer-menu-icon">
-          ✓
-        </span>
-
-        <span>
-          Daily Tasks
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('referralSection')"
-      >
-
-        <span class="customer-menu-icon">
-          👥
-        </span>
-
-        <span>
-          Referral System
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item"
-        onclick="showCustomerModule('withdrawalSection')"
-      >
-
-        <span class="customer-menu-icon">
-          💳
-        </span>
-
-        <span>
-          Withdraw Earnings
-        </span>
-
-      </button>
-
-
-      <button
-        type="button"
-        class="customer-menu-item logout"
-        onclick="logout()"
-      >
-
-        <span class="customer-menu-icon">
-          ↪
-        </span>
-
-        <span>
-          Logout
-        </span>
-
-      </button>
-
-
+    <div
+      id="customerName"
+      class="hero-name"
+    >
+      Customer
     </div>
 
-  </aside>
+    <div class="hero-status">
+      Your EARNDAILYX account is active.
+    </div>
+
+  </section>
 
 
-  <!-- =====================================================
-       HOME
-  ====================================================== -->
+  <!-- ===================================================
+       ACCOUNT
+  ==================================================== -->
 
-  <main class="container">
+  <section class="grid">
 
 
-    <!-- HERO -->
+    <div class="stat-card balance-card">
 
-    <section class="hero-card">
-
-      <div class="hero-small">
-        Welcome back
+      <div class="stat-label">
+        Available Balance
       </div>
 
       <div
-        id="customerName"
-        class="hero-name"
+        id="customerBalance"
+        class="stat-value balance-value"
       >
-        Customer
+        ৳0.00
       </div>
 
-      <div class="hero-status">
-        Your EARNDAILYX account is active.
+    </div>
+
+
+    <div class="stat-card">
+
+      <div class="stat-label">
+        VIP Plan
       </div>
 
-    </section>
+      <div
+        id="customerVip"
+        class="stat-value"
+      >
+        None
+      </div>
+
+    </div>
 
 
-    <!-- ===================================================
-         ACCOUNT STATS
-    ==================================================== -->
+    <div class="stat-card">
 
-    <section class="grid">
+      <div class="stat-label">
+        Referral Code
+      </div>
+
+      <div
+        id="customerReferral"
+        class="stat-value"
+      >
+        —
+      </div>
+
+    </div>
 
 
-      <div class="stat-card balance-card">
+  </section>
 
-        <div class="stat-label">
-          Available Balance
+
+  <!-- ===================================================
+       TODAY'S OVERVIEW
+  ==================================================== -->
+
+  <section class="dashboard-live-section">
+
+    <div class="dashboard-live-title">
+      Today's Overview
+    </div>
+
+
+    <div class="dashboard-live-grid">
+
+
+      <div class="dashboard-live-card">
+
+        <div class="dashboard-live-icon">
+          💰
+        </div>
+
+        <div class="dashboard-live-label">
+          Today's Earnings
         </div>
 
         <div
-          id="customerBalance"
-          class="stat-value balance-value"
+          id="todayEarnings"
+          class="dashboard-live-value"
         >
           ৳0.00
         </div>
@@ -1004,288 +1342,213 @@
       </div>
 
 
-      <div class="stat-card">
+      <div class="dashboard-live-card">
 
-        <div class="stat-label">
-          VIP Plan
+        <div class="dashboard-live-icon">
+          ✓
+        </div>
+
+        <div class="dashboard-live-label">
+          Today's Tasks
         </div>
 
         <div
-          id="customerVip"
-          class="stat-value"
+          id="todayTasks"
+          class="dashboard-live-value"
         >
-          None
+          0
         </div>
 
       </div>
 
 
-      <div class="stat-card">
+      <div class="dashboard-live-card">
 
-        <div class="stat-label">
-          Referral Code
+        <div class="dashboard-live-icon">
+          👥
+        </div>
+
+        <div class="dashboard-live-label">
+          Valid Level-1 Referrals
         </div>
 
         <div
-          id="customerReferral"
-          class="stat-value"
+          id="validLevel1Referrals"
+          class="dashboard-live-value"
         >
-          —
+          0
         </div>
 
       </div>
 
 
-    </section>
+      <div class="dashboard-live-card eligibility-card">
 
-
-    <!-- ===================================================
-         LIVE DASHBOARD STATS
-    ==================================================== -->
-
-    <section class="dashboard-live-section">
-
-      <div class="dashboard-live-title">
-        Today's Overview
-      </div>
-
-
-      <div class="dashboard-live-grid">
-
-
-        <div class="dashboard-live-card">
-
-          <div class="dashboard-live-icon">
-            💰
-          </div>
-
-          <div class="dashboard-live-label">
-            Today's Earnings
-          </div>
-
-          <div
-            id="todayEarnings"
-            class="dashboard-live-value"
-          >
-            ৳0.00
-          </div>
-
+        <div class="dashboard-live-icon">
+          💳
         </div>
 
-
-        <div class="dashboard-live-card">
-
-          <div class="dashboard-live-icon">
-            ✓
-          </div>
-
-          <div class="dashboard-live-label">
-            Today's Tasks
-          </div>
-
-          <div
-            id="todayTasks"
-            class="dashboard-live-value"
-          >
-            0
-          </div>
-
+        <div class="dashboard-live-label">
+          Withdrawal Eligibility
         </div>
 
-
-        <div class="dashboard-live-card">
-
-          <div class="dashboard-live-icon">
-            👥
-          </div>
-
-          <div class="dashboard-live-label">
-            Valid Level-1 Referrals
-          </div>
-
-          <div
-            id="validLevel1Referrals"
-            class="dashboard-live-value"
-          >
-            0
-          </div>
-
+        <div
+          id="withdrawalEligibility"
+          class="dashboard-live-value"
+        >
+          Checking...
         </div>
 
+      </div>
 
-        <div class="dashboard-live-card eligibility-card">
 
-          <div class="dashboard-live-icon">
-            💳
-          </div>
+    </div>
 
-          <div class="dashboard-live-label">
-            Withdrawal Eligibility
-          </div>
+  </section>
 
-          <div
-            id="withdrawalEligibility"
-            class="dashboard-live-value"
-          >
-            Checking...
-          </div>
 
+  <!-- ===================================================
+       ANNOUNCEMENT
+  ==================================================== -->
+
+  <section
+    id="announcementSection"
+    class="customer-announcement"
+  >
+
+    <div class="announcement-title">
+
+      <span>📢</span>
+
+      <span>
+        Announcement
+      </span>
+
+    </div>
+
+
+    <div class="announcement-text">
+
+      Welcome to EARNDAILYX. Use the menu or Quick Access
+      to manage your account, tasks, VIP membership,
+      referrals and withdrawals.
+
+    </div>
+
+  </section>
+
+
+  <!-- ===================================================
+       QUICK ACCESS
+  ==================================================== -->
+
+  <section class="customer-quick-section">
+
+    <div class="customer-section-title">
+      Quick Access
+    </div>
+
+
+    <div class="customer-quick-grid">
+
+
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('dailyTasksSection')"
+      >
+
+        <div class="customer-quick-icon">
+          ✓
         </div>
 
+        <div class="customer-quick-title">
+          Daily Tasks
+        </div>
 
-      </div>
+        <div class="customer-quick-subtitle">
+          Complete today's tasks
+        </div>
 
-    </section>
-
-
-    <!-- ===================================================
-         ANNOUNCEMENT
-    ==================================================== -->
-
-    <section
-      id="announcementSection"
-      class="customer-announcement"
-    >
-
-      <div class="announcement-title">
-
-        <span>
-          📢
-        </span>
-
-        <span>
-          Announcement
-        </span>
-
-      </div>
+      </button>
 
 
-      <div class="announcement-text">
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('vipSection')"
+      >
 
-        Welcome to EARNDAILYX. Use the menu or Quick Access
-        to manage your account, tasks, VIP membership,
-        referrals and withdrawals.
+        <div class="customer-quick-icon">
+          👑
+        </div>
 
-      </div>
+        <div class="customer-quick-title">
+          VIP Membership
+        </div>
 
-    </section>
+        <div class="customer-quick-subtitle">
+          Manage your VIP
+        </div>
 
-
-    <!-- ===================================================
-         QUICK ACCESS
-    ==================================================== -->
-
-    <section class="customer-quick-section">
-
-      <div class="customer-section-title">
-        Quick Access
-      </div>
-
-
-      <div class="customer-quick-grid">
+      </button>
 
 
-        <button
-          type="button"
-          class="customer-quick-btn"
-          onclick="showCustomerModule('dailyTasksSection')"
-        >
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('referralSection')"
+      >
 
-          <div class="customer-quick-icon">
-            ✓
-          </div>
+        <div class="customer-quick-icon">
+          👥
+        </div>
 
-          <div class="customer-quick-title">
-            Daily Tasks
-          </div>
+        <div class="customer-quick-title">
+          Referrals
+        </div>
 
-          <div class="customer-quick-subtitle">
-            Complete today's tasks
-          </div>
+        <div class="customer-quick-subtitle">
+          Invite and earn
+        </div>
 
-        </button>
-
-
-        <button
-          type="button"
-          class="customer-quick-btn"
-          onclick="showCustomerModule('vipSection')"
-        >
-
-          <div class="customer-quick-icon">
-            👑
-          </div>
-
-          <div class="customer-quick-title">
-            VIP Membership
-          </div>
-
-          <div class="customer-quick-subtitle">
-            Manage your VIP
-          </div>
-
-        </button>
+      </button>
 
 
-        <button
-          type="button"
-          class="customer-quick-btn"
-          onclick="showCustomerModule('referralSection')"
-        >
+      <button
+        type="button"
+        class="customer-quick-btn"
+        onclick="showCustomerModule('withdrawalSection')"
+      >
 
-          <div class="customer-quick-icon">
-            👥
-          </div>
+        <div class="customer-quick-icon">
+          💳
+        </div>
 
-          <div class="customer-quick-title">
-            Referrals
-          </div>
+        <div class="customer-quick-title">
+          Withdraw
+        </div>
 
-          <div class="customer-quick-subtitle">
-            Invite and earn
-          </div>
+        <div class="customer-quick-subtitle">
+          Withdraw earnings
+        </div>
 
-        </button>
-
-
-        <button
-          type="button"
-          class="customer-quick-btn"
-          onclick="showCustomerModule('withdrawalSection')"
-        >
-
-          <div class="customer-quick-icon">
-            💳
-          </div>
-
-          <div class="customer-quick-title">
-            Withdraw
-          </div>
-
-          <div class="customer-quick-subtitle">
-            Withdraw earnings
-          </div>
-
-        </button>
+      </button>
 
 
-      </div>
+    </div>
 
-    </section>
-
-
-  </main>
+  </section>
 
 
-  <!-- =====================================================
-       IMPORTANT:
-       dashboard.js is the ONLY dashboard JavaScript.
-       Do not add another inline script here.
-  ====================================================== -->
+</main>
 
-  <script src="/js/dashboard.js"></script>
 
+<!-- =====================================================
+     DASHBOARD JAVASCRIPT
+===================================================== -->
+
+<script src="/js/dashboard.js"></script>
 
 </body>
-
 </html>
