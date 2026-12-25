@@ -5650,7 +5650,33 @@ if ($("saveReferralSettingsBtn")) {
       alert(error.message || `Failed to ${action} withdrawal.`);
     }
   };
+async function loadDashboardStats() {
+  try {
+    const data = await api(`/api/admin/dashboard-stats?t=${Date.now()}`);
 
+    if ($("vipUsers")) {
+      $("vipUsers").textContent =
+        String(data.active_vip_members ?? 0);
+    }
+
+    if ($("pendingWithdrawals")) {
+      $("pendingWithdrawals").textContent =
+        String(data.pending_withdrawals ?? 0);
+    }
+
+  } catch (error) {
+    console.error("Dashboard stats error:", error);
+
+    if ($("vipUsers")) {
+      $("vipUsers").textContent = "0";
+    }
+
+    if ($("pendingWithdrawals")) {
+      $("pendingWithdrawals").textContent = "0";
+    }
+  }
+}
+   
   function refreshDashboard() {
   loadAdmin();
   loadUsers();
