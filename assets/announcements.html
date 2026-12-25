@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="bn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Announcements - EARNDAILYX</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    .announcement-page {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .announcement-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .announcement-top h1 {
+      margin: 0;
+      color: #073b35;
+      font-size: 24px;
+    }
+
+    .announcement-back {
+      border: 0;
+      border-radius: 10px;
+      padding: 9px 13px;
+      background: #073b35;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .announcement-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .announcement-card {
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid #dfe7e4;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(6, 45, 40, .07);
+    }
+
+    .announcement-image {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .announcement-content {
+      padding: 18px;
+    }
+
+    .announcement-title {
+      margin: 0 0 9px;
+      color: #073b35;
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .announcement-message {
+      margin: 0;
+      color: #34433f;
+      font-size: 14px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .announcement-date {
+      margin-top: 13px;
+      padding-top: 10px;
+      border-top: 1px solid #edf1ef;
+      color: #7a8984;
+      font-size: 11px;
+    }
+
+    .announcement-loading,
+    .announcement-empty {
+      padding: 40px 20px;
+      text-align: center;
+      color: #71807b;
+      background: #fff;
+      border: 1px dashed #cfdad6;
+      border-radius: 14px;
+    }
+
+    .announcement-refresh {
+      margin-top: 15px;
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 12px;
+      background: #073b35;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+
+      .announcement-page {
+        padding: 12px;
+      }
+
+      .announcement-top h1 {
+        font-size: 21px;
+      }
+
+      .announcement-content {
+        padding: 15px;
+      }
+
+      .announcement-title {
+        font-size: 17px;
+      }
+
+      .announcement-message {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="announcement-page">
+
+    <div class="announcement-top">
+
+      <h1>ঘোষণা</h1>
+
+      <a
+        href="/dashboard.html"
+        class="announcement-back"
+      >
+        ফিরে যান
+      </a>
+
+    </div>
+
+
+    <div
+      id="announcementList"
+      class="announcement-list"
+    >
+
+      <div class="announcement-loading">
+        ঘোষণা লোড হচ্ছে...
+      </div>
+
+    </div>
+
+
+    <button
+      id="announcementRefresh"
+      class="announcement-refresh"
+      type="button"
+    >
+      Refresh
+    </button>
+
+  </main>
+
+
+  <script src="/js/announcements.js"></script>
+
+</body>
+
+</html>
