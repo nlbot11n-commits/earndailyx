@@ -5972,14 +5972,13 @@ loadReferralSettings();
   }
 
   function ensureVipExtra(){
-    const c=$('vipSection'); if(!c) return;
-    if($('vipPaymentsAdminBox')) return;
+    const c=$('vipSection'); if(!c || $('vipPaymentsAdminBox')) return;
     c.insertAdjacentHTML('beforeend',`<div id="vipPaymentsAdminBox" class="admin-subsection"><div class="section-title"><h3>VIP Payment Management</h3><button id="refreshVipPaymentsBtn" class="btn" type="button">Refresh</button></div><div id="vipPaymentsAdminBody" class="table-wrap">Loading...</div></div><div id="paymentMethodsAdminBox" class="admin-subsection"><div class="section-title"><h3>Payment Management</h3><button id="refreshPaymentMethodsBtn" class="btn" type="button">Refresh</button></div><div id="paymentMethodsAdminBody" class="table-wrap">Loading...</div></div>`);
     $('refreshVipPaymentsBtn').onclick=loadVipPaymentsCurrent; $('refreshPaymentMethodsBtn').onclick=loadPaymentMethodsCurrent;
   }
   async function loadVipPaymentsCurrent(){
     ensureVipExtra(); const b=$('vipPaymentsAdminBody'); if(!b)return; b.textContent='Loading...';
-    try{const d=await api(`/api/admin/vip-payments?t=${Date.now()}`); const rows=d.payments||[]; b.innerHTML=rows.length?`<table class="admin-data-table"><thead><tr><th>ID</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${esc(x.id)}</td><td>${esc(x.username||x.user_id)}</td><td>${esc(x.vip_plan||'—')}</td><td>৳${Number(x.amount||0).toFixed(2)}</td><td>${esc(x.payment_method||'—')}</td><td>${esc(x.transaction_id||'—')}</td><td>${esc(x.status||'—')}</td><td>${String(x.status||'').toLowerCase()==='pending'?`<button class="small-btn" onclick="window.reviewVipPayment(${x.id},'approve')">Approve</button> <button class="small-btn" onclick="window.reviewVipPayment(${x.id},'reject')">Reject</button>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No VIP payments found.</div>';}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
+    try{const d=await api(`/api/admin/vip-payments?t=${Date.now()}`); const rows=d.payments||[]; b.innerHTML=rows.length?`<table class="admin-data-table"><thead><tr><th>ID</th><th>User</th><th>Plan</th><th>Amount</th><th>Method</th><th>Transaction</th><th>Status</th><th>Action</th></tr></thead><tbody>${rows.map(x=>`<tr><td>#${esc(x.id)}</td><td>${esc(x.username||x.user_id)}</td><td>${esc(x.vip_plan||'—')}</td><td>৳${Number(x.amount||0).toFixed(2)}</td><td>${esc(x.payment_method||'—')}</td><td>${esc(x.transaction_id||'—')}</td><td>${esc(x.status||'—')}</td><td>${['pending','awaiting','submitted','processing'].includes(String(x.status||'').toLowerCase())?`<div style="display:flex;gap:6px;flex-wrap:wrap;"><button class="small-btn" type="button" onclick="window.reviewVipPayment(${x.id},'approve')">Approve</button><button class="small-btn" type="button" onclick="window.reviewVipPayment(${x.id},'reject')">Reject</button></div>`:'—'}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">No VIP payments found.</div>';}catch(e){b.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
   }
   window.reviewVipPayment=async(id,action)=>{const note=action==='reject'?prompt('Admin note (optional):')||'': ''; if(!confirm(`${action==='approve'?'Approve':'Reject'} VIP payment #${id}?`))return; try{await api(`/api/admin/vip-payments/${id}/${action}`,{method:'POST',body:JSON.stringify({admin_note:note})}); await loadVipPaymentsCurrent(); alert('VIP payment '+action+'d successfully.');}catch(e){alert(e.message||'Action failed.');}};
 
@@ -5990,21 +5989,8 @@ loadReferralSettings();
   function paymentForm(existing){
     const x=existing||{}; const html=`<div id="paymentMethodModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>${x.id?'Edit':'Add'} Payment Method</h3><button id="pmClose">×</button></div><form id="pmForm"><div class="modal-body"><input id="pmName" placeholder="Name" value="${esc(x.name||'')}"><input id="pmType" placeholder="Type" value="${esc(x.type||'mobile')}"><input id="pmAccountName" placeholder="Account name" value="${esc(x.account_name||'')}"><input id="pmAccountNumber" placeholder="Account number" value="${esc(x.account_number||'')}"><input id="pmBankName" placeholder="Bank name" value="${esc(x.bank_name||'')}"><input id="pmBranchName" placeholder="Branch" value="${esc(x.branch_name||'')}"><input id="pmRouting" placeholder="Routing number" value="${esc(x.routing_number||'')}"><input id="pmQr" placeholder="QR image URL" value="${esc(x.qr_image||'')}"><textarea id="pmInstructions" placeholder="Instructions">${esc(x.instructions||'')}</textarea><select id="pmActive"><option value="1" ${Number(x.active)!==0?'selected':''}>Active</option><option value="0" ${Number(x.active)===0?'selected':''}>Inactive</option></select><input id="pmOrder" type="number" min="0" value="${Number(x.display_order||0)}"></div><div class="modal-footer"><button id="pmCancel" type="button">Cancel</button><button class="btn primary" type="submit">Save</button></div></form></div></div>`; document.body.insertAdjacentHTML('beforeend',html); const m=$('paymentMethodModal'); const close=()=>m.remove(); $('pmClose').onclick=close; $('pmCancel').onclick=close; $('pmForm').onsubmit=async e=>{e.preventDefault(); const payload={name:$('pmName').value.trim(),type:$('pmType').value.trim(),account_name:$('pmAccountName').value.trim(),account_number:$('pmAccountNumber').value.trim(),bank_name:$('pmBankName').value.trim(),branch_name:$('pmBranchName').value.trim(),routing_number:$('pmRouting').value.trim(),qr_image:$('pmQr').value.trim(),instructions:$('pmInstructions').value.trim(),active:Number($('pmActive').value),display_order:Number($('pmOrder').value||0)}; try{await api(x.id?`/api/admin/payment-methods/${x.id}`:'/api/admin/payment-methods',{method:'POST',body:JSON.stringify(payload)});close();loadPaymentMethodsCurrent();}catch(err){alert(err.message||'Failed to save payment method.');}}; }
   window.addPaymentMethodCurrent=()=>paymentForm();
-  window.editPaymentMethodCurrent=async id=>{try{const d=await api('/api/admin/payment-methods'); const x=(d.methods||[]).find(v=>Number(v.id)===Number(id)); if(x)paymentForm(x);}catch(e){alert(e.message);}};
+  window.editPaymentMethodCurrent=async id=>{try{const d=await api(`/api/admin/payment-methods?t=${Date.now()}`); const x=(d.methods||[]).find(v=>Number(v.id)===Number(id)); if(!x)throw new Error('Payment method not found.'); paymentForm(x);}catch(e){alert(e.message||'Failed to load payment method.');}};
   window.deletePaymentMethodCurrent=async id=>{if(!confirm('Delete this payment method?'))return;try{await api(`/api/admin/payment-methods/${id}`,{method:'DELETE'});loadPaymentMethodsCurrent();}catch(e){alert(e.message||'Delete failed.');}};
-
-  function ensureVipPaymentPanels(){
-    const vip=$('vipSection');
-    if(!vip) return;
-    ensureVipExtra();
-    ['vipPaymentsAdminBox','paymentMethodsAdminBox'].forEach(id=>{
-      const el=$(id);
-      if(el){ el.style.display='block'; el.hidden=false; }
-    });
-    loadVipPaymentsCurrent();
-    loadPaymentMethodsCurrent();
-  }
-  window.ensureVipPaymentPanels=ensureVipPaymentPanels;
 
   function initVipManagement(){
     const vip = $("vipSection");
@@ -6012,7 +5998,6 @@ loadReferralSettings();
       ensureVipExtra();
       loadVipPaymentsCurrent();
       loadPaymentMethodsCurrent();
-      ensureVipPaymentPanels();
     }
   }
 
