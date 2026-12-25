@@ -29,7 +29,11 @@
 
   function money(value) {
     const n = Number(value || 0);
-    return "৳" + n.toFixed(2).replace(/\.00$/, "");
+
+    return (
+      "৳" +
+      n.toFixed(2).replace(/\.00$/, "")
+    );
   }
 
   async function api(url, options = {}) {
@@ -80,25 +84,36 @@
 
     if (!body) return;
 
-    showMessage(body, "Loading VIP payments...");
+    showMessage(
+      body,
+      "Loading VIP payments..."
+    );
 
     try {
       const data = await api(
-        "/api/admin/vip-payments?t=" + Date.now()
+        "/api/admin/vip-payments?t=" +
+        Date.now()
       );
 
-      const payments = Array.isArray(data.payments)
-        ? data.payments
-        : [];
+      const payments =
+        Array.isArray(data.payments)
+          ? data.payments
+          : [];
 
       if (!payments.length) {
-        showMessage(body, "No VIP payments found.");
+        showMessage(
+          body,
+          "No VIP payments found."
+        );
+
         return;
       }
 
       body.innerHTML = `
         <div class="table-wrap">
+
           <table class="admin-table">
+
             <thead>
               <tr>
                 <th>ID</th>
@@ -114,20 +129,29 @@
             </thead>
 
             <tbody>
+
               ${payments.map((payment) => {
-                const id = Number(payment.id || 0);
+
+                const id =
+                  Number(payment.id || 0);
 
                 const username =
                   payment.username ||
                   payment.user_username ||
                   payment.user ||
-                  ("User #" + (payment.user_id || "-"));
+                  (
+                    "User #" +
+                    (payment.user_id || "-")
+                  );
 
                 const plan =
                   payment.plan_name ||
                   payment.vip_plan_name ||
                   payment.plan ||
-                  ("VIP #" + (payment.vip_plan_id || "-"));
+                  (
+                    "VIP #" +
+                    (payment.vip_plan_id || "-")
+                  );
 
                 const method =
                   payment.payment_method ||
@@ -140,8 +164,10 @@
                   "-";
 
                 const status =
-                  String(payment.status || "pending")
-                    .toLowerCase();
+                  String(
+                    payment.status ||
+                    "pending"
+                  ).toLowerCase();
 
                 const created =
                   payment.created_at ||
@@ -150,24 +176,33 @@
 
                 let statusClass = "";
 
-                if (status === "approved") {
-                  statusClass = "status-active";
-                } else if (
+                if (
+                  status === "approved"
+                ) {
+                  statusClass =
+                    "status-active";
+                }
+
+                if (
                   status === "rejected" ||
                   status === "cancelled"
                 ) {
-                  statusClass = "status-suspended";
+                  statusClass =
+                    "status-suspended";
                 }
 
                 const action =
                   status === "pending"
+
                     ? `
                       <div class="action-buttons">
 
                         <button
                           type="button"
                           class="small-btn"
-                          onclick="window.vipPayments.approve(${id})"
+                          onclick="
+                            window.vipPayments.approve(${id})
+                          "
                         >
                           Approve
                         </button>
@@ -175,18 +210,23 @@
                         <button
                           type="button"
                           class="small-btn"
-                          onclick="window.vipPayments.reject(${id})"
+                          onclick="
+                            window.vipPayments.reject(${id})
+                          "
                         >
                           Reject
                         </button>
 
                       </div>
                     `
+
                     : `
                       <button
                         type="button"
                         class="small-btn"
-                        onclick="window.vipPayments.view(${id})"
+                        onclick="
+                          window.vipPayments.view(${id})
+                        "
                       >
                         View
                       </button>
@@ -211,7 +251,9 @@
 
                     <td>
                       <strong>
-                        ${escapeHtml(money(payment.amount))}
+                        ${escapeHtml(
+                          money(payment.amount)
+                        )}
                       </strong>
                     </td>
 
@@ -224,9 +266,13 @@
                     </td>
 
                     <td>
-                      <span class="status-badge ${statusClass}">
+
+                      <span
+                        class="status-badge ${statusClass}"
+                      >
                         ${escapeHtml(status)}
                       </span>
+
                     </td>
 
                     <td>
@@ -239,13 +285,18 @@
 
                   </tr>
                 `;
+
               }).join("")}
+
             </tbody>
+
           </table>
+
         </div>
       `;
 
     } catch (error) {
+
       console.error(
         "VIP payment loading error:",
         error
@@ -263,7 +314,10 @@
      APPROVE / REJECT VIP PAYMENT
   ======================================================= */
 
-  async function reviewVipPayment(id, action) {
+  async function reviewVipPayment(
+    id,
+    action
+  ) {
     if (!id) return;
 
     const actionName =
@@ -278,6 +332,7 @@
     if (!confirmed) return;
 
     try {
+
       const result = await api(
         `/api/admin/vip-payments/${id}/${actionName}`,
         {
@@ -293,6 +348,7 @@
       await loadVipPayments();
 
     } catch (error) {
+
       console.error(
         "VIP payment review error:",
         error
@@ -306,7 +362,9 @@
   }
 
   function viewVipPayment(id) {
-    alert(`VIP payment #${id}`);
+    alert(
+      `VIP payment #${id}`
+    );
   }
 
   /* =======================================================
@@ -314,35 +372,47 @@
   ======================================================= */
 
   async function loadPaymentMethods() {
-    const body = $("paymentMethodsAdminBody");
+    const body =
+      $("paymentMethodsAdminBody");
 
     if (!body) return;
 
-    showMessage(body, "Loading payment methods...");
+    showMessage(
+      body,
+      "Loading payment methods..."
+    );
 
     try {
+
       const data = await api(
-        "/api/admin/payment-methods?t=" + Date.now()
+        "/api/admin/payment-methods?t=" +
+        Date.now()
       );
 
-      const methods = Array.isArray(data.methods)
-        ? data.methods
-        : [];
+      const methods =
+        Array.isArray(data.methods)
+          ? data.methods
+          : [];
 
       if (!methods.length) {
+
         body.innerHTML = `
           <div class="panel-message">
 
             No payment methods added yet.
 
             <div style="margin-top:14px;">
+
               <button
                 type="button"
                 class="primary-btn"
-                onclick="window.edxVipManagement.addPaymentMethod()"
+                onclick="
+                  window.edxVipManagement.addPaymentMethod()
+                "
               >
                 + Add Payment Method
               </button>
+
             </div>
 
           </div>
@@ -352,12 +422,15 @@
       }
 
       body.innerHTML = `
+
         <div style="margin-bottom:16px;">
 
           <button
             type="button"
             class="primary-btn"
-            onclick="window.edxVipManagement.addPaymentMethod()"
+            onclick="
+              window.edxVipManagement.addPaymentMethod()
+            "
           >
             + Add Payment Method
           </button>
@@ -365,6 +438,7 @@
         </div>
 
         <div class="table-wrap">
+
           <table class="admin-table">
 
             <thead>
@@ -395,17 +469,18 @@
                   "-";
 
                 const account =
-                  method.account ||
-                  method.number ||
-                  method.mobile ||
                   method.account_number ||
+                  method.account ||
+                  method.mobile ||
                   "-";
 
                 const active =
                   Number(method.active) === 1 ||
                   method.active === true ||
-                  String(method.status || "")
-                    .toLowerCase() === "active";
+                  String(
+                    method.status || ""
+                  ).toLowerCase() ===
+                    "active";
 
                 return `
                   <tr>
@@ -430,18 +505,18 @@
 
                     <td>
 
-                      <span class="status-badge ${
-                        active
-                          ? "status-active"
-                          : "status-suspended"
-                      }">
-
+                      <span
+                        class="status-badge ${
+                          active
+                            ? "status-active"
+                            : "status-suspended"
+                        }"
+                      >
                         ${
                           active
                             ? "Active"
                             : "Inactive"
                         }
-
                       </span>
 
                     </td>
@@ -453,7 +528,9 @@
                         <button
                           type="button"
                           class="small-btn"
-                          onclick="window.edxVipManagement.editPaymentMethod(${id})"
+                          onclick="
+                            window.edxVipManagement.editPaymentMethod(${id})
+                          "
                         >
                           Edit
                         </button>
@@ -461,7 +538,9 @@
                         <button
                           type="button"
                           class="small-btn"
-                          onclick="window.edxVipManagement.deletePaymentMethod(${id})"
+                          onclick="
+                            window.edxVipManagement.deletePaymentMethod(${id})
+                          "
                         >
                           Delete
                         </button>
@@ -472,15 +551,18 @@
 
                   </tr>
                 `;
+
               }).join("")}
 
             </tbody>
 
           </table>
+
         </div>
       `;
 
     } catch (error) {
+
       console.error(
         "Payment method loading error:",
         error
@@ -499,16 +581,22 @@
   ======================================================= */
 
   async function addPaymentMethod() {
+
     const nameInput = prompt(
       "Payment method name:\nExample: Bkash"
     );
 
     if (nameInput === null) return;
 
-    const name = nameInput.trim();
+    const name =
+      nameInput.trim();
 
     if (!name) {
-      alert("Payment method name is required.");
+
+      alert(
+        "Payment method name is required."
+      );
+
       return;
     }
 
@@ -518,37 +606,90 @@
 
     if (typeInput === null) return;
 
-    const type = typeInput.trim();
+    const type =
+      typeInput.trim();
 
     if (!type) {
-      alert("Payment type is required.");
+
+      alert(
+        "Payment type is required."
+      );
+
       return;
     }
 
-    const accountInput = prompt(
-      "Account / Mobile Number:"
-    );
+    const accountNameInput =
+      prompt(
+        "Account name:",
+        ""
+      );
 
-    if (accountInput === null) return;
+    if (
+      accountNameInput === null
+    ) {
+      return;
+    }
 
-    const account = accountInput.trim();
+    const accountName =
+      accountNameInput.trim();
 
-    if (!account) {
-      alert("Account number is required.");
+    const accountNumberInput =
+      prompt(
+        "Account / Mobile Number:",
+        ""
+      );
+
+    if (
+      accountNumberInput === null
+    ) {
+      return;
+    }
+
+    const accountNumber =
+      accountNumberInput.trim();
+
+    if (!accountNumber) {
+
+      alert(
+        "Account / Mobile Number is required."
+      );
+
       return;
     }
 
     try {
+
       await api(
         "/api/admin/payment-methods",
         {
           method: "POST",
 
           body: JSON.stringify({
+
             name,
+
             type,
-            account,
-            active: 1
+
+            account_name:
+              accountName,
+
+            account_number:
+              accountNumber,
+
+            bank_name: "",
+
+            branch_name: "",
+
+            routing_number: "",
+
+            qr_image: "",
+
+            instructions: "",
+
+            active: 1,
+
+            display_order: 0
+
           })
         }
       );
@@ -560,6 +701,7 @@
       await loadPaymentMethods();
 
     } catch (error) {
+
       console.error(
         "Add payment method error:",
         error
@@ -574,22 +716,40 @@
 
   /* =======================================================
      EDIT PAYMENT METHOD
-     
-     IMPORTANT:
-     The backend does NOT have:
-     GET /api/admin/payment-methods/:id
 
-     So we load the existing list and find the
-     selected ID from that list.
+     IMPORTANT:
+     Backend update route is:
+
+     POST /api/admin/payment-methods/:id
+
+     NOT PUT.
+
+     Backend expects:
+     account_name
+     account_number
+     bank_name
+     branch_name
+     routing_number
+     qr_image
+     instructions
+     active
+     display_order
   ======================================================= */
 
   async function editPaymentMethod(id) {
+
     if (!id) return;
 
     try {
 
+      /* -----------------------------------------------
+         GET ALL METHODS
+         There is no single-method GET endpoint.
+      ------------------------------------------------ */
+
       const data = await api(
-        "/api/admin/payment-methods?t=" + Date.now()
+        "/api/admin/payment-methods?t=" +
+        Date.now()
       );
 
       const methods =
@@ -600,10 +760,12 @@
       const method =
         methods.find(
           item =>
-            Number(item.id) === Number(id)
+            Number(item.id) ===
+            Number(id)
         );
 
       if (!method) {
+
         alert(
           "Payment method not found."
         );
@@ -611,32 +773,44 @@
         return;
       }
 
+      /* -----------------------------------------------
+         CURRENT VALUES
+      ------------------------------------------------ */
+
       const currentName =
-        method.name ||
-        method.title ||
-        "";
+        method.name || "";
 
       const currentType =
-        method.type ||
-        "";
+        method.type || "mobile";
 
-      const currentAccount =
-        method.account ||
-        method.number ||
-        method.mobile ||
+      const currentAccountName =
+        method.account_name || "";
+
+      const currentAccountNumber =
         method.account_number ||
+        method.account ||
+        method.mobile ||
         "";
 
-      const nameInput = prompt(
-        "Payment method name:",
-        currentName
-      );
+      /* -----------------------------------------------
+         NAME
+      ------------------------------------------------ */
 
-      if (nameInput === null) return;
+      const nameInput =
+        prompt(
+          "Payment method name:",
+          currentName
+        );
 
-      const name = nameInput.trim();
+      if (nameInput === null) {
+        return;
+      }
+
+      const name =
+        nameInput.trim();
 
       if (!name) {
+
         alert(
           "Payment method name is required."
         );
@@ -644,16 +818,25 @@
         return;
       }
 
-      const typeInput = prompt(
-        "Payment type:",
-        currentType
-      );
+      /* -----------------------------------------------
+         TYPE
+      ------------------------------------------------ */
 
-      if (typeInput === null) return;
+      const typeInput =
+        prompt(
+          "Payment type:",
+          currentType
+        );
 
-      const type = typeInput.trim();
+      if (typeInput === null) {
+        return;
+      }
+
+      const type =
+        typeInput.trim();
 
       if (!type) {
+
         alert(
           "Payment type is required."
         );
@@ -661,17 +844,46 @@
         return;
       }
 
-      const accountInput = prompt(
-        "Account / Mobile Number:",
-        currentAccount
-      );
+      /* -----------------------------------------------
+         ACCOUNT NAME
+      ------------------------------------------------ */
 
-      if (accountInput === null) return;
+      const accountNameInput =
+        prompt(
+          "Account name:",
+          currentAccountName
+        );
 
-      const account =
-        accountInput.trim();
+      if (
+        accountNameInput === null
+      ) {
+        return;
+      }
 
-      if (!account) {
+      const accountName =
+        accountNameInput.trim();
+
+      /* -----------------------------------------------
+         ACCOUNT NUMBER
+      ------------------------------------------------ */
+
+      const accountNumberInput =
+        prompt(
+          "Account / Mobile Number:",
+          currentAccountNumber
+        );
+
+      if (
+        accountNumberInput === null
+      ) {
+        return;
+      }
+
+      const accountNumber =
+        accountNumberInput.trim();
+
+      if (!accountNumber) {
+
         alert(
           "Account / Mobile Number is required."
         );
@@ -679,28 +891,73 @@
         return;
       }
 
+      /* -----------------------------------------------
+         ACTIVE STATUS
+      ------------------------------------------------ */
+
       const currentlyActive =
         Number(method.active) === 1 ||
         method.active === true ||
-        String(method.status || "")
-          .toLowerCase() === "active";
+        String(
+          method.status || ""
+        ).toLowerCase() ===
+          "active";
 
-      const active = confirm(
-        currentlyActive
-          ? "Payment method is currently ACTIVE.\n\nPress OK to keep it Active.\nPress Cancel to make it Inactive."
-          : "Payment method is currently INACTIVE.\n\nPress OK to make it Active.\nPress Cancel to keep it Inactive."
-      );
+      const active =
+        confirm(
+          currentlyActive
+            ? "Payment method is currently ACTIVE.\n\nPress OK to keep it Active.\nPress Cancel to make it Inactive."
+            : "Payment method is currently INACTIVE.\n\nPress OK to make it Active.\nPress Cancel to keep it Inactive."
+        );
+
+      /* -----------------------------------------------
+         SAVE
+
+         THIS MUST BE POST.
+      ------------------------------------------------ */
 
       await api(
         `/api/admin/payment-methods/${id}`,
         {
-          method: "PUT",
+          method: "POST",
 
           body: JSON.stringify({
-            name,
-            type,
-            account,
-            active: active ? 1 : 0
+
+            name:
+              name,
+
+            type:
+              type,
+
+            account_name:
+              accountName,
+
+            account_number:
+              accountNumber,
+
+            bank_name:
+              method.bank_name || "",
+
+            branch_name:
+              method.branch_name || "",
+
+            routing_number:
+              method.routing_number || "",
+
+            qr_image:
+              method.qr_image || "",
+
+            instructions:
+              method.instructions || "",
+
+            active:
+              active ? 1 : 0,
+
+            display_order:
+              Number(
+                method.display_order || 0
+              )
+
           })
         }
       );
@@ -730,11 +987,13 @@
   ======================================================= */
 
   async function deletePaymentMethod(id) {
+
     if (!id) return;
 
-    const confirmed = confirm(
-      `Delete payment method #${id}?\n\nThis cannot be undone.`
-    );
+    const confirmed =
+      confirm(
+        `Delete payment method #${id}?\n\nThis cannot be undone.`
+      );
 
     if (!confirmed) return;
 
@@ -781,7 +1040,8 @@
       !vipRefresh.dataset.edxBound
     ) {
 
-      vipRefresh.dataset.edxBound = "1";
+      vipRefresh.dataset.edxBound =
+        "1";
 
       vipRefresh.addEventListener(
         "click",
@@ -799,7 +1059,8 @@
       !methodsRefresh.dataset.edxBound
     ) {
 
-      methodsRefresh.dataset.edxBound = "1";
+      methodsRefresh.dataset.edxBound =
+        "1";
 
       methodsRefresh.addEventListener(
         "click",
@@ -880,7 +1141,8 @@
   }
 
   if (
-    document.readyState === "loading"
+    document.readyState ===
+    "loading"
   ) {
 
     document.addEventListener(
