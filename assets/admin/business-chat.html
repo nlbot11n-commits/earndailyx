@@ -1,57 +1,294 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
-  >
-
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Business Chat - EARNDAILYX Admin</title>
 
-  <link
-    rel="stylesheet"
-    href="/admin/admin.css"
-  >
+  <link rel="stylesheet" href="/admin/admin.css">
+
+  <style>
+    .chat-page {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .chat-header h1 {
+      margin: 0;
+    }
+
+    .chat-header p {
+      margin: 5px 0 0;
+      color: #71807b;
+      font-size: 13px;
+    }
+
+    .chat-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      min-height: 650px;
+      background: #fff;
+      border: 1px solid #dfe7e4;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(6,45,40,.08);
+    }
+
+    .chat-users {
+      border-right: 1px solid #dfe7e4;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-users-head {
+      padding: 18px;
+      border-bottom: 1px solid #dfe7e4;
+    }
+
+    .chat-users-head h2 {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .chat-search {
+      width: 100%;
+      height: 42px;
+      padding: 0 13px;
+      border: 1px solid #dfe7e4;
+      border-radius: 10px;
+      outline: none;
+      background: #f4f7f6;
+    }
+
+    .chat-user-list {
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .chat-user {
+      width: 100%;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      border: 0;
+      border-bottom: 1px solid #edf1ef;
+      background: #fff;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .chat-user:hover,
+    .chat-user.active {
+      background: #f0f7f5;
+    }
+
+    .chat-avatar {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #073b35;
+      color: #d8b45a;
+      font-weight: 800;
+    }
+
+    .chat-user-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .chat-user-name {
+      font-weight: 800;
+      color: #17211f;
+    }
+
+    .chat-user-preview {
+      margin-top: 4px;
+      color: #71807b;
+      font-size: 11px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-main {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f4f7f6;
+    }
+
+    .chat-main-head {
+      min-height: 72px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      background: #fff;
+      border-bottom: 1px solid #dfe7e4;
+    }
+
+    .chat-main-name {
+      font-weight: 850;
+      color: #073b35;
+    }
+
+    .chat-main-status {
+      margin-top: 3px;
+      font-size: 11px;
+      color: #71807b;
+    }
+
+    .chat-messages {
+      flex: 1;
+      min-height: 0;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .chat-empty {
+      margin: auto;
+      text-align: center;
+      color: #71807b;
+      padding: 30px;
+    }
+
+    .message-row {
+      display: flex;
+      width: 100%;
+    }
+
+    .message-row.customer {
+      justify-content: flex-start;
+    }
+
+    .message-row.admin {
+      justify-content: flex-end;
+    }
+
+    .message-bubble {
+      max-width: 72%;
+      padding: 10px 13px;
+      border-radius: 15px;
+      font-size: 13px;
+      line-height: 1.45;
+      word-break: break-word;
+    }
+
+    .message-row.customer .message-bubble {
+      background: #fff;
+      color: #17211f;
+      border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 7px rgba(6,45,40,.06);
+    }
+
+    .message-row.admin .message-bubble {
+      background: #073b35;
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-time {
+      margin-top: 4px;
+      font-size: 9px;
+      opacity: .65;
+    }
+
+    .chat-compose {
+      padding: 12px;
+      background: #fff;
+      border-top: 1px solid #dfe7e4;
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      min-height: 44px;
+      max-height: 110px;
+      resize: none;
+      padding: 11px 13px;
+      border: 1px solid #dfe7e4;
+      border-radius: 12px;
+      outline: none;
+    }
+
+    .chat-send {
+      min-width: 75px;
+      border: 0;
+      border-radius: 11px;
+      background: #073b35;
+      color: #fff;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chat-send:hover {
+      background: #0b5a4d;
+    }
+
+    @media (max-width: 760px) {
+      .chat-page {
+        padding: 10px;
+      }
+
+      .chat-header {
+        align-items: flex-start;
+      }
+
+      .chat-layout {
+        grid-template-columns: 1fr;
+        min-height: 75vh;
+      }
+
+      .chat-users {
+        display: none;
+      }
+
+      .chat-main {
+        min-height: 75vh;
+      }
+
+      .message-bubble {
+        max-width: 84%;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <main style="
-    max-width:1200px;
-    margin:0 auto;
-    padding:20px;
-  ">
+  <main class="chat-page">
 
-    <div style="
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:15px;
-      margin-bottom:20px;
-      flex-wrap:wrap;
-    ">
-
+    <div class="chat-header">
       <div>
-        <h1 style="margin:0;">
-          Business Chat
-        </h1>
-
-        <p style="
-          margin:6px 0 0;
-          color:#87938f;
-        ">
-          Customer messages
-        </p>
+        <h1>Business Chat</h1>
+        <p>Messenger-style customer support</p>
       </div>
 
-      <div style="
-        display:flex;
-        gap:10px;
-      ">
-
+      <div class="chat-actions">
         <button
           type="button"
           class="secondary-btn"
@@ -67,80 +304,116 @@
         >
           Back
         </button>
-
       </div>
-
     </div>
 
 
-    <div class="module-card">
+    <div class="chat-layout">
 
-      <div class="module-head">
+      <!-- CUSTOMER LIST -->
 
-        <div>
-          <h2>
-            Customer Messages
-          </h2>
+      <aside class="chat-users">
 
-          <p>
-            View and reply to customer messages.
-          </p>
-        </div>
+        <div class="chat-users-head">
 
-      </div>
+          <h2>Customers</h2>
 
-
-      <div class="module-body">
-
-        <div class="table-wrap">
-
-          <table>
-
-            <thead>
-
-              <tr>
-                <th>ID</th>
-                <th>User</th>
-                <th>Message</th>
-                <th>Sender</th>
-                <th>Status</th>
-                <th>Date</th>
-                <th>Action</th>
-              </tr>
-
-            </thead>
-
-            <tbody id="businessChatBody">
-
-              <tr>
-
-                <td colspan="7">
-
-                  <div class="panel-message">
-                    Loading messages...
-                  </div>
-
-                </td>
-
-              </tr>
-
-            </tbody>
-
-          </table>
+          <input
+            id="chatUserSearch"
+            class="chat-search"
+            type="search"
+            placeholder="Search customer..."
+          >
 
         </div>
 
-      </div>
+        <div
+          id="chatUserList"
+          class="chat-user-list"
+        >
+          <div class="chat-empty">
+            Loading customers...
+          </div>
+        </div>
+
+      </aside>
+
+
+      <!-- CHAT -->
+
+      <section class="chat-main">
+
+        <div class="chat-main-head">
+
+          <div
+            id="selectedUserAvatar"
+            class="chat-avatar"
+          >
+            ?
+          </div>
+
+          <div>
+
+            <div
+              id="selectedUserName"
+              class="chat-main-name"
+            >
+              Select a customer
+            </div>
+
+            <div
+              id="selectedUserStatus"
+              class="chat-main-status"
+            >
+              Choose a customer to start chatting
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="chatMessages"
+          class="chat-messages"
+        >
+
+          <div class="chat-empty">
+            Select a customer from the left.
+          </div>
+
+        </div>
+
+
+        <div class="chat-compose">
+
+          <textarea
+            id="chatMessageInput"
+            class="chat-input"
+            rows="1"
+            placeholder="Write a message..."
+            disabled
+          ></textarea>
+
+          <button
+            id="chatSendBtn"
+            class="chat-send"
+            type="button"
+            disabled
+          >
+            Send
+          </button>
+
+        </div>
+
+      </section>
 
     </div>
 
   </main>
 
 
-  <script
-    src="/admin/js/business-chat.js"
-  ></script>
+  <script src="/admin/js/business-chat.js"></script>
 
 </body>
-
 </html>
