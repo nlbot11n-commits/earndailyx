@@ -156,7 +156,7 @@ async function loadAdmin() {
 async function loadUsers() {
 
   const body =
-    $("usersBody");
+    $("usersTableBody");
 
 
   if (!body) {
@@ -176,8 +176,8 @@ async function loadUsers() {
   try {
 
     const search =
-      $("search")
-        ? $("search").value.trim()
+      $("userSearch")
+        ? $("userSearch").value.trim()
         : "";
 
 
@@ -3473,9 +3473,9 @@ document.addEventListener(
     }
 
 
-    if ($("search")) {
+    if ($("userSearch")) {
 
-      $("search")
+      $("userSearch")
         .addEventListener(
           "keydown",
           event => {
@@ -5461,6 +5461,283 @@ if ($("saveReferralSettingsBtn")) {
 
 })();
      
+
+/* =========================================================
+   CURRENT DASHBOARD COMPATIBILITY LAYER
+   Keeps the full legacy admin module working with the
+   current EARNDAILYX dashboard.html structure.
+========================================================= */
+(function setupCurrentDashboardCompatibility() {
+
+  function makeTableBody(containerId, bodyId, headers) {
+
+    if ($(bodyId)) return $(bodyId);
+
+    const container = $(containerId);
+    if (!container) return null;
+
+    const table = document.createElement("table");
+    table.className = "admin-data-table";
+    table.style.width = "100%";
+    table.style.borderCollapse = "collapse";
+
+    if (Array.isArray(headers) && headers.length) {
+      const thead = document.createElement("thead");
+      thead.innerHTML = `<tr>${headers.map(h => `<th>${escapeHtml(h)}</th>`).join("")}</tr>`;
+      table.appendChild(thead);
+    }
+
+    const tbody = document.createElement("tbody");
+    tbody.id = bodyId;
+    table.appendChild(tbody);
+    container.appendChild(table);
+
+    return tbody;
+  }
+
+  function ensureCurrentTables() {
+
+    makeTableBody(
+      "tasksContainer",
+      "tasksBody",
+      ["ID", "Task", "Category", "Reward", "Daily Limit", "Link", "Status", "Action"]
+    );
+
+    makeTableBody(
+      "vipPlansContainer",
+      "vipPlansBody",
+      ["ID", "Plan", "Price", "Duration", "Tasks/Day", "Reward", "Status", "Action"]
+    );
+
+    makeTableBody(
+      "businessChatContainer",
+      "businessChatBody",
+      ["ID", "User", "Message", "Sender", "Status", "Created", "Action"]
+    );
+
+    if (!("announcementsTableBody" in window) || !$("announcementsTableBody")) {
+      makeTableBody(
+        "announcementsContainer",
+        "announcementsTableBody",
+        ["ID", "Title", "Message", "Image", "Status", "Action"]
+      );
+    }
+
+    return true;
+  }
+
+  function ensureReferralControls() {
+
+    const container = $("referralSettingsContainer");
+    if (!container || $("referralLevel1")) return;
+
+    container.innerHTML = `
+      <div class="referral-admin-grid" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;">
+        ${[1,2,3,4].map(level => `
+          <label style="display:flex;flex-direction:column;gap:6px;min-width:0;">
+            <span style="font-weight:700;color:#073b35;">Level ${level}</span>
+            <input id="referralLevel${level}" type="number" min="0" step="0.01" value="0" style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #dfe7e4;border-radius:10px;">
+          </label>
+        `).join("")}
+      </div>
+      <div style="margin-top:14px;">
+        <button id="saveReferralSettingsBtn" type="button" class="btn primary">Save Referral Settings</button>
+      </div>
+    `;
+
+    $("saveReferralSettingsBtn").addEventListener("click", saveReferralSettings);
+  }
+
+  function showSection(name) {
+
+    const targetId = name === "overview" ? "overviewSection" : `${name}Section`;
+    const target = $(targetId);
+    if (!target) return;
+
+    document.querySelectorAll(".admin-section").forEach(section => {
+      section.classList.add("hidden");
+    });
+
+    target.classList.remove("hidden");
+
+    document.querySelectorAll(".nav-btn[data-section]").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.section === name);
+    });
+
+    if (name === "users") loadUsers();
+    if (name === "tasks") loadTasks();
+    if (name === "withdrawals") loadCurrentWithdrawals();
+    if (name === "vip") loadVipPlans();
+    if (name === "referrals") loadReferralSettings();
+    if (name === "business-chat") loadBusinessChat();
+    if (name === "announcements" && typeof window.loadAnnouncements === "function") window.loadAnnouncements();
+  }
+
+  async function loadCurrentWithdrawals() {
+
+    const container = $("withdrawalsContainer");
+    if (!container) return;
+
+    container.innerHTML = `<div class="empty">Loading withdrawals...</div>`;
+
+    try {
+      const data = await api(`/api/admin/withdrawals?t=${Date.now()}`);
+      const rows = data.withdrawals || [];
+
+      if (!rows.length) {
+        container.innerHTML = `<div class="empty">No withdrawals found.</div>`;
+        if ($("pendingWithdrawals")) $("pendingWithdrawals").textContent = "0";
+        return;
+      }
+
+      const pending = rows.filter(row => String(row.status || "").toLowerCase() === "pending").length;
+      if ($("pendingWithdrawals")) $("pendingWithdrawals").textContent = String(pending);
+
+      container.innerHTML = `
+        <div style="width:100%;overflow-x:auto;">
+          <table class="admin-data-table" style="width:100%;border-collapse:collapse;">
+            <thead><tr>
+              <th>ID</th><th>User</th><th>Amount</th><th>Method</th><th>Account</th><th>Status</th><th>Created</th><th>Action</th>
+            </tr></thead>
+            <tbody>
+              ${rows.map(row => {
+                const status = String(row.status || "pending").toLowerCase();
+                const action = status === "pending"
+                  ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                       <button class="small-btn" type="button" onclick="window.adminWithdrawalAction(${Number(row.id)},'approve')">Approve</button>
+                       <button class="small-btn" type="button" onclick="window.adminWithdrawalAction(${Number(row.id)},'reject')">Reject</button>
+                     </div>`
+                  : "—";
+                return `<tr>
+                  <td>#${escapeHtml(row.id)}</td>
+                  <td>${escapeHtml(row.username || row.user_id || "—")}</td>
+                  <td>৳${Number(row.amount || 0).toFixed(2)}</td>
+                  <td>${escapeHtml(row.method || row.payment_method || "—")}</td>
+                  <td>${escapeHtml(row.account_number || row.account || row.phone || "—")}</td>
+                  <td>${escapeHtml(status)}</td>
+                  <td>${escapeHtml(row.created_at || "—")}</td>
+                  <td>${action}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    } catch (error) {
+      container.innerHTML = `<div class="empty">${escapeHtml(error.message || "Failed to load withdrawals.")}</div>`;
+      if ($("pendingWithdrawals")) $("pendingWithdrawals").textContent = "—";
+    }
+  }
+
+  window.adminWithdrawalAction = async function(id, action) {
+
+    const endpointMap = {
+      approve: `/api/admin/withdrawals/${id}/approve`,
+      reject: `/api/admin/withdrawals/${id}/reject`,
+      cancel: `/api/admin/withdrawals/${id}/cancel`
+    };
+
+    const endpoint = endpointMap[action];
+    if (!endpoint) return;
+
+    if (!confirm(`${action.charAt(0).toUpperCase() + action.slice(1)} withdrawal #${id}?`)) return;
+
+    try {
+      await api(endpoint, { method: "POST" });
+      await loadCurrentWithdrawals();
+      alert(`Withdrawal ${action}d successfully.`);
+    } catch (error) {
+      alert(error.message || `Failed to ${action} withdrawal.`);
+    }
+  };
+
+  function refreshDashboard() {
+    loadAdmin();
+    loadUsers();
+    loadTasks();
+    loadCurrentWithdrawals();
+    loadVipPlans();
+    loadReferralSettings();
+    if (typeof window.loadAnnouncements === "function") window.loadAnnouncements();
+  }
+
+  function setupNavigation() {
+
+    document.querySelectorAll(".nav-btn[data-section]").forEach(btn => {
+      btn.addEventListener("click", event => {
+        event.preventDefault();
+        showSection(btn.dataset.section || "overview");
+      });
+    });
+
+    document.querySelectorAll("[data-management]").forEach(card => {
+      card.addEventListener("click", () => {
+        const value = card.dataset.management;
+        const map = {
+          users: "users",
+          tasks: "tasks",
+          withdrawals: "withdrawals",
+          vip: "vip",
+          referrals: "referrals",
+          chat: "business-chat"
+        };
+        showSection(map[value] || value || "overview");
+      });
+    });
+
+    const refresh = $("dashboardRefreshBtn");
+    if (refresh) refresh.addEventListener("click", refreshDashboard);
+
+    const sidebarLogout = $("sidebarLogoutBtn");
+    if (sidebarLogout) sidebarLogout.addEventListener("click", logout);
+
+    const userSearch = $("userSearch");
+    if (userSearch) {
+      userSearch.addEventListener("keydown", event => {
+        if (event.key === "Enter") loadUsers();
+      });
+    }
+
+    const userSearchBtn = $("userSearchBtn");
+    if (userSearchBtn) userSearchBtn.addEventListener("click", loadUsers);
+
+    const status = $("statusFilter");
+    if (status) status.addEventListener("change", loadUsers);
+
+    const menu = $("mobileMenuBtn");
+    if (menu) {
+      menu.addEventListener("click", () => {
+        document.body.classList.toggle("sidebar-open");
+      });
+    }
+  }
+
+  function initialize() {
+    ensureCurrentTables();
+    ensureReferralControls();
+    setupNavigation();
+
+    if ($("adminUsername")) {
+      const name = $("adminName")?.textContent || "Administrator";
+      $("adminUsername").textContent = name;
+    }
+
+    if ($("logoutBtn")) $("logoutBtn").addEventListener("click", logout);
+
+    if ($("overviewSection")) showSection("overview");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  } else {
+    initialize();
+  }
+
+  window.refreshAdminDashboard = refreshDashboard;
+  window.showAdminSection = showSection;
+
+})();
+
 /* =========================
    INITIAL LOAD
 ========================= */
