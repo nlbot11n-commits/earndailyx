@@ -5750,65 +5750,31 @@ loadTasks();
 
 loadReferralSettings();
 
-});     
+});
 
 /* =========================================================
-   FINAL CURRENT-DASHBOARD REPAIR LAYER
+   CLEAN CURRENT DASHBOARD BUTTON SYSTEM
 ========================================================= */
-(function finalCurrentDashboardRepair(){
-  function esc(v){ return typeof escapeHtml === 'function' ? escapeHtml(v ?? '') : String(v ?? '').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m])); }
-  function ensureModal(id, html){
-    if ($(id)) return $(id);
-    document.body.insertAdjacentHTML('beforeend', html);
-    return $(id);
-  }
+(function(){
+  const E=v=>typeof escapeHtml==='function'?escapeHtml(v??''):String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));
+  const $id=id=>document.getElementById(id);
+  function modal(id,title,body){let m=$id(id);if(m)return m;document.body.insertAdjacentHTML('beforeend',`<div id="${id}" style="display:none;position:fixed;inset:0;z-index:999999;background:rgba(0,0,0,.6);align-items:center;justify-content:center;padding:16px"><div style="width:min(620px,100%);max-height:90vh;overflow:auto;background:#fff;border-radius:16px"><div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #ddd"><h3 style="margin:0">${E(title)}</h3><button type="button" data-edx-close="${id}" style="border:0;background:none;font-size:26px">×</button></div>${body}</div></div>`);return $id(id)}
+  function open(id){const m=$id(id);if(m)m.style.display='flex'}
+  function close(id){const m=$id(id);if(m)m.style.display='none'}
+  function userModal(){return modal('edxCleanUser','User Details',`<div id="edxCleanUserBody" style="padding:18px">Loading...</div><div style="padding:14px 18px;border-top:1px solid #ddd"><button type="button" data-edx-close="edxCleanUser">Close</button></div>`)}
+  function taskModal(){return modal('edxCleanTask','Edit Task',`<form id="edxCleanTaskForm"><div style="padding:18px;display:grid;gap:10px"><input id="edxCleanTaskTitle" required placeholder="Task title"><input id="edxCleanTaskCategory" placeholder="Category"><input id="edxCleanTaskReward" type="number" step="0.01" placeholder="Reward"><input id="edxCleanTaskLimit" type="number" min="1" placeholder="Daily limit"><input id="edxCleanTaskLink" placeholder="Task link"><textarea id="edxCleanTaskDescription" placeholder="Description"></textarea><select id="edxCleanTaskStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div style="padding:14px 18px;border-top:1px solid #ddd"><button type="button" data-edx-close="edxCleanTask">Cancel</button> <button type="submit">Save</button></div></form>`)}
+  function vipModal(){return modal('edxCleanVip','Edit VIP Plan',`<form id="edxCleanVipForm"><div style="padding:18px;display:grid;gap:10px"><input id="edxCleanVipName" readonly><input id="edxCleanVipPrice" type="number" step="0.01" placeholder="Price"><input id="edxCleanVipDuration" type="number" min="1" placeholder="Duration"><input id="edxCleanVipTasks" type="number" min="1" placeholder="Tasks/day"><input id="edxCleanVipReward" type="number" step="0.01" placeholder="Reward/task"><select id="edxCleanVipActive"><option value="1">Active</option><option value="0">Inactive</option></select></div><div style="padding:14px 18px;border-top:1px solid #ddd"><button type="button" data-edx-close="edxCleanVip">Cancel</button> <button type="submit">Save</button></div></form>`)}
+  async function viewUser(id){userModal();open('edxCleanUser');const b=$id('edxCleanUserBody');try{const d=await api('/api/admin/users/'+Number(id));const u=d?.user;if(!u)throw Error('User not found.');b.innerHTML=`<p><b>ID:</b> #${E(u.id)}</p><p><b>Username:</b> ${E(u.username)}</p><p><b>Email:</b> ${E(u.email||'—')}</p><p><b>Phone:</b> ${E(u.phone||'—')}</p><p><b>Balance:</b> ৳${Number(u.balance||0).toFixed(2)}</p><p><b>VIP:</b> ${E(u.vip_plan||'None')}</p><p><b>Referral:</b> ${E(u.referral_code||'—')}</p><p><b>Status:</b> ${E(u.status||'active')}</p>`}catch(e){b.innerHTML='<p>'+E(e.message||'Failed to load user.')+'</p>'}}
+  async function editTask(id){taskModal();try{const d=await api('/api/admin/tasks/'+Number(id));const t=d?.task;if(!t)throw Error('Task not found.');$id('edxCleanTaskForm').dataset.id=id;$id('edxCleanTaskTitle').value=t.title||'';$id('edxCleanTaskCategory').value=t.category||'';$id('edxCleanTaskReward').value=t.reward??0;$id('edxCleanTaskLimit').value=t.daily_limit??1;$id('edxCleanTaskLink').value=t.task_link||'';$id('edxCleanTaskDescription').value=t.description||'';$id('edxCleanTaskStatus').value=t.status||'active';open('edxCleanTask')}catch(e){alert(e.message||'Failed to load task.')}}
+  async function editVip(id){vipModal();try{const d=await api('/api/admin/vip-plans');const v=(d?.plans||[]).find(x=>Number(x.id)===Number(id));if(!v)throw Error('VIP plan not found.');$id('edxCleanVipForm').dataset.id=id;$id('edxCleanVipName').value=v.name||'';$id('edxCleanVipPrice').value=v.price??0;$id('edxCleanVipDuration').value=v.duration_days??30;$id('edxCleanVipTasks').value=v.tasks_per_day??2;$id('edxCleanVipReward').value=v.reward_per_task??5;$id('edxCleanVipActive').value=Number(v.active)===1?'1':'0';open('edxCleanVip')}catch(e){alert(e.message||'Failed to load VIP plan.')}}
+  function boot(){userModal();taskModal();vipModal();window.viewUser=viewUser;window.editTask=editTask;window.editVipPlan=editVip}
+  document.addEventListener('click',e=>{const c=e.target.closest('[data-edx-close]');if(c){e.preventDefault();close(c.getAttribute('data-edx-close'));return}const b=e.target.closest('button');if(!b)return;const raw=b.getAttribute('onclick')||'';let m;if(m=raw.match(/(?:window\.)?viewUser\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();viewUser(+m[1]);return}if(m=raw.match(/(?:window\.)?editTask\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();editTask(+m[1]);return}if(m=raw.match(/(?:window\.)?editVipPlan\(\s*(\d+)\s*\)/)){e.preventDefault();e.stopImmediatePropagation();editVip(+m[1])}},true);
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+})();
 
-  function ensureUserModal(){
-    return ensureModal('userModal', `<div id="userModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>User Details</h3><button id="modalCloseBtn" type="button">×</button></div><div id="userDetails" class="modal-body">Loading...</div><div class="modal-footer"><button id="modalStatusBtn" class="btn" type="button">Change Status</button><button id="closeModal" class="btn" type="button">Close</button></div></div></div>`);
-  }
 
-  function ensureTaskModal(){
-    return ensureModal('taskModal', `<div id="taskModal" class="modal"><div class="modal-card"><div class="modal-header"><h3 id="taskModalTitle">Edit Task</h3><button id="closeTaskModal" type="button">×</button></div><form id="taskForm"><div class="modal-body"><input id="taskTitle" required placeholder="Task title"><input id="taskCategory" placeholder="Category"><input id="taskReward" type="number" step="0.01" placeholder="Reward"><input id="taskDailyLimit" type="number" min="1" placeholder="Daily limit"><input id="taskLink" placeholder="Task link"><textarea id="taskDescription" placeholder="Description"></textarea><select id="taskStatus"><option value="active">Active</option><option value="inactive">Inactive</option></select></div><div class="modal-footer"><button id="cancelTaskBtn" type="button">Cancel</button><button id="saveTaskBtn" class="btn primary" type="submit">Save Changes</button></div></form></div></div>`);
-  }
-
-  function ensureVipModal(){
-    return ensureModal('vipPlanModal', `<div id="vipPlanModal" class="modal"><div class="modal-card"><div class="modal-header"><h3>VIP Plan</h3><button id="closeVipPlanModal" type="button">×</button></div><form id="vipPlanForm"><div class="modal-body"><input id="vipPlanName" readonly placeholder="Plan name"><input id="vipPlanPrice" type="number" step="0.01" placeholder="Price"><input id="vipPlanDuration" type="number" min="1" placeholder="Duration days"><input id="vipPlanTasks" type="number" min="1" placeholder="Tasks per day"><input id="vipPlanReward" type="number" step="0.01" min="0" placeholder="Reward per task"><select id="vipPlanActive"><option value="1">Active</option><option value="0">Inactive</option></select></div><div class="modal-footer"><button id="cancelVipPlanBtn" type="button">Cancel</button><button class="btn primary" type="submit">Save Changes</button></div></form></div></div>`);
-  }
-
-  async function repairedViewUser(id){
-    ensureUserModal();
-    const modal=$('userModal'), details=$('userDetails');
-    modal.classList.add('show'); details.textContent='Loading user details...';
-    try{
-      const data=await api(`/api/admin/users/${id}`); const u=data.user;
-      if(!u) throw new Error('User not found.');
-      details.innerHTML=`<div class="detail"><span>User ID</span><strong>#${esc(u.id)}</strong></div><div class="detail"><span>Username</span><strong>${esc(u.username)}</strong></div><div class="detail"><span>Email</span><strong>${esc(u.email||'—')}</strong></div><div class="detail"><span>Phone</span><strong>${esc(u.phone||'—')}</strong></div><div class="detail"><span>Balance</span><strong>৳${Number(u.balance||0).toFixed(2)}</strong></div><div class="detail"><span>VIP Plan</span><strong>${esc(u.vip_plan||'None')}</strong></div><div class="detail"><span>Status</span><strong>${esc(u.status||'active')}</strong></div>`;
-      const b=$('modalStatusBtn'); b.dataset.id=id; b.dataset.status=u.status||'active'; b.textContent=String(u.status).toLowerCase()==='suspended'?'Activate User':'Suspend User';
-      const close=()=>modal.classList.remove('show'); $('closeModal').onclick=close; $('modalCloseBtn').onclick=close;
-      b.onclick=async()=>{ try{ await api(`/api/admin/users/${id}/status`,{method:'POST',body:JSON.stringify({status:String(u.status).toLowerCase()==='suspended'?'active':'suspended'})}); close(); loadUsers(); }catch(e){alert(e.message||'Failed to change status.');} };
-    }catch(e){ details.innerHTML=`<div class="empty">${esc(e.message||'Failed to load user.')}</div>`; }
-  }
-
-  async function repairedEditTask(id){
-    ensureTaskModal();
-    try{
-      const data=await api(`/api/admin/tasks/${id}`); const t=data.task; if(!t) throw new Error('Task not found.');
-      const f=$('taskForm'); f.dataset.id=String(id); $('taskTitle').value=t.title||''; $('taskCategory').value=t.category||'General'; $('taskReward').value=t.reward??0; $('taskDailyLimit').value=t.daily_limit??1; $('taskLink').value=t.task_link||''; $('taskDescription').value=t.description||''; $('taskStatus').value=t.status||'active'; $('taskModalTitle').textContent='Edit Task'; $('taskModal').classList.add('show');
-      $('closeTaskModal').onclick=()=>$('taskModal').classList.remove('show'); $('cancelTaskBtn').onclick=()=>$('taskModal').classList.remove('show');
-      f.onsubmit=async e=>{e.preventDefault(); try{await api(`/api/admin/tasks/${id}`,{method:'POST',body:JSON.stringify({title:$('taskTitle').value.trim(),category:$('taskCategory').value.trim(),reward:Number($('taskReward').value),daily_limit:Number($('taskDailyLimit').value),task_link:$('taskLink').value.trim(),description:$('taskDescription').value.trim(),status:$('taskStatus').value})}); $('taskModal').classList.remove('show'); loadTasks(); alert('Task updated successfully.');}catch(err){alert(err.message||'Failed to update task.');}};
-    }catch(e){alert(e.message||'Failed to load task.');}
-  }
-
-  async function repairedEditVip(id){
-    ensureVipModal();
-    try{
-      const data=await api('/api/admin/vip-plans'); const p=(data.plans||[]).find(x=>Number(x.id)===Number(id)); if(!p) throw new Error('VIP plan not found.');
-      const f=$('vipPlanForm'); f.dataset.id=String(id); $('vipPlanName').value=p.name||''; $('vipPlanPrice').value=p.price??0; $('vipPlanDuration').value=p.duration_days??30; $('vipPlanTasks').value=p.tasks_per_day??2; $('vipPlanReward').value=p.reward_per_task??5; $('vipPlanActive').value=Number(p.active)===1?'1':'0'; $('vipPlanModal').classList.add('show');
-      $('closeVipPlanModal').onclick=()=>$('vipPlanModal').classList.remove('show'); $('cancelVipPlanBtn').onclick=()=>$('vipPlanModal').classList.remove('show');
-      f.onsubmit=async e=>{e.preventDefault(); try{await api(`/api/admin/vip-plans/${id}`,{method:'POST',body:JSON.stringify({price:Number($('vipPlanPrice').value),duration_days:Number($('vipPlanDuration').value),tasks_per_day:Number($('vipPlanTasks').value),reward_per_task:Number($('vipPlanReward').value),active:Number($('vipPlanActive').value)})}); $('vipPlanModal').classList.remove('show'); loadVipPlans(); alert('VIP plan updated successfully.');}catch(err){alert(err.message||'Failed to update VIP plan.');}};
-    }catch(e){alert(e.message||'Failed to load VIP plan.');}
-  }
-
+/* VIP PAYMENT + PAYMENT METHOD MANAGEMENT */
+(function(){
   function ensureVipExtra(){
     const c=$('vipSection'); if(!c || $('vipPaymentsAdminBox')) return;
     c.insertAdjacentHTML('beforeend',`<div id="vipPaymentsAdminBox" class="admin-subsection"><div class="section-title"><h3>VIP Payment Management</h3><button id="refreshVipPaymentsBtn" class="btn" type="button">Refresh</button></div><div id="vipPaymentsAdminBody" class="table-wrap">Loading...</div></div><div id="paymentMethodsAdminBox" class="admin-subsection"><div class="section-title"><h3>Payment Management</h3><button id="refreshPaymentMethodsBtn" class="btn" type="button">Refresh</button></div><div id="paymentMethodsAdminBody" class="table-wrap">Loading...</div></div>`);
@@ -5830,77 +5796,16 @@ loadReferralSettings();
   window.editPaymentMethodCurrent=async id=>{try{const d=await api('/api/admin/payment-methods'); const x=(d.methods||[]).find(v=>Number(v.id)===Number(id)); if(x)paymentForm(x);}catch(e){alert(e.message);}};
   window.deletePaymentMethodCurrent=async id=>{if(!confirm('Delete this payment method?'))return;try{await api(`/api/admin/payment-methods/${id}`,{method:'DELETE'});loadPaymentMethodsCurrent();}catch(e){alert(e.message||'Delete failed.');}};
 
-  const originalShow=window.showAdminSection;
-  window.showAdminSection=function(name){ if(typeof originalShow==='function')originalShow(name); if(name==='vip'){setTimeout(()=>{ensureVipExtra();loadVipPaymentsCurrent();loadPaymentMethodsCurrent();},50);} };
-
-  function boot(){ ensureUserModal(); ensureTaskModal(); ensureVipModal(); window.viewUser=repairedViewUser; window.editTask=repairedEditTask; window.editVipPlan=repairedEditVip; const vip=$('vipSection'); if(vip){ensureVipExtra();} }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
-})();
-
-
-
-/* =========================================================
-   BUTTON CLICK REPAIR
-   Uses event delegation so View/Edit/Action buttons work
-   even when inline onclick handlers are not executed.
-========================================================= */
-(function repairCurrentDashboardButtons(){
-
-  function callAction(button){
-    const raw = button.getAttribute("onclick") || "";
-
-    let m;
-
-    m = raw.match(/viewUser\((\d+)\)/);
-    if (m && typeof window.viewUser === "function") {
-      window.viewUser(Number(m[1]));
-      return true;
+  function initVipManagement(){
+    const vip = $("vipSection");
+    if(vip){
+      ensureVipExtra();
+      loadVipPaymentsCurrent();
+      loadPaymentMethodsCurrent();
     }
-
-    m = raw.match(/editTask\((\d+)\)/);
-    if (m && typeof window.editTask === "function") {
-      window.editTask(Number(m[1]));
-      return true;
-    }
-
-    m = raw.match(/editVipPlan\((\d+)\)/);
-    if (m && typeof window.editVipPlan === "function") {
-      window.editVipPlan(Number(m[1]));
-      return true;
-    }
-
-    m = raw.match(/toggleTask\((\d+)\s*,\s*['"]([^'"]+)['"]\)/);
-    if (m && typeof window.toggleTask === "function") {
-      window.toggleTask(Number(m[1]), m[2]);
-      return true;
-    }
-
-    m = raw.match(/deleteTask\((\d+)\)/);
-    if (m && typeof window.deleteTask === "function") {
-      window.deleteTask(Number(m[1]));
-      return true;
-    }
-
-    return false;
   }
 
-  document.addEventListener("click", function(event){
-    const button = event.target.closest("button[onclick]");
-    if (!button) return;
 
-    const raw = button.getAttribute("onclick") || "";
-
-    if (
-      raw.includes("viewUser(") ||
-      raw.includes("editTask(") ||
-      raw.includes("editVipPlan(") ||
-      raw.includes("toggleTask(") ||
-      raw.includes("deleteTask(")
-    ) {
-      event.preventDefault();
-      event.stopImmediatePropagation();
-      callAction(button);
-    }
-  }, true);
-
+  function bootVip(){ const vip=$("vipSection"); if(vip){ ensureVipExtra(); loadVipPaymentsCurrent(); loadPaymentMethodsCurrent(); } }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bootVip,{once:true});else bootVip();
 })();
