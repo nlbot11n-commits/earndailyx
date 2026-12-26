@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -9,16 +10,26 @@
 <link rel="stylesheet" href="/style.css">
 
 <style>
-*{box-sizing:border-box}
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
   background:#f4f7f6;
   color:#173b36;
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
-button,input,select{font:inherit}
+button,
+input,
+select{
+  font:inherit;
+}
+
+/* =========================
+   HEADER
+========================= */
 
 .topbar{
   height:64px;
@@ -31,7 +42,7 @@ button,input,select{font:inherit}
   position:sticky;
   top:0;
   z-index:20;
-  box-shadow:0 2px 10px rgba(0,0,0,.08)
+  box-shadow:0 3px 12px rgba(0,0,0,.10);
 }
 
 .brand{
@@ -39,34 +50,35 @@ button,input,select{font:inherit}
   align-items:center;
   gap:10px;
   font-weight:800;
-  letter-spacing:.4px
+  letter-spacing:.4px;
 }
 
-.mark{
-  width:36px;
-  height:36px;
+.brand-logo{
+  width:38px;
+  height:38px;
   border-radius:10px;
-  background:#d8b45a;
-  color:#073b35;
-  display:grid;
-  place-items:center;
-  font-size:20px
+  object-fit:cover;
+  background:#fff;
 }
 
 .menu-btn{
   border:0;
   background:transparent;
   color:#fff;
-  font-size:27px;
+  font-size:28px;
   line-height:1;
   padding:4px 7px;
-  cursor:pointer
+  cursor:pointer;
 }
+
+/* =========================
+   PAGE
+========================= */
 
 .page{
   max-width:680px;
   margin:0 auto;
-  padding:18px 14px 40px
+  padding:18px 14px 45px;
 }
 
 .back{
@@ -75,9 +87,13 @@ button,input,select{font:inherit}
   gap:6px;
   color:#073b35;
   text-decoration:none;
-  font-weight:700;
-  margin-bottom:14px
+  font-weight:800;
+  margin-bottom:14px;
 }
+
+/* =========================
+   HERO
+========================= */
 
 .hero{
   background:linear-gradient(135deg,#073b35,#0b5148);
@@ -85,49 +101,106 @@ button,input,select{font:inherit}
   border-radius:20px;
   padding:22px;
   box-shadow:0 8px 24px rgba(7,59,53,.14);
-  margin-bottom:16px
+  margin-bottom:16px;
 }
 
 .hero-kicker{
-  font-size:13px;
-  opacity:.8;
-  margin-bottom:5px
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:1px;
+  color:#d8b45a !important;
+  margin-bottom:6px;
 }
 
 .hero h1{
-  margin:0 0 7px;
-  font-size:27px
+  margin:0 0 8px;
+  font-size:27px;
+  line-height:1.25;
+  color:#d8b45a !important;
 }
 
 .hero p{
   margin:0;
-  opacity:.88;
-  line-height:1.5;
-  font-size:14px
+  color:#f8faf9 !important;
+  opacity:1 !important;
+  line-height:1.55;
+  font-size:14px;
 }
+
+/* =========================
+   STATS
+========================= */
 
 .stats{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
-  margin-top:16px
+  margin-top:17px;
 }
 
 .stat{
-  background:rgba(255,255,255,.1);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:13px;
-  padding:12px
+  background:#d8b45a;
+  border:1px solid #c6a34d;
+  border-radius:14px;
+  padding:13px;
+  color:#111 !important;
 }
 
 .stat small{
   display:block;
   font-size:11px;
-  opacity:.72;
-  margin-bottom:4px
+  font-weight:700;
+  color:#111 !important;
+  margin-bottom:5px;
 }
 
-.stat strong{font-size:18px}
+.stat strong{
+  display:block;
+  font-size:18px;
+  color:#111 !important;
+}
+
+/* =========================
+   SLOW SCROLLING NOTICE
+========================= */
+
+.withdraw-notice{
+  width:100%;
+  overflow:hidden;
+  background:#fff1df;
+  border:1px solid #f2c48c;
+  border-radius:14px;
+  margin-bottom:16px;
+  box-shadow:0 4px 14px rgba(180,110,30,.06);
+}
+
+.withdraw-notice-track{
+  display:inline-block;
+  white-space:nowrap;
+  padding:11px 0;
+  padding-left:100%;
+  animation:withdrawNoticeScroll 32s linear infinite;
+  color:#000 !important;
+  font-size:13px;
+  font-weight:400;
+  line-height:1.4;
+}
+
+@keyframes withdrawNoticeScroll{
+
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-100%);
+  }
+
+}
+
+/* =========================
+   CARDS
+========================= */
 
 .card{
   background:#fff;
@@ -135,32 +208,38 @@ button,input,select{font:inherit}
   padding:18px;
   margin-bottom:14px;
   box-shadow:0 4px 18px rgba(12,48,42,.06);
-  border:1px solid rgba(7,59,53,.06)
+  border:1px solid rgba(7,59,53,.06);
 }
 
 .card h2{
   font-size:18px;
-  margin:0 0 14px
+  margin:0 0 14px;
+  color:#073b35;
 }
+
+/* =========================
+   WITHDRAWAL REQUIREMENT
+========================= */
 
 .rule{
   border:1px solid #ead9a5;
   background:#fffaf0;
-  border-radius:14px;
-  padding:14px
+  border-radius:15px;
+  padding:15px;
 }
 
 .rule strong{
   display:block;
   color:#073b35;
-  margin-bottom:5px
+  margin-bottom:6px;
+  font-size:14px;
 }
 
 .rule p{
   margin:0;
   color:#697873;
   font-size:13px;
-  line-height:1.5
+  line-height:1.55;
 }
 
 .progress{
@@ -168,7 +247,7 @@ button,input,select{font:inherit}
   background:#e7eeeb;
   border-radius:99px;
   overflow:hidden;
-  margin:13px 0 8px
+  margin:14px 0 9px;
 }
 
 .bar{
@@ -176,22 +255,33 @@ button,input,select{font:inherit}
   width:0;
   background:#d8b45a;
   border-radius:99px;
-  transition:width .25s
+  transition:width .25s ease;
 }
 
 .eligibility{
   font-size:13px;
-  font-weight:700
+  font-weight:800;
+  line-height:1.45;
 }
 
-.eligible{color:#17623b}
-.not-eligible{color:#9b5b1c}
+.eligible{
+  color:#17623b;
+}
+
+.not-eligible{
+  color:#9b5b1c;
+}
+
+/* =========================
+   FORM
+========================= */
 
 label{
   display:block;
   font-size:13px;
-  font-weight:700;
-  margin:14px 0 7px
+  font-weight:800;
+  color:#24443f;
+  margin:15px 0 7px;
 }
 
 select,
@@ -201,13 +291,15 @@ input{
   border-radius:12px;
   padding:13px;
   background:#fff;
-  outline:none
+  color:#173b36;
+  outline:none;
+  transition:.2s ease;
 }
 
 select:focus,
 input:focus{
   border-color:#073b35;
-  box-shadow:0 0 0 3px rgba(7,59,53,.08)
+  box-shadow:0 0 0 3px rgba(7,59,53,.08);
 }
 
 .submit{
@@ -215,17 +307,26 @@ input:focus{
   border:0;
   border-radius:13px;
   padding:14px;
-  margin-top:15px;
+  margin-top:17px;
   background:#073b35;
   color:#fff;
   font-weight:800;
-  cursor:pointer
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+.submit:hover{
+  background:#0b5148;
 }
 
 .submit:disabled{
   opacity:.55;
-  cursor:not-allowed
+  cursor:not-allowed;
 }
+
+/* =========================
+   MESSAGE
+========================= */
 
 .message{
   display:none;
@@ -233,35 +334,56 @@ input:focus{
   padding:11px 12px;
   border-radius:11px;
   font-size:13px;
-  line-height:1.45
+  line-height:1.45;
+  font-weight:600;
 }
 
-.message.show{display:block}
-.success{background:#eaf8f0;color:#17623b}
-.error{background:#fff0f0;color:#9b2d2d}
+.message.show{
+  display:block;
+}
+
+.success{
+  background:#eaf8f0;
+  color:#17623b;
+}
+
+.error{
+  background:#fff0f0;
+  color:#9b2d2d;
+}
+
+/* =========================
+   HISTORY BUTTON
+========================= */
 
 .list-btn{
   display:block;
   width:100%;
   text-align:center;
   text-decoration:none;
-  background:#fff;
-  border:1px solid #073b35;
-  color:#073b35;
+  background:#d8b45a;
+  border:1px solid #c6a34d;
+  color:#111;
   border-radius:13px;
   padding:13px;
-  font-weight:800
+  font-weight:800;
 }
+
+/* =========================
+   SIDE MENU
+========================= */
 
 .menu-overlay{
   position:fixed;
   inset:0;
   background:rgba(0,0,0,.28);
   display:none;
-  z-index:98
+  z-index:98;
 }
 
-.menu-overlay.active{display:block}
+.menu-overlay.active{
+  display:block;
+}
 
 .menu{
   position:fixed;
@@ -273,27 +395,30 @@ input:focus{
   z-index:99;
   transition:right .2s ease;
   box-shadow:-8px 0 25px rgba(0,0,0,.14);
-  padding:18px
+  padding:18px;
+  overflow-y:auto;
 }
 
-.menu.active{right:0}
+.menu.active{
+  right:0;
+}
 
 .menu-head{
   padding:5px 3px 18px;
   border-bottom:1px solid #edf1ef;
-  margin-bottom:8px
+  margin-bottom:8px;
 }
 
 .menu-title{
   font-weight:900;
   font-size:20px;
-  color:#073b35
+  color:#073b35;
 }
 
 .menu-sub{
   font-size:12px;
   color:#7a8884;
-  margin-top:3px
+  margin-top:3px;
 }
 
 .close{
@@ -304,7 +429,7 @@ input:focus{
   height:34px;
   border-radius:50%;
   font-size:22px;
-  cursor:pointer
+  cursor:pointer;
 }
 
 .menu-item{
@@ -319,30 +444,87 @@ input:focus{
   align-items:center;
   font-weight:700;
   color:#24443f;
-  cursor:pointer
+  cursor:pointer;
 }
 
-.menu-item:hover{background:#f3f7f6}
+.menu-item:hover{
+  background:#f3f7f6;
+}
 
 .divider{
   height:1px;
   background:#edf1ef;
-  margin:7px 0
+  margin:7px 0;
 }
 
+/* =========================
+   MOBILE
+========================= */
+
 @media(max-width:430px){
-  .hero h1{font-size:24px}
+
+  .page{
+    padding:16px 12px 40px;
+  }
+
+  .hero{
+    padding:19px;
+    border-radius:18px;
+  }
+
+  .hero h1{
+    font-size:24px;
+  }
+
+  .hero p{
+    font-size:13px;
+  }
+
+  .stats{
+    gap:8px;
+  }
+
+  .stat{
+    padding:12px;
+  }
+
+  .stat strong{
+    font-size:16px;
+  }
+
+  .withdraw-notice-track{
+    font-size:12px;
+  }
+
+  .card{
+    padding:16px;
+    border-radius:16px;
+  }
+
 }
 </style>
 </head>
 
 <body>
 
+<!-- =========================
+     HEADER
+========================= -->
+
 <header class="topbar">
 
   <div class="brand">
-    <div class="mark">E</div>
-    <div>EARNDAILYX</div>
+
+    <img
+      class="brand-logo"
+      src="/logo.png"
+      alt="EARNDAILYX"
+    >
+
+    <div>
+      EARNDAILYX
+    </div>
+
   </div>
 
   <button
@@ -355,13 +537,24 @@ input:focus{
 
 </header>
 
+<!-- =========================
+     MENU OVERLAY
+========================= -->
+
 <div
   id="menuOverlay"
   class="menu-overlay"
   onclick="closeMenu()"
 ></div>
 
-<aside id="menu" class="menu">
+<!-- =========================
+     SIDE MENU
+========================= -->
+
+<aside
+  id="menu"
+  class="menu"
+>
 
   <div class="menu-head">
 
@@ -383,57 +576,96 @@ input:focus{
 
   </div>
 
-  <button class="menu-item" onclick="go('/dashboard.html')">
+  <button
+    class="menu-item"
+    onclick="go('/dashboard.html')"
+  >
     🏠 <span>Home</span>
   </button>
 
-  <button class="menu-item" onclick="go('/announcements.html')">
+  <button
+    class="menu-item"
+    onclick="go('/announcements.html')"
+  >
     📢 <span>Announcements</span>
   </button>
 
   <div class="divider"></div>
 
-  <button class="menu-item" onclick="go('/business-chat.html')">
+  <button
+    class="menu-item"
+    onclick="go('/business-chat.html')"
+  >
     💬 <span>Business Chat</span>
   </button>
 
-  <button class="menu-item" onclick="go('/vip.html')">
+  <button
+    class="menu-item"
+    onclick="go('/vip.html')"
+  >
     ⭐ <span>VIP Membership</span>
   </button>
 
-  <button class="menu-item" onclick="go('/earnings.html')">
+  <button
+    class="menu-item"
+    onclick="go('/earnings.html')"
+  >
     💰 <span>Earnings History</span>
   </button>
 
-  <button class="menu-item" onclick="go('/daily-tasks.html')">
+  <button
+    class="menu-item"
+    onclick="go('/daily-tasks.html')"
+  >
     🎯 <span>Daily Tasks</span>
   </button>
 
-  <button class="menu-item" onclick="go('/referrals.html')">
+  <button
+    class="menu-item"
+    onclick="go('/referrals.html')"
+  >
     🔗 <span>Referral System</span>
   </button>
 
-  <button class="menu-item" onclick="go('/withdraw.html')">
+  <button
+    class="menu-item"
+    onclick="go('/withdraw.html')"
+  >
     💸 <span>Withdraw Earnings</span>
   </button>
 
-  <button class="menu-item" onclick="go('/withdraw-list.html')">
+  <button
+    class="menu-item"
+    onclick="go('/withdraw-list.html')"
+  >
     📜 <span>Withdraw List</span>
   </button>
 
   <div class="divider"></div>
 
-  <button class="menu-item" onclick="logoutCustomer()">
+  <button
+    class="menu-item"
+    onclick="logoutCustomer()"
+  >
     🚪 <span>Logout</span>
   </button>
 
 </aside>
 
+<!-- =========================
+     MAIN
+========================= -->
+
 <main class="page">
 
-  <a class="back" href="/dashboard.html">
+  <a
+    class="back"
+    href="/dashboard.html"
+  >
     ← Home
   </a>
+
+  <!-- HERO -->
 
   <section class="hero">
 
@@ -452,18 +684,50 @@ input:focus{
     <div class="stats">
 
       <div class="stat">
-        <small>Available Balance</small>
-        <strong id="balance">৳0.00</strong>
+
+        <small>
+          Available Balance
+        </small>
+
+        <strong id="balance">
+          ৳0.00
+        </strong>
+
       </div>
 
       <div class="stat">
-        <small>Valid Level 1 Referrals</small>
-        <strong id="referrals">0 / 7</strong>
+
+        <small>
+          Valid Level 1 Referrals
+        </small>
+
+        <strong id="referrals">
+          0 / 7
+        </strong>
+
       </div>
 
     </div>
 
   </section>
+
+  <!-- =========================
+       SCROLLING NOTICE
+  ========================= -->
+
+  <section class="withdraw-notice">
+
+    <div class="withdraw-notice-track">
+
+      🙏 Earn daily X এর সাথে থাকার জন্য আপনাদের ধন্যবাদ। উত্তোলন করতে আপনাদের সর্বনিম্ন ৭টি একটিভ রেফার লাগবে। উত্তোলন এর জন্য সঠিক তথ্য ব্যবহার করুন। সর্বোচ্চ ৩ ঘন্টার মাঝে উত্তোলিত টাকা আপনার ওয়ালেটে যোগ হবে।
+
+    </div>
+
+  </section>
+
+  <!-- =========================
+       WITHDRAWAL REQUIREMENT
+  ========================= -->
 
   <section class="card">
 
@@ -482,10 +746,12 @@ input:focus{
       </p>
 
       <div class="progress">
+
         <div
           id="progressBar"
           class="bar"
         ></div>
+
       </div>
 
       <div
@@ -498,6 +764,10 @@ input:focus{
     </div>
 
   </section>
+
+  <!-- =========================
+       WITHDRAW FORM
+  ========================= -->
 
   <section class="card">
 
@@ -587,6 +857,10 @@ input:focus{
 
   </section>
 
+  <!-- =========================
+       HISTORY
+  ========================= -->
+
   <section class="card">
 
     <h2>
@@ -606,9 +880,17 @@ input:focus{
 
 <script>
 
+/* =========================
+   NAVIGATION
+========================= */
+
 function go(path){
   location.href=path;
 }
+
+/* =========================
+   MENU
+========================= */
 
 function openMenu(){
 
@@ -619,6 +901,7 @@ function openMenu(){
   document
     .getElementById("menuOverlay")
     .classList.add("active");
+
 }
 
 function closeMenu(){
@@ -630,27 +913,37 @@ function closeMenu(){
   document
     .getElementById("menuOverlay")
     .classList.remove("active");
+
 }
 
-async function api(path,options={}){
+/* =========================
+   API
+========================= */
 
-  const response=await fetch(
-    path,
-    {
-      credentials:"include",
-      ...options,
-      headers:{
-        "Content-Type":"application/json",
-        ...(options.headers||{})
+async function api(
+  path,
+  options={}
+){
+
+  const response=
+    await fetch(
+      path,
+      {
+        credentials:"include",
+        ...options,
+        headers:{
+          "Content-Type":"application/json",
+          ...(options.headers||{})
+        }
       }
-    }
-  );
+    );
 
   let data;
 
   try{
 
-    data=await response.json();
+    data=
+      await response.json();
 
   }catch{
 
@@ -670,7 +963,10 @@ async function api(path,options={}){
 
   }
 
-  if(!response.ok || data.success===false){
+  if(
+    !response.ok ||
+    data.success===false
+  ){
 
     throw new Error(
       data.error ||
@@ -680,7 +976,12 @@ async function api(path,options={}){
   }
 
   return data;
+
 }
+
+/* =========================
+   MONEY
+========================= */
 
 function money(v){
 
@@ -688,6 +989,10 @@ function money(v){
     Number(v||0).toFixed(2);
 
 }
+
+/* =========================
+   ELIGIBILITY
+========================= */
 
 async function loadEligibility(){
 
@@ -732,10 +1037,13 @@ async function loadEligibility(){
     Math.min(
       100,
       (count/required)*100
-    )+"%";
+    )+
+    "%";
 
   const ok=
-    Boolean(e.eligible);
+    Boolean(
+      e.eligible
+    );
 
   const text=
     document.getElementById(
@@ -761,9 +1069,14 @@ async function loadEligibility(){
 
   document.getElementById(
     "submitBtn"
-  ).disabled=!ok;
+  ).disabled=
+    !ok;
 
 }
+
+/* =========================
+   PAYMENT METHODS
+========================= */
 
 function loadMethods(){
 
@@ -802,6 +1115,10 @@ function loadMethods(){
 
 }
 
+/* =========================
+   MESSAGE
+========================= */
+
 function showMessage(
   text,
   type
@@ -812,7 +1129,8 @@ function showMessage(
       "message"
     );
 
-  box.textContent=text;
+  box.textContent=
+    text;
 
   box.className=
     "message show "+
@@ -823,6 +1141,10 @@ function showMessage(
     );
 
 }
+
+/* =========================
+   SUBMIT WITHDRAWAL
+========================= */
 
 async function submitWithdrawal(){
 
@@ -903,7 +1225,8 @@ async function submitWithdrawal(){
 
   }
 
-  btn.disabled=true;
+  btn.disabled=
+    true;
 
   btn.textContent=
     "Submitting...";
@@ -915,17 +1238,22 @@ async function submitWithdrawal(){
       {
         method:"POST",
 
-        body:JSON.stringify({
+        body:
+          JSON.stringify({
 
-          amount:amountValue,
+            amount:
+              amountValue,
 
-          payment_method:method,
+            payment_method:
+              method,
 
-          account_number:account,
+            account_number:
+              account,
 
-          account_name:name
+            account_name:
+              name
 
-        })
+          })
       }
     );
 
@@ -952,7 +1280,8 @@ async function submitWithdrawal(){
 
   }finally{
 
-    btn.disabled=false;
+    btn.disabled=
+      false;
 
     btn.textContent=
       "💸 Submit Withdrawal Request";
@@ -960,6 +1289,10 @@ async function submitWithdrawal(){
   }
 
 }
+
+/* =========================
+   LOGOUT
+========================= */
 
 async function logoutCustomer(){
 
@@ -981,6 +1314,10 @@ async function logoutCustomer(){
     "/login.html";
 
 }
+
+/* =========================
+   PAGE LOAD
+========================= */
 
 async function loadPage(){
 
