@@ -283,7 +283,7 @@ async function saveAnnouncement(event) {
       data = await api(
         `/api/admin/announcements/${id}`,
         {
-          method: "PUT",
+          method: "POST",
           body: JSON.stringify(payload)
         }
       );
