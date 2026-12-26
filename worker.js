@@ -4767,7 +4767,8 @@ if (
   url.pathname.startsWith(
     "/api/admin/announcements/"
   ) &&
-  request.method === "PUT"
+(request.method === "PUT" || 
+ request.method === "POST")
 ) {
 
   const admin = await requireAdmin(request, env);
