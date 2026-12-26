@@ -1,102 +1,470 @@
 <!doctype html><html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>EARNDAILYX - Earnings History</title>
-  <link rel="stylesheet" href="/style.css">
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;background:#f4f7f6;color:#173b36;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    button{font:inherit}
-    .topbar{height:64px;background:#073b35;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
-    .mark{width:36px;height:36px;border-radius:10px;background:#d8b45a;color:#073b35;display:grid;place-items:center;font-size:20px}
-    .menu-btn{border:0;background:transparent;color:#fff;font-size:27px;line-height:1;padding:4px 7px;cursor:pointer}
-    .page{max-width:680px;margin:0 auto;padding:18px 14px 40px}
-    .back{display:inline-flex;align-items:center;gap:6px;color:#073b35;text-decoration:none;font-weight:700;margin-bottom:14px}
-    .hero{background:linear-gradient(135deg,#073b35,#0b5148);color:#fff;border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(7,59,53,.14);margin-bottom:16px}
-    .hero-kicker{font-size:13px;opacity:.8;margin-bottom:5px}
-    .hero h1{margin:0 0 7px;font-size:27px}
-    .hero p{margin:0;opacity:.88;line-height:1.5;font-size:14px}
-    .summary{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
-    .summary-box{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:12px}
-    .summary-box small{display:block;font-size:11px;opacity:.72;margin-bottom:4px}
-    .summary-box strong{font-size:19px}
-    .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 18px rgba(12,48,42,.06);border:1px solid rgba(7,59,53,.06)}
-    .card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-    .card h2{font-size:18px;margin:0}
-    .actions{display:flex;align-items:center;gap:7px}
-    .sort-select{border:1px solid #d8e3df;background:#fff;color:#073b35;border-radius:10px;padding:8px 9px;font-size:12px;font-weight:800;cursor:pointer}
-    .refresh{border:1px solid #d8e3df;background:#fff;color:#073b35;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}
-    .refresh:disabled{opacity:.6}
-    .earning{padding:14px 0;border-bottom:1px solid #edf1ef}
-    .earning:last-child{border-bottom:0}
-    .earning-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-    .earning-left{min-width:0}
-    .type-icon{font-size:17px;margin-right:5px}
-    .task-title{font-weight:800;font-size:15px;color:#173b36}
-    .amount{font-weight:900;font-size:17px;color:#073b35;white-space:nowrap}
-    .meta{font-size:12px;color:#7a8884;margin-top:5px;line-height:1.5}
-    .badge{display:inline-block;margin-top:7px;padding:4px 8px;border-radius:999px;background:#eaf8f0;color:#17623b;font-size:10px;font-weight:800;text-transform:capitalize}
-    .badge.refer{background:#fff5df;color:#89661a}
-    .empty{text-align:center;color:#7a8884;padding:22px 5px;font-size:13px;line-height:1.5}
-    .loading{color:#71807c}
-    .error{background:#fff0f0;color:#9b2d2d;border-radius:11px;padding:12px;font-size:13px}
-    .menu-overlay{position:fixed;inset:0;background:rgba(0,0,0,.28);display:none;z-index:98}
-    .menu-overlay.active{display:block}
-    .menu{position:fixed;top:0;right:-310px;width:min(88vw,310px);height:100vh;background:#fff;z-index:99;transition:right .2s ease;box-shadow:-8px 0 25px rgba(0,0,0,.14);padding:18px}
-    .menu.active{right:0}
-    .menu-head{padding:5px 3px 18px;border-bottom:1px solid #edf1ef;margin-bottom:8px}
-    .menu-title{font-weight:900;font-size:20px;color:#073b35}
-    .menu-sub{font-size:12px;color:#7a8884;margin-top:3px}
-    .close{float:right;border:0;background:#f1f4f3;width:34px;height:34px;border-radius:50%;font-size:22px;cursor:pointer}
-    .menu-item{width:100%;border:0;background:transparent;padding:12px 9px;border-radius:11px;text-align:left;display:flex;gap:11px;align-items:center;font-weight:700;color:#24443f;cursor:pointer}
-    .menu-item:hover{background:#f3f7f6}
-    .divider{height:1px;background:#edf1ef;margin:7px 0}@media(max-width:520px){
-  .card-head{align-items:flex-start;flex-direction:column}
-  .actions{width:100%}
-  .sort-select{flex:1}
-  .refresh{flex:1}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EARNDAILYX - Earnings History</title>
+<link rel="stylesheet" href="/style.css"><style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#f5f6f7;
+  color:#111;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+button,select{font:inherit}
+
+.topbar{
+  height:64px;
+  background:#fff;
+  display:flex;
+  align-items:center;
+  padding:0 14px;
+  gap:12px;
+  position:sticky;
+  top:0;
+  z-index:20;
+  border-bottom:1px solid #e5e7e8;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  color:#073b35;
+  letter-spacing:.4px;
+}
+
+.brand img{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  border-radius:9px;
+}
+
+.menu-btn{
+  border:0;
+  background:#073b35;
+  color:#fff;
+  width:40px;
+  height:40px;
+  border-radius:11px;
+  font-size:25px;
+  line-height:1;
+  cursor:pointer;
+  display:grid;
+  place-items:center;
+}
+
+.page{
+  max-width:760px;
+  margin:0 auto;
+  padding:18px 14px 40px;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  color:#073b35;
+  text-decoration:none;
+  font-weight:800;
+  margin-bottom:14px;
+}
+
+.hero{
+  background:#073b35;
+  color:#fff;
+  border-radius:18px;
+  padding:22px;
+  margin-bottom:16px;
+}
+
+.hero-kicker{
+  font-size:12px;
+  opacity:.75;
+  margin-bottom:5px;
+  font-weight:700;
+}
+
+.hero h1{
+  margin:0 0 7px;
+  font-size:27px;
+  color:#fff;
+}
+
+.hero p{
+  margin:0;
+  color:#dce9e6;
+  line-height:1.5;
+  font-size:14px;
+}
+
+.summary{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:16px;
+}
+
+.summary-box{
+  background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  padding:12px;
+}
+
+.summary-box small{
+  display:block;
+  font-size:11px;
+  color:#dce9e6;
+  margin-bottom:4px;
+}
+
+.summary-box strong{
+  font-size:19px;
+  color:#fff;
+}
+
+.card{
+  background:#fff;
+  border:1px solid #e1e4e5;
+  border-radius:16px;
+  padding:15px;
+}
+
+.card-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:14px;
+}
+
+.card h2{
+  margin:0;
+  font-size:18px;
+  color:#111;
+}
+
+.actions{
+  display:flex;
+  gap:7px;
+}
+
+.sort-select,
+.refresh{
+  border:1px solid #d5d9da;
+  background:#fff;
+  color:#111;
+  border-radius:9px;
+  padding:8px 10px;
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.refresh:disabled{
+  opacity:.6;
+}
+
+/* TABLE */
+
+.table-wrap{
+  width:100%;
+  overflow-x:auto;
+  border:1px solid #d9ddde;
+  border-radius:12px;
+}
+
+.earn-table{
+  width:100%;
+  border-collapse:separate;
+  border-spacing:0 8px;
+  min-width:620px;
+  margin-top:-8px;
+  margin-bottom:-8px;
+}
+
+.earn-table thead tr{
+  background:#073b35;
+}
+
+.earn-table th{
+  color:#fff;
+  background:#073b35;
+  padding:13px 10px;
+  font-size:11px;
+  font-weight:900;
+  text-align:left;
+  white-space:nowrap;
+}
+
+.earn-table th:first-child{
+  border-radius:9px 0 0 9px;
+}
+
+.earn-table th:last-child{
+  border-radius:0 9px 9px 0;
+}
+
+.earn-table tbody tr{
+  background:#fff;
+}
+
+.earn-table td{
+  padding:13px 10px;
+  font-size:12px;
+  color:#111;
+  border-top:1px solid #dfe2e3;
+  border-bottom:1px solid #dfe2e3;
+  white-space:nowrap;
+}
+
+.earn-table td:first-child{
+  border-left:1px solid #dfe2e3;
+  border-radius:9px 0 0 9px;
+  font-weight:800;
+}
+
+.earn-table td:last-child{
+  border-right:1px solid #dfe2e3;
+  border-radius:0 9px 9px 0;
+}
+
+.earning-id{
+  font-weight:900;
+  color:#111;
+}
+
+.amount{
+  font-weight:900;
+  color:#111;
+}
+
+.date{
+  color:#111;
+}
+
+.type-box{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:7px;
+  background:#f0f2f3;
+  color:#111;
+  font-weight:800;
+  font-size:10px;
+}
+
+.type-box.refer{
+  background:#f0f2f3;
+}
+
+.position-box{
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:7px;
+  background:#f0f2f3;
+  color:#111;
+  font-weight:800;
+  font-size:10px;
+  text-transform:capitalize;
+}
+
+.empty{
+  text-align:center;
+  color:#666;
+  padding:24px 8px;
+  font-size:13px;
+}
+
+.error{
+  background:#fff0f0;
+  color:#9b2d2d;
+  border:1px solid #f0caca;
+  border-radius:10px;
+  padding:12px;
+  font-size:13px;
+}
+
+/* MENU */
+
+.menu-overlay{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.28);
+  display:none;
+  z-index:98;
+}
+
+.menu-overlay.active{
+  display:block;
+}
+
+.menu{
+  position:fixed;
+  top:0;
+  left:-320px;
+  width:min(88vw,310px);
+  height:100vh;
+  background:#fff;
+  z-index:99;
+  transition:left .2s ease;
+  box-shadow:8px 0 25px rgba(0,0,0,.14);
+  padding:18px;
+  overflow-y:auto;
+}
+
+.menu.active{
+  left:0;
+}
+
+.menu-head{
+  padding:5px 3px 18px;
+  border-bottom:1px solid #edf1ef;
+  margin-bottom:8px;
+}
+
+.menu-title{
+  font-weight:900;
+  font-size:20px;
+  color:#073b35;
+}
+
+.menu-sub{
+  font-size:12px;
+  color:#777;
+  margin-top:3px;
+}
+
+.close{
+  float:right;
+  border:0;
+  background:#f1f4f3;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  font-size:22px;
+  cursor:pointer;
+}
+
+.menu-item{
+  width:100%;
+  border:1px solid #e4e7e7;
+  background:#fff;
+  padding:13px 11px;
+  border-radius:11px;
+  text-align:left;
+  display:flex;
+  gap:11px;
+  align-items:center;
+  font-weight:700;
+  color:#24443f;
+  cursor:pointer;
+  margin-bottom:8px;
+}
+
+.menu-item:hover{
+  background:#f3f7f6;
+}
+
+.divider{
+  height:1px;
+  background:#edf1ef;
+  margin:9px 0;
+}
+
+@media(max-width:520px){
+
+  .card-head{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .actions{
+    width:100%;
+  }
+
+  .sort-select,
+  .refresh{
+    flex:1;
+  }
+
 }
 
 @media(max-width:430px){
-  .hero h1{font-size:24px}
+
+  .hero h1{
+    font-size:24px;
+  }
+
+  .page{
+    padding-left:10px;
+    padding-right:10px;
+  }
+
 }
+</style></head><body><header class="topbar"><button
+class="menu-btn"
+type="button"
+onclick="openMenu()"
+aria-label="Open menu"
 
-  </style>
-</head><body><header class="topbar">
+«⋮</button>»
+
   <div class="brand">
-    <div class="mark">E</div>
+    <img src="/logo.png" alt="EARNDAILYX">
     <div>EARNDAILYX</div>
-  </div><button class="menu-btn" type="button" onclick="openMenu()" aria-label="Open menu">⋮</button>
+  </div></header><div
+  id="menuOverlay"
+  class="menu-overlay"
+  onclick="closeMenu()"
+></div><aside id="menu" class="menu">  <div class="menu-head"><button
+  class="close"
+  type="button"
+  onclick="closeMenu()"
+>×</button>
 
-</header><div id="menuOverlay" class="menu-overlay" onclick="closeMenu()"></div><aside id="menu" class="menu">
-  <div class="menu-head">
-    <button class="close" type="button" onclick="closeMenu()">×</button>
-    <div class="menu-title">EARNDAILYX</div>
-    <div class="menu-sub">Customer Menu</div>
-  </div><button class="menu-item" onclick="go('/dashboard.html')">🏠 <span>Home</span></button>
-<button class="menu-item" onclick="go('/announcements.html')">📢 <span>Announcements</span></button>
+<div class="menu-title">EARNDAILYX</div>
+<div class="menu-sub">Customer Menu</div>
 
-  <div class="divider"></div><button class="menu-item" onclick="go('/business-chat.html')">💬 <span>Business Chat</span></button>
-<button class="menu-item" onclick="go('/vip.html')">⭐ <span>VIP Membership</span></button>
-<button class="menu-item" onclick="go('/earnings.html')">💰 <span>Earnings History</span></button>
-<button class="menu-item" onclick="go('/daily-tasks.html')">🎯 <span>Daily Tasks</span></button>
-<button class="menu-item" onclick="go('/referrals.html')">🔗 <span>Referral System</span></button>
-<button class="menu-item" onclick="go('/withdraw.html')">💸 <span>Withdraw Earnings</span></button>
+  </div>  <button class="menu-item" onclick="go('/dashboard.html')">
+    🏠 <span>Home</span>
+  </button>  <button class="menu-item" onclick="go('/announcements.html')">
+    📢 <span>Announcements</span>
+  </button>  <div class="divider"></div>  <button class="menu-item" onclick="go('/business-chat.html')">
+    💬 <span>Business Chat</span>
+  </button>  <button class="menu-item" onclick="go('/vip.html')">
+    ⭐ <span>VIP Membership</span>
+  </button>  <button class="menu-item" onclick="go('/earnings.html')">
+    💰 <span>Earnings History</span>
+  </button>  <button class="menu-item" onclick="go('/daily-tasks.html')">
+    🎯 <span>Daily Tasks</span>
+  </button>  <button class="menu-item" onclick="go('/referrals.html')">
+    🔗 <span>Referral System</span>
+  </button>  <button class="menu-item" onclick="go('/withdraw.html')">
+    💸 <span>Withdraw Earnings</span>
+  </button>  <div class="divider"></div>  <button class="menu-item" onclick="logoutCustomer()">
+    🚪 <span>Logout</span>
+  </button></aside><main class="page">  <a class="back" href="/dashboard.html">
+    ← Home
+  </a>  <section class="hero"><div class="hero-kicker">
+  MY EARNINGS
+</div>
 
-  <div class="divider"></div><button class="menu-item" onclick="logoutCustomer()">🚪 <span>Logout</span></button>
-
-</aside><main class="page"><a class="back" href="/dashboard.html">← Home</a>
-
-  <section class="hero">
-    <div class="hero-kicker">MY EARNINGS</div><h1>💰 Earnings History</h1>
+<h1>
+  💰 Earnings History
+</h1>
 
 <p>
   Track your completed tasks, referral rewards and all earnings credited to your account.
 </p>
 
+
 <div class="summary">
+
   <div class="summary-box">
     <small>Total Earned</small>
     <strong id="totalEarned">৳0.00</strong>
@@ -106,6 +474,7 @@
     <small>Total Earnings</small>
     <strong id="earningCount">0</strong>
   </div>
+
 </div>
 
   </section>  <section class="card"><div class="card-head">
@@ -114,7 +483,11 @@
 
   <div class="actions">
 
-    <select id="sortType" class="sort-select" onchange="applyFilter()">
+    <select
+      id="sortType"
+      class="sort-select"
+      onchange="applyFilter()"
+    >
       <option value="all">All Earnings</option>
       <option value="task">Task Earnings</option>
       <option value="refer">Referral Earnings</option>
@@ -133,62 +506,121 @@
 
 </div>
 
-<div id="earningsList">
-  <div class="empty loading">Loading earnings...</div>
+
+<div class="table-wrap">
+
+  <table class="earn-table">
+
+    <thead>
+
+      <tr>
+        <th>Earning ID</th>
+        <th>Amount</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Position</th>
+      </tr>
+
+    </thead>
+
+    <tbody id="earningsList">
+
+      <tr>
+        <td colspan="5" class="empty">
+          Loading earnings...
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
 </div>
 
   </section></main><script>
 
-  let allEarnings = [];
+let allEarnings = [];
 
-  function go(path){
-    window.location.href = path;
-  }
 
-  function openMenu(){
-    document.getElementById("menu").classList.add("active");
-    document.getElementById("menuOverlay").classList.add("active");
-  }
+function go(path){
+  window.location.href = path;
+}
 
-  function closeMenu(){
-    document.getElementById("menu").classList.remove("active");
-    document.getElementById("menuOverlay").classList.remove("active");
-  }
 
-  async function api(path, options = {}){
+function openMenu(){
 
-    const response = await fetch(path,{
-      credentials:"include",
-      ...options,
-      headers:{
-        "Content-Type":"application/json",
-        ...(options.headers || {})
-      }
-    });
+  document
+    .getElementById("menu")
+    .classList.add("active");
 
-    let data;
+  document
+    .getElementById("menuOverlay")
+    .classList.add("active");
 
-    try{
-      data = await response.json();
-    }catch{
-      throw new Error("Server returned an invalid response.");
+}
+
+
+function closeMenu(){
+
+  document
+    .getElementById("menu")
+    .classList.remove("active");
+
+  document
+    .getElementById("menuOverlay")
+    .classList.remove("active");
+
+}
+
+
+async function api(path, options = {}){
+
+  const response = await fetch(path,{
+    credentials:"include",
+    ...options,
+    headers:{
+      "Content-Type":"application/json",
+      ...(options.headers || {})
     }
+  });
 
-    if(response.status === 401){
-      window.location.href="/login.html";
-      throw new Error("Please login again.");
-    }
 
-    if(!response.ok || data.success === false){
-      throw new Error(data.error || "Request failed.");
-    }
+  let data;
 
-    return data;
+  try{
+    data = await response.json();
+  }catch{
+    throw new Error("Server returned an invalid response.");
   }
 
-  function escapeHtml(value){
 
-    return String(value ?? "").replace(/[&<>"']/g,c=>({
+  if(response.status === 401){
+
+    window.location.href="/login.html";
+
+    throw new Error("Please login again.");
+
+  }
+
+
+  if(!response.ok || data.success === false){
+
+    throw new Error(
+      data.error || "Request failed."
+    );
+
+  }
+
+
+  return data;
+
+}
+
+
+function escapeHtml(value){
+
+  return String(value ?? "")
+    .replace(/[&<>"']/g,c=>({
       "&":"&amp;",
       "<":"&lt;",
       ">":"&gt;",
@@ -196,309 +628,445 @@
       "'":"&#039;"
     }[c]));
 
+}
+
+
+function formatAmount(value){
+
+  const number = Number(value || 0);
+
+  return "৳" + number.toFixed(2);
+
+}
+
+
+function formatDate(value){
+
+  if(!value){
+    return "Date unavailable";
   }
 
-  function formatAmount(value){
 
-    const number = Number(value || 0);
+  const raw = String(value);
 
-    return "৳" + number.toFixed(2);
+  const date = new Date(
+    raw.includes("T")
+      ? raw
+      : raw.replace(" ","T") + "Z"
+  );
 
-  }
 
-  function formatDate(value){
+  if(Number.isNaN(date.getTime())){
 
-    if(!value){
-      return "Date unavailable";
-    }
-
-    const raw = String(value);
-
-    const date = new Date(
-      raw.includes("T")
-        ? raw
-        : raw.replace(" ","T") + "Z"
-    );
-
-    if(Number.isNaN(date.getTime())){
-      return raw;
-    }
-
-    return date.toLocaleString("en-BD",{
-      day:"2-digit",
-      month:"short",
-      year:"numeric",
-      hour:"2-digit",
-      minute:"2-digit"
-    });
+    return raw;
 
   }
 
-  function normalizeTaskEarnings(data){
 
-    const items = data.earnings || [];
+  return date.toLocaleString("en-BD",{
 
-    return items.map(item=>({
+    day:"2-digit",
+    month:"short",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit"
 
-      type:"task",
+  });
 
-      title:item.task_title || item.title || "Task Reward",
+}
 
-      amount:Number(item.amount || 0),
 
-      status:item.status || "paid",
+function getEarningId(item){
 
-      note:item.note || "Task completed",
+  const id =
+    item.source_id ||
+    item.id ||
+    null;
 
-      created_at:item.created_at || item.date || null,
 
-      source_id:item.id || null
+  if(!id){
 
-    }));
+    return "EDX-EARN-UNKNOWN";
 
   }
 
-  function normalizeReferralEarnings(data){
 
-    const commissions =
-      data.commissions || [];
+  return "EDX-EARN-" +
+    String(id).padStart(6,"0");
 
-    return commissions.map(item=>({
+}
 
-      type:"refer",
 
-      title:"Referral Reward",
+function normalizeTaskEarnings(data){
 
-      amount:Number(item.amount || 0),
+  const items = data.earnings || [];
 
-      status:item.status || "paid",
 
-      note:item.source_username
+  return items.map(item=>({
+
+    type:"task",
+
+    title:
+      item.task_title ||
+      item.title ||
+      "Task Reward",
+
+    amount:
+      Number(item.amount || 0),
+
+    status:
+      item.status ||
+      "paid",
+
+    note:
+      item.note ||
+      "Task completed",
+
+    created_at:
+      item.created_at ||
+      item.date ||
+      null,
+
+    source_id:
+      item.id ||
+      null
+
+  }));
+
+}
+
+
+function normalizeReferralEarnings(data){
+
+  const commissions =
+    data.commissions || [];
+
+
+  return commissions.map(item=>({
+
+    type:"refer",
+
+    title:"Referral Reward",
+
+    amount:
+      Number(item.amount || 0),
+
+    status:
+      item.status ||
+      "paid",
+
+    note:
+      item.source_username
         ? "Referral: " + item.source_username
         : "Referral commission",
 
-      created_at:item.created_at || null,
+    created_at:
+      item.created_at ||
+      null,
 
-      source_id:item.id || null
+    source_id:
+      item.id ||
+      null
 
-    }));
+  }));
+
+}
+
+
+async function loadEarnings(){
+
+  const btn =
+    document.getElementById("refreshBtn");
+
+  const list =
+    document.getElementById("earningsList");
+
+
+  btn.disabled = true;
+  btn.textContent = "Loading...";
+
+
+  list.innerHTML = `
+    <tr>
+      <td colspan="5" class="empty">
+        Loading earnings...
+      </td>
+    </tr>
+  `;
+
+
+  try{
+
+    const [
+      earningsData,
+      referralsData
+    ] = await Promise.all([
+
+      api("/api/earnings?t=" + Date.now()),
+
+      api("/api/referrals?t=" + Date.now())
+
+    ]);
+
+
+    const taskEarnings =
+      normalizeTaskEarnings(
+        earningsData
+      );
+
+
+    const referralEarnings =
+      normalizeReferralEarnings(
+        referralsData
+      );
+
+
+    allEarnings = [
+
+      ...taskEarnings,
+
+      ...referralEarnings
+
+    ].sort((a,b)=>{
+
+      const da =
+        new Date(
+          String(a.created_at || "")
+            .replace(" ","T") + "Z"
+        ).getTime() || 0;
+
+
+      const db =
+        new Date(
+          String(b.created_at || "")
+            .replace(" ","T") + "Z"
+        ).getTime() || 0;
+
+
+      return db - da;
+
+    });
+
+
+    applyFilter();
+
+
+  }catch(error){
+
+    list.innerHTML = `
+      <tr>
+        <td colspan="5" class="error">
+          ${escapeHtml(
+            error.message ||
+            "Unable to load earnings."
+          )}
+        </td>
+      </tr>
+    `;
+
+  }finally{
+
+    btn.disabled = false;
+    btn.textContent = "Refresh";
 
   }
 
-  async function loadEarnings(){
+}
 
-    const btn =
-      document.getElementById("refreshBtn");
 
-    const list =
-      document.getElementById("earningsList");
+function applyFilter(){
 
-    btn.disabled = true;
-    btn.textContent = "Loading...";
+  const filter =
+    document.getElementById("sortType").value;
 
-    list.innerHTML =
-      '<div class="empty loading">Loading earnings...</div>';
 
-    try{
+  let filtered =
+    allEarnings;
 
-      const [earningsData, referralsData] =
-        await Promise.all([
-          api("/api/earnings?t=" + Date.now()),
-          api("/api/referrals?t=" + Date.now())
-        ]);
 
-      const taskEarnings =
-        normalizeTaskEarnings(earningsData);
+  if(filter === "task"){
 
-      const referralEarnings =
-        normalizeReferralEarnings(referralsData);
-
-      allEarnings = [
-        ...taskEarnings,
-        ...referralEarnings
-      ].sort((a,b)=>{
-
-        const da =
-          new Date(
-            String(a.created_at || "")
-              .replace(" ","T") + "Z"
-          ).getTime() || 0;
-
-        const db =
-          new Date(
-            String(b.created_at || "")
-              .replace(" ","T") + "Z"
-          ).getTime() || 0;
-
-        return db - da;
-
-      });
-
-      applyFilter();
-
-    }catch(error){
-
-      list.innerHTML =
-        '<div class="error">' +
-        escapeHtml(
-          error.message ||
-          "Unable to load earnings."
-        ) +
-        '</div>';
-
-    }finally{
-
-      btn.disabled = false;
-      btn.textContent = "Refresh";
-
-    }
+    filtered =
+      allEarnings.filter(
+        item=>item.type === "task"
+      );
 
   }
 
-  function applyFilter(){
+
+  if(filter === "refer"){
+
+    filtered =
+      allEarnings.filter(
+        item=>item.type === "refer"
+      );
+
+  }
+
+
+  const total =
+    filtered.reduce(
+      (sum,item)=>
+        sum + Number(item.amount || 0),
+      0
+    );
+
+
+  document.getElementById(
+    "totalEarned"
+  ).textContent =
+    formatAmount(total);
+
+
+  document.getElementById(
+    "earningCount"
+  ).textContent =
+    String(filtered.length);
+
+
+  renderEarnings(filtered);
+
+}
+
+
+function renderEarnings(items){
+
+  const box =
+    document.getElementById(
+      "earningsList"
+    );
+
+
+  if(!items.length){
 
     const filter =
-      document.getElementById("sortType").value;
+      document.getElementById(
+        "sortType"
+      ).value;
 
-    let filtered = allEarnings;
+
+    let message =
+      "No earnings yet.";
+
 
     if(filter === "task"){
-      filtered =
-        allEarnings.filter(item=>item.type === "task");
+
+      message =
+        "No task earnings yet.";
+
     }
+
 
     if(filter === "refer"){
-      filtered =
-        allEarnings.filter(item=>item.type === "refer");
+
+      message =
+        "No referral earnings yet.";
+
     }
 
-    const total =
-      filtered.reduce(
-        (sum,item)=>sum + Number(item.amount || 0),
-        0
-      );
 
-    document.getElementById("totalEarned").textContent =
-      formatAmount(total);
+    box.innerHTML = `
+      <tr>
+        <td colspan="5" class="empty">
+          ${escapeHtml(message)}
+          <br>
+          Complete tasks or refer valid users to earn.
+        </td>
+      </tr>
+    `;
 
-    document.getElementById("earningCount").textContent =
-      String(filtered.length);
-
-    renderEarnings(filtered);
+    return;
 
   }
 
-  function renderEarnings(items){
 
-    const box =
-      document.getElementById("earningsList");
+  box.innerHTML =
+    items.map(item=>{
 
-    if(!items.length){
+      const isRefer =
+        item.type === "refer";
 
-      const filter =
-        document.getElementById("sortType").value;
 
-      let message =
-        "No earnings yet.";
+      const label =
+        isRefer
+          ? "Refer"
+          : "Task";
 
-      if(filter === "task"){
-        message =
-          "No task earnings yet.";
-      }
 
-      if(filter === "refer"){
-        message =
-          "No referral earnings yet.";
-      }
+      return `
 
-      box.innerHTML =
-        '<div class="empty">' +
-        escapeHtml(message) +
-        '<br>Complete tasks or refer valid users to earn.</div>';
+        <tr>
 
-      return;
-    }
-
-    box.innerHTML =
-      items.map(item=>{
-
-        const isRefer =
-          item.type === "refer";
-
-        const icon =
-          isRefer ? "👥" : "🎯";
-
-        const label =
-          isRefer ? "Referral" : "Task";
-
-        return `
-
-          <div class="earning">
-
-            <div class="earning-top">
-
-              <div class="earning-left">
-
-                <div class="task-title">
-
-                  <span class="type-icon">${icon}</span>
-
-                  ${escapeHtml(item.title)}
-
-                </div>
-
-              </div>
-
-              <div class="amount">
-                +${formatAmount(item.amount)}
-              </div>
-
-            </div>
-
-            <div class="meta">
-
-              ${formatDate(item.created_at)}
-
-              ${item.note
-                ? " · " + escapeHtml(item.note)
-                : ""}
-
-            </div>
-
-            <span class="badge ${isRefer ? "refer" : ""}">
-              ${escapeHtml(label)} ·
-              ${escapeHtml(item.status)}
+          <td>
+            <span class="earning-id">
+              ${escapeHtml(
+                getEarningId(item)
+              )}
             </span>
+          </td>
 
-          </div>
+          <td>
+            <span class="amount">
+              +${formatAmount(item.amount)}
+            </span>
+          </td>
 
-        `;
+          <td>
+            <span class="date">
+              ${escapeHtml(
+                formatDate(item.created_at)
+              )}
+            </span>
+          </td>
 
-      }).join("");
+          <td>
+            <span class="type-box ${isRefer ? "refer" : ""}">
+              ${escapeHtml(label)}
+            </span>
+          </td>
 
-  }
+          <td>
+            <span class="position-box">
+              ${escapeHtml(
+                item.status || "paid"
+              )}
+            </span>
+          </td>
 
-  async function logoutCustomer(){
+        </tr>
 
-    closeMenu();
+      `;
 
-    try{
+    }).join("");
 
-      await fetch(
-        "/api/logout",
-        {
-          method:"POST",
-          credentials:"include"
-        }
-      );
+}
 
-    }catch(e){}
 
-    window.location.href="/login.html";
+async function logoutCustomer(){
 
-  }
+  closeMenu();
 
-  loadEarnings();
+
+  try{
+
+    await fetch(
+      "/api/logout",
+      {
+        method:"POST",
+        credentials:"include"
+      }
+    );
+
+  }catch(e){}
+
+
+  window.location.href =
+    "/login.html";
+
+}
+
+
+loadEarnings();
 
 </script></body>
 </html>
