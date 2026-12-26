@@ -50,7 +50,7 @@ function escapeHtml(value) {
 
 
 /* =====================================================
-   LOAD
+   LOAD ANNOUNCEMENTS
 ===================================================== */
 
 async function loadAnnouncements() {
@@ -77,17 +77,22 @@ async function loadAnnouncements() {
       );
     }
 
-    announcements = Array.isArray(data.announcements)
-      ? data.announcements
-      : [];
+    announcements =
+      Array.isArray(data.announcements)
+        ? data.announcements
+        : [];
 
     renderAnnouncements();
 
   } catch (error) {
 
-    console.error("Announcements load error:", error);
+    console.error(
+      "Announcements load error:",
+      error
+    );
 
     if (container) {
+
       container.innerHTML = `
         <div class="announcement-empty">
           ${escapeHtml(
@@ -107,7 +112,8 @@ async function loadAnnouncements() {
 
 function renderAnnouncements() {
 
-  const container = $("announcementsList");
+  const container =
+    $("announcementsList");
 
   if (!container) return;
 
@@ -122,96 +128,106 @@ function renderAnnouncements() {
     return;
   }
 
-  container.innerHTML = announcements.map(item => {
+  container.innerHTML =
+    announcements.map(item => {
 
-    const id = Number(item.id);
+      const id =
+        Number(item.id);
 
-    const title =
-      item.title ||
-      "Announcement";
+      const title =
+        item.title ||
+        "Announcement";
 
-    const message =
-      item.message ||
-      "";
+      const message =
+        item.message ||
+        "";
 
-    const image =
-      item.image_url ||
-      "";
+      const image =
+        item.image_url ||
+        "";
 
-    const active =
-      String(item.status || "active").toLowerCase() === "active";
+      const active =
+        String(
+          item.status || "active"
+        ).toLowerCase() === "active";
 
-    const createdAt =
-      item.created_at ||
-      item.updated_at ||
-      "";
+      const createdAt =
+        item.created_at ||
+        item.updated_at ||
+        "";
 
-    return `
-      <article class="announcement-item">
+      return `
+        <article class="announcement-item">
 
-        ${
-          image
-            ? `
-              <img
-                class="announcement-item-image"
-                src="${escapeHtml(image)}"
-                alt="${escapeHtml(title)}"
-                onerror="this.style.display='none'"
+          ${
+            image
+              ? `
+                <img
+                  class="announcement-item-image"
+                  src="${escapeHtml(image)}"
+                  alt="${escapeHtml(title)}"
+                  onerror="this.style.display='none'"
+                >
+              `
+              : ""
+          }
+
+          <div class="announcement-item-body">
+
+            <h3 class="announcement-item-title">
+              ${escapeHtml(title)}
+            </h3>
+
+            <p class="announcement-item-text">
+              ${escapeHtml(message)}
+            </p>
+
+            <div class="announcement-item-meta">
+
+              <span>
+                ${escapeHtml(createdAt)}
+              </span>
+
+              <span class="announcement-status ${
+                active
+                  ? "active"
+                  : "inactive"
+              }">
+                ${
+                  active
+                    ? "Active"
+                    : "Inactive"
+                }
+              </span>
+
+            </div>
+
+            <div class="announcement-item-actions">
+
+              <button
+                type="button"
+                class="announcement-small-btn announcement-edit"
+                onclick="editAnnouncement(${id})"
               >
-            `
-            : ""
-        }
+                Edit
+              </button>
 
-        <div class="announcement-item-body">
+              <button
+                type="button"
+                class="announcement-small-btn announcement-delete"
+                onclick="deleteAnnouncement(${id})"
+              >
+                Delete
+              </button>
 
-          <h3 class="announcement-item-title">
-            ${escapeHtml(title)}
-          </h3>
-
-          <p class="announcement-item-text">
-            ${escapeHtml(message)}
-          </p>
-
-          <div class="announcement-item-meta">
-
-            <span>
-              ${escapeHtml(createdAt)}
-            </span>
-
-            <span class="announcement-status ${
-              active ? "active" : "inactive"
-            }">
-              ${active ? "Active" : "Inactive"}
-            </span>
+            </div>
 
           </div>
 
-          <div class="announcement-item-actions">
+        </article>
+      `;
 
-            <button
-              type="button"
-              class="announcement-small-btn announcement-edit"
-              onclick="editAnnouncement(${id})"
-            >
-              Edit
-            </button>
-
-            <button
-              type="button"
-              class="announcement-small-btn announcement-delete"
-              onclick="deleteAnnouncement(${id})"
-            >
-              Delete
-            </button>
-
-          </div>
-
-        </div>
-
-      </article>
-    `;
-
-  }).join("");
+    }).join("");
 }
 
 
@@ -226,27 +242,40 @@ async function saveAnnouncement(event) {
   }
 
   const id =
-    Number($("announcementId")?.value || 0);
+    Number(
+      $("announcementId")?.value || 0
+    );
 
   const title =
-    ($("announcementTitle")?.value || "").trim();
+    ($("announcementTitle")?.value || "")
+      .trim();
 
   const message =
-    ($("announcementText")?.value || "").trim();
+    ($("announcementText")?.value || "")
+      .trim();
 
   const imageUrl =
-    ($("announcementImage")?.value || "").trim();
+    ($("announcementImage")?.value || "")
+      .trim();
 
   const active =
     $("announcementActive")?.checked;
 
   if (!title) {
-    alert("Please enter an announcement title.");
+
+    alert(
+      "Please enter an announcement title."
+    );
+
     return;
   }
 
   if (!message) {
-    alert("Please enter the announcement message.");
+
+    alert(
+      "Please enter the announcement message."
+    );
+
     return;
   }
 
@@ -258,46 +287,48 @@ async function saveAnnouncement(event) {
     button.disabled = true;
 
     button.textContent =
-      id ? "Saving..." : "Adding...";
+      id
+        ? "Saving..."
+        : "Adding...";
   }
 
   try {
 
-    /*
-      IMPORTANT:
-      Backend uses:
-      status = "active" / "inactive"
-    */
-
     const payload = {
+
+      id: id || 0,
+
       title: title,
+
       message: message,
-      image_url: imageUrl || null,
-      status: active ? "active" : "inactive"
+
+      image_url:
+        imageUrl || null,
+
+      status:
+        active
+          ? "active"
+          : "inactive"
     };
 
-    let data;
 
-    if (id) {
+    /*
+      IMPORTANT:
+      BOTH ADD AND EDIT USE
+      THE SAME POST ENDPOINT.
+    */
 
-      data = await api(
-        `/api/admin/announcements/${id}`,
-        {
-          method: "POST",
-          body: JSON.stringify(payload)
-        }
-      );
-
-    } else {
-
-      data = await api(
+    const data =
+      await api(
         "/api/admin/announcements",
         {
           method: "POST",
-          body: JSON.stringify(payload)
+
+          body:
+            JSON.stringify(payload)
         }
       );
-    }
+
 
     if (!data.success) {
 
@@ -307,11 +338,13 @@ async function saveAnnouncement(event) {
       );
     }
 
+
     alert(
       id
         ? "Announcement updated successfully."
         : "Announcement added successfully."
     );
+
 
     clearAnnouncementForm();
 
@@ -353,35 +386,65 @@ function editAnnouncement(id) {
   const item =
     announcements.find(
       announcement =>
-        Number(announcement.id) === Number(id)
+        Number(announcement.id) ===
+        Number(id)
     );
 
   if (!item) {
 
-    alert("Announcement not found.");
+    alert(
+      "Announcement not found."
+    );
 
     return;
   }
 
-  $("announcementId").value =
-    item.id;
+  const idInput =
+    $("announcementId");
 
-  $("announcementTitle").value =
-    item.title || "";
+  const titleInput =
+    $("announcementTitle");
 
-  $("announcementText").value =
-    item.message || "";
+  const textInput =
+    $("announcementText");
 
-  $("announcementImage").value =
-    item.image_url || "";
+  const imageInput =
+    $("announcementImage");
 
-  $("announcementActive").checked =
-    String(item.status || "active").toLowerCase() === "active";
+  const activeInput =
+    $("announcementActive");
+
+  if (idInput) {
+    idInput.value = item.id;
+  }
+
+  if (titleInput) {
+    titleInput.value =
+      item.title || "";
+  }
+
+  if (textInput) {
+    textInput.value =
+      item.message || "";
+  }
+
+  if (imageInput) {
+    imageInput.value =
+      item.image_url || "";
+  }
+
+  if (activeInput) {
+    activeInput.checked =
+      String(
+        item.status || "active"
+      ).toLowerCase() === "active";
+  }
 
   const formTitle =
     $("announcementFormTitle");
 
   if (formTitle) {
+
     formTitle.textContent =
       "Edit Announcement";
   }
@@ -390,6 +453,7 @@ function editAnnouncement(id) {
     $("announcementSaveBtn");
 
   if (saveButton) {
+
     saveButton.textContent =
       "Update Announcement";
   }
@@ -412,7 +476,8 @@ async function deleteAnnouncement(id) {
   const item =
     announcements.find(
       announcement =>
-        Number(announcement.id) === Number(id)
+        Number(announcement.id) ===
+        Number(id)
     );
 
   const title =
@@ -430,12 +495,13 @@ async function deleteAnnouncement(id) {
 
   try {
 
-    const data = await api(
-      `/api/admin/announcements/${Number(id)}`,
-      {
-        method: "DELETE"
-      }
-    );
+    const data =
+      await api(
+        `/api/admin/announcements/${Number(id)}`,
+        {
+          method: "DELETE"
+        }
+      );
 
     if (!data.success) {
 
@@ -450,8 +516,9 @@ async function deleteAnnouncement(id) {
     );
 
     if (
-      Number($("announcementId")?.value || 0) ===
-      Number(id)
+      Number(
+        $("announcementId")?.value || 0
+      ) === Number(id)
     ) {
       clearAnnouncementForm();
     }
@@ -495,12 +562,16 @@ function clearAnnouncementForm() {
   }
 
   if ($("announcementFormTitle")) {
-    $("announcementFormTitle").textContent =
+
+    $("announcementFormTitle")
+      .textContent =
       "Add Announcement";
   }
 
   if ($("announcementSaveBtn")) {
-    $("announcementSaveBtn").textContent =
+
+    $("announcementSaveBtn")
+      .textContent =
       "Add Announcement";
   }
 
@@ -523,7 +594,11 @@ function updateImagePreview() {
   const image =
     $("announcementPreviewImg");
 
-  if (!input || !preview || !image) {
+  if (
+    !input ||
+    !preview ||
+    !image
+  ) {
     return;
   }
 
@@ -539,7 +614,8 @@ function updateImagePreview() {
 
   image.src = url;
 
-  preview.style.display = "block";
+  preview.style.display =
+    "block";
 }
 
 
@@ -552,7 +628,8 @@ function hideImagePreview() {
     $("announcementPreviewImg");
 
   if (preview) {
-    preview.style.display = "none";
+    preview.style.display =
+      "none";
   }
 
   if (image) {
@@ -624,9 +701,14 @@ document.addEventListener(
     try {
 
       const me =
-        await api("/api/admin/me");
+        await api(
+          "/api/admin/me"
+        );
 
-      if (!me.success || !me.user) {
+      if (
+        !me.success ||
+        !me.user
+      ) {
 
         window.location.href =
           "/admin/login.html";
