@@ -20,1345 +20,477 @@
   box-sizing:border-box;
 }
 
-:root{
-  --green:#073b35;
-  --green2:#0b5149;
-  --green3:#0e6258;
-  --gold:#d8b45a;
-  --gold2:#f0d88a;
-  --bg:#f4f7f6;
-  --text:#173b36;
-  --muted:#71817d;
-  --border:#dfe8e5;
-}
-
-
-/* =========================================================
-   BODY
-========================================================= */
-
 body{
-
   margin:0;
-
-  min-height:100vh;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8faf9 0%,
-      #f1f5f3 100%
-    );
-
-  color:var(--text);
-
-  font-family:
-    Inter,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Arial,
-    sans-serif;
-
-  -webkit-font-smoothing:antialiased;
+  background:#f4f7f6;
+  color:#173b36;
+  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
-button{
-  font:inherit;
-}
-
-
-/* =========================================================
+/* =========================
    TOPBAR
-========================================================= */
+========================= */
 
-.topbar{
-
-  height:70px;
-
+.customer-topbar{
   position:sticky;
   top:0;
-
-  z-index:1000;
-
+  z-index:100;
+  height:72px;
   display:flex;
   align-items:center;
-
-  padding:
-    0
-    max(14px,calc((100vw - 680px)/2));
-
-  background:
-    rgba(255,255,255,.95);
-
+  gap:12px;
+  padding:10px 16px;
+  background:rgba(255,255,255,.92);
   backdrop-filter:blur(18px);
   -webkit-backdrop-filter:blur(18px);
-
-  border-bottom:
-    1px solid
-    rgba(7,59,53,.09);
-
-  box-shadow:
-    0 7px 24px
-    rgba(7,59,53,.075);
+  border-bottom:1px solid rgba(7,59,53,.10);
+  box-shadow:0 6px 25px rgba(7,59,53,.08);
 }
 
-
-/* =========================================================
-   MENU BUTTON
-========================================================= */
-
-.menu-btn{
-
+.customer-menu-btn{
   width:44px;
   height:44px;
-
-  flex:0 0 44px;
-
-  border:
-    1px solid
-    #d8e4e0;
-
-  border-radius:14px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #edf4f1
-    );
-
-  color:var(--green);
-
+  border:1px solid rgba(7,59,53,.12);
+  border-radius:13px;
+  background:#fff;
+  color:#073b35;
   font-size:27px;
-  font-weight:900;
-
   line-height:1;
-
-  padding:
-    0
-    0
-    7px
-    0;
-
+  cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-
-  cursor:pointer;
-
-  box-shadow:
-    0 5px 14px
-    rgba(7,59,53,.09),
-
-    inset 0 1px 0
-    rgba(255,255,255,.95);
-
-  transition:.16s ease;
+  box-shadow:0 5px 15px rgba(7,59,53,.08);
 }
 
-.menu-btn:hover{
-
-  border-color:
-    rgba(216,180,90,.65);
-
-  background:
-    linear-gradient(
-      145deg,
-      #fffdf5,
-      #f5f0dc
-    );
-
-  box-shadow:
-    0 8px 20px
-    rgba(7,59,53,.12);
-}
-
-.menu-btn:active{
-  transform:scale(.92);
-}
-
-
-/* =========================================================
-   BRAND
-========================================================= */
-
-.brand{
-
-  height:52px;
-
-  margin-left:13px;
-
-  padding:
-    3px
-    11px
-    3px
-    5px;
-
+.customer-brand{
+  height:50px;
+  padding:2px 12px;
   display:flex;
   align-items:center;
-
-  border:
-    1px solid
-    rgba(7,59,53,.075);
-
-  border-radius:17px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #ffffff,
-      #f4f8f6
-    );
-
+  justify-content:center;
+  border:1px solid rgba(216,180,90,.30);
+  border-radius:15px;
+  background:linear-gradient(135deg,#ffffff,#faf6e8);
   box-shadow:
-    0 4px 14px
-    rgba(7,59,53,.045),
-
-    inset 0 1px 0
-    rgba(255,255,255,.95);
+    0 6px 18px rgba(7,59,53,.08),
+    inset 0 1px 0 rgba(255,255,255,.95);
 }
 
-.brand img{
-
-  width:154px;
-  height:46px;
-
-  display:block;
-
+.customer-logo{
+  width:145px;
+  height:44px;
   object-fit:contain;
-  object-position:left center;
-
-  border-radius:11px;
-
-  filter:
-    drop-shadow(
-      0 3px 5px
-      rgba(7,59,53,.10)
-    );
+  display:block;
 }
 
+/* =========================
+   MENU
+========================= */
 
-/* =========================================================
-   MENU OVERLAY
-========================================================= */
-
-.menu-overlay{
-
+.customer-menu-overlay{
   position:fixed;
-
   inset:0;
-
-  z-index:1998;
-
-  background:
-    rgba(3,30,27,.48);
-
-  backdrop-filter:blur(2px);
-  -webkit-backdrop-filter:blur(2px);
-
+  z-index:200;
+  background:rgba(0,0,0,.35);
   opacity:0;
   visibility:hidden;
-
-  transition:
-    opacity .22s ease,
-    visibility .22s ease;
+  transition:.25s ease;
 }
 
-.menu-overlay.active{
-
+.customer-menu-overlay.active{
   opacity:1;
   visibility:visible;
 }
 
-
-/* =========================================================
-   LEFT MENU
-========================================================= */
-
-.menu{
-
+.customer-menu{
   position:fixed;
-
   top:0;
   left:0;
-
-  width:min(90vw,375px);
+  z-index:210;
+  width:min(310px,88vw);
   height:100vh;
-
-  z-index:1999;
-
-  background:
-    linear-gradient(
-      180deg,
-      #f8faf9 0%,
-      #f0f5f3 100%
-    );
-
-  box-shadow:
-    18px 0 45px
-    rgba(0,0,0,.18);
-
-  transform:translateX(-105%);
-
-  transition:
-    transform .26s
-    cubic-bezier(.22,.75,.2,1);
-
-  padding:0;
-
+  padding:20px 16px;
   overflow-y:auto;
+  background:#f7faf9;
+  box-shadow:15px 0 40px rgba(0,0,0,.18);
+  transform:translateX(-105%);
+  transition:.3s ease;
 }
 
-.menu.active{
+.customer-menu.active{
   transform:translateX(0);
 }
 
-
-/* =========================================================
-   MENU HEADER
-========================================================= */
-
 .menu-head{
-
-  min-height:94px;
-
-  position:sticky;
-  top:0;
-
-  z-index:2;
-
-  padding:
-    17px
-    17px
-    16px
-    20px;
-
-  margin:0;
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--green),
-      var(--green2),
-      var(--green3)
-    );
-
-  color:#fff;
-
-  border-bottom:
-    2px solid
-    rgba(216,180,90,.38);
-
-  box-shadow:
-    0 7px 20px
-    rgba(7,59,53,.16);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:20px;
 }
-
 
 .menu-title{
+  font-size:18px;
+  font-weight:850;
+  color:#073b35;
+}
 
+.menu-close{
+  width:38px;
+  height:38px;
+  border:0;
+  border-radius:11px;
+  background:#fff;
+  color:#073b35;
   font-size:20px;
-
-  font-weight:950;
-
-  letter-spacing:.45px;
-}
-
-.menu-sub{
-
-  margin-top:5px;
-
-  color:
-    rgba(255,255,255,.68);
-
-  font-size:11px;
-
-  font-weight:600;
-
-  letter-spacing:.25px;
-}
-
-
-.close{
-
-  float:right;
-
-  width:42px;
-  height:42px;
-
-  border:
-    1px solid
-    rgba(255,255,255,.16);
-
-  border-radius:13px;
-
-  background:
-    rgba(255,255,255,.11);
-
-  color:#fff;
-
-  font-size:25px;
-
-  line-height:1;
-
   cursor:pointer;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  transition:.16s ease;
+  box-shadow:0 5px 15px rgba(7,59,53,.08);
 }
-
-.close:hover{
-
-  background:
-    rgba(216,180,90,.20);
-
-  border-color:
-    rgba(216,180,90,.40);
-}
-
-.close:active{
-  transform:scale(.90);
-}
-
-
-/* =========================================================
-   MENU ITEMS
-========================================================= */
 
 .menu-item{
-
-  position:relative;
-
-  width:calc(100% - 26px);
-
-  min-height:62px;
-
-  margin:
-    9px 13px 0;
-
-  padding:
-    10px 12px;
-
-  border:
-    1px solid
-    #dce7e3;
-
-  border-radius:17px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #f9fbfa
-    );
-
-  color:#24443f;
-
-  text-align:left;
-
+  width:100%;
+  min-height:54px;
+  margin-bottom:10px;
+  padding:13px 15px;
   display:flex;
   align-items:center;
-
   gap:12px;
-
+  border:1px solid rgba(7,59,53,.09);
+  border-radius:15px;
+  background:#fff;
+  color:#173b36;
+  text-decoration:none;
   font-size:14px;
-
-  font-weight:850;
-
-  cursor:pointer;
-
-  box-shadow:
-    0 5px 16px
-    rgba(7,59,53,.055),
-
-    inset 0 1px 0
-    rgba(255,255,255,.95);
-
-  transition:.16s ease;
+  font-weight:750;
+  box-shadow:0 5px 16px rgba(7,59,53,.06);
 }
 
 .menu-item:hover{
-
-  border-color:
-    rgba(216,180,90,.62);
-
-  background:#fff;
-
-  transform:translateX(3px);
-
-  box-shadow:
-    0 9px 22px
-    rgba(7,59,53,.10);
+  border-color:rgba(216,180,90,.55);
+  transform:translateY(-1px);
 }
 
-.menu-item:active{
-  transform:scale(.98);
+.menu-item.logout{
+  color:#b42318;
+  margin-top:18px;
 }
 
-
-/* GOLD SIDE ACCENT */
-
-.menu-item::before{
-
-  content:"";
-
-  position:absolute;
-
-  left:-1px;
-  top:12px;
-
-  width:3px;
-  height:36px;
-
-  border-radius:
-    0 4px 4px 0;
-
-  background:
-    linear-gradient(
-      180deg,
-      var(--gold),
-      var(--gold2)
-    );
-
-  opacity:0;
-
-  transition:.16s ease;
-}
-
-.menu-item:hover::before{
-  opacity:1;
-}
-
-
-/* =========================================================
-   MENU ICON
-========================================================= */
-
-.menu-item > span:first-of-type{
-
-  width:41px;
-  height:41px;
-
-  flex:0 0 41px;
-
-  display:flex;
-  align-items:center;
-  justify-content:center;
-
-  border:
-    1px solid
-    #dce8e4;
-
-  border-radius:13px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #eef6f3,
-      #e5f0ed
-    );
-
-  font-size:18px;
-
-  transition:.16s ease;
-}
-
-.menu-item:hover > span:first-of-type{
-
-  background:
-    linear-gradient(
-      135deg,
-      #fff8df,
-      #fff3c8
-    );
-
-  border-color:
-    rgba(216,180,90,.55);
-}
-
-
-/* =========================================================
-   DIVIDER
-========================================================= */
-
-.divider{
-
-  height:1px;
-
-  margin:
-    16px
-    15px
-    7px;
-
-  background:
-    #dfe9e5;
-}
-
-
-/* =========================================================
+/* =========================
    PAGE
-========================================================= */
+========================= */
 
 .page{
-
-  width:100%;
-
-  max-width:680px;
-
-  margin:0 auto;
-
-  padding:
-    16px
-    14px
-    45px;
+  width:min(1100px,94%);
+  margin:25px auto 50px;
 }
 
-
-/* =========================================================
-   BACK BUTTON
-========================================================= */
-
-.back{
-
-  display:inline-flex;
-
-  align-items:center;
-
-  gap:7px;
-
-  margin:
-    0
-    0
-    14px;
-
-  padding:
-    8px
-    12px;
-
-  border:
-    1px solid
-    #dbe6e2;
-
-  border-radius:11px;
-
-  background:#fff;
-
-  color:var(--green);
-
-  text-decoration:none;
-
-  font-size:12px;
-
-  font-weight:850;
-
-  box-shadow:
-    0 4px 12px
-    rgba(7,59,53,.045);
-
-  transition:.15s ease;
-}
-
-.back:hover{
-
-  border-color:
-    rgba(216,180,90,.60);
-
-  background:
-    #fffdf5;
-
-  transform:translateX(-2px);
-}
-
-
-/* =========================================================
+/* =========================
    HERO
-========================================================= */
+========================= */
 
 .hero{
-
-  position:relative;
-
-  overflow:hidden;
-
-  margin-bottom:15px;
-
-  padding:
-    24px
-    21px;
-
-  border-radius:23px;
-
+  padding:25px;
+  border-radius:22px;
   background:
     linear-gradient(
       135deg,
-      var(--green),
-      var(--green2),
-      var(--green3)
+      #073b35 0%,
+      #0b5149 60%,
+      #0d6258 100%
     );
-
   color:#fff;
-
-  box-shadow:
-    0 14px 32px
-    rgba(7,59,53,.18);
+  box-shadow:0 14px 35px rgba(7,59,53,.18);
+  position:relative;
+  overflow:hidden;
 }
 
-
-.hero::before{
-
+.hero:after{
   content:"";
-
   position:absolute;
-
   width:190px;
   height:190px;
-
-  right:-85px;
-  top:-95px;
-
+  right:-70px;
+  top:-80px;
   border-radius:50%;
-
-  background:
-    rgba(216,180,90,.14);
+  background:rgba(216,180,90,.14);
 }
-
-
-.hero::after{
-
-  content:"";
-
-  position:absolute;
-
-  width:85px;
-  height:85px;
-
-  right:48px;
-  bottom:-60px;
-
-  border:
-    1px solid
-    rgba(216,180,90,.20);
-
-  border-radius:50%;
-}
-
-
-.hero-kicker{
-
-  position:relative;
-  z-index:1;
-
-  margin-bottom:6px;
-
-  color:
-    rgba(255,255,255,.66);
-
-  font-size:10px;
-
-  font-weight:850;
-
-  letter-spacing:1.2px;
-}
-
 
 .hero h1{
-
   position:relative;
   z-index:1;
-
-  margin:0 0 8px;
-
-  font-size:27px;
-
-  font-weight:950;
-
-  letter-spacing:-.3px;
-}
-
-
-.hero p{
-
-  position:relative;
-  z-index:1;
-
-  margin:0;
-
-  max-width:480px;
-
-  color:
-    rgba(255,255,255,.78);
-
-  font-size:12px;
-
-  line-height:1.6;
-}
-
-
-/* =========================================================
-   TRANSACTION CARD
-========================================================= */
-
-.card{
-
-  margin-bottom:14px;
-
-  padding:18px;
-
-  border:
-    1px solid
-    var(--border);
-
-  border-radius:20px;
-
-  background:
-    rgba(255,255,255,.98);
-
-  box-shadow:
-    0 7px 22px
-    rgba(7,59,53,.055);
-}
-
-
-.card-head{
-
-  display:flex;
-
-  align-items:center;
-  justify-content:space-between;
-
-  gap:10px;
-
-  margin-bottom:15px;
-
-  padding-bottom:13px;
-
-  border-bottom:
-    1px solid
-    #edf2f0;
-}
-
-
-.card h2{
-
-  margin:0;
-
-  color:var(--green);
-
-  font-size:17px;
-
+  margin:0 0 7px;
+  font-size:25px;
   font-weight:900;
 }
 
-
-/* =========================================================
-   REFRESH
-========================================================= */
-
-.refresh{
-
-  border:
-    1px solid
-    #d6e3df;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #f1f6f4
-    );
-
-  color:var(--green);
-
-  border-radius:11px;
-
-  padding:
-    8px
-    12px;
-
-  font-size:11px;
-
-  font-weight:850;
-
-  cursor:pointer;
-
-  box-shadow:
-    0 3px 9px
-    rgba(7,59,53,.05);
-
-  transition:.15s ease;
-}
-
-.refresh:hover{
-
-  border-color:
-    rgba(216,180,90,.65);
-
-  background:
-    #fffdf5;
-
-  transform:translateY(-1px);
-}
-
-.refresh:active{
-  transform:scale(.95);
-}
-
-
-/* =========================================================
-   WITHDRAW ITEM
-========================================================= */
-
-.withdraw-item{
-
+.hero p{
   position:relative;
-
-  overflow:hidden;
-
-  margin-bottom:12px;
-
-  padding:15px;
-
-  border:
-    1px solid
-    #dfe9e5;
-
-  border-radius:17px;
-
-  background:
-    linear-gradient(
-      145deg,
-      #ffffff,
-      #f9fbfa
-    );
-
-  box-shadow:
-    0 5px 15px
-    rgba(7,59,53,.045);
-
-  transition:
-    transform .15s ease,
-    box-shadow .15s ease,
-    border-color .15s ease;
+  z-index:1;
+  margin:0;
+  color:rgba(255,255,255,.82);
+  font-size:13px;
 }
 
+/* =========================
+   ACTION BAR
+========================= */
 
-.withdraw-item:hover{
-
-  border-color:
-    rgba(216,180,90,.55);
-
-  box-shadow:
-    0 9px 22px
-    rgba(7,59,53,.08);
-
-  transform:translateY(-1px);
-}
-
-
-.withdraw-item::before{
-
-  content:"";
-
-  position:absolute;
-
-  left:0;
-  top:0;
-
-  width:4px;
-  height:100%;
-
-  background:
-    linear-gradient(
-      180deg,
-      var(--gold),
-      var(--gold2)
-    );
-}
-
-
-.withdraw-item:last-child{
-  margin-bottom:0;
-}
-
-
-/* =========================================================
-   WITHDRAW ROW
-========================================================= */
-
-.withdraw-row{
-
+.action-bar{
+  margin-top:18px;
   display:flex;
-
-  justify-content:space-between;
-  align-items:center;
-
-  gap:12px;
-
-  padding:
-    8px
-    0;
-
-  border-bottom:
-    1px solid
-    #edf2f0;
+  justify-content:flex-end;
 }
 
+.refresh-btn{
+  border:1px solid rgba(7,59,53,.12);
+  border-radius:12px;
+  background:#fff;
+  color:#073b35;
+  padding:11px 17px;
+  font-weight:800;
+  cursor:pointer;
+  box-shadow:0 5px 15px rgba(7,59,53,.07);
+}
 
-.withdraw-row:last-of-type{
+.refresh-btn:active{
+  transform:scale(.98);
+}
+
+/* =========================
+   TABLE
+========================= */
+
+.history-card{
+  margin-top:18px;
+  background:#fff;
+  border:1px solid rgba(7,59,53,.08);
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(7,59,53,.07);
+}
+
+.table-scroll{
+  width:100%;
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+}
+
+.withdraw-table{
+  width:100%;
+  min-width:720px;
+  border-collapse:collapse;
+}
+
+.withdraw-table thead{
+  background:#073b35;
+}
+
+.withdraw-table th{
+  padding:15px 14px;
+  text-align:left;
+  color:#fff;
+  font-size:12px;
+  font-weight:850;
+  white-space:nowrap;
+  letter-spacing:.2px;
+}
+
+.withdraw-table td{
+  padding:16px 14px;
+  border-bottom:1px solid #edf1ef;
+  color:#24443f;
+  font-size:13px;
+  font-weight:650;
+  white-space:nowrap;
+}
+
+.withdraw-table tbody tr:last-child td{
   border-bottom:0;
 }
 
-
-.withdraw-label{
-
-  color:#7b8985;
-
-  font-size:11px;
-
-  font-weight:750;
-
-  letter-spacing:.15px;
+.withdraw-table tbody tr:hover{
+  background:#fcf9ef;
 }
 
-
-.withdraw-value{
-
-  color:#173b36;
-
-  font-size:12px;
-
+.withdraw-id{
+  color:#073b35;
   font-weight:850;
-
-  text-align:right;
-
-  word-break:break-word;
 }
 
-
-.withdraw-value.amount{
-
-  color:var(--green);
-
-  font-size:17px;
-
-  font-weight:950;
+.amount{
+  color:#073b35;
+  font-weight:900;
 }
 
-
-/* =========================================================
-   STATUS
-========================================================= */
-
-.withdraw-status{
-
+.method{
   display:inline-flex;
-
   align-items:center;
-
-  justify-content:center;
-
-  min-width:72px;
-
-  padding:
-    5px
-    9px;
-
-  border-radius:999px;
-
-  font-size:10px;
-
+  padding:6px 10px;
+  border-radius:9px;
+  background:#f7f1dc;
+  color:#735b1d;
+  font-size:11px;
   font-weight:850;
+}
 
+.position{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:76px;
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:11px;
+  font-weight:850;
   text-transform:capitalize;
 }
 
-
-.withdraw-status.pending{
-
-  background:#fff5df;
-
-  color:#9b6814;
-
-  border:
-    1px solid
-    #f1dfb6;
+.position.pending{
+  background:#fff4d6;
+  color:#8a6817;
 }
 
-
-.withdraw-status.approved{
-
-  background:#eaf8f0;
-
-  color:#17623b;
-
-  border:
-    1px solid
-    #cfe9d9;
+.position.approved{
+  background:#e8f7ef;
+  color:#167345;
 }
 
-
-.withdraw-status.rejected{
-
-  background:#fff0f0;
-
-  color:#9b2d2d;
-
-  border:
-    1px solid
-    #f0d0d0;
+.position.rejected,
+.position.cancelled{
+  background:#fdecec;
+  color:#b42318;
 }
 
-
-.withdraw-status.cancelled{
-
-  background:#edf1f0;
-
-  color:#66736f;
-
-  border:
-    1px solid
-    #dce4e1;
+.position.processing{
+  background:#eaf2ff;
+  color:#245ea8;
 }
 
+/* =========================
+   EMPTY / LOADING
+========================= */
 
-/* =========================================================
-   ACCOUNT
-========================================================= */
-
-.withdraw-account{
-
-  margin-top:11px;
-
-  padding:
-    10px
-    11px;
-
-  border:
-    1px solid
-    #e1eae7;
-
-  border-radius:11px;
-
-  background:
-    linear-gradient(
-      135deg,
-      #f3f7f5,
-      #edf3f1
-    );
-
-  color:#52635e;
-
-  font-size:11px;
-
-  line-height:1.5;
-
-  word-break:break-word;
-}
-
-
-/* =========================================================
-   DATE
-========================================================= */
-
-.withdraw-date{
-
-  margin-top:10px;
-
-  display:flex;
-  align-items:center;
-
-  gap:5px;
-
-  color:#899590;
-
-  font-size:10px;
-
-  font-weight:650;
-}
-
-
-/* =========================================================
-   EMPTY
-========================================================= */
-
-.empty{
-
+.empty-state{
+  padding:45px 20px;
   text-align:center;
-
-  padding:
-    38px
-    12px;
-
-  color:#7a8884;
-
-  font-size:12px;
-
-  line-height:1.6;
+  color:#78908b;
 }
 
+.empty-icon{
+  font-size:34px;
+  margin-bottom:10px;
+}
 
-/* =========================================================
+.empty-title{
+  color:#31534d;
+  font-size:16px;
+  font-weight:850;
+  margin-bottom:5px;
+}
+
+.empty-text{
+  font-size:12px;
+}
+
+.loading{
+  padding:40px 20px;
+  text-align:center;
+  color:#78908b;
+  font-size:13px;
+}
+
+/* =========================
    MOBILE
-========================================================= */
+========================= */
 
-@media(max-width:430px){
+@media(max-width:600px){
 
-  .topbar{
-
+  .customer-topbar{
     height:66px;
-
-    padding:0 12px;
+    padding:8px 10px;
+    gap:8px;
   }
 
+  .customer-menu-btn{
+    width:41px;
+    height:41px;
+  }
 
-  .menu-btn{
-
-    width:42px;
-    height:42px;
-
-    flex-basis:42px;
-
+  .customer-brand{
+    height:45px;
+    padding:1px 8px;
     border-radius:13px;
   }
 
-
-  .brand{
-
-    height:50px;
-
-    margin-left:11px;
-
-    padding:
-      3px
-      9px
-      3px
-      5px;
-
-    border-radius:15px;
+  .customer-logo{
+    width:130px;
+    height:40px;
   }
-
-
-  .brand img{
-
-    width:143px;
-    height:44px;
-  }
-
 
   .page{
-
-    padding:
-      13px
-      12px
-      38px;
+    width:94%;
+    margin-top:18px;
   }
-
 
   .hero{
-
-    padding:
-      22px
-      17px;
-
-    border-radius:20px;
+    padding:21px 18px;
+    border-radius:19px;
   }
-
 
   .hero h1{
-    font-size:24px;
+    font-size:21px;
   }
 
-
-  .card{
-    padding:15px;
+  .hero p{
+    font-size:12px;
   }
 
-
-  .card-head{
-    margin-bottom:13px;
+  .action-bar{
+    margin-top:14px;
   }
 
+  .refresh-btn{
+    padding:10px 14px;
+    font-size:12px;
+  }
 
-  .withdraw-item{
-    padding:14px;
+  .history-card{
     border-radius:16px;
+    margin-top:14px;
   }
 
-
-  .withdraw-row{
-    gap:9px;
+  .withdraw-table{
+    min-width:690px;
   }
 
-
-  .withdraw-label{
-    font-size:10px;
-  }
-
-
-  .withdraw-value{
+  .withdraw-table th{
+    padding:13px 11px;
     font-size:11px;
   }
 
-
-  .withdraw-value.amount{
-    font-size:16px;
-  }
-
-
-  .menu{
-    width:min(92vw,375px);
-  }
-
-
-  .menu-head{
-    min-height:88px;
-  }
-
-
-  .menu-item{
-
-    min-height:62px;
-
-    margin-top:9px;
-
-    border-radius:16px;
+  .withdraw-table td{
+    padding:14px 11px;
+    font-size:12px;
   }
 
 }
 
-
-/* =========================================================
+/* =========================
    VERY SMALL
-========================================================= */
+========================= */
 
 @media(max-width:350px){
 
-  .brand{
-
-    margin-left:9px;
-
-    padding-right:7px;
+  .customer-logo{
+    width:112px;
   }
 
-
-  .brand img{
-
-    width:128px;
-    height:40px;
+  .page{
+    width:95%;
   }
 
-
-  .menu{
-    width:94vw;
-  }
-
-
-  .withdraw-row{
-    gap:7px;
+  .hero h1{
+    font-size:19px;
   }
 
 }
@@ -1367,290 +499,254 @@ button{
 
 </head>
 
-
 <body>
 
-
-<!-- =====================================================
+<!-- =========================
      TOPBAR
-===================================================== -->
+========================= -->
 
-<header class="topbar">
-
+<header class="customer-topbar">
 
   <button
-    class="menu-btn"
     type="button"
+    class="customer-menu-btn"
     onclick="openMenu()"
     aria-label="Open menu"
   >
     ⋮
   </button>
 
-
-  <div class="brand">
-
+  <div class="customer-brand">
     <img
       src="/logo.png"
       alt="EARNDAILYX"
+      class="customer-logo"
     >
-
   </div>
 
 </header>
 
 
-<!-- =====================================================
-     MENU OVERLAY
-===================================================== -->
+<!-- =========================
+     MENU
+========================= -->
 
 <div
   id="menuOverlay"
-  class="menu-overlay"
+  class="customer-menu-overlay"
   onclick="closeMenu()"
 ></div>
 
-
-<!-- =====================================================
-     MENU
-===================================================== -->
-
 <aside
-  id="menu"
-  class="menu"
+  id="customerMenu"
+  class="customer-menu"
 >
 
   <div class="menu-head">
-
-    <button
-      class="close"
-      type="button"
-      onclick="closeMenu()"
-      aria-label="Close menu"
-    >
-      ×
-    </button>
 
     <div class="menu-title">
       EARNDAILYX
     </div>
 
-    <div class="menu-sub">
-      Customer Menu
-    </div>
+    <button
+      type="button"
+      class="menu-close"
+      onclick="closeMenu()"
+    >
+      ×
+    </button>
 
   </div>
 
+  <a class="menu-item" href="/dashboard.html">
+    🏠 Dashboard
+  </a>
 
-  <button
-    class="menu-item"
-    onclick="go('/dashboard.html')"
+  <a class="menu-item" href="/announcements.html">
+    📢 Announcements
+  </a>
+
+  <a class="menu-item" href="/business-chat.html">
+    💬 Business Chat
+  </a>
+
+  <a class="menu-item" href="/vip.html">
+    👑 VIP Membership
+  </a>
+
+  <a class="menu-item" href="/earnings.html">
+    💰 Earnings History
+  </a>
+
+  <a class="menu-item" href="/daily-tasks.html">
+    🎯 Daily Tasks
+  </a>
+
+  <a class="menu-item" href="/referrals.html">
+    👥 Referral System
+  </a>
+
+  <a class="menu-item" href="/withdraw.html">
+    💸 Withdraw Earnings
+  </a>
+
+  <a class="menu-item" href="/withdraw-list.html">
+    📋 Withdraw History
+  </a>
+
+  <a
+    href="#"
+    class="menu-item logout"
+    onclick="logoutCustomer();return false;"
   >
-    <span>🏠</span>
-    <span>Home</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/announcements.html')"
-  >
-    <span>📢</span>
-    <span>Announcements</span>
-  </button>
-
-
-  <div class="divider"></div>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/business-chat.html')"
-  >
-    <span>💬</span>
-    <span>Business Chat</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/vip.html')"
-  >
-    <span>⭐</span>
-    <span>VIP Membership</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/earnings.html')"
-  >
-    <span>💰</span>
-    <span>Earnings History</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/daily-tasks.html')"
-  >
-    <span>🎯</span>
-    <span>Daily Tasks</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/referrals.html')"
-  >
-    <span>🔗</span>
-    <span>Referral System</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/withdraw.html')"
-  >
-    <span>💸</span>
-    <span>Withdraw Earnings</span>
-  </button>
-
-
-  <button
-    class="menu-item"
-    onclick="go('/withdraw-list.html')"
-  >
-    <span>📜</span>
-    <span>Withdraw History</span>
-  </button>
-
-
-  <div class="divider"></div>
-
-
-  <button
-    class="menu-item"
-    onclick="logoutCustomer()"
-  >
-    <span>🚪</span>
-    <span>Logout</span>
-  </button>
+    🚪 Logout
+  </a>
 
 </aside>
 
 
-<!-- =====================================================
+<!-- =========================
      PAGE
-===================================================== -->
+========================= -->
 
 <main class="page">
 
-
-  <a
-    class="back"
-    href="/withdraw.html"
-  >
-    ← Withdraw Earnings
-  </a>
-
-
-  <!-- HERO -->
-
   <section class="hero">
 
-    <div class="hero-kicker">
-      WITHDRAWAL HISTORY
-    </div>
-
     <h1>
-      💸 Withdraw History
+      Withdraw History
     </h1>
 
     <p>
-      View your withdrawal transactions from the last 3 months.
+      View your withdrawal records and transaction status.
     </p>
 
   </section>
 
 
-  <!-- TRANSACTIONS -->
+  <div class="action-bar">
 
-  <section class="card">
+    <button
+      type="button"
+      class="refresh-btn"
+      onclick="loadWithdrawList()"
+    >
+      ↻ Refresh
+    </button>
 
-    <div class="card-head">
-
-      <h2>
-        📜 Transactions
-      </h2>
-
-      <button
-        class="refresh"
-        type="button"
-        onclick="loadWithdrawList()"
-      >
-        ↻ Refresh
-      </button>
-
-    </div>
+  </div>
 
 
-    <div id="withdrawList">
+  <section class="history-card">
 
-      <div class="empty">
-        Loading withdrawal transactions...
-      </div>
+    <div class="table-scroll">
+
+      <table class="withdraw-table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Withdraw ID
+            </th>
+
+            <th>
+              Amount
+            </th>
+
+            <th>
+              Date
+            </th>
+
+            <th>
+              Method
+            </th>
+
+            <th>
+              Position
+            </th>
+
+          </tr>
+
+        </thead>
+
+        <tbody id="withdrawList">
+
+          <tr>
+
+            <td colspan="5">
+
+              <div class="loading">
+                Loading withdrawal history...
+              </div>
+
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
 
     </div>
 
   </section>
 
-
 </main>
 
 
-<!-- =====================================================
-     PAGE JAVASCRIPT
-===================================================== -->
-
 <script>
 
-function go(path){
-
-  location.href=path;
-
-}
-
+/* =========================
+   MENU
+========================= */
 
 function openMenu(){
 
   document
-    .getElementById("menu")
-    .classList.add("active");
+    .getElementById("customerMenu")
+    .classList
+    .add("active");
 
   document
     .getElementById("menuOverlay")
-    .classList.add("active");
+    .classList
+    .add("active");
 
 }
-
 
 function closeMenu(){
 
   document
-    .getElementById("menu")
-    .classList.remove("active");
+    .getElementById("customerMenu")
+    .classList
+    .remove("active");
 
   document
     .getElementById("menuOverlay")
-    .classList.remove("active");
+    .classList
+    .remove("active");
 
 }
 
 
-async function logoutCustomer(){
+/* =========================
+   NAVIGATION
+========================= */
 
-  closeMenu();
+function go(path){
+
+  window.location.href = path;
+
+}
+
+
+/* =========================
+   LOGOUT
+========================= */
+
+async function logoutCustomer(){
 
   try{
 
@@ -1664,15 +760,386 @@ async function logoutCustomer(){
 
   }catch(e){}
 
-  location.href="/login.html";
+  window.location.href="/login.html";
 
 }
 
+
+/* =========================
+   WITHDRAW ID
+========================= */
+
+function getWithdrawId(item){
+
+  const id =
+    item.withdrawal_id ||
+    item.transaction_id ||
+    item.reference_id ||
+    item.id;
+
+  if(!id){
+
+    return "EDX-WD-UNKNOWN";
+
+  }
+
+  if(
+    String(id).startsWith("EDX-WD-")
+  ){
+
+    return String(id);
+
+  }
+
+  return (
+    "EDX-WD-" +
+    String(id).padStart(6,"0")
+  );
+
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+function getPositionClass(status){
+
+  const value =
+    String(status || "pending")
+      .toLowerCase()
+      .trim();
+
+  if(value.includes("approve"))
+    return "approved";
+
+  if(value.includes("reject"))
+    return "rejected";
+
+  if(value.includes("cancel"))
+    return "cancelled";
+
+  if(value.includes("process"))
+    return "processing";
+
+  return "pending";
+
+}
+
+
+/* =========================
+   FORMAT DATE
+========================= */
+
+function formatDate(value){
+
+  if(!value){
+
+    return "—";
+
+  }
+
+  const date =
+    new Date(
+      String(value).replace(" ","T")
+    );
+
+  if(
+    Number.isNaN(date.getTime())
+  ){
+
+    return value;
+
+  }
+
+  return date.toLocaleDateString(
+    "en-GB",
+    {
+      day:"2-digit",
+      month:"short",
+      year:"numeric"
+    }
+  );
+
+}
+
+
+/* =========================
+   LOAD WITHDRAWALS
+========================= */
+
+async function loadWithdrawList(){
+
+  const container =
+    document.getElementById(
+      "withdrawList"
+    );
+
+  container.innerHTML = `
+    <tr>
+      <td colspan="5">
+        <div class="loading">
+          Loading withdrawal history...
+        </div>
+      </td>
+    </tr>
+  `;
+
+  try{
+
+    const response =
+      await fetch(
+        "/api/withdrawals",
+        {
+          credentials:"include"
+        }
+      );
+
+    if(response.status === 401){
+
+      window.location.href =
+        "/login.html";
+
+      return;
+
+    }
+
+    const data =
+      await response.json();
+
+    if(!data.success){
+
+      throw new Error(
+        data.error ||
+        "Unable to load withdrawals."
+      );
+
+    }
+
+    let withdrawals =
+      Array.isArray(data.withdrawals)
+        ? data.withdrawals
+        : [];
+
+    /* Last 3 months */
+
+    const threeMonthsAgo =
+      new Date();
+
+    threeMonthsAgo.setMonth(
+      threeMonthsAgo.getMonth() - 3
+    );
+
+    withdrawals =
+      withdrawals.filter(item => {
+
+        const raw =
+          item.created_at ||
+          item.date ||
+          item.createdAt;
+
+        if(!raw){
+
+          return true;
+
+        }
+
+        const date =
+          new Date(
+            String(raw).replace(" ","T")
+          );
+
+        if(
+          Number.isNaN(date.getTime())
+        ){
+
+          return true;
+
+        }
+
+        return date >= threeMonthsAgo;
+
+      });
+
+
+    /* Newest first */
+
+    withdrawals.sort(
+      (a,b) => {
+
+        const da =
+          new Date(
+            String(
+              a.created_at ||
+              a.date ||
+              ""
+            ).replace(" ","T")
+          ).getTime();
+
+        const db =
+          new Date(
+            String(
+              b.created_at ||
+              b.date ||
+              ""
+            ).replace(" ","T")
+          ).getTime();
+
+        return db - da;
+
+      }
+    );
+
+
+    if(!withdrawals.length){
+
+      container.innerHTML = `
+        <tr>
+          <td colspan="5">
+
+            <div class="empty-state">
+
+              <div class="empty-icon">
+                💸
+              </div>
+
+              <div class="empty-title">
+                No Withdrawal Records
+              </div>
+
+              <div class="empty-text">
+                Your withdrawal history will appear here.
+              </div>
+
+            </div>
+
+          </td>
+        </tr>
+      `;
+
+      return;
+
+    }
+
+
+    container.innerHTML =
+      withdrawals.map(item => {
+
+        const withdrawalId =
+          getWithdrawId(item);
+
+        const amount =
+          Number(
+            item.amount || 0
+          ).toFixed(2);
+
+        const date =
+          formatDate(
+            item.created_at ||
+            item.date ||
+            item.createdAt
+          );
+
+        const method =
+          item.payment_method ||
+          item.method ||
+          "—";
+
+        const status =
+          item.status ||
+          item.position ||
+          "Pending";
+
+        const statusClass =
+          getPositionClass(status);
+
+        return `
+
+          <tr>
+
+            <td>
+              <span class="withdraw-id">
+                ${withdrawalId}
+              </span>
+            </td>
+
+            <td>
+              <span class="amount">
+                ৳${amount}
+              </span>
+            </td>
+
+            <td>
+              ${date}
+            </td>
+
+            <td>
+              <span class="method">
+                ${method}
+              </span>
+            </td>
+
+            <td>
+              <span class="position ${statusClass}">
+                ${status}
+              </span>
+            </td>
+
+          </tr>
+
+        `;
+
+      }).join("");
+
+
+  }catch(error){
+
+    console.error(error);
+
+    container.innerHTML = `
+      <tr>
+        <td colspan="5">
+
+          <div class="empty-state">
+
+            <div class="empty-icon">
+              ⚠️
+            </div>
+
+            <div class="empty-title">
+              Unable to Load History
+            </div>
+
+            <div class="empty-text">
+              Please try again.
+            </div>
+
+          </div>
+
+        </td>
+      </tr>
+    `;
+
+  }
+
+}
+
+
+/* =========================
+   INITIAL LOAD
+========================= */
+
+document.addEventListener(
+  "DOMContentLoaded",
+  () => {
+
+    loadWithdrawList();
+
+  }
+);
+
 </script>
 
-
-<script src="/js/withdraw-list.js"></script>
-
-
 </body>
+
 </html>
