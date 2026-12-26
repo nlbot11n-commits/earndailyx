@@ -50,7 +50,7 @@ function escapeHtml(value) {
 
 
 /* =====================================================
-   LOAD ANNOUNCEMENTS
+   LOAD
 ===================================================== */
 
 async function loadAnnouncements() {
@@ -85,13 +85,9 @@ async function loadAnnouncements() {
 
   } catch (error) {
 
-    console.error(
-      "Announcements load error:",
-      error
-    );
+    console.error("Announcements load error:", error);
 
     if (container) {
-
       container.innerHTML = `
         <div class="announcement-empty">
           ${escapeHtml(
@@ -106,7 +102,7 @@ async function loadAnnouncements() {
 
 
 /* =====================================================
-   RENDER ANNOUNCEMENTS
+   RENDER
 ===================================================== */
 
 function renderAnnouncements() {
@@ -132,22 +128,18 @@ function renderAnnouncements() {
 
     const title =
       item.title ||
-      item.heading ||
       "Announcement";
 
     const message =
       item.message ||
-      item.description ||
-      item.body ||
       "";
 
     const image =
       item.image_url ||
-      item.image ||
       "";
 
     const active =
-      Number(item.active ?? item.status ?? 1) === 1;
+      String(item.status || "active").toLowerCase() === "active";
 
     const createdAt =
       item.created_at ||
@@ -186,11 +178,9 @@ function renderAnnouncements() {
               ${escapeHtml(createdAt)}
             </span>
 
-            <span
-              class="announcement-status ${
-                active ? "active" : "inactive"
-              }"
-            >
+            <span class="announcement-status ${
+              active ? "active" : "inactive"
+            }">
               ${active ? "Active" : "Inactive"}
             </span>
 
@@ -226,7 +216,7 @@ function renderAnnouncements() {
 
 
 /* =====================================================
-   FORM
+   SAVE / ADD / UPDATE
 ===================================================== */
 
 async function saveAnnouncement(event) {
@@ -248,7 +238,7 @@ async function saveAnnouncement(event) {
     ($("announcementImage")?.value || "").trim();
 
   const active =
-    $("announcementActive")?.checked ? 1 : 0;
+    $("announcementActive")?.checked;
 
   if (!title) {
     alert("Please enter an announcement title.");
@@ -273,11 +263,17 @@ async function saveAnnouncement(event) {
 
   try {
 
+    /*
+      IMPORTANT:
+      Backend uses:
+      status = "active" / "inactive"
+    */
+
     const payload = {
-      title,
-      message,
-      image_url: imageUrl,
-      active
+      title: title,
+      message: message,
+      image_url: imageUrl || null,
+      status: active ? "active" : "inactive"
     };
 
     let data;
@@ -371,27 +367,16 @@ function editAnnouncement(id) {
     item.id;
 
   $("announcementTitle").value =
-    item.title ||
-    item.heading ||
-    "";
+    item.title || "";
 
   $("announcementText").value =
-    item.message ||
-    item.description ||
-    item.body ||
-    "";
+    item.message || "";
 
   $("announcementImage").value =
-    item.image_url ||
-    item.image ||
-    "";
+    item.image_url || "";
 
   $("announcementActive").checked =
-    Number(
-      item.active ??
-      item.status ??
-      1
-    ) === 1;
+    String(item.status || "active").toLowerCase() === "active";
 
   const formTitle =
     $("announcementFormTitle");
@@ -432,7 +417,6 @@ async function deleteAnnouncement(id) {
 
   const title =
     item?.title ||
-    item?.heading ||
     "this announcement";
 
   const confirmed =
@@ -582,7 +566,9 @@ function hideImagePreview() {
 ===================================================== */
 
 function refreshAnnouncements() {
+
   loadAnnouncements();
+
 }
 
 
