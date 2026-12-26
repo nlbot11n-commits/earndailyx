@@ -4,11 +4,7 @@
 <head>
 
 <meta charset="utf-8">
-
-<meta
-  name="viewport"
-  content="width=device-width,initial-scale=1"
->
+<meta name="viewport" content="width=device-width,initial-scale=1">
 
 <title>EARNDAILYX - Withdraw History</title>
 
@@ -22,8 +18,8 @@
 
 body{
   margin:0;
-  background:#f4f7f6;
-  color:#173b36;
+  background:#f5f6f7;
+  color:#111;
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
 
@@ -35,53 +31,42 @@ body{
   position:sticky;
   top:0;
   z-index:100;
-  height:72px;
+  height:70px;
   display:flex;
   align-items:center;
   gap:12px;
-  padding:10px 16px;
-  background:rgba(255,255,255,.92);
-  backdrop-filter:blur(18px);
-  -webkit-backdrop-filter:blur(18px);
-  border-bottom:1px solid rgba(7,59,53,.10);
-  box-shadow:0 6px 25px rgba(7,59,53,.08);
+  padding:9px 15px;
+  background:#fff;
+  border-bottom:1px solid #e5e7eb;
+  box-shadow:0 3px 12px rgba(0,0,0,.06);
 }
 
 .customer-menu-btn{
-  width:44px;
-  height:44px;
-  border:1px solid rgba(7,59,53,.12);
-  border-radius:13px;
+  width:43px;
+  height:43px;
+  border:1px solid #dfe3e6;
+  border-radius:10px;
   background:#fff;
-  color:#073b35;
-  font-size:27px;
-  line-height:1;
+  color:#111;
+  font-size:25px;
   cursor:pointer;
   display:flex;
   align-items:center;
   justify-content:center;
-  box-shadow:0 5px 15px rgba(7,59,53,.08);
 }
 
 .customer-brand{
-  height:50px;
-  padding:2px 12px;
+  height:48px;
+  padding:2px 10px;
   display:flex;
   align-items:center;
   justify-content:center;
-  border:1px solid rgba(216,180,90,.30);
-  border-radius:15px;
-  background:linear-gradient(135deg,#ffffff,#faf6e8);
-  box-shadow:
-    0 6px 18px rgba(7,59,53,.08),
-    inset 0 1px 0 rgba(255,255,255,.95);
 }
 
 .customer-logo{
-  width:145px;
-  height:44px;
+  width:140px;
+  height:43px;
   object-fit:contain;
-  display:block;
 }
 
 /* =========================
@@ -112,8 +97,8 @@ body{
   height:100vh;
   padding:20px 16px;
   overflow-y:auto;
-  background:#f7faf9;
-  box-shadow:15px 0 40px rgba(0,0,0,.18);
+  background:#f7f8f8;
+  box-shadow:12px 0 35px rgba(0,0,0,.18);
   transform:translateX(-105%);
   transition:.3s ease;
 }
@@ -138,41 +123,35 @@ body{
 .menu-close{
   width:38px;
   height:38px;
-  border:0;
-  border-radius:11px;
+  border:1px solid #e1e4e6;
+  border-radius:10px;
   background:#fff;
-  color:#073b35;
+  color:#111;
   font-size:20px;
   cursor:pointer;
-  box-shadow:0 5px 15px rgba(7,59,53,.08);
 }
 
 .menu-item{
   width:100%;
-  min-height:54px;
+  min-height:52px;
   margin-bottom:10px;
   padding:13px 15px;
   display:flex;
   align-items:center;
   gap:12px;
-  border:1px solid rgba(7,59,53,.09);
-  border-radius:15px;
+  border:1px solid #e1e4e6;
+  border-radius:12px;
   background:#fff;
-  color:#173b36;
+  color:#111;
   text-decoration:none;
   font-size:14px;
-  font-weight:750;
-  box-shadow:0 5px 16px rgba(7,59,53,.06);
-}
-
-.menu-item:hover{
-  border-color:rgba(216,180,90,.55);
-  transform:translateY(-1px);
+  font-weight:700;
+  box-shadow:0 3px 10px rgba(0,0,0,.04);
 }
 
 .menu-item.logout{
   color:#b42318;
-  margin-top:18px;
+  margin-top:16px;
 }
 
 /* =========================
@@ -181,7 +160,7 @@ body{
 
 .page{
   width:min(1100px,94%);
-  margin:25px auto 50px;
+  margin:24px auto 50px;
 }
 
 /* =========================
@@ -189,181 +168,186 @@ body{
 ========================= */
 
 .hero{
-  padding:25px;
-  border-radius:22px;
-  background:
-    linear-gradient(
-      135deg,
-      #073b35 0%,
-      #0b5149 60%,
-      #0d6258 100%
-    );
+  padding:24px;
+  border-radius:16px;
+  background:#073b35;
   color:#fff;
-  box-shadow:0 14px 35px rgba(7,59,53,.18);
-  position:relative;
-  overflow:hidden;
-}
-
-.hero:after{
-  content:"";
-  position:absolute;
-  width:190px;
-  height:190px;
-  right:-70px;
-  top:-80px;
-  border-radius:50%;
-  background:rgba(216,180,90,.14);
+  box-shadow:0 8px 22px rgba(0,0,0,.10);
 }
 
 .hero h1{
-  position:relative;
-  z-index:1;
-  margin:0 0 7px;
-  font-size:25px;
-  font-weight:900;
+  margin:0 0 6px;
+  font-size:24px;
+  font-weight:850;
 }
 
 .hero p{
-  position:relative;
-  z-index:1;
   margin:0;
-  color:rgba(255,255,255,.82);
+  color:#dce9e6;
   font-size:13px;
 }
 
 /* =========================
-   ACTION BAR
+   ACTION
 ========================= */
 
 .action-bar{
-  margin-top:18px;
+  margin-top:15px;
   display:flex;
   justify-content:flex-end;
 }
 
 .refresh-btn{
-  border:1px solid rgba(7,59,53,.12);
-  border-radius:12px;
+  padding:10px 16px;
+  border:1px solid #d9dddf;
+  border-radius:9px;
   background:#fff;
-  color:#073b35;
-  padding:11px 17px;
-  font-weight:800;
+  color:#111;
+  font-size:13px;
+  font-weight:750;
   cursor:pointer;
-  box-shadow:0 5px 15px rgba(7,59,53,.07);
-}
-
-.refresh-btn:active{
-  transform:scale(.98);
 }
 
 /* =========================
-   TABLE
+   TABLE AREA
 ========================= */
 
 .history-card{
-  margin-top:18px;
+  margin-top:15px;
   background:#fff;
-  border:1px solid rgba(7,59,53,.08);
-  border-radius:20px;
+  border:1px solid #dfe3e6;
+  border-radius:14px;
   overflow:hidden;
-  box-shadow:0 10px 28px rgba(7,59,53,.07);
+  box-shadow:0 5px 18px rgba(0,0,0,.05);
 }
 
 .table-scroll{
   width:100%;
   overflow-x:auto;
-  -webkit-overflow-scrolling:touch;
+  padding:12px;
 }
+
+/* HEADER */
 
 .withdraw-table{
   width:100%;
   min-width:720px;
-  border-collapse:collapse;
+  border-collapse:separate;
+  border-spacing:0;
 }
 
-.withdraw-table thead{
+.withdraw-table thead tr{
   background:#073b35;
 }
 
 .withdraw-table th{
-  padding:15px 14px;
+  padding:14px 14px;
   text-align:left;
   color:#fff;
+  background:#073b35;
   font-size:12px;
-  font-weight:850;
+  font-weight:800;
   white-space:nowrap;
-  letter-spacing:.2px;
 }
 
-.withdraw-table td{
-  padding:16px 14px;
-  border-bottom:1px solid #edf1ef;
-  color:#24443f;
+/* ROUND HEADER */
+
+.withdraw-table th:first-child{
+  border-radius:9px 0 0 9px;
+}
+
+.withdraw-table th:last-child{
+  border-radius:0 9px 9px 0;
+}
+
+/* =========================
+   EVERY RECORD AS BOX
+========================= */
+
+.withdraw-table tbody tr{
+  background:#fff;
+}
+
+.withdraw-table tbody td{
+  padding:14px 10px 14px 10px;
+  background:#fff;
+  color:#111;
   font-size:13px;
   font-weight:650;
   white-space:nowrap;
+  border-top:10px solid #f5f6f7;
+  border-bottom:1px solid #dfe3e6;
 }
 
-.withdraw-table tbody tr:last-child td{
-  border-bottom:0;
+/* left/right box edges */
+
+.withdraw-table tbody td:first-child{
+  border-left:1px solid #dfe3e6;
+  border-radius:10px 0 0 10px;
 }
 
-.withdraw-table tbody tr:hover{
-  background:#fcf9ef;
+.withdraw-table tbody td:last-child{
+  border-right:1px solid #dfe3e6;
+  border-radius:0 10px 10px 0;
 }
+
+/* =========================
+   TEXT
+========================= */
 
 .withdraw-id{
-  color:#073b35;
-  font-weight:850;
+  color:#111;
+  font-weight:800;
 }
 
 .amount{
-  color:#073b35;
-  font-weight:900;
+  color:#111;
+  font-weight:850;
 }
 
 .method{
-  display:inline-flex;
-  align-items:center;
+  display:inline-block;
   padding:6px 10px;
-  border-radius:9px;
-  background:#f7f1dc;
-  color:#735b1d;
+  border:1px solid #dfe3e6;
+  border-radius:7px;
+  background:#f7f7f7;
+  color:#111;
   font-size:11px;
-  font-weight:850;
+  font-weight:750;
 }
 
 .position{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  min-width:76px;
+  display:inline-block;
+  min-width:75px;
   padding:6px 10px;
-  border-radius:9px;
+  border-radius:7px;
+  text-align:center;
   font-size:11px;
-  font-weight:850;
+  font-weight:800;
   text-transform:capitalize;
 }
 
+/* STATUS */
+
 .position.pending{
   background:#fff4d6;
-  color:#8a6817;
+  color:#111;
 }
 
 .position.approved{
-  background:#e8f7ef;
-  color:#167345;
+  background:#e7f5eb;
+  color:#111;
 }
 
 .position.rejected,
 .position.cancelled{
-  background:#fdecec;
-  color:#b42318;
+  background:#fdeaea;
+  color:#111;
 }
 
 .position.processing{
-  background:#eaf2ff;
-  color:#245ea8;
+  background:#eaf1f8;
+  color:#111;
 }
 
 /* =========================
@@ -373,29 +357,30 @@ body{
 .empty-state{
   padding:45px 20px;
   text-align:center;
-  color:#78908b;
+  color:#555;
 }
 
 .empty-icon{
-  font-size:34px;
-  margin-bottom:10px;
+  font-size:32px;
+  margin-bottom:9px;
 }
 
 .empty-title{
-  color:#31534d;
+  color:#111;
   font-size:16px;
-  font-weight:850;
+  font-weight:800;
   margin-bottom:5px;
 }
 
 .empty-text{
+  color:#666;
   font-size:12px;
 }
 
 .loading{
   padding:40px 20px;
   text-align:center;
-  color:#78908b;
+  color:#555;
   font-size:13px;
 }
 
@@ -406,9 +391,8 @@ body{
 @media(max-width:600px){
 
   .customer-topbar{
-    height:66px;
+    height:65px;
     padding:8px 10px;
-    gap:8px;
   }
 
   .customer-menu-btn{
@@ -416,14 +400,8 @@ body{
     height:41px;
   }
 
-  .customer-brand{
-    height:45px;
-    padding:1px 8px;
-    border-radius:13px;
-  }
-
   .customer-logo{
-    width:130px;
+    width:128px;
     height:40px;
   }
 
@@ -433,8 +411,8 @@ body{
   }
 
   .hero{
-    padding:21px 18px;
-    border-radius:19px;
+    padding:20px 17px;
+    border-radius:14px;
   }
 
   .hero h1{
@@ -445,22 +423,16 @@ body{
     font-size:12px;
   }
 
-  .action-bar{
-    margin-top:14px;
-  }
-
-  .refresh-btn{
-    padding:10px 14px;
-    font-size:12px;
-  }
-
   .history-card{
-    border-radius:16px;
-    margin-top:14px;
+    border-radius:12px;
+  }
+
+  .table-scroll{
+    padding:10px;
   }
 
   .withdraw-table{
-    min-width:690px;
+    min-width:700px;
   }
 
   .withdraw-table th{
@@ -468,29 +440,9 @@ body{
     font-size:11px;
   }
 
-  .withdraw-table td{
-    padding:14px 11px;
+  .withdraw-table tbody td{
+    padding:13px 9px;
     font-size:12px;
-  }
-
-}
-
-/* =========================
-   VERY SMALL
-========================= */
-
-@media(max-width:350px){
-
-  .customer-logo{
-    width:112px;
-  }
-
-  .page{
-    width:95%;
-  }
-
-  .hero h1{
-    font-size:19px;
   }
 
 }
@@ -501,9 +453,7 @@ body{
 
 <body>
 
-<!-- =========================
-     TOPBAR
-========================= -->
+<!-- TOPBAR -->
 
 <header class="customer-topbar">
 
@@ -511,7 +461,6 @@ body{
     type="button"
     class="customer-menu-btn"
     onclick="openMenu()"
-    aria-label="Open menu"
   >
     ⋮
   </button>
@@ -527,9 +476,7 @@ body{
 </header>
 
 
-<!-- =========================
-     MENU
-========================= -->
+<!-- MENU -->
 
 <div
   id="menuOverlay"
@@ -605,9 +552,7 @@ body{
 </aside>
 
 
-<!-- =========================
-     PAGE
-========================= -->
+<!-- PAGE -->
 
 <main class="page">
 
@@ -637,6 +582,8 @@ body{
   </div>
 
 
+  <!-- WITHDRAW RECORD TABLE -->
+
   <section class="history-card">
 
     <div class="table-scroll">
@@ -647,25 +594,11 @@ body{
 
           <tr>
 
-            <th>
-              Withdraw ID
-            </th>
-
-            <th>
-              Amount
-            </th>
-
-            <th>
-              Date
-            </th>
-
-            <th>
-              Method
-            </th>
-
-            <th>
-              Position
-            </th>
+            <th>Withdraw ID</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Method</th>
+            <th>Position</th>
 
           </tr>
 
@@ -698,21 +631,17 @@ body{
 
 <script>
 
-/* =========================
-   MENU
-========================= */
+/* MENU */
 
 function openMenu(){
 
   document
     .getElementById("customerMenu")
-    .classList
-    .add("active");
+    .classList.add("active");
 
   document
     .getElementById("menuOverlay")
-    .classList
-    .add("active");
+    .classList.add("active");
 
 }
 
@@ -720,31 +649,16 @@ function closeMenu(){
 
   document
     .getElementById("customerMenu")
-    .classList
-    .remove("active");
+    .classList.remove("active");
 
   document
     .getElementById("menuOverlay")
-    .classList
-    .remove("active");
+    .classList.remove("active");
 
 }
 
 
-/* =========================
-   NAVIGATION
-========================= */
-
-function go(path){
-
-  window.location.href = path;
-
-}
-
-
-/* =========================
-   LOGOUT
-========================= */
+/* LOGOUT */
 
 async function logoutCustomer(){
 
@@ -765,9 +679,7 @@ async function logoutCustomer(){
 }
 
 
-/* =========================
-   WITHDRAW ID
-========================= */
+/* WITHDRAW ID */
 
 function getWithdrawId(item){
 
@@ -778,30 +690,20 @@ function getWithdrawId(item){
     item.id;
 
   if(!id){
-
     return "EDX-WD-UNKNOWN";
-
   }
 
-  if(
-    String(id).startsWith("EDX-WD-")
-  ){
-
+  if(String(id).startsWith("EDX-WD-")){
     return String(id);
-
   }
 
-  return (
-    "EDX-WD-" +
-    String(id).padStart(6,"0")
-  );
+  return "EDX-WD-" +
+    String(id).padStart(6,"0");
 
 }
 
 
-/* =========================
-   STATUS
-========================= */
+/* POSITION CLASS */
 
 function getPositionClass(status){
 
@@ -827,16 +729,12 @@ function getPositionClass(status){
 }
 
 
-/* =========================
-   FORMAT DATE
-========================= */
+/* DATE */
 
 function formatDate(value){
 
   if(!value){
-
     return "—";
-
   }
 
   const date =
@@ -844,12 +742,8 @@ function formatDate(value){
       String(value).replace(" ","T")
     );
 
-  if(
-    Number.isNaN(date.getTime())
-  ){
-
+  if(Number.isNaN(date.getTime())){
     return value;
-
   }
 
   return date.toLocaleDateString(
@@ -864,16 +758,12 @@ function formatDate(value){
 }
 
 
-/* =========================
-   LOAD WITHDRAWALS
-========================= */
+/* LOAD */
 
 async function loadWithdrawList(){
 
   const container =
-    document.getElementById(
-      "withdrawList"
-    );
+    document.getElementById("withdrawList");
 
   container.innerHTML = `
     <tr>
@@ -897,9 +787,7 @@ async function loadWithdrawList(){
 
     if(response.status === 401){
 
-      window.location.href =
-        "/login.html";
-
+      window.location.href="/login.html";
       return;
 
     }
@@ -921,7 +809,8 @@ async function loadWithdrawList(){
         ? data.withdrawals
         : [];
 
-    /* Last 3 months */
+
+    /* LAST 3 MONTHS */
 
     const threeMonthsAgo =
       new Date();
@@ -939,9 +828,7 @@ async function loadWithdrawList(){
           item.createdAt;
 
         if(!raw){
-
           return true;
-
         }
 
         const date =
@@ -949,12 +836,8 @@ async function loadWithdrawList(){
             String(raw).replace(" ","T")
           );
 
-        if(
-          Number.isNaN(date.getTime())
-        ){
-
+        if(Number.isNaN(date.getTime())){
           return true;
-
         }
 
         return date >= threeMonthsAgo;
@@ -962,33 +845,31 @@ async function loadWithdrawList(){
       });
 
 
-    /* Newest first */
+    /* NEWEST FIRST */
 
-    withdrawals.sort(
-      (a,b) => {
+    withdrawals.sort((a,b) => {
 
-        const da =
-          new Date(
-            String(
-              a.created_at ||
-              a.date ||
-              ""
-            ).replace(" ","T")
-          ).getTime();
+      const da =
+        new Date(
+          String(
+            a.created_at ||
+            a.date ||
+            ""
+          ).replace(" ","T")
+        ).getTime();
 
-        const db =
-          new Date(
-            String(
-              b.created_at ||
-              b.date ||
-              ""
-            ).replace(" ","T")
-          ).getTime();
+      const db =
+        new Date(
+          String(
+            b.created_at ||
+            b.date ||
+            ""
+          ).replace(" ","T")
+        ).getTime();
 
-        return db - da;
+      return db - da;
 
-      }
-    );
+    });
 
 
     if(!withdrawals.length){
@@ -1125,17 +1006,11 @@ async function loadWithdrawList(){
 }
 
 
-/* =========================
-   INITIAL LOAD
-========================= */
+/* INITIAL LOAD */
 
 document.addEventListener(
   "DOMContentLoaded",
-  () => {
-
-    loadWithdrawList();
-
-  }
+  loadWithdrawList
 );
 
 </script>
