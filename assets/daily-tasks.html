@@ -1,42 +1,88 @@
-<!doctype html><html lang="en"><head>
+<!doctype html>
+<html lang="en">
+
+<head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX — Daily Tasks</title><link rel="stylesheet" href="/style.css"><style>
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+>
+
+<title>EARNDAILYX — Daily Tasks</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+
 *{
   box-sizing:border-box;
 }
 
 body{
   margin:0;
-  background:#f4f7f6;
+  background:#f5f6f5;
   color:#17332f;
   font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
+
+
+/* =====================================================
+   HEADER
+===================================================== */
 
 .page-topbar{
   position:sticky;
   top:0;
   z-index:20;
-  background:#073b35;
+
+  background:#f39a27;
   color:#fff;
-  padding:14px 16px;
+
+  padding:12px 16px;
+
   display:flex;
   align-items:center;
   gap:12px;
-  box-shadow:0 4px 18px rgba(7,59,53,.14);
+
+  box-shadow:0 4px 18px rgba(180,100,15,.18);
 }
 
 .back-btn{
   width:42px;
   height:42px;
-  border:1px solid rgba(255,255,255,.25);
+
+  border:1px solid rgba(255,255,255,.55);
   border-radius:12px;
-  background:rgba(255,255,255,.08);
+
+  background:rgba(255,255,255,.12);
   color:#fff;
+
   font-size:22px;
   cursor:pointer;
+
   display:flex;
   align-items:center;
   justify-content:center;
+
+  flex-shrink:0;
+}
+
+.header-logo{
+  width:42px;
+  height:42px;
+
+  object-fit:contain;
+
+  background:#fff;
+  border-radius:11px;
+
+  padding:3px;
+
+  flex-shrink:0;
+
+  box-shadow:0 2px 8px rgba(0,0,0,.12);
 }
 
 .brand-wrap{
@@ -44,15 +90,23 @@ body{
 }
 
 .brand{
+  color:#fff;
   font-weight:900;
   letter-spacing:.5px;
+  font-size:16px;
 }
 
 .page-title{
+  color:#fff;
   font-size:12px;
-  opacity:.75;
+  opacity:.9;
   margin-top:2px;
 }
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
 
 .container{
   width:min(100%,760px);
@@ -60,13 +114,21 @@ body{
   padding:18px 16px 32px;
 }
 
+
+/* =====================================================
+   HERO
+===================================================== */
+
 .hero{
-  background:linear-gradient(135deg,#073b35,#0b5148);
+  background:linear-gradient(135deg,#f39a27,#f6b04b);
   color:#fff;
+
   border-radius:20px;
+
   padding:22px;
   margin-bottom:16px;
-  box-shadow:0 10px 28px rgba(7,59,53,.12);
+
+  box-shadow:0 10px 28px rgba(210,130,30,.16);
 }
 
 .hero h1{
@@ -76,35 +138,49 @@ body{
 
 .hero p{
   margin:0;
-  opacity:.86;
+  opacity:.95;
   line-height:1.5;
 }
 
+
 /* =====================================================
-   TASK NOTICE BAR
+   TASK NOTICE
 ===================================================== */
 
 .task-notice{
+  width:100%;
+
   overflow:hidden;
-  background:#fff8e8;
-  border:1px solid #ead9a5;
+
+  background:#fff1df;
+
+  border:1px solid #f2c48c;
+
   border-radius:14px;
+
   margin-bottom:16px;
-  box-shadow:0 4px 14px rgba(80,65,20,.04);
+
+  box-shadow:0 4px 14px rgba(180,110,30,.06);
 }
 
 .task-notice-track{
   display:inline-block;
+
   white-space:nowrap;
+
   padding:11px 0;
   padding-left:100%;
+
   animation:taskNoticeScroll 28s linear infinite;
-  color:#765f18;
+
+  color:#000;
+
   font-size:13px;
-  font-weight:700;
+  font-weight:400;
 }
 
 @keyframes taskNoticeScroll{
+
   from{
     transform:translateX(0);
   }
@@ -112,21 +188,36 @@ body{
   to{
     transform:translateX(-100%);
   }
+
 }
+
+
+/* =====================================================
+   CARD
+===================================================== */
 
 .card{
   background:#fff;
-  border:1px solid #e2e9e7;
+
+  border:1px solid #e4e7e5;
   border-radius:18px;
+
   padding:18px;
   margin-bottom:16px;
+
   box-shadow:0 5px 18px rgba(20,45,40,.04);
 }
+
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
 
 .section-head{
   display:flex;
   align-items:center;
   justify-content:space-between;
+
   gap:10px;
   margin-bottom:15px;
 }
@@ -136,48 +227,83 @@ body{
   font-size:19px;
 }
 
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
 .btn{
   display:inline-flex;
+
   align-items:center;
   justify-content:center;
+
   min-height:44px;
+
   padding:10px 16px;
+
   border-radius:11px;
+
   font-weight:800;
+
   cursor:pointer;
+
   font-family:inherit;
+
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease,
+    opacity .15s ease;
+}
+
+.btn:active{
+  transform:scale(.98);
 }
 
 .btn.primary{
-  background:#073b35;
+  background:#f39a27;
   color:#fff;
-  border:1px solid #073b35;
+  border:1px solid #f39a27;
 }
 
 .btn.secondary{
   background:#fff;
-  color:#073b35;
-  border:1px solid #cfd9d6;
+  color:#d77b0b;
+  border:1px solid #f0c58e;
 }
 
 .btn.action{
   width:100%;
-  background:#073b35;
+
+  background:#f39a27;
   color:#fff;
-  border:1px solid #073b35;
-  margin-top:15px;
-  min-height:48px;
+
+  border:1px solid #f39a27;
+
+  margin-top:16px;
+
+  min-height:49px;
+
   font-size:15px;
+
+  box-shadow:0 5px 14px rgba(243,154,39,.18);
 }
 
 .btn.submit{
   width:100%;
-  background:#d8b45a;
-  color:#17332f;
-  border:1px solid #d8b45a;
+
+  background:#2e9d62;
+  color:#fff;
+
+  border:1px solid #2e9d62;
+
   margin-top:12px;
-  min-height:48px;
+
+  min-height:49px;
+
   font-size:15px;
+
+  box-shadow:0 5px 14px rgba(46,157,98,.15);
 }
 
 .btn:disabled{
@@ -185,36 +311,65 @@ body{
   cursor:not-allowed;
 }
 
+
+/* =====================================================
+   PROGRESS
+===================================================== */
+
 .tasks-progress{
-  background:#f8faf9;
-  border:1px solid #e2e9e7;
+  background:#fafafa;
+
+  border:1px solid #e4e7e5;
   border-radius:14px;
+
   padding:15px;
+
   margin-bottom:16px;
 }
 
 .progress-number{
   font-size:20px;
   font-weight:900;
-  color:#073b35;
+  color:#e48719;
 }
+
+
+/* =====================================================
+   TASK CARD
+===================================================== */
 
 .task-card{
   background:#fff;
-  border:1px solid #e2e9e7;
+
+  border:1px solid #e4e7e5;
   border-radius:16px;
+
   padding:17px;
+
+  box-shadow:0 3px 12px rgba(20,45,40,.03);
+
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease;
+}
+
+.task-card:hover{
+  transform:translateY(-1px);
+  box-shadow:0 7px 20px rgba(20,45,40,.06);
 }
 
 .task-card-top{
   display:flex;
   justify-content:space-between;
   align-items:flex-start;
+
   gap:12px;
 }
 
 .task-title{
   margin:0 0 5px;
+
   font-size:18px;
   font-weight:900;
 }
@@ -226,27 +381,34 @@ body{
 
 .task-reward{
   white-space:nowrap;
+
   font-size:16px;
   font-weight:900;
-  color:#073b35;
+
+  color:#e48719;
 }
 
 .task-description{
   margin:13px 0 0;
+
   color:#536560;
+
   line-height:1.6;
 }
 
 .task-meta{
   margin-top:12px;
+
   font-size:13px;
   color:#71807c;
 }
 
 .task-status{
   margin-top:14px;
+
   font-size:14px;
   font-weight:700;
+
   line-height:1.5;
 }
 
@@ -264,10 +426,15 @@ body{
 
 .task-empty{
   padding:20px;
+
   text-align:center;
+
   color:#71807c;
-  background:#f8faf9;
-  border:1px solid #e2e9e7;
+
+  background:#fafafa;
+
+  border:1px solid #e4e7e5;
+
   border-radius:12px;
 }
 
@@ -276,69 +443,180 @@ body{
   color:#71807c;
 }
 
+
+/* =====================================================
+   SELECTED TASK
+===================================================== */
+
 .selected-task{
-  border:2px solid #073b35;
-  background:#fbfdfc;
+  border:1px solid #f0b66a;
+
+  background:#fffdf9;
+
+  box-shadow:0 8px 24px rgba(190,115,20,.07);
 }
+
+
+/* =====================================================
+   ACTION BOX
+===================================================== */
 
 .action-box{
   margin-top:18px;
+
   padding:16px;
-  background:#f8faf9;
-  border:1px solid #e2e9e7;
-  border-radius:14px;
+
+  background:#fffaf4;
+
+  border:1px solid #f1d2a8;
+
+  border-radius:16px;
 }
+
+
+/* =====================================================
+   ACTION TITLE
+===================================================== */
 
 .action-title{
   font-size:16px;
   font-weight:900;
-  margin-bottom:5px;
+
+  margin-bottom:6px;
+
+  color:#222;
 }
 
 .action-text{
   color:#657773;
+
   font-size:13px;
-  line-height:1.5;
+
+  line-height:1.55;
+
+  margin-bottom:14px;
 }
+
+
+/* =====================================================
+   INDIVIDUAL TASK STEPS
+===================================================== */
 
 .task-step{
   display:flex;
-  gap:10px;
-  align-items:flex-start;
-  margin-top:12px;
+
+  align-items:center;
+
+  gap:12px;
+
+  width:100%;
+
+  margin-top:10px;
+
+  padding:12px 13px;
+
+  background:#fff;
+
+  border:1px solid #eadfd2;
+
+  border-radius:12px;
+
+  box-shadow:0 2px 8px rgba(60,40,20,.035);
+
+  transition:
+    transform .15s ease,
+    box-shadow .15s ease;
+}
+
+.task-step:hover{
+  transform:translateY(-1px);
+
+  box-shadow:0 5px 13px rgba(60,40,20,.06);
 }
 
 .step-number{
-  width:28px;
-  height:28px;
-  min-width:28px;
+  width:31px;
+  height:31px;
+
+  min-width:31px;
+
   border-radius:50%;
-  background:#073b35;
+
+  background:#f39a27;
+
   color:#fff;
+
   display:flex;
+
   align-items:center;
   justify-content:center;
+
   font-size:13px;
+
   font-weight:900;
+
+  box-shadow:0 3px 8px rgba(243,154,39,.2);
 }
 
 .step-text{
+  flex:1;
+
   font-size:14px;
+
   line-height:1.5;
+
+  color:#222;
+
+  min-width:0;
 }
+
+.step-text strong{
+  color:#111;
+}
+
+
+/* =====================================================
+   COMPLETED MESSAGE
+===================================================== */
 
 .completed-message{
   margin-top:14px;
+
   padding:13px;
+
   background:#edf8f1;
+
   border:1px solid #b9dfc6;
+
   border-radius:11px;
+
   color:#17663b;
+
   font-size:14px;
+
   line-height:1.5;
 }
 
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
 @media(max-width:560px){
+
+  .page-topbar{
+    padding:11px 12px;
+  }
+
+  .header-logo{
+    width:40px;
+    height:40px;
+  }
+
+  .back-btn{
+    width:40px;
+    height:40px;
+  }
 
   .container{
     padding:14px 12px 28px;
@@ -346,6 +624,10 @@ body{
 
   .hero{
     padding:18px;
+  }
+
+  .hero h1{
+    font-size:22px;
   }
 
   .card{
@@ -369,86 +651,168 @@ body{
     padding:8px 12px;
   }
 
+  .action-box{
+    padding:13px;
+  }
+
+  .task-step{
+    padding:12px;
+
+    align-items:flex-start;
+  }
+
+  .step-number{
+    margin-top:1px;
+  }
+
 }
-</style></head><body><header class="page-topbar"><button
-class="back-btn"
-type="button"
-onclick="goHome()"
-aria-label="Back to Home"
 
-«»
+</style>
 
-←
+</head>
 
-  </button>  <div class="brand-wrap"><div class="brand">
-  EARNDAILYX
-</div>
+<body>
 
-<div class="page-title">
-  Daily Tasks
-</div>
 
-  </div></header><main class="container">  <section class="hero"><h1>
-  🎯 Daily Tasks
-</h1>
+<!-- =====================================================
+     HEADER
+===================================================== -->
 
-<p>
-  Select a task, complete the action and submit it to earn your reward.
-</p>
-
-  </section>  <!-- TASK WARNING NOTICE -->  <section class="task-notice"><div class="task-notice-track">
-
-  ⚠️ দয়া করে সবাই টাস্ক ভালোভাবে সম্পূর্ণ করবেন, যদি কেউ টাস্ক কম্প্লিট না করে সাবমিট করেন তবে তার আইডি সাসপেন্ড করা হবে।
-
-</div>
-
-  </section>  <section class="card"><div class="section-head">
-
-  <h2>
-    📋 Today's Tasks
-  </h2>
+<header class="page-topbar">
 
   <button
+    class="back-btn"
     type="button"
-    class="btn secondary"
-    id="refreshTasksBtn"
+    onclick="goHome()"
+    aria-label="Back to Home"
   >
-    Refresh
+    ←
   </button>
 
-</div>
 
-<div
-  id="dailyTasksInfo"
-  style="margin-bottom:15px;color:#657773;"
->
-  Loading your daily tasks...
-</div>
+  <img
+    class="header-logo"
+    src="/logo.png"
+    alt="EARNDAILYX Logo"
+  >
 
-<div
-  id="dailyTaskProgress"
-  class="tasks-progress"
->
-  <div class="task-loading">
-    Loading progress...
+
+  <div class="brand-wrap">
+
+    <div class="brand">
+      EARNDAILYX
+    </div>
+
+    <div class="page-title">
+      Daily Tasks
+    </div>
+
   </div>
-</div>
 
-<div
-  id="dailyTasksList"
-  style="display:grid;gap:12px;"
->
-  <div class="task-loading">
-    Loading tasks...
-  </div>
-</div>
+</header>
 
-<div
-  id="dailyTasksStatus"
-  class="task-status"
-></div>
 
-  </section></main><script>
+<main class="container">
+
+
+  <!-- =====================================================
+       HERO
+  ===================================================== -->
+
+  <section class="hero">
+
+    <h1>
+      🎯 Daily Tasks
+    </h1>
+
+    <p>
+      Select a task, complete the action and submit it to earn your reward.
+    </p>
+
+  </section>
+
+
+  <!-- =====================================================
+       TASK WARNING NOTICE
+  ===================================================== -->
+
+  <section class="task-notice">
+
+    <div class="task-notice-track">
+
+      ⚠️ দয়া করে সবাই টাস্ক ভালোভাবে সম্পূর্ণ করবেন, যদি কেউ টাস্ক কম্প্লিট না করে সাবমিট করেন তবে তার আইডি সাসপেন্ড করা হবে।
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       TODAY'S TASKS
+  ===================================================== -->
+
+  <section class="card">
+
+    <div class="section-head">
+
+      <h2>
+        📋 Today's Tasks
+      </h2>
+
+      <button
+        type="button"
+        class="btn secondary"
+        id="refreshTasksBtn"
+      >
+        Refresh
+      </button>
+
+    </div>
+
+
+    <div
+      id="dailyTasksInfo"
+      style="margin-bottom:15px;color:#657773;"
+    >
+      Loading your daily tasks...
+    </div>
+
+
+    <div
+      id="dailyTaskProgress"
+      class="tasks-progress"
+    >
+
+      <div class="task-loading">
+        Loading progress...
+      </div>
+
+    </div>
+
+
+    <div
+      id="dailyTasksList"
+      style="display:grid;gap:12px;"
+    >
+
+      <div class="task-loading">
+        Loading tasks...
+      </div>
+
+    </div>
+
+
+    <div
+      id="dailyTasksStatus"
+      class="task-status"
+    ></div>
+
+  </section>
+
+</main>
+
+
+<script>
 
 const $ = id =>
   document.getElementById(id);
@@ -616,9 +980,7 @@ async function loadDailyTasks(){
 
       list.innerHTML = `
         <div class="task-empty">
-
           No daily tasks are available right now.
-
         </div>
       `;
 
@@ -978,9 +1340,9 @@ function showSelectedTask(){
                   margin-top:15px;
                   padding:12px;
                   border-radius:10px;
-                  background:#fff8e8;
-                  border:1px solid #ead9a5;
-                  color:#765f18;
+                  background:#fff1df;
+                  border:1px solid #f2c48c;
+                  color:#000;
                   line-height:1.5;
                 "
               >
@@ -1259,5 +1621,7 @@ $("refreshTasksBtn")
     loadDailyTasks
   );
 
-</script></body>
+</script>
+
+</body>
 </html>
