@@ -1,15 +1,6 @@
-<!doctype html>
-<html lang="en">
-
-<head>
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-
-<title>EARNDAILYX — Daily Tasks</title>
-
-<link rel="stylesheet" href="/style.css">
-
-<style>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>EARNDAILYX — Daily Tasks</title><link rel="stylesheet" href="/style.css"><style>
 *{
   box-sizing:border-box;
 }
@@ -87,6 +78,40 @@ body{
   margin:0;
   opacity:.86;
   line-height:1.5;
+}
+
+/* =====================================================
+   TASK NOTICE BAR
+===================================================== */
+
+.task-notice{
+  overflow:hidden;
+  background:#fff8e8;
+  border:1px solid #ead9a5;
+  border-radius:14px;
+  margin-bottom:16px;
+  box-shadow:0 4px 14px rgba(80,65,20,.04);
+}
+
+.task-notice-track{
+  display:inline-block;
+  white-space:nowrap;
+  padding:11px 0;
+  padding-left:100%;
+  animation:taskNoticeScroll 28s linear infinite;
+  color:#765f18;
+  font-size:13px;
+  font-weight:700;
+}
+
+@keyframes taskNoticeScroll{
+  from{
+    transform:translateX(0);
+  }
+
+  to{
+    transform:translateX(-100%);
+  }
 }
 
 .card{
@@ -345,113 +370,85 @@ body{
   }
 
 }
-</style>
-</head>
+</style></head><body><header class="page-topbar"><button
+class="back-btn"
+type="button"
+onclick="goHome()"
+aria-label="Back to Home"
 
+«»
 
-<body>
+←
 
-<header class="page-topbar">
+  </button>  <div class="brand-wrap"><div class="brand">
+  EARNDAILYX
+</div>
+
+<div class="page-title">
+  Daily Tasks
+</div>
+
+  </div></header><main class="container">  <section class="hero"><h1>
+  🎯 Daily Tasks
+</h1>
+
+<p>
+  Select a task, complete the action and submit it to earn your reward.
+</p>
+
+  </section>  <!-- TASK WARNING NOTICE -->  <section class="task-notice"><div class="task-notice-track">
+
+  ⚠️ দয়া করে সবাই টাস্ক ভালোভাবে সম্পূর্ণ করবেন, যদি কেউ টাস্ক কম্প্লিট না করে সাবমিট করেন তবে তার আইডি সাসপেন্ড করা হবে।
+
+</div>
+
+  </section>  <section class="card"><div class="section-head">
+
+  <h2>
+    📋 Today's Tasks
+  </h2>
 
   <button
-    class="back-btn"
     type="button"
-    onclick="goHome()"
-    aria-label="Back to Home"
+    class="btn secondary"
+    id="refreshTasksBtn"
   >
-    ←
+    Refresh
   </button>
 
-  <div class="brand-wrap">
+</div>
 
-    <div class="brand">
-      EARNDAILYX
-    </div>
+<div
+  id="dailyTasksInfo"
+  style="margin-bottom:15px;color:#657773;"
+>
+  Loading your daily tasks...
+</div>
 
-    <div class="page-title">
-      Daily Tasks
-    </div>
-
+<div
+  id="dailyTaskProgress"
+  class="tasks-progress"
+>
+  <div class="task-loading">
+    Loading progress...
   </div>
+</div>
 
-</header>
+<div
+  id="dailyTasksList"
+  style="display:grid;gap:12px;"
+>
+  <div class="task-loading">
+    Loading tasks...
+  </div>
+</div>
 
+<div
+  id="dailyTasksStatus"
+  class="task-status"
+></div>
 
-<main class="container">
-
-
-  <section class="hero">
-
-    <h1>
-      🎯 Daily Tasks
-    </h1>
-
-    <p>
-      Select a task, complete the action and submit it to earn your reward.
-    </p>
-
-  </section>
-
-
-  <section class="card">
-
-    <div class="section-head">
-
-      <h2>
-        📋 Today's Tasks
-      </h2>
-
-      <button
-        type="button"
-        class="btn secondary"
-        id="refreshTasksBtn"
-      >
-        Refresh
-      </button>
-
-    </div>
-
-
-    <div
-      id="dailyTasksInfo"
-      style="margin-bottom:15px;color:#657773;"
-    >
-      Loading your daily tasks...
-    </div>
-
-
-    <div
-      id="dailyTaskProgress"
-      class="tasks-progress"
-    >
-      <div class="task-loading">
-        Loading progress...
-      </div>
-    </div>
-
-
-    <div
-      id="dailyTasksList"
-      style="display:grid;gap:12px;"
-    >
-      <div class="task-loading">
-        Loading tasks...
-      </div>
-    </div>
-
-
-    <div
-      id="dailyTasksStatus"
-      class="task-status"
-    ></div>
-
-  </section>
-
-
-</main>
-
-
-<script>
+  </section></main><script>
 
 const $ = id =>
   document.getElementById(id);
@@ -520,18 +517,9 @@ function goHome(){
 
 let currentTask = null;
 
-
-/*
- * This keeps the task selected
- * after the user returns from
- * the external task website.
- */
 let taskStarted = false;
 
 
-/*
- * Load available tasks
- */
 async function loadDailyTasks(){
 
   const info =
@@ -772,12 +760,6 @@ async function loadDailyTasks(){
 }
 
 
-/*
- * User selects a task.
- *
- * We call the existing START API,
- * but do NOT complete the task.
- */
 async function selectDailyTask(taskId){
 
   const status =
@@ -844,10 +826,6 @@ async function selectDailyTask(taskId){
 }
 
 
-/*
- * Show ONLY the Action button
- * after selecting the task.
- */
 function showSelectedTask(){
 
   if(!currentTask) return;
@@ -1036,9 +1014,6 @@ function showSelectedTask(){
 }
 
 
-/*
- * Open external task.
- */
 function openCurrentTask(){
 
   if(!currentTask) return;
@@ -1066,10 +1041,6 @@ function openCurrentTask(){
   }
 
 
-  /*
-   * Remember that the user has
-   * pressed Action.
-   */
   taskStarted = true;
 
 
@@ -1080,9 +1051,6 @@ function openCurrentTask(){
     "Task opened. Complete it, then return here.";
 
 
-  /*
-   * Open the actual task.
-   */
   window.open(
     link,
     "_blank",
@@ -1090,19 +1058,11 @@ function openCurrentTask(){
   );
 
 
-  /*
-   * After Action is pressed,
-   * show the Submit button.
-   */
   showSubmitButton();
 
 }
 
 
-/*
- * Show Submit only after
- * Action has been pressed.
- */
 function showSubmitButton(){
 
   const box =
@@ -1168,9 +1128,6 @@ function showSubmitButton(){
 }
 
 
-/*
- * Submit completed task.
- */
 async function submitCurrentTask(){
 
   if(!currentTask){
@@ -1263,10 +1220,6 @@ async function submitCurrentTask(){
       false;
 
 
-    /*
-     * Refresh progress after
-     * successful completion.
-     */
     setTimeout(
       () => loadDailyTasks(),
       1000
@@ -1297,22 +1250,14 @@ async function submitCurrentTask(){
 }
 
 
-/*
- * Initial load.
- */
 loadDailyTasks();
 
 
-/*
- * Refresh button.
- */
 $("refreshTasksBtn")
   ?.addEventListener(
     "click",
     loadDailyTasks
   );
 
-</script>
-
-</body>
+</script></body>
 </html>
