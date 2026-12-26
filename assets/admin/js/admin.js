@@ -4872,48 +4872,138 @@ if ($("saveReferralSettingsBtn")) {
               }
             );
 
-        }
+window.saveAnnouncement = async function () {
 
+  const title =
+    String($a("announcementTitle")?.value || "").trim();
 
-        showAnnouncementMessage(
-          data?.message ||
-          (
-            announcementEditingId
-              ? "Announcement updated successfully."
-              : "Announcement published successfully."
-          ),
-          false
-        );
+  const message =
+    String($a("announcementMessage")?.value || "").trim();
 
+  const imageUrl =
+    String($a("announcementImage")?.value || "").trim();
 
-        closeAnnouncementForm();
+  const status =
+    String($a("announcementStatus")?.value || "active").trim();
 
+  const id =
+    Number(
+      $a("announcementId")?.value ||
+      announcementEditingId ||
+      0
+    );
 
-        await loadAnnouncements();
+  if (!title) {
+    showAnnouncementMessage(
+      "Announcement title is required.",
+      true
+    );
+    return;
+  }
 
+  if (!message) {
+    showAnnouncementMessage(
+      "Announcement message is required.",
+      true
+    );
+    return;
+  }
 
-      } catch (error) {
+  if (title.length > 200) {
+    showAnnouncementMessage(
+      "Announcement title is too long.",
+      true
+    );
+    return;
+  }
 
-        showAnnouncementMessage(
-          error?.message ||
-          "Failed to save announcement.",
-          true
-        );
+  if (message.length > 5000) {
+    showAnnouncementMessage(
+      "Announcement message is too long.",
+      true
+    );
+    return;
+  }
 
-      } finally {
+  if (
+    imageUrl &&
+    !/^https?:\/\/.+/i.test(imageUrl)
+  ) {
+    showAnnouncementMessage(
+      "Please enter a valid image URL beginning with http:// or https://.",
+      true
+    );
+    return;
+  }
 
-        if (button) {
-          button.disabled = false;
+  const button =
+    $a("saveAnnouncementBtn");
 
-          button.textContent =
-            announcementEditingId
-              ? "Save Changes"
-              : "Publish Announcement";
-        }
+  if (button) {
+    button.disabled = true;
+    button.textContent =
+      id > 0
+        ? "Saving..."
+        : "Publishing...";
+  }
 
-      }
+  try {
 
+    const payload = {
+      id: id > 0 ? id : 0,
+      title,
+      message,
+      image_url: imageUrl || null,
+      status:
+        status === "inactive"
+          ? "inactive"
+          : "active"
     };
+
+    const data =
+      await api(
+        "/api/admin/announcements",
+        {
+          method: "POST",
+          body: JSON.stringify(payload)
+        }
+      );
+
+    showAnnouncementMessage(
+      data?.message ||
+      (
+        id > 0
+          ? "Announcement updated successfully."
+          : "Announcement published successfully."
+      ),
+      false
+    );
+
+    closeAnnouncementForm();
+
+    await loadAnnouncements();
+
+  } catch (error) {
+
+    showAnnouncementMessage(
+      error?.message ||
+      "Failed to save announcement.",
+      true
+    );
+
+  } finally {
+
+    if (button) {
+      button.disabled = false;
+      button.textContent =
+        id > 0
+          ? "Save Changes"
+          : "Publish Announcement";
+    }
+
+  }
+
+};
 
 
   /* =======================================================
