@@ -1,11 +1,16 @@
-<!doctype html><html lang="en"><head>
-  <meta charset="utf-8"><meta
-name="viewport"
-content="width=device-width,initial-scale=1"
+<!doctype html>
+<html lang="en">
 
-«»
+<head>
+  <meta charset="utf-8">
 
-  <title>EARNDAILYX - Referral System</title>  <link rel="stylesheet" href="/style.css">  <style>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+
+  <title>EARNDAILYX - Referral System</title>
+
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
     *{
       box-sizing:border-box;
     }
@@ -75,10 +80,8 @@ content="width=device-width,initial-scale=1"
       border:0;
       background:transparent;
       color:#fff;
-
       font-size:27px;
       line-height:1;
-
       padding:4px 7px;
       cursor:pointer;
     }
@@ -120,7 +123,6 @@ content="width=device-width,initial-scale=1"
       );
 
       color:#fff;
-
       border-radius:20px;
       padding:22px;
 
@@ -172,7 +174,6 @@ content="width=device-width,initial-scale=1"
       border:1px solid rgba(255,255,255,.18);
 
       border-radius:12px;
-
       padding:12px;
 
       font-size:14px;
@@ -228,10 +229,8 @@ content="width=device-width,initial-scale=1"
 
     .summary-box small{
       display:block;
-
       font-size:10px;
       font-weight:500;
-
       opacity:.72;
       margin-bottom:5px;
     }
@@ -243,16 +242,13 @@ content="width=device-width,initial-scale=1"
     }
 
     /* =====================================================
-       CARDS
+       NORMAL CARDS
     ===================================================== */
 
     .card{
       background:#fff;
-
       border-radius:18px;
-
       padding:18px;
-
       margin-bottom:14px;
 
       box-shadow:0 4px 18px rgba(12,48,42,.06);
@@ -271,8 +267,24 @@ content="width=device-width,initial-scale=1"
     }
 
     /* =====================================================
-       REFERRAL LINK
+       SECTION 2 — REFERRAL LINK
+       YELLOW DASHBOARD
     ===================================================== */
+
+    .referral-link-card{
+      background:#d8b45a !important;
+      border:1px solid #c49f40 !important;
+
+      box-shadow:
+        0 6px 18px
+        rgba(170,130,35,.16) !important;
+
+      color:#000 !important;
+    }
+
+    .referral-link-card h2{
+      color:#000 !important;
+    }
 
     .link-row{
       display:flex;
@@ -283,28 +295,28 @@ content="width=device-width,initial-scale=1"
       min-width:0;
       flex:1;
 
-      border:1px solid #d7e1de;
+      border:1px solid #b99536 !important;
 
       border-radius:12px;
 
       padding:12px;
 
-      color:#52635f;
-      background:#f8faf9;
+      color:#000 !important;
+      background:#fff !important;
 
       font-size:12px;
       outline:none;
     }
 
-    .small-btn{
-      border:1px solid #d7e1de;
+    .referral-link-card .small-btn{
+      border:1px solid #000 !important;
 
-      background:#fff;
-      color:#073b35;
+      background:#000 !important;
+      color:#fff !important;
 
       border-radius:11px;
 
-      padding:10px 12px;
+      padding:10px 13px;
 
       font-size:12px;
       font-weight:800;
@@ -314,8 +326,24 @@ content="width=device-width,initial-scale=1"
     }
 
     /* =====================================================
-       COMMISSION LEVELS
+       SECTION 3 — COMMISSION LEVELS
+       YELLOW DASHBOARD
     ===================================================== */
+
+    .commission-level-card{
+      background:#d8b45a !important;
+      border:1px solid #c49f40 !important;
+
+      box-shadow:
+        0 6px 18px
+        rgba(170,130,35,.16) !important;
+
+      color:#000 !important;
+    }
+
+    .commission-level-card h2{
+      color:#000 !important;
+    }
 
     .levels{
       display:grid;
@@ -324,13 +352,15 @@ content="width=device-width,initial-scale=1"
     }
 
     .level{
-      background:#f4f7f6;
+      background:#f5d77f !important;
 
       border-radius:13px;
 
       padding:14px;
 
-      border:1px solid #e7eeeb;
+      border:1px solid #c49f40 !important;
+
+      color:#000 !important;
     }
 
     .level-top{
@@ -342,10 +372,12 @@ content="width=device-width,initial-scale=1"
 
       font-size:13px;
       font-weight:800;
+
+      color:#000 !important;
     }
 
     .level-top strong{
-      color:#073b35;
+      color:#000 !important;
       font-size:12px;
       white-space:nowrap;
     }
@@ -353,7 +385,7 @@ content="width=device-width,initial-scale=1"
     .level-earned{
       margin-top:9px;
 
-      color:#073b35;
+      color:#000 !important;
 
       font-size:14px;
       font-weight:800;
@@ -362,12 +394,13 @@ content="width=device-width,initial-scale=1"
     .level small{
       display:block;
 
-      color:#7a8884;
+      color:#000 !important;
 
       font-size:11px;
       line-height:1.45;
 
       margin-top:5px;
+      opacity:.72;
     }
 
     /* =====================================================
@@ -629,286 +662,373 @@ content="width=device-width,initial-scale=1"
       .card{
         padding:16px;
       }
+
+      .referral-link-card,
+      .commission-level-card{
+        padding:16px;
+      }
     }
-
-  </style></head><body><header class="topbar">  <div class="brand"><img
-  src="/logo.png"
-  class="brand-logo"
-  alt="EARNDAILYX"
->
-
-<div>
-  EARNDAILYX
-</div>
-
-  </div><button
-class="menu-btn"
-type="button"
-onclick="openMenu()"
-aria-label="Open menu"
-
-«»
-
-⋮
-
-  </button></header><div
-  id="menuOverlay"
-  class="menu-overlay"
-  onclick="closeMenu()"
-></div><aside
-  id="menu"
-  class="menu"
->  <div class="menu-head"><button
-  class="close"
-  type="button"
-  onclick="closeMenu()"
->
-  ×
-</button>
-
-<div class="menu-title">
-  EARNDAILYX
-</div>
-
-<div class="menu-sub">
-  Customer Menu
-</div>
-
-  </div><button
-class="menu-item"
-onclick="go('/dashboard.html')"
-
-«»
-
-🏠
-<span>Home</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/announcements.html')"
-
-«»
-
-📢
-<span>Announcements</span>
-
-  </button>  <div class="divider"></div><button
-class="menu-item"
-onclick="go('/business-chat.html')"
-
-«»
-
-💬
-<span>Business Chat</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/vip.html')"
-
-«»
-
-⭐
-<span>VIP Membership</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/earnings.html')"
-
-«»
-
-💰
-<span>Earnings History</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/daily-tasks.html')"
-
-«»
-
-🎯
-<span>Daily Tasks</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/referrals.html')"
-
-«»
-
-🔗
-<span>Referral System</span>
-
-  </button><button
-class="menu-item"
-onclick="go('/withdraw.html')"
-
-«»
-
-💸
-<span>Withdraw Earnings</span>
-
-  </button>  <div class="divider"></div><button
-class="menu-item"
-onclick="logoutCustomer()"
-
-«»
-
-🚪
-<span>Logout</span>
-
-  </button></aside><main class="page"><a
-class="back"
-href="/dashboard.html"
-
-«»
-
-← Home
-
-  </a>  <section class="hero"><div class="hero-kicker">
-  GROW YOUR NETWORK
-</div>
-
-<h1>
-  🔗 Referral System
-</h1>
-
-<p>
-  Invite friends and earn commissions when
-  your referrals become valid VIP members.
-</p>
+  </style>
+</head>
 
 
-<div class="code-box">
+<body>
 
-  <div
-    id="referralCode"
-    class="code"
-  >
-    Loading...
+<header class="topbar">
+
+  <div class="brand">
+
+    <img
+      src="/logo.png"
+      class="brand-logo"
+      alt="EARNDAILYX"
+    >
+
+    <div>
+      EARNDAILYX
+    </div>
+
   </div>
 
 
   <button
-    id="copyCodeBtn"
-    class="copy"
+    class="menu-btn"
     type="button"
-    onclick="copyReferralCode()"
+    onclick="openMenu()"
+    aria-label="Open menu"
   >
-    Copy
+    ⋮
   </button>
 
-</div>
-
-
-<div class="summary">
-
-  <div class="summary-box">
-
-    <small>
-      Total Referrals
-    </small>
-
-    <strong id="totalReferrals">
-      0
-    </strong>
-
-  </div>
-
-
-  <div class="summary-box">
-
-    <small>
-      Valid VIP
-    </small>
-
-    <strong id="validReferrals">
-      0
-    </strong>
-
-  </div>
-
-
-  <div class="summary-box">
-
-    <small>
-      Earned
-    </small>
-
-    <strong id="totalEarnings">
-      ৳0
-    </strong>
-
-  </div>
-
-</div>
-
-  </section>  <section class="card"><h2>
-  📎 Referral Link
-</h2>
-
-
-<div class="link-row">
-
-  <input
-    id="referralLink"
-    class="link-input"
-    readonly
-    value="Loading..."
-  >
-
-
-  <button
-    class="small-btn"
-    type="button"
-    onclick="copyReferralLink()"
-  >
-    Copy
-  </button>
-
-</div>
-
-  </section>  <section class="card"><h2>
-  💎 Commission Levels
-</h2>
+</header>
 
 
 <div
-  id="levels"
-  class="levels"
+  id="menuOverlay"
+  class="menu-overlay"
+  onclick="closeMenu()"
+></div>
+
+
+<aside
+  id="menu"
+  class="menu"
 >
 
-  <div class="empty">
-    Loading commission levels...
+  <div class="menu-head">
+
+    <button
+      class="close"
+      type="button"
+      onclick="closeMenu()"
+    >
+      ×
+    </button>
+
+    <div class="menu-title">
+      EARNDAILYX
+    </div>
+
+    <div class="menu-sub">
+      Customer Menu
+    </div>
+
   </div>
 
-</div>
 
-  </section>  <section class="card"><h2>
-  👥 My Referrals
-</h2>
-
-
-<div id="referrals">
-
-  <div class="empty">
-    Loading referrals...
-  </div>
-
-</div>
-
-  </section>  <section class="card"><h2>
-  💰 Commission History
-</h2>
+  <button
+    class="menu-item"
+    onclick="go('/dashboard.html')"
+  >
+    🏠
+    <span>Home</span>
+  </button>
 
 
-<div id="commissions">
+  <button
+    class="menu-item"
+    onclick="go('/announcements.html')"
+  >
+    📢
+    <span>Announcements</span>
+  </button>
 
-  <div class="empty">
-    Loading commissions...
-  </div>
 
-</div>
+  <div class="divider"></div>
 
-  </section></main><script>
+
+  <button
+    class="menu-item"
+    onclick="go('/business-chat.html')"
+  >
+    💬
+    <span>Business Chat</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/vip.html')"
+  >
+    ⭐
+    <span>VIP Membership</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/earnings.html')"
+  >
+    💰
+    <span>Earnings History</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/daily-tasks.html')"
+  >
+    🎯
+    <span>Daily Tasks</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/referrals.html')"
+  >
+    🔗
+    <span>Referral System</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/withdraw.html')"
+  >
+    💸
+    <span>Withdraw Earnings</span>
+  </button>
+
+
+  <div class="divider"></div>
+
+
+  <button
+    class="menu-item"
+    onclick="logoutCustomer()"
+  >
+    🚪
+    <span>Logout</span>
+  </button>
+
+</aside>
+
+
+<main class="page">
+
+
+  <a
+    class="back"
+    href="/dashboard.html"
+  >
+    ← Home
+  </a>
+
+
+  <!-- =====================================================
+       SECTION 1 — REFERRAL OVERVIEW
+  ====================================================== -->
+
+  <section class="hero">
+
+    <div class="hero-kicker">
+      GROW YOUR NETWORK
+    </div>
+
+    <h1>
+      🔗 Referral System
+    </h1>
+
+    <p>
+      Invite friends and earn commissions when
+      your referrals become valid VIP members.
+    </p>
+
+
+    <div class="code-box">
+
+      <div
+        id="referralCode"
+        class="code"
+      >
+        Loading...
+      </div>
+
+
+      <button
+        id="copyCodeBtn"
+        class="copy"
+        type="button"
+        onclick="copyReferralCode()"
+      >
+        Copy
+      </button>
+
+    </div>
+
+
+    <div class="summary">
+
+      <div class="summary-box">
+
+        <small>
+          Total Referrals
+        </small>
+
+        <strong id="totalReferrals">
+          0
+        </strong>
+
+      </div>
+
+
+      <div class="summary-box">
+
+        <small>
+          Valid VIP
+        </small>
+
+        <strong id="validReferrals">
+          0
+        </strong>
+
+      </div>
+
+
+      <div class="summary-box">
+
+        <small>
+          Earned
+        </small>
+
+        <strong id="totalEarnings">
+          ৳0
+        </strong>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SECTION 2 — REFERRAL LINK
+  ====================================================== -->
+
+  <section class="card referral-link-card">
+
+    <h2>
+      📎 Referral Link
+    </h2>
+
+
+    <div class="link-row">
+
+      <input
+        id="referralLink"
+        class="link-input"
+        readonly
+        value="Loading..."
+      >
+
+
+      <button
+        class="small-btn"
+        type="button"
+        onclick="copyReferralLink()"
+      >
+        Copy
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SECTION 3 — COMMISSION LEVELS
+  ====================================================== -->
+
+  <section class="card commission-level-card">
+
+    <h2>
+      💎 Commission Levels
+    </h2>
+
+
+    <div
+      id="levels"
+      class="levels"
+    >
+
+      <div class="empty">
+        Loading commission levels...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SECTION 4 — MY REFERRALS
+  ====================================================== -->
+
+  <section class="card">
+
+    <h2>
+      👥 My Referrals
+    </h2>
+
+
+    <div id="referrals">
+
+      <div class="empty">
+        Loading referrals...
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================
+       SECTION 5 — COMMISSION HISTORY
+  ====================================================== -->
+
+  <section class="card">
+
+    <h2>
+      💰 Commission History
+    </h2>
+
+
+    <div id="commissions">
+
+      <div class="empty">
+        Loading commissions...
+      </div>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
 
   let referralData = null;
 
@@ -918,9 +1038,7 @@ href="/dashboard.html"
   ===================================================== */
 
   function go(path) {
-
     window.location.href = path;
-
   }
 
 
@@ -964,14 +1082,12 @@ href="/dashboard.html"
       await fetch(
         path,
         {
-          credentials: "include",
+          credentials:"include",
 
           ...options,
 
-          headers: {
-            "Content-Type":
-              "application/json",
-
+          headers:{
+            "Content-Type":"application/json",
             ...(options.headers || {})
           }
         }
@@ -997,9 +1113,7 @@ href="/dashboard.html"
     }
 
 
-    if (
-      response.status === 401
-    ) {
+    if(response.status === 401){
 
       window.location.href =
         "/login.html";
@@ -1011,10 +1125,10 @@ href="/dashboard.html"
     }
 
 
-    if (
+    if(
       !response.ok ||
       data.success === false
-    ) {
+    ){
 
       throw new Error(
         data.error ||
@@ -1033,18 +1147,18 @@ href="/dashboard.html"
      SECURITY
   ===================================================== */
 
-  function escapeHtml(value) {
+  function escapeHtml(value){
 
     return String(
       value ?? ""
     ).replace(
       /[&<>"']/g,
       c => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
       }[c])
     );
 
@@ -1055,7 +1169,7 @@ href="/dashboard.html"
      MONEY
   ===================================================== */
 
-  function amount(value) {
+  function amount(value){
 
     return "৳" +
       Number(value || 0)
@@ -1068,12 +1182,10 @@ href="/dashboard.html"
      DATE
   ===================================================== */
 
-  function formatDate(value) {
+  function formatDate(value){
 
-    if (!value) {
-
+    if(!value){
       return "Date unavailable";
-
     }
 
 
@@ -1085,15 +1197,15 @@ href="/dashboard.html"
       new Date(
         raw.includes("T")
           ? raw
-          : raw.replace(" ", "T") + "Z"
+          : raw.replace(" ","T") + "Z"
       );
 
 
-    if (
+    if(
       Number.isNaN(
         date.getTime()
       )
-    ) {
+    ){
 
       return raw;
 
@@ -1103,11 +1215,11 @@ href="/dashboard.html"
     return date.toLocaleString(
       "en-BD",
       {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit"
+        day:"2-digit",
+        month:"short",
+        year:"numeric",
+        hour:"2-digit",
+        minute:"2-digit"
       }
     );
 
@@ -1118,12 +1230,10 @@ href="/dashboard.html"
      REFERRAL LINK
   ===================================================== */
 
-  function buildReferralLink(code) {
+  function buildReferralLink(code){
 
-    if (!code) {
-
+    if(!code){
       return "";
-
     }
 
 
@@ -1140,7 +1250,7 @@ href="/dashboard.html"
      SUMMARY
   ===================================================== */
 
-  function renderSummary(data) {
+  function renderSummary(data){
 
     const r =
       data.referral || {};
@@ -1191,23 +1301,23 @@ href="/dashboard.html"
      COMMISSION LEVELS
   ===================================================== */
 
-  function renderLevels(levels, commissions) {
+  function renderLevels(levels, commissions){
 
     const box =
       document.getElementById("levels");
 
 
     const earnedByLevel = {
-      1: 0,
-      2: 0,
-      3: 0,
-      4: 0
+      1:0,
+      2:0,
+      3:0,
+      4:0
     };
 
 
-    if (
+    if(
       Array.isArray(commissions)
-    ) {
+    ){
 
       commissions.forEach(
         item => {
@@ -1226,9 +1336,9 @@ href="/dashboard.html"
             );
 
 
-          if (
+          if(
             earnedByLevel[generation] !== undefined
-          ) {
+          ){
 
             earnedByLevel[generation] +=
               value;
@@ -1242,19 +1352,19 @@ href="/dashboard.html"
 
 
     const configured = {
-      1: null,
-      2: null,
-      3: null,
-      4: null
+      1:null,
+      2:null,
+      3:null,
+      4:null
     };
 
 
-    if (
+    if(
       Array.isArray(levels)
-    ) {
+    ){
 
       levels.forEach(
-        (level, index) => {
+        (level,index) => {
 
           const generation =
             Number(
@@ -1273,10 +1383,10 @@ href="/dashboard.html"
             null;
 
 
-          if (
+          if(
             configured[generation] === null &&
             configuredAmount !== null
-          ) {
+          ){
 
             configured[generation] =
               Number(
@@ -1292,15 +1402,15 @@ href="/dashboard.html"
 
 
     const levelDescriptions = {
-      1: "Direct VIP referral",
-      2: "Second generation referral",
-      3: "Third generation referral",
-      4: "Fourth generation referral"
+      1:"Direct VIP referral",
+      2:"Second generation referral",
+      3:"Third generation referral",
+      4:"Fourth generation referral"
     };
 
 
     box.innerHTML =
-      [1, 2, 3, 4]
+      [1,2,3,4]
         .map(
           generation => {
 
@@ -1357,7 +1467,7 @@ href="/dashboard.html"
      REFERRALS
   ===================================================== */
 
-  function renderReferrals(items) {
+  function renderReferrals(items){
 
     const box =
       document.getElementById(
@@ -1365,18 +1475,17 @@ href="/dashboard.html"
       );
 
 
-    if (
+    if(
       !items ||
       !items.length
-    ) {
+    ){
 
-      box.innerHTML =
-        `
-          <div class="empty">
-            No referrals yet.<br>
-            Share your referral link to invite new members.
-          </div>
-        `;
+      box.innerHTML = `
+        <div class="empty">
+          No referrals yet.<br>
+          Share your referral link to invite new members.
+        </div>
+      `;
 
       return;
 
@@ -1436,7 +1545,6 @@ href="/dashboard.html"
 
                   </div>
 
-
                   <span
                     class="badge ${
                       valid
@@ -1469,7 +1577,7 @@ href="/dashboard.html"
      COMMISSION HISTORY
   ===================================================== */
 
-  function renderCommissions(items) {
+  function renderCommissions(items){
 
     const box =
       document.getElementById(
@@ -1477,17 +1585,16 @@ href="/dashboard.html"
       );
 
 
-    if (
+    if(
       !items ||
       !items.length
-    ) {
+    ){
 
-      box.innerHTML =
-        `
-          <div class="empty">
-            No referral commissions yet.
-          </div>
-        `;
+      box.innerHTML = `
+        <div class="empty">
+          No referral commissions yet.
+        </div>
+      `;
 
       return;
 
@@ -1527,12 +1634,11 @@ href="/dashboard.html"
                     </div>
 
                     <div class="meta">
-                      ${
-                        formatDate(
-                          item.created_at ||
-                          item.date
-                        )
-                      }
+
+                      ${formatDate(
+                        item.created_at ||
+                        item.date
+                      )}
 
                       ${
                         item.status
@@ -1542,6 +1648,7 @@ href="/dashboard.html"
                             )
                           : ""
                       }
+
                     </div>
 
                   </div>
@@ -1569,23 +1676,20 @@ href="/dashboard.html"
      COPY
   ===================================================== */
 
-  async function copyText(
-    text,
-    button
-  ) {
+  async function copyText(text,button){
 
-    if (
+    if(
       !text ||
       text === "Loading..." ||
       text === "Not available"
-    ) {
+    ){
 
       return;
 
     }
 
 
-    try {
+    try{
 
       await navigator
         .clipboard
@@ -1602,15 +1706,17 @@ href="/dashboard.html"
 
       setTimeout(
         () => {
+
           button.textContent =
             old;
+
         },
         1200
       );
 
     }
 
-    catch {
+    catch{
 
       alert(
         "Copy failed. Please copy it manually."
@@ -1621,7 +1727,7 @@ href="/dashboard.html"
   }
 
 
-  function copyReferralCode() {
+  function copyReferralCode(){
 
     const code =
       document
@@ -1642,7 +1748,7 @@ href="/dashboard.html"
   }
 
 
-  function copyReferralLink() {
+  function copyReferralLink(){
 
     const input =
       document.getElementById(
@@ -1652,7 +1758,7 @@ href="/dashboard.html"
 
     const button =
       document.querySelector(
-        ".small-btn"
+        ".referral-link-card .small-btn"
       );
 
 
@@ -1668,9 +1774,9 @@ href="/dashboard.html"
      LOAD REFERRAL DATA
   ===================================================== */
 
-  async function loadReferrals() {
+  async function loadReferrals(){
 
-    try {
+    try{
 
       const data =
         await api(
@@ -1712,8 +1818,7 @@ href="/dashboard.html"
 
     }
 
-
-    catch (error) {
+    catch(error){
 
       const message =
         escapeHtml(
@@ -1754,24 +1859,24 @@ href="/dashboard.html"
      LOGOUT
   ===================================================== */
 
-  async function logoutCustomer() {
+  async function logoutCustomer(){
 
     closeMenu();
 
 
-    try {
+    try{
 
       await fetch(
         "/api/logout",
         {
-          method: "POST",
-          credentials: "include"
+          method:"POST",
+          credentials:"include"
         }
       );
 
     }
 
-    catch (e) {}
+    catch(e){}
 
 
     window.location.href =
@@ -1786,5 +1891,7 @@ href="/dashboard.html"
 
   loadReferrals();
 
-</script></body>
+</script>
+
+</body>
 </html>
