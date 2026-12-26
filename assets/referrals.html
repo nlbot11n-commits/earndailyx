@@ -2,677 +2,702 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-
-  <title>EARNDAILYX - Referral System</title>
-
-  <link rel="stylesheet" href="/style.css">
-
-  <style>
-    *{
-      box-sizing:border-box;
-    }
-
-    body{
-      margin:0;
-      background:#f4f7f6;
-      color:#173b36;
-      font-family:
-        Inter,
-        system-ui,
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-      -webkit-font-smoothing:antialiased;
-    }
-
-    button,
-    input{
-      font:inherit;
-    }
-
-    /* =====================================================
-       TOPBAR
-    ===================================================== */
-
-    .topbar{
-      height:64px;
-      background:#073b35;
-      color:#fff;
-
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-
-      padding:0 16px;
-
-      position:sticky;
-      top:0;
-      z-index:20;
-
-      box-shadow:0 2px 12px rgba(0,0,0,.10);
-    }
-
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:10px;
-
-      font-size:16px;
-      font-weight:800;
-      letter-spacing:.3px;
-    }
-
-    .brand-logo{
-      width:38px;
-      height:38px;
-      object-fit:contain;
-      display:block;
-      border-radius:9px;
-      background:#fff;
-      padding:3px;
-    }
-
-    .menu-btn{
-      border:0;
-      background:transparent;
-      color:#fff;
-      font-size:27px;
-      line-height:1;
-      padding:4px 7px;
-      cursor:pointer;
-    }
-
-    /* =====================================================
-       PAGE
-    ===================================================== */
-
-    .page{
-      width:100%;
-      max-width:680px;
-      margin:0 auto;
-      padding:18px 14px 40px;
-    }
-
-    .back{
-      display:inline-flex;
-      align-items:center;
-      gap:6px;
-
-      color:#073b35;
-      text-decoration:none;
-
-      font-size:14px;
-      font-weight:700;
-
-      margin-bottom:14px;
-    }
-
-    /* =====================================================
-       HERO
-    ===================================================== */
-
-    .hero{
-      background:linear-gradient(
-        135deg,
-        #073b35,
-        #0b5148
-      );
-
-      color:#fff;
-      border-radius:20px;
-      padding:22px;
-
-      box-shadow:0 8px 24px rgba(7,59,53,.14);
-
-      margin-bottom:16px;
-    }
-
-    .hero-kicker{
-      font-size:11px;
-      font-weight:700;
-      letter-spacing:.8px;
-      opacity:.72;
-      margin-bottom:6px;
-    }
-
-    .hero h1{
-      margin:0 0 7px;
-      font-size:26px;
-      line-height:1.25;
-      font-weight:800;
-    }
-
-    .hero p{
-      margin:0;
-      opacity:.88;
-      line-height:1.55;
-      font-size:13px;
-      font-weight:400;
-    }
-
-    /* =====================================================
-       REFERRAL CODE
-    ===================================================== */
-
-    .code-box{
-      display:flex;
-      align-items:center;
-      gap:8px;
-      margin-top:17px;
-    }
-
-    .code{
-      flex:1;
-      min-width:0;
-
-      background:rgba(255,255,255,.10);
-
-      border:1px solid rgba(255,255,255,.18);
-
-      border-radius:12px;
-      padding:12px;
-
-      font-size:14px;
-      font-weight:800;
-      letter-spacing:1px;
-
-      overflow:hidden;
-      text-overflow:ellipsis;
-      white-space:nowrap;
-    }
-
-    .copy{
-      border:0;
-
-      background:#d8b45a;
-      color:#073b35;
-
-      border-radius:11px;
-
-      padding:11px 14px;
-
-      font-size:13px;
-      font-weight:800;
-
-      cursor:pointer;
-      white-space:nowrap;
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>EARNDAILYX - Referral System</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  background:#f4f7f6;
+  color:#173b36;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+button,
+input{
+  font:inherit;
+}
+
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.topbar{
+  height:64px;
+  background:#073b35;
+  color:#fff;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  padding:0 16px;
+
+  position:sticky;
+  top:0;
+  z-index:20;
+
+  box-shadow:0 2px 12px rgba(0,0,0,.10);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+
+  font-size:16px;
+  font-weight:800;
+  letter-spacing:.3px;
+}
+
+.brand-logo{
+  width:38px;
+  height:38px;
+  object-fit:contain;
+  display:block;
+  border-radius:9px;
+  background:#fff;
+  padding:3px;
+}
+
+.menu-btn{
+  border:0;
+  background:transparent;
+  color:#fff;
+  font-size:27px;
+  line-height:1;
+  padding:4px 7px;
+  cursor:pointer;
+}
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+.page{
+  width:100%;
+  max-width:680px;
+  margin:0 auto;
+  padding:18px 14px 40px;
+}
 
-    .copy:active,
-    .small-btn:active{
-      transform:scale(.97);
-    }
+.back{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
 
-    /* =====================================================
-       SUMMARY
-    ===================================================== */
+  color:#073b35;
+  text-decoration:none;
 
-    .summary{
-      display:grid;
-      grid-template-columns:repeat(3,1fr);
-      gap:9px;
-      margin-top:16px;
-    }
+  font-size:14px;
+  font-weight:700;
 
-    .summary-box{
-      background:rgba(255,255,255,.10);
+  margin-bottom:14px;
+}
 
-      border:1px solid rgba(255,255,255,.12);
 
-      border-radius:13px;
-      padding:11px;
-    }
+/* =====================================================
+   HERO
+===================================================== */
 
-    .summary-box small{
-      display:block;
-      font-size:10px;
-      font-weight:500;
-      opacity:.72;
-      margin-bottom:5px;
-    }
+.hero{
+  background:linear-gradient(
+    135deg,
+    #073b35,
+    #0b5148
+  );
 
-    .summary-box strong{
-      display:block;
-      font-size:17px;
-      font-weight:800;
-    }
+  color:#fff;
+  border-radius:20px;
+  padding:22px;
 
-    /* =====================================================
-       NORMAL CARDS
-    ===================================================== */
+  box-shadow:0 8px 24px rgba(7,59,53,.14);
 
-    .card{
-      background:#fff;
-      border-radius:18px;
-      padding:18px;
-      margin-bottom:14px;
+  margin-bottom:16px;
+}
 
-      box-shadow:0 4px 18px rgba(12,48,42,.06);
+.hero-kicker{
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.8px;
 
-      border:1px solid rgba(7,59,53,.06);
-    }
+  /* GOLD YELLOW */
+  color:#d8b45a !important;
 
-    .card h2{
-      font-size:17px;
-      line-height:1.3;
+  margin-bottom:6px;
+}
 
-      margin:0 0 14px;
+.hero h1{
+  margin:0 0 7px;
 
-      font-weight:800;
-      color:#173b36;
-    }
+  font-size:26px;
+  line-height:1.25;
+  font-weight:800;
 
-    /* =====================================================
-       SECTION 2 — REFERRAL LINK
-       YELLOW DASHBOARD
-    ===================================================== */
+  /* GOLD YELLOW */
+  color:#d8b45a !important;
+}
 
-    .referral-link-card{
-      background:#d8b45a !important;
-      border:1px solid #c49f40 !important;
+.hero p{
+  margin:0;
 
-      box-shadow:
-        0 6px 18px
-        rgba(170,130,35,.16) !important;
+  /* DEEP WHITE */
+  color:#f8faf9 !important;
 
-      color:#000 !important;
-    }
+  opacity:1 !important;
 
-    .referral-link-card h2{
-      color:#000 !important;
-    }
+  line-height:1.55;
+  font-size:13px;
+  font-weight:400;
+}
 
-    .link-row{
-      display:flex;
-      gap:8px;
-    }
 
-    .link-input{
-      min-width:0;
-      flex:1;
+/* =====================================================
+   REFERRAL CODE
+===================================================== */
 
-      border:1px solid #b99536 !important;
+.code-box{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  margin-top:17px;
+}
 
-      border-radius:12px;
+.code{
+  flex:1;
+  min-width:0;
 
-      padding:12px;
+  background:rgba(255,255,255,.10);
 
-      color:#000 !important;
-      background:#fff !important;
+  border:1px solid rgba(255,255,255,.18);
 
-      font-size:12px;
-      outline:none;
-    }
+  border-radius:12px;
+  padding:12px;
 
-    .referral-link-card .small-btn{
-      border:1px solid #000 !important;
+  font-size:14px;
+  font-weight:800;
+  letter-spacing:1px;
 
-      background:#000 !important;
-      color:#fff !important;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
 
-      border-radius:11px;
+.copy{
+  border:0;
 
-      padding:10px 13px;
+  background:#d8b45a;
+  color:#073b35;
 
-      font-size:12px;
-      font-weight:800;
+  border-radius:11px;
 
-      cursor:pointer;
-      white-space:nowrap;
-    }
+  padding:11px 14px;
 
-    /* =====================================================
-       SECTION 3 — COMMISSION LEVELS
-       YELLOW DASHBOARD
-    ===================================================== */
+  font-size:13px;
+  font-weight:800;
 
-    .commission-level-card{
-      background:#d8b45a !important;
-      border:1px solid #c49f40 !important;
+  cursor:pointer;
+  white-space:nowrap;
+}
 
-      box-shadow:
-        0 6px 18px
-        rgba(170,130,35,.16) !important;
+.copy:active,
+.small-btn:active{
+  transform:scale(.97);
+}
 
-      color:#000 !important;
-    }
 
-    .commission-level-card h2{
-      color:#000 !important;
-    }
+/* =====================================================
+   SUMMARY
+===================================================== */
 
-    .levels{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:10px;
-    }
+.summary{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-top:16px;
+}
 
-    .level{
-      background:#f5d77f !important;
+.summary-box{
+  background:rgba(255,255,255,.10);
 
-      border-radius:13px;
+  border:1px solid rgba(255,255,255,.12);
 
-      padding:14px;
+  border-radius:13px;
+  padding:11px;
+}
 
-      border:1px solid #c49f40 !important;
+.summary-box small{
+  display:block;
+  font-size:10px;
+  font-weight:500;
+  opacity:.72;
+  margin-bottom:5px;
+}
 
-      color:#000 !important;
-    }
+.summary-box strong{
+  display:block;
+  font-size:17px;
+  font-weight:800;
+}
 
-    .level-top{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
 
-      gap:8px;
+/* =====================================================
+   NORMAL CARDS
+===================================================== */
 
-      font-size:13px;
-      font-weight:800;
+.card{
+  background:#fff;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:14px;
 
-      color:#000 !important;
-    }
+  box-shadow:0 4px 18px rgba(12,48,42,.06);
 
-    .level-top strong{
-      color:#000 !important;
-      font-size:12px;
-      white-space:nowrap;
-    }
+  border:1px solid rgba(7,59,53,.06);
+}
 
-    .level-earned{
-      margin-top:9px;
+.card h2{
+  font-size:17px;
+  line-height:1.3;
 
-      color:#000 !important;
+  margin:0 0 14px;
 
-      font-size:14px;
-      font-weight:800;
-    }
+  font-weight:800;
+  color:#173b36;
+}
 
-    .level small{
-      display:block;
 
-      color:#000 !important;
+/* =====================================================
+   SECTION 2 — REFERRAL LINK
+===================================================== */
 
-      font-size:11px;
-      line-height:1.45;
+.referral-link-card{
+  background:#d8b45a !important;
+  border:1px solid #c49f40 !important;
 
-      margin-top:5px;
-      opacity:.72;
-    }
+  box-shadow:
+    0 6px 18px
+    rgba(170,130,35,.16) !important;
 
-    /* =====================================================
-       MEMBERS / COMMISSIONS
-    ===================================================== */
+  color:#000 !important;
+}
 
-    .member,
-    .commission{
-      padding:13px 0;
-      border-bottom:1px solid #edf1ef;
-    }
+.referral-link-card h2{
+  color:#000 !important;
+}
 
-    .member:first-child,
-    .commission:first-child{
-      padding-top:2px;
-    }
+.link-row{
+  display:flex;
+  gap:8px;
+}
 
-    .member:last-child,
-    .commission:last-child{
-      border-bottom:0;
-    }
+.link-input{
+  min-width:0;
+  flex:1;
 
-    .row{
-      display:flex;
-      justify-content:space-between;
-      align-items:flex-start;
+  border:1px solid #b99536 !important;
 
-      gap:10px;
-    }
+  border-radius:12px;
 
-    .name{
-      font-size:14px;
-      font-weight:700;
-      color:#173b36;
-      line-height:1.4;
-    }
+  padding:12px;
 
-    .meta{
-      font-size:11px;
-      color:#7a8884;
+  color:#000 !important;
+  background:#fff !important;
 
-      margin-top:4px;
-      line-height:1.5;
-    }
+  font-size:12px;
+  outline:none;
+}
 
-    .badge{
-      padding:4px 8px;
+.referral-link-card .small-btn{
+  border:1px solid #000 !important;
 
-      border-radius:999px;
+  background:#000 !important;
+  color:#fff !important;
 
-      font-size:10px;
-      font-weight:800;
+  border-radius:11px;
 
-      text-transform:capitalize;
+  padding:10px 13px;
 
-      background:#eef2f1;
-      color:#63716e;
+  font-size:12px;
+  font-weight:800;
 
-      white-space:nowrap;
-    }
+  cursor:pointer;
+  white-space:nowrap;
+}
 
-    .badge.valid,
-    .badge.paid{
-      background:#eaf8f0;
-      color:#17623b;
-    }
 
-    .amount{
-      font-size:14px;
-      font-weight:900;
-      color:#073b35;
-      white-space:nowrap;
-    }
+/* =====================================================
+   SECTION 3 — COMMISSION LEVELS
+===================================================== */
 
-    /* =====================================================
-       EMPTY / ERROR
-    ===================================================== */
+.commission-level-card{
+  background:#d8b45a !important;
+  border:1px solid #c49f40 !important;
 
-    .empty{
-      text-align:center;
+  box-shadow:
+    0 6px 18px
+    rgba(170,130,35,.16) !important;
 
-      color:#7a8884;
+  color:#000 !important;
+}
 
-      padding:20px 5px;
+.commission-level-card h2{
+  color:#000 !important;
+}
 
-      font-size:13px;
-      line-height:1.55;
-    }
+.levels{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
 
-    .error{
-      background:#fff0f0;
-      color:#9b2d2d;
+.level{
+  background:#f5d77f !important;
 
-      border-radius:11px;
+  border-radius:13px;
 
-      padding:12px;
+  padding:14px;
 
-      font-size:13px;
-      line-height:1.5;
-    }
+  border:1px solid #c49f40 !important;
 
-    /* =====================================================
-       MENU
-    ===================================================== */
+  color:#000 !important;
+}
 
-    .menu-overlay{
-      position:fixed;
-      inset:0;
+.level-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
 
-      background:rgba(0,0,0,.28);
+  gap:8px;
 
-      display:none;
-      z-index:98;
-    }
+  font-size:13px;
+  font-weight:800;
 
-    .menu-overlay.active{
-      display:block;
-    }
+  color:#000 !important;
+}
 
-    .menu{
-      position:fixed;
+.level-top strong{
+  color:#000 !important;
+  font-size:12px;
+  white-space:nowrap;
+}
 
-      top:0;
-      right:-310px;
+.level-earned{
+  margin-top:9px;
 
-      width:min(88vw,310px);
-      height:100vh;
+  color:#000 !important;
 
-      background:#fff;
+  font-size:14px;
+  font-weight:800;
+}
 
-      z-index:99;
+.level small{
+  display:block;
 
-      transition:right .2s ease;
+  color:#000 !important;
 
-      box-shadow:-8px 0 25px rgba(0,0,0,.14);
+  font-size:11px;
+  line-height:1.45;
 
-      padding:18px;
-    }
+  margin-top:5px;
+  opacity:.72;
+}
 
-    .menu.active{
-      right:0;
-    }
 
-    .menu-head{
-      padding:5px 3px 18px;
+/* =====================================================
+   MEMBERS / COMMISSIONS
+===================================================== */
 
-      border-bottom:1px solid #edf1ef;
+.member,
+.commission{
+  padding:13px 0;
+  border-bottom:1px solid #edf1ef;
+}
 
-      margin-bottom:8px;
-    }
+.member:first-child,
+.commission:first-child{
+  padding-top:2px;
+}
 
-    .menu-title{
-      font-size:20px;
-      font-weight:900;
-      color:#073b35;
-    }
+.member:last-child,
+.commission:last-child{
+  border-bottom:0;
+}
 
-    .menu-sub{
-      font-size:12px;
-      color:#7a8884;
-      margin-top:3px;
-    }
+.row{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
 
-    .close{
-      float:right;
+  gap:10px;
+}
 
-      border:0;
+.name{
+  font-size:14px;
+  font-weight:700;
+  color:#173b36;
+  line-height:1.4;
+}
 
-      background:#f1f4f3;
+.meta{
+  font-size:11px;
+  color:#7a8884;
 
-      width:34px;
-      height:34px;
+  margin-top:4px;
+  line-height:1.5;
+}
 
-      border-radius:50%;
+.badge{
+  padding:4px 8px;
 
-      font-size:22px;
+  border-radius:999px;
 
-      cursor:pointer;
-    }
+  font-size:10px;
+  font-weight:800;
 
-    .menu-item{
-      width:100%;
+  text-transform:capitalize;
 
-      border:0;
-      background:transparent;
+  background:#eef2f1;
+  color:#63716e;
 
-      padding:12px 9px;
+  white-space:nowrap;
+}
 
-      border-radius:11px;
+.badge.valid,
+.badge.paid{
+  background:#eaf8f0;
+  color:#17623b;
+}
 
-      text-align:left;
+.amount{
+  font-size:14px;
+  font-weight:900;
+  color:#073b35;
+  white-space:nowrap;
+}
 
-      display:flex;
-      gap:11px;
-      align-items:center;
 
-      font-size:14px;
-      font-weight:700;
+/* =====================================================
+   EMPTY / ERROR
+===================================================== */
 
-      color:#24443f;
+.empty{
+  text-align:center;
 
-      cursor:pointer;
-    }
+  color:#7a8884;
 
-    .menu-item:hover{
-      background:#f3f7f6;
-    }
+  padding:20px 5px;
 
-    .divider{
-      height:1px;
-      background:#edf1ef;
-      margin:7px 0;
-    }
+  font-size:13px;
+  line-height:1.55;
+}
 
-    /* =====================================================
-       MOBILE
-    ===================================================== */
+.error{
+  background:#fff0f0;
+  color:#9b2d2d;
 
-    @media (max-width:430px){
+  border-radius:11px;
 
-      .page{
-        padding-left:12px;
-        padding-right:12px;
-      }
+  padding:12px;
 
-      .hero{
-        padding:19px;
-        border-radius:18px;
-      }
+  font-size:13px;
+  line-height:1.5;
+}
 
-      .hero h1{
-        font-size:23px;
-      }
 
-      .summary{
-        gap:7px;
-      }
+/* =====================================================
+   MENU
+===================================================== */
 
-      .summary-box{
-        padding:10px 8px;
-      }
+.menu-overlay{
+  position:fixed;
+  inset:0;
 
-      .summary-box strong{
-        font-size:15px;
-      }
+  background:rgba(0,0,0,.28);
 
-      .summary-box small{
-        font-size:9px;
-      }
+  display:none;
+  z-index:98;
+}
 
-      .levels{
-        grid-template-columns:1fr;
-      }
+.menu-overlay.active{
+  display:block;
+}
 
-      .link-input{
-        font-size:11px;
-      }
+.menu{
+  position:fixed;
 
-      .card{
-        padding:16px;
-      }
+  top:0;
+  right:-310px;
 
-      .referral-link-card,
-      .commission-level-card{
-        padding:16px;
-      }
-    }
-  </style>
+  width:min(88vw,310px);
+  height:100vh;
+
+  background:#fff;
+
+  z-index:99;
+
+  transition:right .2s ease;
+
+  box-shadow:-8px 0 25px rgba(0,0,0,.14);
+
+  padding:18px;
+}
+
+.menu.active{
+  right:0;
+}
+
+.menu-head{
+  padding:5px 3px 18px;
+
+  border-bottom:1px solid #edf1ef;
+
+  margin-bottom:8px;
+}
+
+.menu-title{
+  font-size:20px;
+  font-weight:900;
+  color:#073b35;
+}
+
+.menu-sub{
+  font-size:12px;
+  color:#7a8884;
+  margin-top:3px;
+}
+
+.close{
+  float:right;
+
+  border:0;
+
+  background:#f1f4f3;
+
+  width:34px;
+  height:34px;
+
+  border-radius:50%;
+
+  font-size:22px;
+
+  cursor:pointer;
+}
+
+.menu-item{
+  width:100%;
+
+  border:0;
+  background:transparent;
+
+  padding:12px 9px;
+
+  border-radius:11px;
+
+  text-align:left;
+
+  display:flex;
+  gap:11px;
+  align-items:center;
+
+  font-size:14px;
+  font-weight:700;
+
+  color:#24443f;
+
+  cursor:pointer;
+}
+
+.menu-item:hover{
+  background:#f3f7f6;
+}
+
+.divider{
+  height:1px;
+  background:#edf1ef;
+  margin:7px 0;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width:430px){
+
+  .page{
+    padding-left:12px;
+    padding-right:12px;
+  }
+
+  .hero{
+    padding:19px;
+    border-radius:18px;
+  }
+
+  .hero h1{
+    font-size:23px;
+  }
+
+  .summary{
+    gap:7px;
+  }
+
+  .summary-box{
+    padding:10px 8px;
+  }
+
+  .summary-box strong{
+    font-size:15px;
+  }
+
+  .summary-box small{
+    font-size:9px;
+  }
+
+  .levels{
+    grid-template-columns:1fr;
+  }
+
+  .link-input{
+    font-size:11px;
+  }
+
+  .card{
+    padding:16px;
+  }
+
+  .referral-link-card,
+  .commission-level-card{
+    padding:16px;
+  }
+
+}
+
+</style>
 </head>
 
 
 <body>
+
 
 <header class="topbar">
 
@@ -836,9 +861,7 @@
   </a>
 
 
-  <!-- =====================================================
-       SECTION 1 — REFERRAL OVERVIEW
-  ====================================================== -->
+  <!-- SECTION 1 — REFERRAL OVERVIEW -->
 
   <section class="hero">
 
@@ -923,9 +946,7 @@
   </section>
 
 
-  <!-- =====================================================
-       SECTION 2 — REFERRAL LINK
-  ====================================================== -->
+  <!-- SECTION 2 — REFERRAL LINK -->
 
   <section class="card referral-link-card">
 
@@ -957,9 +978,7 @@
   </section>
 
 
-  <!-- =====================================================
-       SECTION 3 — COMMISSION LEVELS
-  ====================================================== -->
+  <!-- SECTION 3 — COMMISSION LEVELS -->
 
   <section class="card commission-level-card">
 
@@ -982,9 +1001,7 @@
   </section>
 
 
-  <!-- =====================================================
-       SECTION 4 — MY REFERRALS
-  ====================================================== -->
+  <!-- SECTION 4 — MY REFERRALS -->
 
   <section class="card">
 
@@ -1004,9 +1021,7 @@
   </section>
 
 
-  <!-- =====================================================
-       SECTION 5 — COMMISSION HISTORY
-  ====================================================== -->
+  <!-- SECTION 5 — COMMISSION HISTORY -->
 
   <section class="card">
 
@@ -1030,866 +1045,810 @@
 
 <script>
 
-  let referralData = null;
+let referralData = null;
 
 
-  /* =====================================================
-     NAVIGATION
-  ===================================================== */
-
-  function go(path) {
-    window.location.href = path;
-  }
+function go(path){
+  window.location.href = path;
+}
 
 
-  function openMenu() {
+function openMenu(){
 
-    document
-      .getElementById("menu")
-      .classList
-      .add("active");
+  document
+    .getElementById("menu")
+    .classList
+    .add("active");
 
-    document
-      .getElementById("menuOverlay")
-      .classList
-      .add("active");
+  document
+    .getElementById("menuOverlay")
+    .classList
+    .add("active");
 
-  }
-
-
-  function closeMenu() {
-
-    document
-      .getElementById("menu")
-      .classList
-      .remove("active");
-
-    document
-      .getElementById("menuOverlay")
-      .classList
-      .remove("active");
-
-  }
+}
 
 
-  /* =====================================================
-     API
-  ===================================================== */
+function closeMenu(){
 
-  async function api(path, options = {}) {
+  document
+    .getElementById("menu")
+    .classList
+    .remove("active");
 
-    const response =
-      await fetch(
-        path,
-        {
-          credentials:"include",
+  document
+    .getElementById("menuOverlay")
+    .classList
+    .remove("active");
 
-          ...options,
+}
 
-          headers:{
-            "Content-Type":"application/json",
-            ...(options.headers || {})
-          }
+
+async function api(path, options = {}){
+
+  const response =
+    await fetch(
+      path,
+      {
+        credentials:"include",
+
+        ...options,
+
+        headers:{
+          "Content-Type":"application/json",
+          ...(options.headers || {})
         }
-      );
+      }
+    );
 
 
-    let data;
+  let data;
 
 
-    try {
+  try{
 
-      data =
-        await response.json();
-
-    }
-
-    catch {
-
-      throw new Error(
-        "Server returned an invalid response."
-      );
-
-    }
-
-
-    if(response.status === 401){
-
-      window.location.href =
-        "/login.html";
-
-      throw new Error(
-        "Please login again."
-      );
-
-    }
-
-
-    if(
-      !response.ok ||
-      data.success === false
-    ){
-
-      throw new Error(
-        data.error ||
-        "Request failed."
-      );
-
-    }
-
-
-    return data;
+    data =
+      await response.json();
 
   }
 
+  catch{
 
-  /* =====================================================
-     SECURITY
-  ===================================================== */
-
-  function escapeHtml(value){
-
-    return String(
-      value ?? ""
-    ).replace(
-      /[&<>"']/g,
-      c => ({
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#039;"
-      }[c])
+    throw new Error(
+      "Server returned an invalid response."
     );
 
   }
 
 
-  /* =====================================================
-     MONEY
-  ===================================================== */
+  if(response.status === 401){
 
-  function amount(value){
+    window.location.href =
+      "/login.html";
 
-    return "৳" +
-      Number(value || 0)
-        .toFixed(2);
+    throw new Error(
+      "Please login again."
+    );
 
   }
 
 
-  /* =====================================================
-     DATE
-  ===================================================== */
+  if(
+    !response.ok ||
+    data.success === false
+  ){
 
-  function formatDate(value){
+    throw new Error(
+      data.error ||
+      "Request failed."
+    );
 
-    if(!value){
-      return "Date unavailable";
+  }
+
+
+  return data;
+
+}
+
+
+function escapeHtml(value){
+
+  return String(
+    value ?? ""
+  ).replace(
+    /[&<>"']/g,
+    c => ({
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[c])
+  );
+
+}
+
+
+function amount(value){
+
+  return "৳" +
+    Number(value || 0)
+      .toFixed(2);
+
+}
+
+
+function formatDate(value){
+
+  if(!value){
+    return "Date unavailable";
+  }
+
+
+  const raw =
+    String(value);
+
+
+  const date =
+    new Date(
+      raw.includes("T")
+        ? raw
+        : raw.replace(" ","T") + "Z"
+    );
+
+
+  if(
+    Number.isNaN(
+      date.getTime()
+    )
+  ){
+
+    return raw;
+
+  }
+
+
+  return date.toLocaleString(
+    "en-BD",
+    {
+      day:"2-digit",
+      month:"short",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
     }
+  );
+
+}
 
 
-    const raw =
-      String(value);
+function buildReferralLink(code){
+
+  if(!code){
+    return "";
+  }
 
 
-    const date =
-      new Date(
-        raw.includes("T")
-          ? raw
-          : raw.replace(" ","T") + "Z"
+  return (
+    location.origin +
+    "/register.html?ref=" +
+    encodeURIComponent(code)
+  );
+
+}
+
+
+function renderSummary(data){
+
+  const r =
+    data.referral || {};
+
+
+  document
+    .getElementById("referralCode")
+    .textContent =
+      r.code ||
+      "Not available";
+
+
+  document
+    .getElementById("totalReferrals")
+    .textContent =
+      Number(
+        r.total_referrals || 0
       );
 
 
-    if(
-      Number.isNaN(
-        date.getTime()
-      )
-    ){
-
-      return raw;
-
-    }
+  document
+    .getElementById("validReferrals")
+    .textContent =
+      Number(
+        r.valid_vip_referrals || 0
+      );
 
 
-    return date.toLocaleString(
-      "en-BD",
-      {
-        day:"2-digit",
-        month:"short",
-        year:"numeric",
-        hour:"2-digit",
-        minute:"2-digit"
+  document
+    .getElementById("totalEarnings")
+    .textContent =
+      amount(
+        r.total_earnings || 0
+      );
+
+
+  document
+    .getElementById("referralLink")
+    .value =
+      buildReferralLink(
+        r.code || ""
+      );
+
+}
+
+
+function renderLevels(levels, commissions){
+
+  const box =
+    document.getElementById("levels");
+
+
+  const earnedByLevel = {
+    1:0,
+    2:0,
+    3:0,
+    4:0
+  };
+
+
+  if(
+    Array.isArray(commissions)
+  ){
+
+    commissions.forEach(
+      item => {
+
+        const generation =
+          Number(
+            item.generation ??
+            item.level ??
+            0
+          );
+
+
+        const value =
+          Number(
+            item.amount || 0
+          );
+
+
+        if(
+          earnedByLevel[generation] !== undefined
+        ){
+
+          earnedByLevel[generation] +=
+            value;
+
+        }
+
       }
     );
 
   }
 
 
-  /* =====================================================
-     REFERRAL LINK
-  ===================================================== */
-
-  function buildReferralLink(code){
-
-    if(!code){
-      return "";
-    }
+  const configured = {
+    1:null,
+    2:null,
+    3:null,
+    4:null
+  };
 
 
-    return (
-      location.origin +
-      "/register.html?ref=" +
-      encodeURIComponent(code)
+  if(
+    Array.isArray(levels)
+  ){
+
+    levels.forEach(
+      (level,index) => {
+
+        const generation =
+          Number(
+            level.generation ??
+            level.level ??
+            index + 1
+          );
+
+
+        const configuredAmount =
+          level.rate ??
+          level.amount_per_commission ??
+          level.commission_amount ??
+          level.commission ??
+          level.reward ??
+          null;
+
+
+        if(
+          configured[generation] === null &&
+          configuredAmount !== null
+        ){
+
+          configured[generation] =
+            Number(
+              configuredAmount || 0
+            );
+
+        }
+
+      }
     );
 
   }
 
 
-  /* =====================================================
-     SUMMARY
-  ===================================================== */
-
-  function renderSummary(data){
-
-    const r =
-      data.referral || {};
+  const levelDescriptions = {
+    1:"Direct VIP referral",
+    2:"Second generation referral",
+    3:"Third generation referral",
+    4:"Fourth generation referral"
+  };
 
 
-    document
-      .getElementById("referralCode")
-      .textContent =
-        r.code ||
-        "Not available";
+  box.innerHTML =
+    [1,2,3,4]
+      .map(
+        generation => {
+
+          const rate =
+            configured[generation];
 
 
-    document
-      .getElementById("totalReferrals")
-      .textContent =
-        Number(
-          r.total_referrals || 0
-        );
+          const rateText =
+            rate !== null
+              ? "৳" +
+                Number(rate)
+                  .toFixed(2) +
+                " / VIP"
+              : "Based on approved VIP";
 
 
-    document
-      .getElementById("validReferrals")
-      .textContent =
-        Number(
-          r.valid_vip_referrals || 0
-        );
+          return `
+            <div class="level">
+
+              <div class="level-top">
+
+                <span>
+                  Level ${generation}
+                </span>
+
+                <strong>
+                  ${rateText}
+                </strong>
+
+              </div>
+
+              <div class="level-earned">
+                Earned:
+                ${amount(
+                  earnedByLevel[generation]
+                )}
+              </div>
+
+              <small>
+                ${levelDescriptions[generation]}
+              </small>
+
+            </div>
+          `;
+
+        }
+      )
+      .join("");
+
+}
 
 
-    document
-      .getElementById("totalEarnings")
-      .textContent =
-        amount(
-          r.total_earnings || 0
-        );
+function renderReferrals(items){
+
+  const box =
+    document.getElementById(
+      "referrals"
+    );
 
 
-    document
-      .getElementById("referralLink")
-      .value =
-        buildReferralLink(
-          r.code || ""
-        );
+  if(
+    !items ||
+    !items.length
+  ){
+
+    box.innerHTML = `
+      <div class="empty">
+        No referrals yet.<br>
+        Share your referral link to invite new members.
+      </div>
+    `;
+
+    return;
 
   }
 
 
-  /* =====================================================
-     COMMISSION LEVELS
-  ===================================================== */
+  box.innerHTML =
+    items
+      .map(
+        item => {
 
-  function renderLevels(levels, commissions){
-
-    const box =
-      document.getElementById("levels");
-
-
-    const earnedByLevel = {
-      1:0,
-      2:0,
-      3:0,
-      4:0
-    };
+          const name =
+            item.username ||
+            item.user_name ||
+            item.name ||
+            "Referral";
 
 
-    if(
-      Array.isArray(commissions)
-    ){
+          const status =
+            item.vip_status ||
+            item.status ||
+            (
+              item.valid_vip
+                ? "valid"
+                : "pending"
+            );
 
-      commissions.forEach(
+
+          const valid =
+            String(status)
+              .toLowerCase()
+              .includes("valid") ||
+            item.valid_vip === 1 ||
+            item.valid_vip === true;
+
+
+          return `
+            <div class="member">
+
+              <div class="row">
+
+                <div>
+
+                  <div class="name">
+                    ${escapeHtml(name)}
+                  </div>
+
+                  <div class="meta">
+                    ${
+                      item.created_at
+                        ? formatDate(
+                            item.created_at
+                          )
+                        : "Referral member"
+                    }
+                  </div>
+
+                </div>
+
+                <span
+                  class="badge ${
+                    valid
+                      ? "valid"
+                      : ""
+                  }"
+                >
+                  ${
+                    escapeHtml(
+                      valid
+                        ? "Valid VIP"
+                        : status
+                    )
+                  }
+                </span>
+
+              </div>
+
+            </div>
+          `;
+
+        }
+      )
+      .join("");
+
+}
+
+
+function renderCommissions(items){
+
+  const box =
+    document.getElementById(
+      "commissions"
+    );
+
+
+  if(
+    !items ||
+    !items.length
+  ){
+
+    box.innerHTML = `
+      <div class="empty">
+        No referral commissions yet.
+      </div>
+    `;
+
+    return;
+
+  }
+
+
+  box.innerHTML =
+    items
+      .map(
         item => {
 
           const generation =
-            Number(
-              item.generation ??
-              item.level ??
-              0
-            );
+            item.generation ??
+            item.level ??
+            "-";
 
 
-          const value =
-            Number(
-              item.amount || 0
-            );
+          const source =
+            item.source_username ||
+            item.source_user ||
+            item.username ||
+            "Referral";
 
 
-          if(
-            earnedByLevel[generation] !== undefined
-          ){
+          return `
+            <div class="commission">
 
-            earnedByLevel[generation] +=
-              value;
+              <div class="row">
 
-          }
+                <div>
 
-        }
-      );
+                  <div class="name">
+                    Level
+                    ${escapeHtml(generation)}
+                    ·
+                    ${escapeHtml(source)}
+                  </div>
 
-    }
+                  <div class="meta">
 
+                    ${formatDate(
+                      item.created_at ||
+                      item.date
+                    )}
 
-    const configured = {
-      1:null,
-      2:null,
-      3:null,
-      4:null
-    };
+                    ${
+                      item.status
+                        ? " · " +
+                          escapeHtml(
+                            item.status
+                          )
+                        : ""
+                    }
 
-
-    if(
-      Array.isArray(levels)
-    ){
-
-      levels.forEach(
-        (level,index) => {
-
-          const generation =
-            Number(
-              level.generation ??
-              level.level ??
-              index + 1
-            );
-
-
-          const configuredAmount =
-            level.rate ??
-            level.amount_per_commission ??
-            level.commission_amount ??
-            level.commission ??
-            level.reward ??
-            null;
-
-
-          if(
-            configured[generation] === null &&
-            configuredAmount !== null
-          ){
-
-            configured[generation] =
-              Number(
-                configuredAmount || 0
-              );
-
-          }
-
-        }
-      );
-
-    }
-
-
-    const levelDescriptions = {
-      1:"Direct VIP referral",
-      2:"Second generation referral",
-      3:"Third generation referral",
-      4:"Fourth generation referral"
-    };
-
-
-    box.innerHTML =
-      [1,2,3,4]
-        .map(
-          generation => {
-
-            const rate =
-              configured[generation];
-
-
-            const rateText =
-              rate !== null
-                ? "৳" +
-                  Number(rate)
-                    .toFixed(2) +
-                  " / VIP"
-                : "Based on approved VIP";
-
-
-            return `
-              <div class="level">
-
-                <div class="level-top">
-
-                  <span>
-                    Level ${generation}
-                  </span>
-
-                  <strong>
-                    ${rateText}
-                  </strong>
+                  </div>
 
                 </div>
 
-                <div class="level-earned">
-                  Earned:
-                  ${amount(
-                    earnedByLevel[generation]
+
+                <div class="amount">
+                  +${amount(
+                    item.amount || 0
                   )}
                 </div>
 
-                <small>
-                  ${levelDescriptions[generation]}
-                </small>
-
               </div>
-            `;
 
-          }
-        )
-        .join("");
+            </div>
+          `;
 
-  }
-
-
-  /* =====================================================
-     REFERRALS
-  ===================================================== */
-
-  function renderReferrals(items){
-
-    const box =
-      document.getElementById(
-        "referrals"
-      );
-
-
-    if(
-      !items ||
-      !items.length
-    ){
-
-      box.innerHTML = `
-        <div class="empty">
-          No referrals yet.<br>
-          Share your referral link to invite new members.
-        </div>
-      `;
-
-      return;
-
-    }
-
-
-    box.innerHTML =
-      items
-        .map(
-          item => {
-
-            const name =
-              item.username ||
-              item.user_name ||
-              item.name ||
-              "Referral";
-
-
-            const status =
-              item.vip_status ||
-              item.status ||
-              (
-                item.valid_vip
-                  ? "valid"
-                  : "pending"
-              );
-
-
-            const valid =
-              String(status)
-                .toLowerCase()
-                .includes("valid") ||
-              item.valid_vip === 1 ||
-              item.valid_vip === true;
-
-
-            return `
-              <div class="member">
-
-                <div class="row">
-
-                  <div>
-
-                    <div class="name">
-                      ${escapeHtml(name)}
-                    </div>
-
-                    <div class="meta">
-                      ${
-                        item.created_at
-                          ? formatDate(
-                              item.created_at
-                            )
-                          : "Referral member"
-                      }
-                    </div>
-
-                  </div>
-
-                  <span
-                    class="badge ${
-                      valid
-                        ? "valid"
-                        : ""
-                    }"
-                  >
-                    ${
-                      escapeHtml(
-                        valid
-                          ? "Valid VIP"
-                          : status
-                      )
-                    }
-                  </span>
-
-                </div>
-
-              </div>
-            `;
-
-          }
-        )
-        .join("");
-
-  }
-
-
-  /* =====================================================
-     COMMISSION HISTORY
-  ===================================================== */
-
-  function renderCommissions(items){
-
-    const box =
-      document.getElementById(
-        "commissions"
-      );
-
-
-    if(
-      !items ||
-      !items.length
-    ){
-
-      box.innerHTML = `
-        <div class="empty">
-          No referral commissions yet.
-        </div>
-      `;
-
-      return;
-
-    }
-
-
-    box.innerHTML =
-      items
-        .map(
-          item => {
-
-            const generation =
-              item.generation ??
-              item.level ??
-              "-";
-
-
-            const source =
-              item.source_username ||
-              item.source_user ||
-              item.username ||
-              "Referral";
-
-
-            return `
-              <div class="commission">
-
-                <div class="row">
-
-                  <div>
-
-                    <div class="name">
-                      Level
-                      ${escapeHtml(generation)}
-                      ·
-                      ${escapeHtml(source)}
-                    </div>
-
-                    <div class="meta">
-
-                      ${formatDate(
-                        item.created_at ||
-                        item.date
-                      )}
-
-                      ${
-                        item.status
-                          ? " · " +
-                            escapeHtml(
-                              item.status
-                            )
-                          : ""
-                      }
-
-                    </div>
-
-                  </div>
-
-
-                  <div class="amount">
-                    +${amount(
-                      item.amount || 0
-                    )}
-                  </div>
-
-                </div>
-
-              </div>
-            `;
-
-          }
-        )
-        .join("");
-
-  }
-
-
-  /* =====================================================
-     COPY
-  ===================================================== */
-
-  async function copyText(text,button){
-
-    if(
-      !text ||
-      text === "Loading..." ||
-      text === "Not available"
-    ){
-
-      return;
-
-    }
-
-
-    try{
-
-      await navigator
-        .clipboard
-        .writeText(text);
-
-
-      const old =
-        button.textContent;
-
-
-      button.textContent =
-        "Copied!";
-
-
-      setTimeout(
-        () => {
-
-          button.textContent =
-            old;
-
-        },
-        1200
-      );
-
-    }
-
-    catch{
-
-      alert(
-        "Copy failed. Please copy it manually."
-      );
-
-    }
-
-  }
-
-
-  function copyReferralCode(){
-
-    const code =
-      document
-        .getElementById(
-          "referralCode"
-        )
-        .textContent
-        .trim();
-
-
-    copyText(
-      code,
-      document.getElementById(
-        "copyCodeBtn"
-      )
-    );
-
-  }
-
-
-  function copyReferralLink(){
-
-    const input =
-      document.getElementById(
-        "referralLink"
-      );
-
-
-    const button =
-      document.querySelector(
-        ".referral-link-card .small-btn"
-      );
-
-
-    copyText(
-      input.value,
-      button
-    );
-
-  }
-
-
-  /* =====================================================
-     LOAD REFERRAL DATA
-  ===================================================== */
-
-  async function loadReferrals(){
-
-    try{
-
-      const data =
-        await api(
-          "/api/referrals"
-        );
-
-
-      referralData =
-        data;
-
-
-      const commissions =
-        data.commissions || [];
-
-
-      const levels =
-        data.levels ||
-        data.commission_levels ||
-        [];
-
-
-      renderSummary(data);
-
-
-      renderLevels(
-        levels,
-        commissions
-      );
-
-
-      renderReferrals(
-        data.referrals || []
-      );
-
-
-      renderCommissions(
-        commissions
-      );
-
-    }
-
-    catch(error){
-
-      const message =
-        escapeHtml(
-          error.message ||
-          "Unable to load referral information."
-        );
-
-
-      document
-        .getElementById("levels")
-        .innerHTML =
-          '<div class="error">' +
-          message +
-          '</div>';
-
-
-      document
-        .getElementById("referrals")
-        .innerHTML =
-          '<div class="error">' +
-          message +
-          '</div>';
-
-
-      document
-        .getElementById("commissions")
-        .innerHTML =
-          '<div class="error">' +
-          message +
-          '</div>';
-
-    }
-
-  }
-
-
-  /* =====================================================
-     LOGOUT
-  ===================================================== */
-
-  async function logoutCustomer(){
-
-    closeMenu();
-
-
-    try{
-
-      await fetch(
-        "/api/logout",
-        {
-          method:"POST",
-          credentials:"include"
         }
-      );
+      )
+      .join("");
 
-    }
-
-    catch(e){}
+}
 
 
-    window.location.href =
-      "/login.html";
+async function copyText(text,button){
+
+  if(
+    !text ||
+    text === "Loading..." ||
+    text === "Not available"
+  ){
+
+    return;
 
   }
 
 
-  /* =====================================================
-     START
-  ===================================================== */
+  try{
 
-  loadReferrals();
+    await navigator
+      .clipboard
+      .writeText(text);
+
+
+    const old =
+      button.textContent;
+
+
+    button.textContent =
+      "Copied!";
+
+
+    setTimeout(
+      () => {
+
+        button.textContent =
+          old;
+
+      },
+      1200
+    );
+
+  }
+
+  catch{
+
+    alert(
+      "Copy failed. Please copy it manually."
+    );
+
+  }
+
+}
+
+
+function copyReferralCode(){
+
+  const code =
+    document
+      .getElementById(
+        "referralCode"
+      )
+      .textContent
+      .trim();
+
+
+  copyText(
+    code,
+    document.getElementById(
+      "copyCodeBtn"
+    )
+  );
+
+}
+
+
+function copyReferralLink(){
+
+  const input =
+    document.getElementById(
+      "referralLink"
+    );
+
+
+  const button =
+    document.querySelector(
+      ".referral-link-card .small-btn"
+    );
+
+
+  copyText(
+    input.value,
+    button
+  );
+
+}
+
+
+async function loadReferrals(){
+
+  try{
+
+    const data =
+      await api(
+        "/api/referrals"
+      );
+
+
+    referralData =
+      data;
+
+
+    const commissions =
+      data.commissions || [];
+
+
+    const levels =
+      data.levels ||
+      data.commission_levels ||
+      [];
+
+
+    renderSummary(data);
+
+
+    renderLevels(
+      levels,
+      commissions
+    );
+
+
+    renderReferrals(
+      data.referrals || []
+    );
+
+
+    renderCommissions(
+      commissions
+    );
+
+  }
+
+  catch(error){
+
+    const message =
+      escapeHtml(
+        error.message ||
+        "Unable to load referral information."
+      );
+
+
+    document
+      .getElementById("levels")
+      .innerHTML =
+        '<div class="error">' +
+        message +
+        '</div>';
+
+
+    document
+      .getElementById("referrals")
+      .innerHTML =
+        '<div class="error">' +
+        message +
+        '</div>';
+
+
+    document
+      .getElementById("commissions")
+      .innerHTML =
+        '<div class="error">' +
+        message +
+        '</div>';
+
+  }
+
+}
+
+
+async function logoutCustomer(){
+
+  closeMenu();
+
+
+  try{
+
+    await fetch(
+      "/api/logout",
+      {
+        method:"POST",
+        credentials:"include"
+      }
+    );
+
+  }
+
+  catch(e){}
+
+
+  window.location.href =
+    "/login.html";
+
+}
+
+
+loadReferrals();
 
 </script>
 
