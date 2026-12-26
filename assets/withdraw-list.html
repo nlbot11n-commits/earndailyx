@@ -177,6 +177,7 @@ body{
 
 .hero h1{
   margin:0 0 6px;
+  color:#fff;
   font-size:24px;
   font-weight:850;
 }
@@ -227,7 +228,9 @@ body{
   padding:12px;
 }
 
-/* HEADER */
+/* =========================
+   TABLE
+========================= */
 
 .withdraw-table{
   width:100%;
@@ -241,7 +244,7 @@ body{
 }
 
 .withdraw-table th{
-  padding:14px 14px;
+  padding:14px;
   text-align:left;
   color:#fff;
   background:#073b35;
@@ -249,8 +252,6 @@ body{
   font-weight:800;
   white-space:nowrap;
 }
-
-/* ROUND HEADER */
 
 .withdraw-table th:first-child{
   border-radius:9px 0 0 9px;
@@ -261,7 +262,7 @@ body{
 }
 
 /* =========================
-   EVERY RECORD AS BOX
+   EACH RECORD BOX
 ========================= */
 
 .withdraw-table tbody tr{
@@ -269,7 +270,7 @@ body{
 }
 
 .withdraw-table tbody td{
-  padding:14px 10px 14px 10px;
+  padding:14px 10px;
   background:#fff;
   color:#111;
   font-size:13px;
@@ -278,8 +279,6 @@ body{
   border-top:10px solid #f5f6f7;
   border-bottom:1px solid #dfe3e6;
 }
-
-/* left/right box edges */
 
 .withdraw-table tbody td:first-child{
   border-left:1px solid #dfe3e6;
@@ -292,7 +291,7 @@ body{
 }
 
 /* =========================
-   TEXT
+   RECORD TEXT
 ========================= */
 
 .withdraw-id{
@@ -326,8 +325,6 @@ body{
   font-weight:800;
   text-transform:capitalize;
 }
-
-/* STATUS */
 
 .position.pending{
   background:#fff4d6;
@@ -417,10 +414,12 @@ body{
 
   .hero h1{
     font-size:21px;
+    color:#fff;
   }
 
   .hero p{
     font-size:12px;
+    color:#dce9e6;
   }
 
   .history-card{
@@ -453,7 +452,9 @@ body{
 
 <body>
 
-<!-- TOPBAR -->
+<!-- =========================
+     TOPBAR
+========================= -->
 
 <header class="customer-topbar">
 
@@ -461,22 +462,27 @@ body{
     type="button"
     class="customer-menu-btn"
     onclick="openMenu()"
+    aria-label="Open menu"
   >
     ⋮
   </button>
 
   <div class="customer-brand">
+
     <img
       src="/logo.png"
       alt="EARNDAILYX"
       class="customer-logo"
     >
+
   </div>
 
 </header>
 
 
-<!-- MENU -->
+<!-- =========================
+     MENU
+========================= -->
 
 <div
   id="menuOverlay"
@@ -552,7 +558,9 @@ body{
 </aside>
 
 
-<!-- PAGE -->
+<!-- =========================
+     PAGE
+========================= -->
 
 <main class="page">
 
@@ -582,7 +590,9 @@ body{
   </div>
 
 
-  <!-- WITHDRAW RECORD TABLE -->
+  <!-- =========================
+       WITHDRAW TABLE
+  ========================= -->
 
   <section class="history-card">
 
@@ -595,9 +605,13 @@ body{
           <tr>
 
             <th>Withdraw ID</th>
+
             <th>Amount</th>
+
             <th>Date</th>
+
             <th>Method</th>
+
             <th>Position</th>
 
           </tr>
@@ -631,17 +645,21 @@ body{
 
 <script>
 
-/* MENU */
+/* =========================
+   MENU
+========================= */
 
 function openMenu(){
 
   document
     .getElementById("customerMenu")
-    .classList.add("active");
+    .classList
+    .add("active");
 
   document
     .getElementById("menuOverlay")
-    .classList.add("active");
+    .classList
+    .add("active");
 
 }
 
@@ -649,16 +667,20 @@ function closeMenu(){
 
   document
     .getElementById("customerMenu")
-    .classList.remove("active");
+    .classList
+    .remove("active");
 
   document
     .getElementById("menuOverlay")
-    .classList.remove("active");
+    .classList
+    .remove("active");
 
 }
 
 
-/* LOGOUT */
+/* =========================
+   LOGOUT
+========================= */
 
 async function logoutCustomer(){
 
@@ -679,7 +701,9 @@ async function logoutCustomer(){
 }
 
 
-/* WITHDRAW ID */
+/* =========================
+   WITHDRAW ID
+========================= */
 
 function getWithdrawId(item){
 
@@ -703,7 +727,9 @@ function getWithdrawId(item){
 }
 
 
-/* POSITION CLASS */
+/* =========================
+   POSITION
+========================= */
 
 function getPositionClass(status){
 
@@ -729,7 +755,9 @@ function getPositionClass(status){
 }
 
 
-/* DATE */
+/* =========================
+   DATE
+========================= */
 
 function formatDate(value){
 
@@ -758,12 +786,16 @@ function formatDate(value){
 }
 
 
-/* LOAD */
+/* =========================
+   LOAD WITHDRAWALS
+========================= */
 
 async function loadWithdrawList(){
 
   const container =
-    document.getElementById("withdrawList");
+    document.getElementById(
+      "withdrawList"
+    );
 
   container.innerHTML = `
     <tr>
@@ -787,7 +819,9 @@ async function loadWithdrawList(){
 
     if(response.status === 401){
 
-      window.location.href="/login.html";
+      window.location.href =
+        "/login.html";
+
       return;
 
     }
@@ -810,7 +844,9 @@ async function loadWithdrawList(){
         : [];
 
 
-    /* LAST 3 MONTHS */
+    /* =========================
+       LAST 3 MONTHS
+    ========================= */
 
     const threeMonthsAgo =
       new Date();
@@ -845,37 +881,46 @@ async function loadWithdrawList(){
       });
 
 
-    /* NEWEST FIRST */
+    /* =========================
+       NEWEST FIRST
+    ========================= */
 
-    withdrawals.sort((a,b) => {
+    withdrawals.sort(
+      (a,b) => {
 
-      const da =
-        new Date(
-          String(
-            a.created_at ||
-            a.date ||
-            ""
-          ).replace(" ","T")
-        ).getTime();
+        const da =
+          new Date(
+            String(
+              a.created_at ||
+              a.date ||
+              ""
+            ).replace(" ","T")
+          ).getTime();
 
-      const db =
-        new Date(
-          String(
-            b.created_at ||
-            b.date ||
-            ""
-          ).replace(" ","T")
-        ).getTime();
+        const db =
+          new Date(
+            String(
+              b.created_at ||
+              b.date ||
+              ""
+            ).replace(" ","T")
+          ).getTime();
 
-      return db - da;
+        return db - da;
 
-    });
+      }
+    );
 
+
+    /* =========================
+       EMPTY
+    ========================= */
 
     if(!withdrawals.length){
 
       container.innerHTML = `
         <tr>
+
           <td colspan="5">
 
             <div class="empty-state">
@@ -895,6 +940,7 @@ async function loadWithdrawList(){
             </div>
 
           </td>
+
         </tr>
       `;
 
@@ -902,6 +948,10 @@ async function loadWithdrawList(){
 
     }
 
+
+    /* =========================
+       RECORDS
+    ========================= */
 
     container.innerHTML =
       withdrawals.map(item => {
@@ -979,6 +1029,7 @@ async function loadWithdrawList(){
 
     container.innerHTML = `
       <tr>
+
         <td colspan="5">
 
           <div class="empty-state">
@@ -998,6 +1049,7 @@ async function loadWithdrawList(){
           </div>
 
         </td>
+
       </tr>
     `;
 
@@ -1006,11 +1058,17 @@ async function loadWithdrawList(){
 }
 
 
-/* INITIAL LOAD */
+/* =========================
+   INITIAL LOAD
+========================= */
 
 document.addEventListener(
   "DOMContentLoaded",
-  loadWithdrawList
+  function(){
+
+    loadWithdrawList();
+
+  }
 );
 
 </script>
