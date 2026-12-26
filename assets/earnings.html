@@ -1,190 +1,385 @@
-<!doctype html><html lang="en">
+<!doctype html>
+<html lang="en">
+
 <head>
+
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<meta
+  name="viewport"
+  content="width=device-width,initial-scale=1"
+>
+
 <title>EARNDAILYX - Earnings History</title>
-<link rel="stylesheet" href="/style.css"><style>
-*{box-sizing:border-box}
+
+<link rel="stylesheet" href="/style.css">
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
 
 body{
   margin:0;
   background:#f5f6f7;
-  color:#111;
-  font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:#17201e;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing:antialiased;
 }
 
-button,select{font:inherit}
+button,
+select{
+  font:inherit;
+}
+
+
+/* =====================================================
+   TOP BAR
+===================================================== */
 
 .topbar{
   height:64px;
+
   background:#fff;
+
   display:flex;
   align-items:center;
+
   padding:0 14px;
+
   gap:12px;
+
   position:sticky;
   top:0;
+
   z-index:20;
+
   border-bottom:1px solid #e5e7e8;
+
+  box-shadow:0 2px 10px rgba(0,0,0,.03);
 }
 
 .brand{
   display:flex;
   align-items:center;
+
   gap:10px;
+
+  font-size:16px;
   font-weight:900;
+
   color:#073b35;
-  letter-spacing:.4px;
+
+  letter-spacing:.3px;
 }
 
 .brand img{
-  width:38px;
-  height:38px;
+  width:40px;
+  height:40px;
+
   object-fit:contain;
-  border-radius:9px;
+
+  border-radius:10px;
+
+  background:#fff;
+
+  padding:2px;
+
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
 }
 
 .menu-btn{
   border:0;
+
   background:#073b35;
+
   color:#fff;
+
   width:40px;
   height:40px;
+
   border-radius:11px;
-  font-size:25px;
+
+  font-size:23px;
+
   line-height:1;
+
   cursor:pointer;
+
   display:grid;
   place-items:center;
+
+  font-weight:900;
 }
 
+
+/* =====================================================
+   PAGE
+===================================================== */
+
 .page{
-  max-width:760px;
+  width:min(100%,760px);
+
   margin:0 auto;
+
   padding:18px 14px 40px;
 }
 
 .back{
   display:inline-flex;
+
   align-items:center;
+
   gap:6px;
+
   color:#073b35;
+
   text-decoration:none;
+
+  font-size:14px;
+
   font-weight:800;
+
   margin-bottom:14px;
 }
 
+.back:hover{
+  text-decoration:underline;
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
 .hero{
-  background:#073b35;
+  background:
+    linear-gradient(
+      135deg,
+      #073b35,
+      #0b5148
+    );
+
   color:#fff;
+
   border-radius:18px;
+
   padding:22px;
+
   margin-bottom:16px;
+
+  box-shadow:
+    0 10px 28px rgba(7,59,53,.14);
 }
 
 .hero-kicker{
-  font-size:12px;
-  opacity:.75;
-  margin-bottom:5px;
-  font-weight:700;
+  font-size:11px;
+
+  letter-spacing:.8px;
+
+  text-transform:uppercase;
+
+  opacity:.78;
+
+  margin-bottom:6px;
+
+  font-weight:800;
 }
 
 .hero h1{
   margin:0 0 7px;
+
   font-size:27px;
+
+  line-height:1.2;
+
   color:#fff;
+
+  font-weight:900;
+
+  letter-spacing:-.3px;
 }
 
 .hero p{
   margin:0;
+
   color:#dce9e6;
-  line-height:1.5;
+
+  line-height:1.6;
+
   font-size:14px;
+
+  font-weight:400;
 }
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
 
 .summary{
   display:grid;
+
   grid-template-columns:1fr 1fr;
+
   gap:10px;
-  margin-top:16px;
+
+  margin-top:17px;
 }
 
 .summary-box{
   background:rgba(255,255,255,.09);
+
   border:1px solid rgba(255,255,255,.14);
-  border-radius:12px;
-  padding:12px;
+
+  border-radius:13px;
+
+  padding:13px;
 }
 
 .summary-box small{
   display:block;
+
   font-size:11px;
+
   color:#dce9e6;
-  margin-bottom:4px;
+
+  margin-bottom:5px;
+
+  font-weight:600;
 }
 
 .summary-box strong{
+  display:block;
+
   font-size:19px;
+
   color:#fff;
+
+  font-weight:900;
+
+  letter-spacing:.2px;
 }
+
+
+/* =====================================================
+   CARD
+===================================================== */
 
 .card{
   background:#fff;
+
   border:1px solid #e1e4e5;
-  border-radius:16px;
-  padding:15px;
+
+  border-radius:17px;
+
+  padding:16px;
+
+  box-shadow:
+    0 5px 18px rgba(20,45,40,.035);
 }
 
 .card-head{
   display:flex;
+
   align-items:center;
+
   justify-content:space-between;
+
   gap:10px;
-  margin-bottom:14px;
+
+  margin-bottom:15px;
 }
 
 .card h2{
   margin:0;
+
   font-size:18px;
-  color:#111;
+
+  color:#17201e;
+
+  font-weight:900;
+
+  letter-spacing:-.1px;
 }
 
 .actions{
   display:flex;
+
   gap:7px;
 }
 
 .sort-select,
 .refresh{
   border:1px solid #d5d9da;
+
   background:#fff;
-  color:#111;
+
+  color:#26302e;
+
   border-radius:9px;
+
   padding:8px 10px;
+
   font-size:12px;
+
   font-weight:800;
+
   cursor:pointer;
+}
+
+.sort-select:focus,
+.refresh:focus{
+  outline:2px solid rgba(7,59,53,.12);
+
+  outline-offset:1px;
+}
+
+.refresh{
+  min-width:76px;
 }
 
 .refresh:disabled{
   opacity:.6;
+
+  cursor:not-allowed;
 }
 
-/* TABLE */
+
+/* =====================================================
+   TABLE
+===================================================== */
 
 .table-wrap{
   width:100%;
+
   overflow-x:auto;
+
   border:1px solid #d9ddde;
-  border-radius:12px;
+
+  border-radius:13px;
+
+  background:#fafbfb;
 }
 
 .earn-table{
   width:100%;
+
   border-collapse:separate;
+
   border-spacing:0 8px;
+
   min-width:620px;
+
   margin-top:-8px;
+
   margin-bottom:-8px;
 }
 
@@ -194,11 +389,19 @@ button,select{font:inherit}
 
 .earn-table th{
   color:#fff;
+
   background:#073b35;
+
   padding:13px 10px;
+
   font-size:11px;
-  font-weight:900;
+
+  font-weight:800;
+
+  letter-spacing:.2px;
+
   text-align:left;
+
   white-space:nowrap;
 }
 
@@ -216,86 +419,132 @@ button,select{font:inherit}
 
 .earn-table td{
   padding:13px 10px;
+
   font-size:12px;
-  color:#111;
+
+  color:#26302e;
+
   border-top:1px solid #dfe2e3;
+
   border-bottom:1px solid #dfe2e3;
+
   white-space:nowrap;
+
+  font-weight:500;
 }
 
 .earn-table td:first-child{
   border-left:1px solid #dfe2e3;
+
   border-radius:9px 0 0 9px;
-  font-weight:800;
 }
 
 .earn-table td:last-child{
   border-right:1px solid #dfe2e3;
+
   border-radius:0 9px 9px 0;
 }
 
 .earning-id{
-  font-weight:900;
-  color:#111;
+  font-weight:800;
+
+  color:#17201e;
 }
 
 .amount{
   font-weight:900;
-  color:#111;
+
+  color:#197044;
 }
 
 .date{
-  color:#111;
+  color:#4e5b58;
+
+  font-weight:500;
 }
 
 .type-box{
   display:inline-block;
+
   padding:5px 9px;
+
   border-radius:7px;
-  background:#f0f2f3;
-  color:#111;
+
+  background:#eef2f1;
+
+  color:#26302e;
+
   font-weight:800;
+
   font-size:10px;
+
+  letter-spacing:.1px;
 }
 
 .type-box.refer{
-  background:#f0f2f3;
+  background:#eef2f1;
 }
 
 .position-box{
   display:inline-block;
+
   padding:5px 9px;
+
   border-radius:7px;
-  background:#f0f2f3;
-  color:#111;
+
+  background:#eef2f1;
+
+  color:#26302e;
+
   font-weight:800;
+
   font-size:10px;
+
   text-transform:capitalize;
 }
 
 .empty{
   text-align:center;
-  color:#666;
-  padding:24px 8px;
+
+  color:#687572;
+
+  padding:26px 8px;
+
   font-size:13px;
+
+  line-height:1.6;
 }
 
 .error{
   background:#fff0f0;
+
   color:#9b2d2d;
+
   border:1px solid #f0caca;
+
   border-radius:10px;
-  padding:12px;
+
+  padding:13px;
+
   font-size:13px;
+
+  line-height:1.5;
 }
 
-/* MENU */
+
+/* =====================================================
+   MENU
+===================================================== */
 
 .menu-overlay{
   position:fixed;
+
   inset:0;
+
   background:rgba(0,0,0,.28);
+
   display:none;
+
   z-index:98;
 }
 
@@ -305,15 +554,25 @@ button,select{font:inherit}
 
 .menu{
   position:fixed;
+
   top:0;
   left:-320px;
+
   width:min(88vw,310px);
+
   height:100vh;
+
   background:#fff;
+
   z-index:99;
+
   transition:left .2s ease;
-  box-shadow:8px 0 25px rgba(0,0,0,.14);
+
+  box-shadow:
+    8px 0 25px rgba(0,0,0,.14);
+
   padding:18px;
+
   overflow-y:auto;
 }
 
@@ -323,63 +582,105 @@ button,select{font:inherit}
 
 .menu-head{
   padding:5px 3px 18px;
+
   border-bottom:1px solid #edf1ef;
+
   margin-bottom:8px;
 }
 
 .menu-title{
   font-weight:900;
+
   font-size:20px;
+
   color:#073b35;
+
+  letter-spacing:.2px;
 }
 
 .menu-sub{
   font-size:12px;
+
   color:#777;
+
   margin-top:3px;
 }
 
 .close{
   float:right;
+
   border:0;
+
   background:#f1f4f3;
+
+  color:#073b35;
+
   width:34px;
   height:34px;
+
   border-radius:50%;
+
   font-size:22px;
+
   cursor:pointer;
 }
 
 .menu-item{
   width:100%;
+
   border:1px solid #e4e7e7;
+
   background:#fff;
+
   padding:13px 11px;
+
   border-radius:11px;
+
   text-align:left;
+
   display:flex;
+
   gap:11px;
+
   align-items:center;
+
   font-weight:700;
+
   color:#24443f;
+
   cursor:pointer;
+
   margin-bottom:8px;
+
+  transition:
+    background .15s ease,
+    transform .15s ease;
 }
 
 .menu-item:hover{
   background:#f3f7f6;
+
+  transform:translateX(1px);
 }
 
 .divider{
   height:1px;
+
   background:#edf1ef;
+
   margin:9px 0;
 }
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
 
 @media(max-width:520px){
 
   .card-head{
     align-items:flex-start;
+
     flex-direction:column;
   }
 
@@ -396,154 +697,381 @@ button,select{font:inherit}
 
 @media(max-width:430px){
 
+  .hero{
+    padding:19px;
+  }
+
   .hero h1{
     font-size:24px;
   }
 
+  .hero p{
+    font-size:13px;
+  }
+
   .page{
     padding-left:10px;
+
     padding-right:10px;
   }
 
-}
-</style></head><body><header class="topbar"><button
-class="menu-btn"
-type="button"
-onclick="openMenu()"
-aria-label="Open menu"
+  .card{
+    padding:13px;
+  }
 
-«⋮</button>»
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     TOP BAR
+===================================================== -->
+
+<header class="topbar">
+
+  <button
+    class="menu-btn"
+    type="button"
+    onclick="openMenu()"
+    aria-label="Open menu"
+  >
+    ☰
+  </button>
+
 
   <div class="brand">
-    <img src="/logo.png" alt="EARNDAILYX">
-    <div>EARNDAILYX</div>
-  </div></header><div
+
+    <img
+      src="/logo.png"
+      alt="EARNDAILYX Logo"
+    >
+
+    <div>
+      EARNDAILYX
+    </div>
+
+  </div>
+
+</header>
+
+
+<!-- =====================================================
+     MENU OVERLAY
+===================================================== -->
+
+<div
   id="menuOverlay"
   class="menu-overlay"
   onclick="closeMenu()"
-></div><aside id="menu" class="menu">  <div class="menu-head"><button
-  class="close"
-  type="button"
-  onclick="closeMenu()"
->×</button>
-
-<div class="menu-title">EARNDAILYX</div>
-<div class="menu-sub">Customer Menu</div>
-
-  </div>  <button class="menu-item" onclick="go('/dashboard.html')">
-    🏠 <span>Home</span>
-  </button>  <button class="menu-item" onclick="go('/announcements.html')">
-    📢 <span>Announcements</span>
-  </button>  <div class="divider"></div>  <button class="menu-item" onclick="go('/business-chat.html')">
-    💬 <span>Business Chat</span>
-  </button>  <button class="menu-item" onclick="go('/vip.html')">
-    ⭐ <span>VIP Membership</span>
-  </button>  <button class="menu-item" onclick="go('/earnings.html')">
-    💰 <span>Earnings History</span>
-  </button>  <button class="menu-item" onclick="go('/daily-tasks.html')">
-    🎯 <span>Daily Tasks</span>
-  </button>  <button class="menu-item" onclick="go('/referrals.html')">
-    🔗 <span>Referral System</span>
-  </button>  <button class="menu-item" onclick="go('/withdraw.html')">
-    💸 <span>Withdraw Earnings</span>
-  </button>  <div class="divider"></div>  <button class="menu-item" onclick="logoutCustomer()">
-    🚪 <span>Logout</span>
-  </button></aside><main class="page">  <a class="back" href="/dashboard.html">
-    ← Home
-  </a>  <section class="hero"><div class="hero-kicker">
-  MY EARNINGS
-</div>
-
-<h1>
-  💰 Earnings History
-</h1>
-
-<p>
-  Track your completed tasks, referral rewards and all earnings credited to your account.
-</p>
+></div>
 
 
-<div class="summary">
+<!-- =====================================================
+     MENU
+===================================================== -->
 
-  <div class="summary-box">
-    <small>Total Earned</small>
-    <strong id="totalEarned">৳0.00</strong>
-  </div>
+<aside
+  id="menu"
+  class="menu"
+>
 
-  <div class="summary-box">
-    <small>Total Earnings</small>
-    <strong id="earningCount">0</strong>
-  </div>
-
-</div>
-
-  </section>  <section class="card"><div class="card-head">
-
-  <h2>Recent Earnings</h2>
-
-  <div class="actions">
-
-    <select
-      id="sortType"
-      class="sort-select"
-      onchange="applyFilter()"
-    >
-      <option value="all">All Earnings</option>
-      <option value="task">Task Earnings</option>
-      <option value="refer">Referral Earnings</option>
-    </select>
+  <div class="menu-head">
 
     <button
-      id="refreshBtn"
-      class="refresh"
+      class="close"
       type="button"
-      onclick="loadEarnings()"
+      onclick="closeMenu()"
     >
-      Refresh
+      ×
     </button>
+
+    <div class="menu-title">
+      EARNDAILYX
+    </div>
+
+    <div class="menu-sub">
+      Customer Menu
+    </div>
 
   </div>
 
-</div>
+
+  <button
+    class="menu-item"
+    onclick="go('/dashboard.html')"
+  >
+    🏠
+    <span>Home</span>
+  </button>
 
 
-<div class="table-wrap">
+  <button
+    class="menu-item"
+    onclick="go('/announcements.html')"
+  >
+    📢
+    <span>Announcements</span>
+  </button>
 
-  <table class="earn-table">
 
-    <thead>
+  <div class="divider"></div>
 
-      <tr>
-        <th>Earning ID</th>
-        <th>Amount</th>
-        <th>Date</th>
-        <th>Type</th>
-        <th>Position</th>
-      </tr>
 
-    </thead>
+  <button
+    class="menu-item"
+    onclick="go('/business-chat.html')"
+  >
+    💬
+    <span>Business Chat</span>
+  </button>
 
-    <tbody id="earningsList">
 
-      <tr>
-        <td colspan="5" class="empty">
-          Loading earnings...
-        </td>
-      </tr>
+  <button
+    class="menu-item"
+    onclick="go('/vip.html')"
+  >
+    ⭐
+    <span>VIP Membership</span>
+  </button>
 
-    </tbody>
 
-  </table>
+  <button
+    class="menu-item"
+    onclick="go('/earnings.html')"
+  >
+    💰
+    <span>Earnings History</span>
+  </button>
 
-</div>
 
-  </section></main><script>
+  <button
+    class="menu-item"
+    onclick="go('/daily-tasks.html')"
+  >
+    🎯
+    <span>Daily Tasks</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/referrals.html')"
+  >
+    🔗
+    <span>Referral System</span>
+  </button>
+
+
+  <button
+    class="menu-item"
+    onclick="go('/withdraw.html')"
+  >
+    💸
+    <span>Withdraw Earnings</span>
+  </button>
+
+
+  <div class="divider"></div>
+
+
+  <button
+    class="menu-item"
+    onclick="logoutCustomer()"
+  >
+    🚪
+    <span>Logout</span>
+  </button>
+
+</aside>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="page">
+
+
+  <a
+    class="back"
+    href="/dashboard.html"
+  >
+    ← Home
+  </a>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-kicker">
+      MY EARNINGS
+    </div>
+
+
+    <h1>
+      💰 Earnings History
+    </h1>
+
+
+    <p>
+      Track your completed tasks, referral rewards and all earnings credited to your account.
+    </p>
+
+
+    <div class="summary">
+
+      <div class="summary-box">
+
+        <small>
+          Total Earned
+        </small>
+
+        <strong id="totalEarned">
+          ৳0.00
+        </strong>
+
+      </div>
+
+
+      <div class="summary-box">
+
+        <small>
+          Total Earnings
+        </small>
+
+        <strong id="earningCount">
+          0
+        </strong>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- EARNINGS CARD -->
+
+  <section class="card">
+
+
+    <div class="card-head">
+
+      <h2>
+        Recent Earnings
+      </h2>
+
+
+      <div class="actions">
+
+        <select
+          id="sortType"
+          class="sort-select"
+          onchange="applyFilter()"
+        >
+
+          <option value="all">
+            All Earnings
+          </option>
+
+          <option value="task">
+            Task Earnings
+          </option>
+
+          <option value="refer">
+            Referral Earnings
+          </option>
+
+        </select>
+
+
+        <button
+          id="refreshBtn"
+          class="refresh"
+          type="button"
+          onclick="loadEarnings()"
+        >
+          Refresh
+        </button>
+
+      </div>
+
+    </div>
+
+
+    <div class="table-wrap">
+
+      <table class="earn-table">
+
+        <thead>
+
+          <tr>
+
+            <th>
+              Earning ID
+            </th>
+
+            <th>
+              Amount
+            </th>
+
+            <th>
+              Date
+            </th>
+
+            <th>
+              Type
+            </th>
+
+            <th>
+              Position
+            </th>
+
+          </tr>
+
+        </thead>
+
+
+        <tbody id="earningsList">
+
+          <tr>
+
+            <td
+              colspan="5"
+              class="empty"
+            >
+              Loading earnings...
+            </td>
+
+          </tr>
+
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
 
 let allEarnings = [];
 
 
 function go(path){
+
   window.location.href = path;
+
 }
 
 
@@ -575,38 +1103,57 @@ function closeMenu(){
 
 async function api(path, options = {}){
 
-  const response = await fetch(path,{
-    credentials:"include",
-    ...options,
-    headers:{
-      "Content-Type":"application/json",
-      ...(options.headers || {})
-    }
-  });
+  const response =
+    await fetch(
+      path,
+      {
+        credentials:"include",
+        ...options,
+        headers:{
+          "Content-Type":"application/json",
+          ...(options.headers || {})
+        }
+      }
+    );
 
 
   let data;
 
+
   try{
-    data = await response.json();
+
+    data =
+      await response.json();
+
   }catch{
-    throw new Error("Server returned an invalid response.");
+
+    throw new Error(
+      "Server returned an invalid response."
+    );
+
   }
 
 
   if(response.status === 401){
 
-    window.location.href="/login.html";
+    window.location.href =
+      "/login.html";
 
-    throw new Error("Please login again.");
+    throw new Error(
+      "Please login again."
+    );
 
   }
 
 
-  if(!response.ok || data.success === false){
+  if(
+    !response.ok ||
+    data.success === false
+  ){
 
     throw new Error(
-      data.error || "Request failed."
+      data.error ||
+      "Request failed."
     );
 
   }
@@ -620,22 +1167,27 @@ async function api(path, options = {}){
 function escapeHtml(value){
 
   return String(value ?? "")
-    .replace(/[&<>"']/g,c=>({
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[c]));
+    .replace(
+      /[&<>"']/g,
+      c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+      }[c])
+    );
 
 }
 
 
 function formatAmount(value){
 
-  const number = Number(value || 0);
+  const number =
+    Number(value || 0);
 
-  return "৳" + number.toFixed(2);
+  return "৳" +
+    number.toFixed(2);
 
 }
 
@@ -643,35 +1195,45 @@ function formatAmount(value){
 function formatDate(value){
 
   if(!value){
+
     return "Date unavailable";
+
   }
 
 
-  const raw = String(value);
-
-  const date = new Date(
-    raw.includes("T")
-      ? raw
-      : raw.replace(" ","T") + "Z"
-  );
+  const raw =
+    String(value);
 
 
-  if(Number.isNaN(date.getTime())){
+  const date =
+    new Date(
+      raw.includes("T")
+        ? raw
+        : raw.replace(" ","T") + "Z"
+    );
+
+
+  if(
+    Number.isNaN(
+      date.getTime()
+    )
+  ){
 
     return raw;
 
   }
 
 
-  return date.toLocaleString("en-BD",{
-
-    day:"2-digit",
-    month:"short",
-    year:"numeric",
-    hour:"2-digit",
-    minute:"2-digit"
-
-  });
+  return date.toLocaleString(
+    "en-BD",
+    {
+      day:"2-digit",
+      month:"short",
+      year:"numeric",
+      hour:"2-digit",
+      minute:"2-digit"
+    }
+  );
 
 }
 
@@ -699,39 +1261,44 @@ function getEarningId(item){
 
 function normalizeTaskEarnings(data){
 
-  const items = data.earnings || [];
+  const items =
+    data.earnings || [];
 
 
-  return items.map(item=>({
+  return items.map(
+    item => ({
 
-    type:"task",
+      type:"task",
 
-    title:
-      item.task_title ||
-      item.title ||
-      "Task Reward",
+      title:
+        item.task_title ||
+        item.title ||
+        "Task Reward",
 
-    amount:
-      Number(item.amount || 0),
+      amount:
+        Number(
+          item.amount || 0
+        ),
 
-    status:
-      item.status ||
-      "paid",
+      status:
+        item.status ||
+        "paid",
 
-    note:
-      item.note ||
-      "Task completed",
+      note:
+        item.note ||
+        "Task completed",
 
-    created_at:
-      item.created_at ||
-      item.date ||
-      null,
+      created_at:
+        item.created_at ||
+        item.date ||
+        null,
 
-    source_id:
-      item.id ||
-      null
+      source_id:
+        item.id ||
+        null
 
-  }));
+    })
+  );
 
 }
 
@@ -742,33 +1309,39 @@ function normalizeReferralEarnings(data){
     data.commissions || [];
 
 
-  return commissions.map(item=>({
+  return commissions.map(
+    item => ({
 
-    type:"refer",
+      type:"refer",
 
-    title:"Referral Reward",
+      title:
+        "Referral Reward",
 
-    amount:
-      Number(item.amount || 0),
+      amount:
+        Number(
+          item.amount || 0
+        ),
 
-    status:
-      item.status ||
-      "paid",
+      status:
+        item.status ||
+        "paid",
 
-    note:
-      item.source_username
-        ? "Referral: " + item.source_username
-        : "Referral commission",
+      note:
+        item.source_username
+          ? "Referral: " +
+            item.source_username
+          : "Referral commission",
 
-    created_at:
-      item.created_at ||
-      null,
+      created_at:
+        item.created_at ||
+        null,
 
-    source_id:
-      item.id ||
-      null
+      source_id:
+        item.id ||
+        null
 
-  }));
+    })
+  );
 
 }
 
@@ -776,22 +1349,35 @@ function normalizeReferralEarnings(data){
 async function loadEarnings(){
 
   const btn =
-    document.getElementById("refreshBtn");
+    document.getElementById(
+      "refreshBtn"
+    );
 
   const list =
-    document.getElementById("earningsList");
+    document.getElementById(
+      "earningsList"
+    );
 
 
   btn.disabled = true;
-  btn.textContent = "Loading...";
+
+  btn.textContent =
+    "Loading...";
 
 
   list.innerHTML = `
+
     <tr>
-      <td colspan="5" class="empty">
+
+      <td
+        colspan="5"
+        class="empty"
+      >
         Loading earnings...
       </td>
+
     </tr>
+
   `;
 
 
@@ -800,13 +1386,20 @@ async function loadEarnings(){
     const [
       earningsData,
       referralsData
-    ] = await Promise.all([
+    ] =
+      await Promise.all([
 
-      api("/api/earnings?t=" + Date.now()),
+        api(
+          "/api/earnings?t=" +
+          Date.now()
+        ),
 
-      api("/api/referrals?t=" + Date.now())
+        api(
+          "/api/referrals?t=" +
+          Date.now()
+        )
 
-    ]);
+      ]);
 
 
     const taskEarnings =
@@ -827,25 +1420,35 @@ async function loadEarnings(){
 
       ...referralEarnings
 
-    ].sort((a,b)=>{
+    ].sort(
+      (a,b) => {
 
-      const da =
-        new Date(
-          String(a.created_at || "")
-            .replace(" ","T") + "Z"
-        ).getTime() || 0;
-
-
-      const db =
-        new Date(
-          String(b.created_at || "")
-            .replace(" ","T") + "Z"
-        ).getTime() || 0;
+        const da =
+          new Date(
+            String(
+              a.created_at || ""
+            ).replace(
+              " ",
+              "T"
+            ) + "Z"
+          ).getTime() || 0;
 
 
-      return db - da;
+        const db =
+          new Date(
+            String(
+              b.created_at || ""
+            ).replace(
+              " ",
+              "T"
+            ) + "Z"
+          ).getTime() || 0;
 
-    });
+
+        return db - da;
+
+      }
+    );
 
 
     applyFilter();
@@ -854,20 +1457,31 @@ async function loadEarnings(){
   }catch(error){
 
     list.innerHTML = `
+
       <tr>
-        <td colspan="5" class="error">
+
+        <td
+          colspan="5"
+          class="error"
+        >
+
           ${escapeHtml(
             error.message ||
             "Unable to load earnings."
           )}
+
         </td>
+
       </tr>
+
     `;
 
   }finally{
 
     btn.disabled = false;
-    btn.textContent = "Refresh";
+
+    btn.textContent =
+      "Refresh";
 
   }
 
@@ -877,7 +1491,9 @@ async function loadEarnings(){
 function applyFilter(){
 
   const filter =
-    document.getElementById("sortType").value;
+    document.getElementById(
+      "sortType"
+    ).value;
 
 
   let filtered =
@@ -888,7 +1504,8 @@ function applyFilter(){
 
     filtered =
       allEarnings.filter(
-        item=>item.type === "task"
+        item =>
+          item.type === "task"
       );
 
   }
@@ -898,7 +1515,8 @@ function applyFilter(){
 
     filtered =
       allEarnings.filter(
-        item=>item.type === "refer"
+        item =>
+          item.type === "refer"
       );
 
   }
@@ -906,8 +1524,11 @@ function applyFilter(){
 
   const total =
     filtered.reduce(
-      (sum,item)=>
-        sum + Number(item.amount || 0),
+      (sum,item) =>
+        sum +
+        Number(
+          item.amount || 0
+        ),
       0
     );
 
@@ -921,10 +1542,14 @@ function applyFilter(){
   document.getElementById(
     "earningCount"
   ).textContent =
-    String(filtered.length);
+    String(
+      filtered.length
+    );
 
 
-  renderEarnings(filtered);
+  renderEarnings(
+    filtered
+  );
 
 }
 
@@ -966,13 +1591,24 @@ function renderEarnings(items){
 
 
     box.innerHTML = `
+
       <tr>
-        <td colspan="5" class="empty">
+
+        <td
+          colspan="5"
+          class="empty"
+        >
+
           ${escapeHtml(message)}
+
           <br>
+
           Complete tasks or refer valid users to earn.
+
         </td>
+
       </tr>
+
     `;
 
     return;
@@ -981,63 +1617,100 @@ function renderEarnings(items){
 
 
   box.innerHTML =
-    items.map(item=>{
+    items.map(
+      item => {
 
-      const isRefer =
-        item.type === "refer";
-
-
-      const label =
-        isRefer
-          ? "Refer"
-          : "Task";
+        const isRefer =
+          item.type === "refer";
 
 
-      return `
+        const label =
+          isRefer
+            ? "Refer"
+            : "Task";
 
-        <tr>
 
-          <td>
-            <span class="earning-id">
-              ${escapeHtml(
-                getEarningId(item)
-              )}
-            </span>
-          </td>
+        return `
 
-          <td>
-            <span class="amount">
-              +${formatAmount(item.amount)}
-            </span>
-          </td>
+          <tr>
 
-          <td>
-            <span class="date">
-              ${escapeHtml(
-                formatDate(item.created_at)
-              )}
-            </span>
-          </td>
+            <td>
 
-          <td>
-            <span class="type-box ${isRefer ? "refer" : ""}">
-              ${escapeHtml(label)}
-            </span>
-          </td>
+              <span class="earning-id">
 
-          <td>
-            <span class="position-box">
-              ${escapeHtml(
-                item.status || "paid"
-              )}
-            </span>
-          </td>
+                ${escapeHtml(
+                  getEarningId(item)
+                )}
 
-        </tr>
+              </span>
 
-      `;
+            </td>
 
-    }).join("");
+
+            <td>
+
+              <span class="amount">
+
+                +${formatAmount(
+                  item.amount
+                )}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span class="date">
+
+                ${escapeHtml(
+                  formatDate(
+                    item.created_at
+                  )
+                )}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span
+                class="type-box ${
+                  isRefer
+                    ? "refer"
+                    : ""
+                }"
+              >
+
+                ${escapeHtml(label)}
+
+              </span>
+
+            </td>
+
+
+            <td>
+
+              <span class="position-box">
+
+                ${escapeHtml(
+                  item.status ||
+                  "paid"
+                )}
+
+              </span>
+
+            </td>
+
+          </tr>
+
+        `;
+
+      }
+    ).join("");
 
 }
 
@@ -1068,5 +1741,7 @@ async function logoutCustomer(){
 
 loadEarnings();
 
-</script></body>
+</script>
+
+</body>
 </html>
