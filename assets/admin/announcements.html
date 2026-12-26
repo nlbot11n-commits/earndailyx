@@ -2,20 +2,42 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex,nofollow">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="robots"
+    content="noindex,nofollow"
+  >
 
   <title>Announcements - EARNDAILYX Admin</title>
 
-  <link rel="stylesheet" href="/admin/admin.css">
+  <link
+    rel="stylesheet"
+    href="/admin/admin.css"
+  >
 
   <style>
+
+    /* =====================================================
+       ANNOUNCEMENT PAGE
+    ===================================================== */
+
     .announcement-page {
       max-width: 1200px;
       margin: 0 auto;
       padding: 20px;
     }
+
+
+    /* =====================================================
+       HEADER
+    ===================================================== */
 
     .announcement-header {
       display: flex;
@@ -42,12 +64,22 @@
       flex-wrap: wrap;
     }
 
+
+    /* =====================================================
+       GRID
+    ===================================================== */
+
     .announcement-grid {
       display: grid;
       grid-template-columns: 380px 1fr;
       gap: 20px;
       align-items: start;
     }
+
+
+    /* =====================================================
+       CARD
+    ===================================================== */
 
     .announcement-card {
       background: #fff;
@@ -62,6 +94,11 @@
       color: #073b35;
       font-size: 18px;
     }
+
+
+    /* =====================================================
+       FORM
+    ===================================================== */
 
     .announcement-form-group {
       margin-bottom: 14px;
@@ -85,6 +122,7 @@
       padding: 11px 12px;
       font: inherit;
       outline: none;
+      color: #111;
     }
 
     .announcement-input:focus,
@@ -98,6 +136,11 @@
       resize: vertical;
       line-height: 1.6;
     }
+
+
+    /* =====================================================
+       IMAGE PREVIEW
+    ===================================================== */
 
     .announcement-preview {
       margin-top: 8px;
@@ -115,6 +158,11 @@
       display: block;
     }
 
+
+    /* =====================================================
+       CHECKBOX
+    ===================================================== */
+
     .announcement-checkbox {
       display: flex;
       align-items: center;
@@ -122,40 +170,85 @@
       margin: 12px 0 18px;
       font-size: 13px;
       font-weight: 700;
+      color: #27332f;
+      cursor: pointer;
     }
 
+    .announcement-checkbox input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      flex: 0 0 auto;
+    }
+
+
+    /* =====================================================
+       FORM BUTTONS
+    ===================================================== */
+
     .announcement-form-actions {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
+      display: flex !important;
+      gap: 10px !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      visibility: visible !important;
+      opacity: 1 !important;
     }
 
     .announcement-btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 11px 16px;
-      cursor: pointer;
-      font-weight: 800;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+
+      border: 0 !important;
+      border-radius: 10px !important;
+
+      padding: 11px 16px !important;
+
+      min-height: 44px !important;
+
+      cursor: pointer !important;
+
+      font-family: inherit !important;
+      font-size: 14px !important;
+      font-weight: 800 !important;
+
+      visibility: visible !important;
+      opacity: 1 !important;
+
+      position: relative !important;
+      z-index: 20 !important;
+
+      box-sizing: border-box !important;
     }
 
-    .announcement-btn-primary {
-      background: #073b35;
-      color: #fff;
+    #announcementSaveBtn {
+      background: #073b35 !important;
+      color: #ffffff !important;
     }
 
-    .announcement-btn-primary:hover {
-      background: #0b5a4d;
+    #announcementSaveBtn:hover {
+      background: #0b5a4d !important;
     }
 
-    .announcement-btn-secondary {
-      background: #e9efed;
-      color: #073b35;
+    #announcementSaveBtn:disabled {
+      opacity: .65 !important;
+      cursor: wait !important;
     }
 
-    .announcement-btn-danger {
-      background: #b42318;
-      color: #fff;
+    #announcementCancelBtn {
+      background: #e9efed !important;
+      color: #073b35 !important;
     }
+
+    #announcementCancelBtn:hover {
+      background: #dce7e3 !important;
+    }
+
+
+    /* =====================================================
+       ANNOUNCEMENT LIST
+    ===================================================== */
 
     .announcement-list {
       display: flex;
@@ -197,15 +290,22 @@
       font-size: 13px;
     }
 
+
+    /* =====================================================
+       META
+    ===================================================== */
+
     .announcement-item-meta {
       margin-top: 12px;
       padding-top: 10px;
       border-top: 1px solid #edf1ef;
+
       display: flex;
       justify-content: space-between;
       gap: 10px;
       align-items: center;
       flex-wrap: wrap;
+
       font-size: 11px;
       color: #71807b;
     }
@@ -225,6 +325,11 @@
       background: #f3e8e7;
       color: #9c2b20;
     }
+
+
+    /* =====================================================
+       ITEM ACTIONS
+    ===================================================== */
 
     .announcement-item-actions {
       display: flex;
@@ -251,6 +356,11 @@
       color: #b42318;
     }
 
+
+    /* =====================================================
+       EMPTY / LOADING
+    ===================================================== */
+
     .announcement-empty {
       padding: 35px 20px;
       text-align: center;
@@ -265,6 +375,11 @@
       color: #71807b;
     }
 
+
+    /* =====================================================
+       BACK BUTTON
+    ===================================================== */
+
     .announcement-back {
       text-decoration: none;
       display: inline-flex;
@@ -272,7 +387,13 @@
       justify-content: center;
     }
 
+
+    /* =====================================================
+       TABLET
+    ===================================================== */
+
     @media (max-width: 850px) {
+
       .announcement-grid {
         grid-template-columns: 1fr;
       }
@@ -281,9 +402,16 @@
         align-items: flex-start;
         flex-direction: column;
       }
+
     }
 
+
+    /* =====================================================
+       MOBILE
+    ===================================================== */
+
     @media (max-width: 520px) {
+
       .announcement-page {
         padding: 10px;
       }
@@ -292,29 +420,53 @@
         padding: 15px;
       }
 
-      .announcement-form-actions,
+      .announcement-form-actions {
+        width: 100% !important;
+      }
+
+      .announcement-form-actions .announcement-btn {
+        flex: 1 1 0 !important;
+        min-width: 0 !important;
+      }
+
       .announcement-item-actions {
         width: 100%;
       }
 
-      .announcement-btn,
       .announcement-small-btn {
         flex: 1;
       }
+
     }
+
   </style>
+
 </head>
+
 
 <body>
 
   <main class="announcement-page">
 
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
     <div class="announcement-header">
 
       <div>
-        <h1>Announcements</h1>
-        <p>Create and manage customer announcements</p>
+
+        <h1>
+          Announcements
+        </h1>
+
+        <p>
+          Create and manage customer announcements
+        </p>
+
       </div>
+
 
       <div class="announcement-actions">
 
@@ -325,6 +477,7 @@
         >
           Refresh
         </button>
+
 
         <a
           href="/admin/dashboard.html"
@@ -338,9 +491,17 @@
     </div>
 
 
+
+    <!-- =================================================
+         MAIN GRID
+    ================================================== -->
+
     <div class="announcement-grid">
 
-      <!-- FORM -->
+
+      <!-- =================================================
+           ADD / EDIT FORM
+      ================================================== -->
 
       <section class="announcement-card">
 
@@ -348,12 +509,18 @@
           Add Announcement
         </h2>
 
+
         <form id="announcementForm">
+
 
           <input
             type="hidden"
             id="announcementId"
+            value=""
           >
+
+
+          <!-- TITLE -->
 
           <div class="announcement-form-group">
 
@@ -367,11 +534,14 @@
               type="text"
               maxlength="200"
               placeholder="Announcement title"
+              autocomplete="off"
               required
             >
 
           </div>
 
+
+          <!-- MESSAGE -->
 
           <div class="announcement-form-group">
 
@@ -390,6 +560,8 @@
           </div>
 
 
+          <!-- IMAGE -->
+
           <div class="announcement-form-group">
 
             <label for="announcementImage">
@@ -401,21 +573,27 @@
               class="announcement-input"
               type="url"
               placeholder="https://example.com/image.jpg"
+              autocomplete="off"
             >
+
 
             <div
               id="announcementImagePreview"
               class="announcement-preview"
             >
+
               <img
                 id="announcementPreviewImg"
                 src=""
                 alt="Announcement preview"
               >
+
             </div>
 
           </div>
 
+
+          <!-- ACTIVE -->
 
           <label class="announcement-checkbox">
 
@@ -425,12 +603,19 @@
               checked
             >
 
-            Active — show to customers
+            <span>
+              Active — show to customers
+            </span>
 
           </label>
 
 
-          <div class="announcement-form-actions">
+          <!-- BUTTONS -->
+
+          <div
+            class="announcement-form-actions"
+            id="announcementFormActions"
+          >
 
             <button
               type="submit"
@@ -439,6 +624,7 @@
             >
               Add Announcement
             </button>
+
 
             <button
               type="button"
@@ -455,13 +641,17 @@
       </section>
 
 
-      <!-- LIST -->
+
+      <!-- =================================================
+           ANNOUNCEMENT LIST
+      ================================================== -->
 
       <section class="announcement-card">
 
         <h2>
           All Announcements
         </h2>
+
 
         <div
           id="announcementsList"
@@ -481,7 +671,14 @@
   </main>
 
 
-  <script src="/admin/js/announcements.js"></script>
+
+  <!-- =====================================================
+       JAVASCRIPT
+  ====================================================== -->
+
+  <script
+    src="/admin/js/announcements.js"
+  ></script>
 
 </body>
 
